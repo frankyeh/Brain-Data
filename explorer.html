@@ -394,7 +394,7 @@ full_viewport: true
     display: flex; flex-direction: column; min-height: 0; padding: 5px 7px; gap: 4px;
   }
   #fdhApp .solar-stat-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px;
   }
   #fdhApp .solar-stat { background: var(--bg-sub); border: 1px solid var(--line); padding: 2px 4px; }
   #fdhApp .solar-stat .sk { font-size: 7.5px; color: var(--muted); }
@@ -500,10 +500,10 @@ full_viewport: true
       </div>
       <div class="solar-intro" id="solarIntro"></div>
       <div class="solar-stage">
-        <div class="solar-stage-lbl">SOLAR SYSTEM / .sz · .fz · .nii.gz PLANETS · ☄ META COMETS</div>
+        <div class="solar-stage-lbl">SOLAR SYSTEM · .sz / .fz / .nii.gz PLANETS + SCIENTIFIC VITALS RADAR</div>
         <canvas id="solarCanvas"></canvas>
         <div class="solar-stage-foot">
-          <span>planet size ∝ files · comets = metadata</span>
+          <span>planet size ∝ files · comets = metadata · radar = qc vitals</span>
           <span>click body to filter · ESC to close</span>
         </div>
       </div>
@@ -1668,6 +1668,26 @@ function closeSolarCard() {
   document.querySelector(".graph-frame").classList.remove("solar-open");
 }
 
+function fmtDl(n) {
+  const v = Number(n || 0);
+  if (v >= 1e6) return (v / 1e6).toFixed(1) + "M";
+  if (v >= 1e4) return (v / 1e3).toFixed(0) + "K";
+  if (v >= 1e3) return (v / 1e3).toFixed(1) + "K";
+  return String(v);
+}
+
+function renderSolarStats(ds, assets) {
+  const dlTxt = (assets && assets.ok && assets.total_downloads != null)
+    ? `↓ ${fmtDl(assets.total_downloads)}`
+    : (STATE.solar.loading ? "…" : "--");
+  document.getElementById("solarStats").innerHTML = `
+    <div class="solar-stat"><div class="sk">RES</div><div class="sv">${ds.res_mm ? ds.res_mm + "mm" : "--"}</div></div>
+    <div class="solar-stat"><div class="sk">MAX-B</div><div class="sv">${ds.max_b ? "b=" + ds.max_b : "--"}</div></div>
+    <div class="solar-stat"><div class="sk">NDC</div><div class="sv">${ds.ndc != null ? ds.ndc.toFixed(3) : "--"}</div></div>
+    <div class="solar-stat"><div class="sk">DOWNLOADS</div><div class="sv" style="color:var(--pink)">${dlTxt}</div></div>
+  `;
+}
+
 async function openSolarCard(ds) {
   STATE.solar.open = true;
   STATE.solar.ds = ds;
@@ -1685,11 +1705,7 @@ async function openSolarCard(ds) {
   document.getElementById("solarTotalSize").textContent = "syncing...";
   document.getElementById("solarLinks").innerHTML = `<a href="${esc(ds.gh_url)}" target="_blank">GitHub Release ↗</a><a href="${esc(ds.osn_url)}" target="_blank">OSN S3 Mirror ↗</a>`;
 
-  document.getElementById("solarStats").innerHTML = `
-    <div class="solar-stat"><div class="sk">RES</div><div class="sv">${ds.res_mm ? ds.res_mm + "mm" : "--"}</div></div>
-    <div class="solar-stat"><div class="sk">MAX-B</div><div class="sv">${ds.max_b ? "b=" + ds.max_b : "--"}</div></div>
-    <div class="solar-stat"><div class="sk">NDC</div><div class="sv">${ds.ndc != null ? ds.ndc.toFixed(3) : "--"}</div></div>
-  `;
+  renderSolarStats(ds, STATE.solar.cache[ds.id] || null);
 
   if (STATE.solar.cache[ds.id]) {
     STATE.solar.assets = STATE.solar.cache[ds.id];
@@ -1865,27 +1881,30 @@ function renderSolarSidebar() {
     return;
   }
 
-  document.getElementById("solarTotalSize").textContent = `${a.total_files.toLocaleString()} files · ${fmtBytes(a.total_bytes)}`;
+  if (STATE.solar.ds) renderSolarStats(STATE.solar.ds, a);
+
+  const dlHeader = (a.total_downloads != null) ? ` · ↓ ${fmtDl(a.total_downloads)}` : "";
+  document.getElementById("solarTotalSize").textContent = `${a.total_files.toLocaleString()} files · ${fmtBytes(a.total_bytes)}${dlHeader}`;
   const p = a.planets || {};
-  const sz = p.sz || { count: 0, bytes: 0, files: [] };
-  const fz = p.fz || { count: 0, bytes: 0, files: [] };
-  const nii = p.nii || { count: 0, bytes: 0, files: [] };
-  const dz = a.dz || { count: 0, bytes: 0, files: [] };
-  const meta = a.meta || { count: 0, bytes: 0, files: [] };
+  const sz = p.sz || { count: 0, bytes: 0, downloads: 0, files: [] };
+  const fz = p.fz || { count: 0, bytes: 0, downloads: 0, files: [] };
+  const nii = p.nii || { count: 0, bytes: 0, downloads: 0, files: [] };
+  const dz = a.dz || { count: 0, bytes: 0, downloads: 0, files: [] };
+  const meta = a.meta || { count: 0, bytes: 0, downloads: 0, files: [] };
 
   const maxCnt = Math.max(1, sz.count, fz.count, nii.count, dz.count, meta.count);
   const rows = [
-    { key: "sz",   label: "● .sz",       color: "#e11d74", count: sz.count,   bytes: sz.bytes },
-    { key: "fz",   label: "● .fz",       color: "#9333ea", count: fz.count,   bytes: fz.bytes },
-    { key: "nii",  label: "● .nii.gz",   color: "#0d9488", count: nii.count,  bytes: nii.bytes },
-    { key: "dz",   label: "◐ .dz moon",  color: "#d97706", count: dz.count,   bytes: dz.bytes },
-    { key: "meta", label: "☄ meta",      color: "#0284c7", count: meta.count, bytes: meta.bytes },
+    { key: "sz",   label: "● .sz",       color: "#e11d74", count: sz.count,   bytes: sz.bytes,   dl: sz.downloads || 0 },
+    { key: "fz",   label: "● .fz",       color: "#9333ea", count: fz.count,   bytes: fz.bytes,   dl: fz.downloads || 0 },
+    { key: "nii",  label: "● .nii.gz",   color: "#0d9488", count: nii.count,  bytes: nii.bytes,  dl: nii.downloads || 0 },
+    { key: "dz",   label: "◐ .dz moon",  color: "#d97706", count: dz.count,   bytes: dz.bytes,   dl: dz.downloads || 0 },
+    { key: "meta", label: "☄ meta",      color: "#0284c7", count: meta.count, bytes: meta.bytes, dl: meta.downloads || 0 },
   ];
 
   plBox.innerHTML = rows.map(r => {
     const active = STATE.solar.activePlanet === r.key;
     const w = r.count > 0 ? Math.max(5, Math.round(100 * r.count / maxCnt)) : 0;
-    return `<div class="planet-row ${active ? 'active' : ''}" data-pkey="${r.key}">
+    return `<div class="planet-row ${active ? 'active' : ''}" data-pkey="${r.key}" title="${r.label}: ${r.count} files · ${fmtBytes(r.bytes)} · ${r.dl.toLocaleString()} downloads">
       <span style="font-weight:800;color:${r.color};white-space:nowrap">${r.label}</span>
       <div class="bar-track"><div class="bar-fill" style="width:${w}%;background:${r.color}"></div></div>
       <span style="text-align:right;font-weight:800">${r.count.toLocaleString()}</span>
@@ -1915,7 +1934,8 @@ function renderSolarSidebar() {
   flBox.innerHTML = files.length
     ? files.map(f => {
         const dl = f.url || fallbackUrl;
-        return `<div class="sfile-row"><a class="sfile-nm" href="${esc(dl)}" target="_blank" rel="noopener" download title="Download ${esc(f.name)}">↓ ${esc(f.name)}</a><span class="sfile-sz">${fmtBytes(f.size)}</span></div>`;
+        const dlCnt = (f.downloads != null && f.downloads > 0) ? `↓${fmtDl(f.downloads)} · ` : "";
+        return `<div class="sfile-row"><a class="sfile-nm" href="${esc(dl)}" target="_blank" rel="noopener" download title="Download ${esc(f.name)} (${(f.downloads || 0).toLocaleString()} downloads)">↓ ${esc(f.name)}</a><span class="sfile-sz">${dlCnt}${fmtBytes(f.size)}</span></div>`;
       }).join("")
     : `<div class="empty-note">No ${ak === "all" ? "" : ak} files in this release</div>`;
 }
@@ -1935,17 +1955,20 @@ function drawSolarSystem(ts) {
   const W = rect.width, H = rect.height;
   ctx.clearRect(0, 0, W, H);
 
-  const cx = W * 0.5, cy = H * 0.52;
+  const showRadar = W >= 340;
+  const solarW = showRadar ? W * 0.63 : W;
+  const cx = showRadar ? solarW * 0.50 : W * 0.5;
+  const cy = H * 0.52;
   const ds = STATE.solar.ds || {};
   const dom = DOM_COLOR[ds.domain] || DOM_COLOR.human;
   const a = STATE.solar.assets;
 
-  // Subtle solar coordinate crosshair
+  // Subtle solar coordinate crosshair (confined cleanly to solar zone)
   ctx.strokeStyle = "rgba(185, 185, 205, 0.25)";
   ctx.lineWidth = 1;
   ctx.beginPath();
-  ctx.moveTo(16, cy); ctx.lineTo(W - 16, cy);
-  ctx.moveTo(cx, 24); ctx.lineTo(cx, H - 20);
+  ctx.moveTo(14, cy); ctx.lineTo(solarW - 10, cy);
+  ctx.moveTo(cx, 22); ctx.lineTo(cx, H - 18);
   ctx.stroke();
 
   const pData = (a && a.ok && a.planets) ? a.planets : {
@@ -1959,14 +1982,13 @@ function drawSolarSystem(ts) {
   const maxCount = Math.max(1, pData.sz.count || 0, pData.fz.count || 0, pData.nii.count || 0);
   const planetRadius = (cnt) => {
     if (!cnt || cnt <= 0) return 0;
-    // Radius proportional to sqrt(count) so planet area is proportional to file count!
-    return 7.5 + 16.5 * Math.sqrt(cnt / maxCount);
+    return 6.5 + 14.5 * Math.sqrt(cnt / maxCount);
   };
 
   const orbits = [
-    { key: "sz",  label: ".sz",     color: "#e11d74", rgb: "225, 29, 116", rx: Math.min(W * 0.17, 82),  ry: Math.min(H * 0.21, 46),  speed: 0.00018,  phase: 0.4, count: pData.sz.count || 0,  bytes: pData.sz.bytes || 0 },
-    { key: "fz",  label: ".fz",     color: "#9333ea", rgb: "147, 51, 234", rx: Math.min(W * 0.28, 134), ry: Math.min(H * 0.32, 74),  speed: 0.00011,  phase: 2.5, count: pData.fz.count || 0,  bytes: pData.fz.bytes || 0 },
-    { key: "nii", label: ".nii.gz", color: "#0d9488", rgb: "13, 148, 136", rx: Math.min(W * 0.38, 186), ry: Math.min(H * 0.43, 102), speed: 0.000072, phase: 4.4, count: pData.nii.count || 0, bytes: pData.nii.bytes || 0 },
+    { key: "sz",  label: ".sz",     color: "#e11d74", rgb: "225, 29, 116", rx: Math.min(solarW * 0.21, 74),  ry: Math.min(H * 0.20, 42),  speed: 0.00018,  phase: 0.4, count: pData.sz.count || 0,  bytes: pData.sz.bytes || 0 },
+    { key: "fz",  label: ".fz",     color: "#9333ea", rgb: "147, 51, 234", rx: Math.min(solarW * 0.33, 118), ry: Math.min(H * 0.31, 66),  speed: 0.00011,  phase: 2.5, count: pData.fz.count || 0,  bytes: pData.fz.bytes || 0 },
+    { key: "nii", label: ".nii.gz", color: "#0d9488", rgb: "13, 148, 136", rx: Math.min(solarW * 0.44, 158), ry: Math.min(H * 0.41, 90),  speed: 0.000072, phase: 4.4, count: pData.nii.count || 0, bytes: pData.nii.bytes || 0 },
   ];
 
   // Draw the 3 tilted planetary orbits
@@ -1986,10 +2008,10 @@ function drawSolarSystem(ts) {
 
   // Draw Metadata Comets on distinct slow eccentric trans-elliptical orbits (varied size, tilt, & prograde/retrograde direction!)
   const COMET_PRESETS = [
-    { frac: 0.36, maxA: 180, ecc: 0.66, bScale: 0.42, tilt: -0.48, dir:  1, speed: 0.000095, phase: 0.7 }, // long sweeping prograde
-    { frac: 0.28, maxA: 140, ecc: 0.56, bScale: 0.58, tilt:  2.26, dir: -1, speed: 0.000072, phase: 2.4 }, // opposite-quadrant retrograde
-    { frac: 0.40, maxA: 198, ecc: 0.70, bScale: 0.36, tilt:  0.94, dir:  1, speed: 0.000060, phase: 4.2 }, // steep outer prograde
-    { frac: 0.24, maxA: 118, ecc: 0.50, bScale: 0.64, tilt: -2.02, dir: -1, speed: 0.000110, phase: 5.1 }, // compact inner retrograde
+    { frac: 0.40, maxA: 145, ecc: 0.66, bScale: 0.42, tilt: -0.48, dir:  1, speed: 0.000095, phase: 0.7 },
+    { frac: 0.32, maxA: 118, ecc: 0.56, bScale: 0.58, tilt:  2.26, dir: -1, speed: 0.000072, phase: 2.4 },
+    { frac: 0.44, maxA: 162, ecc: 0.70, bScale: 0.36, tilt:  0.94, dir:  1, speed: 0.000060, phase: 4.2 },
+    { frac: 0.28, maxA: 100, ecc: 0.50, bScale: 0.64, tilt: -2.02, dir: -1, speed: 0.000110, phase: 5.1 },
   ];
   const metaFiles = metaObj.files || [];
   const cometCount = Math.min(4, metaFiles.length || (metaObj.count > 0 ? 1 : 0));
@@ -1999,7 +2021,7 @@ function drawSolarSystem(ts) {
     for (let ci = 0; ci < cometCount; ci++) {
       const f = metaFiles[ci] || { name: `meta (${metaObj.count})` };
       const cp = COMET_PRESETS[ci % COMET_PRESETS.length];
-      const semiA = Math.min(W * cp.frac, cp.maxA);
+      const semiA = Math.min(solarW * cp.frac, cp.maxA);
       const ecc = cp.ecc;
       const semiB = semiA * Math.sqrt(1 - ecc * ecc) * cp.bScale;
       const focalShift = semiA * ecc; // Sun sits at one focus!
@@ -2112,7 +2134,7 @@ function drawSolarSystem(ts) {
       const lbl = `${ob.label} · ${ob.count.toLocaleString()}`;
       ctx.font = (isSel ? "800 9.5px " : "800 8.5px ") + MONO_FONT;
       const tw = ctx.measureText(lbl).width;
-      const lx = Math.max(6, Math.min(W - tw - 10, px + r + 5));
+      const lx = Math.max(6, Math.min(solarW - tw - 6, px + r + 5));
       const ly = Math.max(18, Math.min(H - 16, py + 3));
       ctx.fillStyle = ob.color;
       ctx.fillText(lbl, lx, ly);
@@ -2165,12 +2187,116 @@ function drawSolarSystem(ts) {
     const clbl = `☄ ${shortNm}`;
     ctx.font = (isMetaSel ? "800 8.5px " : "700 7.5px ") + MONO_FONT;
     const tw = ctx.measureText(clbl).width;
-    const lx = Math.max(6, Math.min(W - tw - 8, cm.x + 6));
+    const lx = Math.max(6, Math.min(solarW - tw - 6, cm.x + 6));
     const ly = Math.max(16, Math.min(H - 14, cm.y - 5));
     ctx.fillStyle = isMetaSel ? "#0284c7" : "#0369a1";
     ctx.fillText(clbl, lx, ly);
 
     hits.push({ key: "meta", x: cm.x, y: cm.y, r: 12 });
+  }
+
+  // Draw 6-Axis Scientific Vitals Radar Plot beside the Solar System (zero extra API calls — powered by qc-data!)
+  if (showRadar) {
+    const divX = Math.round(solarW + 6) + 0.5;
+    ctx.save();
+    ctx.strokeStyle = "rgba(210, 210, 226, 0.7)";
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath();
+    ctx.moveTo(divX, 20); ctx.lineTo(divX, H - 16);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    const rcx = divX + (W - divX) * 0.5;
+    const rcy = H * 0.53;
+    const rMax = Math.max(26, Math.min((W - divX) * 0.28, H * 0.31));
+    const clamp01 = (v) => Math.max(0.06, Math.min(1.0, v));
+
+    const nSamples = Number(ds.samples || 0);
+    const resMm = ds.res_mm != null ? Number(ds.res_mm) : null;
+    const maxB = ds.max_b != null ? Number(ds.max_b) : null;
+    const dwiVols = ds.dwi_vols != null ? Number(ds.dwi_vols) : null;
+    const ndcVal = ds.ndc != null ? Number(ds.ndc) : null;
+    const outCnt = Number(ds.outliers || 0);
+    const cleanScore = nSamples > 0 ? clamp01(1.0 - Math.min(1.0, outCnt / Math.max(1, nSamples * 2.5))) : 0.5;
+    const bLabel = maxB == null ? "--" : (maxB >= 10000 ? `${(maxB / 1000).toFixed(0)}k` : `${maxB}`);
+
+    const axes = [
+      { k: "N",     val: nSamples > 0 ? clamp01(Math.log10(nSamples + 1) / Math.log10(1500)) : 0.08, txt: nSamples > 0 ? `n=${nSamples}` : "--" },
+      { k: "RES",   val: resMm != null ? clamp01((3.2 - resMm) / 2.5) : 0.08,                        txt: resMm != null ? `${resMm}mm` : "--" },
+      { k: "MAX-B", val: maxB != null && maxB > 0 ? clamp01(Math.log10(Math.max(1.2, maxB / 200)) / Math.log10(125)) : 0.08, txt: bLabel },
+      { k: "VOLS",  val: dwiVols != null && dwiVols > 0 ? clamp01(Math.log10(dwiVols + 1) / Math.log10(500)) : 0.08, txt: dwiVols != null ? `${dwiVols}v` : "--" },
+      { k: "NDC",   val: ndcVal != null ? clamp01((ndcVal - 0.55) / 0.45) : 0.08,                    txt: ndcVal != null ? ndcVal.toFixed(2) : "--" },
+      { k: "CLEAN", val: cleanScore,                                                                  txt: outCnt === 0 ? "0 out" : `${outCnt} out` },
+    ];
+    const nAx = axes.length;
+
+    // Concentric hexagonal spiderweb rings
+    for (const frac of [0.33, 0.66, 1.0]) {
+      ctx.strokeStyle = frac === 1.0 ? "rgba(185, 185, 206, 0.72)" : "rgba(210, 210, 226, 0.55)";
+      ctx.lineWidth = frac === 1.0 ? 1.0 : 0.75;
+      ctx.beginPath();
+      for (let i = 0; i < nAx; i++) {
+        const ang = -Math.PI / 2 + (i / nAx) * Math.PI * 2;
+        const px = rcx + Math.cos(ang) * rMax * frac;
+        const py = rcy + Math.sin(ang) * rMax * frac;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.stroke();
+    }
+
+    // Radial spokes
+    ctx.strokeStyle = "rgba(205, 205, 222, 0.6)";
+    ctx.lineWidth = 0.75;
+    for (let i = 0; i < nAx; i++) {
+      const ang = -Math.PI / 2 + (i / nAx) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.moveTo(rcx, rcy);
+      ctx.lineTo(rcx + Math.cos(ang) * rMax, rcy + Math.sin(ang) * rMax);
+      ctx.stroke();
+    }
+
+    // Filled scientific vitals polygon
+    ctx.fillStyle = `rgba(${dom.rgb}, 0.22)`;
+    ctx.strokeStyle = dom.hex;
+    ctx.lineWidth = 1.7;
+    ctx.beginPath();
+    const vPts = [];
+    for (let i = 0; i < nAx; i++) {
+      const ang = -Math.PI / 2 + (i / nAx) * Math.PI * 2;
+      const px = rcx + Math.cos(ang) * rMax * axes[i].val;
+      const py = rcy + Math.sin(ang) * rMax * axes[i].val;
+      vPts.push({ x: px, y: py, ang });
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Glowing vertices + transparent non-blocking vertex labels
+    const fFam = MONO_FONT;
+    for (let i = 0; i < nAx; i++) {
+      const vp = vPts[i];
+      ctx.fillStyle = dom.hex;
+      ctx.beginPath(); ctx.arc(vp.x, vp.y, 2.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.arc(vp.x, vp.y, 1.0, 0, Math.PI * 2); ctx.fill();
+
+      const cosA = Math.cos(vp.ang), sinA = Math.sin(vp.ang);
+      const lx = rcx + cosA * (rMax + 11);
+      const ly = rcy + sinA * (rMax + 10);
+      ctx.textAlign = Math.abs(cosA) < 0.25 ? "center" : (cosA > 0 ? "left" : "right");
+      const yShift = sinA < -0.5 ? -3 : (sinA > 0.5 ? 7 : 0);
+      ctx.font = "800 7.5px " + fFam;
+      ctx.fillStyle = "#525268";
+      ctx.fillText(axes[i].k, lx, ly + yShift);
+      ctx.font = "700 7.5px " + fFam;
+      ctx.fillStyle = dom.hex;
+      ctx.fillText(axes[i].txt, lx, ly + yShift + 8.5);
+    }
+    ctx.textAlign = "left";
+    ctx.restore();
   }
 
   STATE.solar.planetHits = hits;
@@ -2423,13 +2549,14 @@ async function fetchReleaseAssetsClientSide(ds) {
     html_url: ds.gh_url || `https://github.com/${ds.account}/${ds.repo}/releases/tag/${ds.tag}`,
     total_files: 0,
     total_bytes: 0,
+    total_downloads: 0,
     planets: {
-      sz:  { label: ".sz",     desc: "Source DWI",   count: 0, bytes: 0, files: [] },
-      fz:  { label: ".fz",     desc: "Fiber / GQI",  count: 0, bytes: 0, files: [] },
-      nii: { label: ".nii.gz", desc: "NIfTI / Anat", count: 0, bytes: 0, files: [] },
+      sz:  { label: ".sz",     desc: "Source DWI",   count: 0, bytes: 0, downloads: 0, files: [] },
+      fz:  { label: ".fz",     desc: "Fiber / GQI",  count: 0, bytes: 0, downloads: 0, files: [] },
+      nii: { label: ".nii.gz", desc: "NIfTI / Anat", count: 0, bytes: 0, downloads: 0, files: [] },
     },
-    dz:   { count: 0, bytes: 0, files: [] },
-    meta: { count: 0, bytes: 0, files: [] },
+    dz:   { count: 0, bytes: 0, downloads: 0, files: [] },
+    meta: { count: 0, bytes: 0, downloads: 0, files: [] },
     error: "",
   };
   const hdrs = { Accept: "application/vnd.github+json" };
@@ -2475,9 +2602,11 @@ async function fetchReleaseAssetsClientSide(ds) {
   for (const a of allAssets) {
     const nm = a.name || "";
     const sz = Number(a.size || 0);
+    const dl = Number(a.download_count || 0);
     const nl = nm.toLowerCase();
     result.total_files += 1;
     result.total_bytes += sz;
+    result.total_downloads += dl;
     let b;
     if (nl.endsWith(".sz") || nl.endsWith(".src.gz")) b = result.planets.sz;
     else if (nl.endsWith(".fz") || nl.endsWith(".fib.gz")) b = result.planets.fz;
@@ -2486,8 +2615,9 @@ async function fetchReleaseAssetsClientSide(ds) {
     else b = result.meta;
     b.count += 1;
     b.bytes += sz;
+    b.downloads += dl;
     if (b.files.length < 100) {
-      b.files.push({ name: nm, size: sz, url: a.browser_download_url || result.html_url });
+      b.files.push({ name: nm, size: sz, downloads: dl, url: a.browser_download_url || result.html_url });
     }
   }
   result.ok = true;
