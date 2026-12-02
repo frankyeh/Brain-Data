@@ -10,7 +10,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
   </head>
-  <body>
+  <body{% if page.full_viewport %} class="fdh-viewport"{% endif %}>
     <a class="skip-link" href="#content">Skip to main content</a>
 {%- assign is_home = false -%}
 {%- if page.layout == 'home' or page.url == '/' or page.url == '/index.html' -%}
@@ -53,23 +53,6 @@
       <div class="bar">
         <a class="brand" href="/"><img src="/images/customLogo.png" alt="" style="height:30px;vertical-align:middle"> <span class="brandtxt" style="vertical-align:middle">Fiber Data Hub</span></a>
         <nav class="nav" aria-label="Primary">
-          <div class="nav-dd">
-            <a class="nav-item{% if page.url contains '/mds/' or page.url == '/repos.html' or page.url == '/summary.html' %} on{% endif %}" id="docs" href="/repos.html">Repositories<span class="caret">▾</span></a>
-            <div class="mega" id="mega">
-              <div class="mega-in cols-7">
-                {%- for group in site.data.docs -%}
-                {%- if group.org -%}
-                <div>
-                  <h6>{{ group.group }}</h6>
-                  {%- for item in group.items -%}
-                  <a href="{{ item.url }}"{% if item.url == page.url %} class="cur"{% endif %}>{{ item.short }}</a>
-                  {%- endfor -%}
-                </div>
-                {%- endif -%}
-                {%- endfor -%}
-              </div>
-            </div>
-          </div>
           <a href="/explorer.html"{% if page.url == '/explorer.html' %} class="on"{% endif %}>Explorer</a>
           <a href="/qc.html"{% if page.url == '/qc.html' %} class="on"{% endif %}>Quality control</a>
           <a href="/hcp_template.html"{% if page.url == '/hcp_template.html' %} class="on"{% endif %}>Templates</a>
@@ -88,34 +71,6 @@
       </div>
     </header>
     <nav class="sheet" id="sheet" aria-label="Mobile">
-      <details open>
-        <summary>Repositories</summary>
-        <a href="/mds/data-hcp/lifespan.html">data-hcp/lifespan</a>
-        <a href="/mds/data-hcp/disease.html">data-hcp/disease</a>
-        <a href="/mds/data-nih/tcia.html">data-nih/tcia</a>
-        <a href="/mds/data-openneuro/brain.html">data-openneuro/brain</a>
-        <a href="/mds/data-openneuro/brain2.html">data-openneuro/brain2</a>
-        <a href="/mds/data-openneuro/disease.html">data-openneuro/disease</a>
-        <a href="/mds/data-openneuro/disease2.html">data-openneuro/disease2</a>
-        <a href="/mds/data-openneuro/animal.html">data-openneuro/animal</a>
-        <a href="/mds/data-openneuro/others.html">data-openneuro/others</a>
-        <a href="/mds/data-indi/brain.html">data-indi/brain</a>
-        <a href="/mds/data-indi/disease.html">data-indi/disease</a>
-        <a href="/mds/data-indi/animal.html">data-indi/animal</a>
-        <a href="/mds/data-dandi/brain.html">data-dandi/brain</a>
-        <a href="/mds/data-dandi/animal.html">data-dandi/animal</a>
-        <a href="/mds/data-nitrc/brain.html">data-nitrc/brain</a>
-        <a href="/mds/data-nitrc/disease.html">data-nitrc/disease</a>
-        <a href="/mds/data-others/brain.html">data-others/brain</a>
-        <a href="/mds/data-others/brain2.html">data-others/brain2</a>
-        <a href="/mds/data-others/disease.html">data-others/disease</a>
-        <a href="/mds/data-others/animal.html">data-others/animal</a>
-        <a href="/mds/data-others/atlas.html">data-others/atlas</a>
-        <a href="/mds/data-openneuro/spine.html">data-openneuro/spine</a>
-        <a href="/mds/data-indi/corr.html">data-indi/corr</a>
-        <a href="/mds/data-indi/pro.html">data-indi/pro</a>
-        <a href="/mds/data-indi/retro.html">data-indi/retro</a>
-      </details>
       <a href="/explorer.html">Explorer</a>
       <a href="/download.html">Download</a>
       <details>
