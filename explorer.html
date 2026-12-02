@@ -1,14 +1,15 @@
 ---
-layout: none
+layout: default
+title: Explorer
+full_viewport: true
 ---
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>FIBER DATA HUB</title>
 <style>
-  :root {
+
+  /* Keep site topbar & dropdowns above the 3D Explorer viewport */
+  .topbar { z-index: 60 !important; }
+  .mega, .sup-menu { z-index: 70 !important; }
+  html, body { overflow: hidden; }
+  #fdhApp {
     --bg: #ffffff;
     --bg-sub: #fafafd;
     --line: #dfdfe8;
@@ -20,23 +21,36 @@ layout: none
     --pink-mid: rgba(225, 29, 116, 0.25);
     --disease: #9333ea;
     --animal: #0d9488;
-    --amber: #d97706;
     --indigo: #6366f1;
     --ok: #059669;
-    --mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
-    height: 100vh;
-    width: 100vw;
-    overflow: hidden;
+    --amber: #d97706;
+    --mono: "JetBrains Mono", "Fira Code", "Cascadia Mono", Consolas, monospace;
     background: var(--bg);
     color: var(--ink);
     font-family: var(--mono);
     font-size: 11px;
-    line-height: 1.3;
+    line-height: 1.35;
+    position: relative;
+    z-index: 1;
   }
-  .shell {
+  #fdhApp * { box-sizing: border-box; }
+  #fdhApp .fdh-bar {
+    flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 3px 10px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-sub);
+    gap: 10px;
+  }
+  #fdhApp .fdh-bar-l { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+  #fdhApp .fdh-bar-l h1 { font-size: 12px; font-weight: 800; letter-spacing: 0.09em; margin: 0; color: var(--ink); font-family: var(--mono); line-height: 1.2; }
+  #fdhApp .fdh-bar-l .sub { font-size: 9.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 820px) {
+    #fdhApp.shell { height: calc(100vh - 60px); }
+  }
+
+
+  #fdhApp.shell {
     height: 100vh;
     width: 100%;
     padding: 6px 10px 8px;
@@ -47,58 +61,47 @@ layout: none
   }
 
   /* Band 1 */
-  .topbar {
+  #fdhApp .topbar {
     flex: 0 0 auto;
     display: flex; align-items: baseline; justify-content: space-between;
     border-bottom: 1px solid var(--line); padding-bottom: 4px; gap: 8px;
   }
-  .brand { display: flex; align-items: baseline; gap: 10px; }
-  .brand h1 { font-size: 14px; font-weight: 800; letter-spacing: 0.05em; }
-  .brand .sub { color: var(--muted); font-size: 10px; }
-  .back-home {
-    font-family: var(--mono); font-size: 10px; font-weight: 800; color: var(--pink);
-    text-decoration: none; border: 1px solid var(--pink-mid); padding: 2px 7px;
-    background: var(--pink-soft); white-space: nowrap;
-  }
-  .back-home:hover { background: var(--pink); color: #fff; border-color: var(--pink); }
-  .nav-pill {
-    font-family: var(--mono); font-size: 9.5px; font-weight: 700; color: var(--muted);
-    text-decoration: none; border: 1px solid var(--line); padding: 2px 6px; background: #fff;
-  }
-  .nav-pill:hover { border-color: var(--pink); color: var(--pink); }
-  .top-controls { display: flex; align-items: center; gap: 6px; font-size: 10px; }
-  .live-dot {
+  #fdhApp .brand { display: flex; align-items: baseline; gap: 10px; }
+  #fdhApp .brand h1 { font-size: 14px; font-weight: 800; letter-spacing: 0.05em; }
+  #fdhApp .brand .sub { color: var(--muted); font-size: 10px; }
+  #fdhApp .top-controls { display: flex; align-items: center; gap: 6px; font-size: 10px; }
+  #fdhApp .live-dot {
     display: inline-block; width: 7px; height: 7px; border-radius: 50%;
     background: var(--pink); box-shadow: 0 0 6px #ff2a85; margin-right: 4px;
     animation: pulse 2s infinite;
   }
   @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.35;} }
-  .btn {
+  #fdhApp .btn { border-radius: 0; line-height: 1.2;
     font-family: var(--mono); font-size: 9.5px; font-weight: 700;
     padding: 2px 7px; border: 1px solid var(--line-strong);
     background: var(--bg); color: var(--ink); cursor: pointer; letter-spacing: 0.04em;
   }
-  .btn:hover { border-color: var(--pink); color: var(--pink); }
-  .btn.active { border-color: var(--pink); background: var(--pink-soft); color: var(--pink); }
+  #fdhApp .btn:hover { border-color: var(--pink); color: var(--pink); }
+  #fdhApp .btn.active { border-color: var(--pink); background: var(--pink-soft); color: var(--pink); }
 
-  .cat-bar { flex: 0 0 auto; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
-  .cat-tab {
+  #fdhApp .cat-bar { flex: 0 0 auto; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+  #fdhApp .cat-tab {
     display: flex; align-items: center; justify-content: space-between;
     padding: 3px 8px; border: 1px solid var(--line); background: var(--bg);
     cursor: pointer; user-select: none;
   }
-  .cat-tab:hover { border-color: var(--pink-mid); }
-  .cat-tab.active { border-color: var(--pink); background: var(--pink-soft); }
-  .cat-tab .lbl { font-size: 9.5px; font-weight: 700; color: var(--muted); display: flex; align-items: center; gap: 5px; }
-  .cat-tab.active .lbl { color: var(--pink); }
-  .cat-tab .sq { width: 5px; height: 5px; display: inline-block; background: var(--muted); }
-  .cat-tab[data-domain="human"] .sq { background: var(--pink); }
-  .cat-tab[data-domain="disease"] .sq { background: var(--disease); }
-  .cat-tab[data-domain="animal"] .sq { background: var(--animal); }
-  .cat-tab .val { font-size: 10.5px; font-weight: 800; color: var(--ink); }
+  #fdhApp .cat-tab:hover { border-color: var(--pink-mid); }
+  #fdhApp .cat-tab.active { border-color: var(--pink); background: var(--pink-soft); }
+  #fdhApp .cat-tab .lbl { font-size: 9.5px; font-weight: 700; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+  #fdhApp .cat-tab.active .lbl { color: var(--pink); }
+  #fdhApp .cat-tab .sq { width: 5px; height: 5px; display: inline-block; background: var(--muted); }
+  #fdhApp .cat-tab[data-domain="human"] .sq { background: var(--pink); }
+  #fdhApp .cat-tab[data-domain="disease"] .sq { background: var(--disease); }
+  #fdhApp .cat-tab[data-domain="animal"] .sq { background: var(--animal); }
+  #fdhApp .cat-tab .val { font-size: 10.5px; font-weight: 800; color: var(--ink); }
 
   /* Band 2: Full-Height 3D Galaxy View */
-  .graph-frame {
+  #fdhApp .graph-frame {
     flex: 1 1 auto;
     min-height: 220px;
     position: relative;
@@ -106,58 +109,58 @@ layout: none
     background: radial-gradient(circle at 50% 48%, #ffffff 0%, #fcfcfe 70%, #f5f5fa 100%);
     overflow: hidden;
   }
-  canvas#uniCanvas { width: 100%; height: 100%; display: block; cursor: grab; user-select: none; }
-  canvas#uniCanvas.dragging { cursor: grabbing; }
-  .graph-meta-tl { position: absolute; top: 5px; left: 9px; font-size: 9px; letter-spacing: 0.06em; color: var(--muted); pointer-events: none; }
-  .graph-meta-tr { position: absolute; top: 5px; right: 9px; font-size: 9px; letter-spacing: 0.06em; color: var(--muted); pointer-events: none; }
+  #fdhApp canvas#uniCanvas { width: 100%; height: 100%; display: block; cursor: grab; user-select: none; }
+  #fdhApp canvas#uniCanvas.dragging { cursor: grabbing; }
+  #fdhApp .graph-meta-tl { position: absolute; top: 5px; left: 9px; font-size: 9px; letter-spacing: 0.06em; color: var(--muted); pointer-events: none; }
+  #fdhApp .graph-meta-tr { position: absolute; top: 5px; right: 9px; font-size: 9px; letter-spacing: 0.06em; color: var(--muted); pointer-events: none; }
 
-  .legend-bar {
+  #fdhApp .legend-bar {
     position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
     background: rgba(255,255,255,0.92); border: 1px solid var(--line);
     padding: 2px 9px; font-size: 8.5px; color: var(--muted);
     display: flex; align-items: center; gap: 9px; pointer-events: none; white-space: nowrap;
   }
-  .lg-i { display: inline-flex; align-items: center; gap: 3px; font-weight: 700; color: var(--ink); }
-  .lg-d { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+  #fdhApp .lg-i { display: inline-flex; align-items: center; gap: 3px; font-weight: 700; color: var(--ink); }
+  #fdhApp .lg-d { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
 
-  .counter-card {
+  #fdhApp .counter-card {
     position: absolute; top: 22px; left: 9px; width: 215px;
     background: rgba(255,255,255,0.93); border: 1px solid var(--line-strong);
     padding: 6px 9px; backdrop-filter: blur(3px);
   }
-  .counter-card .k { font-size: 8.5px; font-weight: 700; letter-spacing: 0.08em; }
-  .counter-card .big-row { display: flex; align-items: baseline; gap: 8px; margin: 2px 0 4px; }
-  .counter-card .big { font-size: 24px; font-weight: 800; color: var(--pink); line-height: 1; }
-  .counter-card .sub { font-size: 9.5px; color: var(--muted); }
-  .dom-bar { display: flex; height: 6px; gap: 1.5px; margin-top: 3px; }
-  .dom-legend { display: flex; justify-content: space-between; font-size: 8.5px; color: var(--muted); margin-top: 2px; }
+  #fdhApp .counter-card .k { font-size: 8.5px; font-weight: 700; letter-spacing: 0.08em; }
+  #fdhApp .counter-card .big-row { display: flex; align-items: baseline; gap: 8px; margin: 2px 0 4px; }
+  #fdhApp .counter-card .big { font-size: 24px; font-weight: 800; color: var(--pink); line-height: 1; }
+  #fdhApp .counter-card .sub { font-size: 9.5px; color: var(--muted); }
+  #fdhApp .dom-bar { display: flex; height: 6px; gap: 1.5px; margin-top: 3px; }
+  #fdhApp .dom-legend { display: flex; justify-content: space-between; font-size: 8.5px; color: var(--muted); margin-top: 2px; }
 
-  .spotlight-card {
+  #fdhApp .spotlight-card {
     position: absolute; bottom: 8px; left: 9px; width: 325px;
     background: rgba(255,255,255,0.95); border: 1px solid var(--pink);
     padding: 6px 9px; backdrop-filter: blur(3px);
   }
-  .spot-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 2px; }
-  .spot-title { font-size: 11px; font-weight: 800; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .spot-badge { background: var(--pink); color: #fff; font-size: 9px; font-weight: 800; padding: 1px 6px; white-space: nowrap; }
-  .spot-desc { font-size: 9.5px; color: var(--muted); margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .spot-cli {
+  #fdhApp .spot-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 2px; }
+  #fdhApp .spot-title { font-size: 11px; font-weight: 800; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #fdhApp .spot-badge { background: var(--pink); color: #fff; font-size: 9px; font-weight: 800; padding: 1px 6px; white-space: nowrap; }
+  #fdhApp .spot-desc { font-size: 9.5px; color: var(--muted); margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #fdhApp .spot-cli {
     font-size: 9.5px; color: var(--ink); background: var(--bg-sub);
     border-left: 2px solid var(--pink); padding: 2px 6px;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .spot-links { font-size: 9px; margin-top: 4px; display: flex; justify-content: space-between; gap: 8px; }
-  .spot-links a { color: var(--pink); text-decoration: none; font-weight: 700; }
-  .spot-links a:hover { text-decoration: underline; }
+  #fdhApp .spot-links { font-size: 9px; margin-top: 4px; display: flex; justify-content: space-between; gap: 8px; }
+  #fdhApp .spot-links a { color: var(--pink); text-decoration: none; font-weight: 700; }
+  #fdhApp .spot-links a:hover { text-decoration: underline; }
 
-  .minimap-box {
+  #fdhApp .minimap-box {
     position: absolute; bottom: 8px; right: 9px; width: 112px; height: 74px;
     background: rgba(255,255,255,0.92); border: 1px solid var(--line-strong); pointer-events: none;
   }
-  .minimap-box .mlbl { position: absolute; top: 2px; left: 4px; font-size: 8px; color: var(--muted); }
-  canvas#miniCanvas { width: 100%; height: 100%; display: block; }
+  #fdhApp .minimap-box .mlbl { position: absolute; top: 2px; left: 4px; font-size: 8px; color: var(--muted); }
+  #fdhApp canvas#miniCanvas { width: 100%; height: 100%; display: block; }
 
-  .hover-tip {
+  #fdhApp .hover-tip {
     position: absolute; pointer-events: none; display: none;
     background: rgba(26, 26, 34, 0.94); color: #fff;
     padding: 4px 7px; font-size: 9px; border-left: 2px solid var(--pink);
@@ -165,87 +168,87 @@ layout: none
   }
 
   /* Band 3: Orgs Strip */
-  .pipeline-strip {
+  #fdhApp .pipeline-strip {
     flex: 0 0 auto;
     display: flex; align-items: center; border: 1px solid var(--line);
     padding: 3px 8px; gap: 8px; background: var(--bg);
   }
-  .pipe-tag { font-weight: 800; font-size: 9.5px; letter-spacing: 0.06em; white-space: nowrap; }
-  .pipe-stages { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; flex: 1; }
-  .pipe-item { display: flex; align-items: center; justify-content: space-between; padding: 2px 6px; border: 1px solid transparent; gap: 5px; cursor: pointer; }
-  .pipe-item:hover { border-color: var(--pink-mid); }
-  .pipe-item.active { border-color: var(--pink); background: var(--pink-soft); }
-  .pipe-name { font-size: 9.5px; font-weight: 800; }
-  .pipe-item.active .pipe-name { color: var(--pink); }
-  .spark { display: flex; align-items: flex-end; gap: 1.5px; height: 12px; }
-  .spark i { width: 2px; background: var(--pink-mid); display: block; }
-  .pipe-item.active .spark i { background: var(--pink); }
-  .pipe-num { font-size: 10.5px; font-weight: 800; }
+  #fdhApp .pipe-tag { font-weight: 800; font-size: 9.5px; letter-spacing: 0.06em; white-space: nowrap; }
+  #fdhApp .pipe-stages { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; flex: 1; }
+  #fdhApp .pipe-item { display: flex; align-items: center; justify-content: space-between; padding: 2px 6px; border: 1px solid transparent; gap: 5px; cursor: pointer; }
+  #fdhApp .pipe-item:hover { border-color: var(--pink-mid); }
+  #fdhApp .pipe-item.active { border-color: var(--pink); background: var(--pink-soft); }
+  #fdhApp .pipe-name { font-size: 9.5px; font-weight: 800; }
+  #fdhApp .pipe-item.active .pipe-name { color: var(--pink); }
+  #fdhApp .spark { display: flex; align-items: flex-end; gap: 1.5px; height: 12px; }
+  #fdhApp .spark i { width: 2px; background: var(--pink-mid); display: block; }
+  #fdhApp .pipe-item.active .spark i { background: var(--pink); }
+  #fdhApp .pipe-num { font-size: 10.5px; font-weight: 800; }
 
   /* Bands 4 & 5: Fixed Compact Bottom Panels */
-  .grid-3 { flex: 0 0 148px; display: grid; grid-template-columns: 1.25fr 1.0fr 1.0fr; gap: 5px; min-height: 0; }
-  .grid-4 { flex: 0 0 132px; display: grid; grid-template-columns: 0.95fr 0.95fr 1.15fr 1.05fr; gap: 5px; min-height: 0; }
+  #fdhApp .grid-3 { flex: 0 0 136px; display: grid; grid-template-columns: 1.25fr 1.0fr 1.0fr; gap: 5px; min-height: 0; }
+  #fdhApp .grid-4 { flex: 0 0 122px; display: grid; grid-template-columns: 0.95fr 0.95fr 1.15fr 1.05fr; gap: 5px; min-height: 0; }
 
-  .panel { border: 1px solid var(--line); background: var(--bg); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
-  .panel-h {
+  #fdhApp .panel { border: 1px solid var(--line); background: var(--bg); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  #fdhApp .panel-h {
     flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between;
     padding: 3px 7px; border-bottom: 1px solid var(--line); background: var(--bg-sub); font-size: 9.5px; gap: 6px;
   }
-  .panel-h .title { font-weight: 800; letter-spacing: 0.04em; }
-  .panel-h .title span { color: var(--muted); font-weight: 500; margin-left: 4px; }
-  .panel-h .right { font-weight: 800; color: var(--pink); white-space: nowrap; }
-  .panel-b { flex: 1 1 auto; padding: 3px 7px; overflow-y: auto; font-size: 9.5px; min-height: 0; }
+  #fdhApp .panel-h .title { font-weight: 800; letter-spacing: 0.04em; }
+  #fdhApp .panel-h .title span { color: var(--muted); font-weight: 500; margin-left: 4px; }
+  #fdhApp .panel-h .right { font-weight: 800; color: var(--pink); white-space: nowrap; }
+  #fdhApp .panel-b { flex: 1 1 auto; padding: 3px 7px; overflow-y: auto; font-size: 9.5px; min-height: 0; }
 
-  .search-input {
+  #fdhApp .search-input {
     font-family: var(--mono); font-size: 9px; padding: 1px 5px;
     border: 1px solid var(--line-strong); outline: none; width: 120px; background: #fff;
   }
-  .search-input:focus { border-color: var(--pink); }
+  #fdhApp .search-input:focus { border-color: var(--pink); }
 
-  .sel-row { background: var(--pink-soft) !important; outline: 1px solid var(--pink); }
+  #fdhApp .sel-row { background: var(--pink-soft) !important; outline: 1px solid var(--pink); }
 
-  .ds-row {
+  #fdhApp .ds-row {
     display: grid; grid-template-columns: 1fr 76px 44px 42px 38px;
     gap: 4px; padding: 2px 3px; border-bottom: 1px dotted #efeff5;
     align-items: center; cursor: pointer;
   }
-  .ds-row:hover { background: var(--pink-soft); }
-  .bar-row {
+  #fdhApp .ds-row:hover { background: var(--pink-soft); }
+  #fdhApp .bar-row {
     display: grid; grid-template-columns: 106px 1fr 52px;
     gap: 5px; padding: 2px 3px; border-bottom: 1px dotted #efeff5;
     align-items: center; cursor: pointer;
   }
-  .bar-row:hover { background: var(--pink-soft); }
-  .res-row {
+  #fdhApp .bar-row:hover { background: var(--pink-soft); }
+  #fdhApp .res-row {
     display: grid; grid-template-columns: 92px 1fr 74px;
     gap: 5px; padding: 2.5px 3px; border-bottom: 1px dotted #efeff5;
     align-items: center; cursor: pointer;
   }
-  .res-row:hover { background: var(--pink-soft); }
-  .bar-track { height: 5px; background: #eeeef4; position: relative; overflow: hidden; }
-  .bar-fill { height: 100%; background: var(--pink); }
-  .bar-fill.disease { background: var(--disease); }
-  .bar-fill.animal { background: var(--animal); }
-  .bar-fill.indigo { background: var(--indigo); }
-  .bar-fill.amber { background: var(--amber); }
+  #fdhApp .res-row:hover { background: var(--pink-soft); }
+  #fdhApp .bar-track { height: 5px; background: #eeeef4; position: relative; overflow: hidden; }
+  #fdhApp .bar-fill { height: 100%; background: var(--pink); }
+  #fdhApp .bar-fill.disease { background: var(--disease); }
+  #fdhApp .bar-fill.animal { background: var(--animal); }
+  #fdhApp .bar-fill.indigo { background: var(--indigo); }
+  #fdhApp .bar-fill.amber { background: var(--amber); }
 
-  .dot-dom { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 4px; }
-  .dot-human { background: var(--pink); }
-  .dot-disease { background: var(--disease); }
-  .dot-animal { background: var(--animal); }
+  #fdhApp .dot-dom { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 4px; }
+  #fdhApp .dot-human { background: var(--pink); }
+  #fdhApp .dot-disease { background: var(--disease); }
+  #fdhApp .dot-animal { background: var(--animal); }
 
-  .iss-row { display: flex; justify-content: space-between; align-items: center; gap: 5px; padding: 2px 0; border-bottom: 1px dotted #efeff5; }
-  .iss-row a { color: var(--ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .iss-row a:hover { color: var(--pink); text-decoration: underline; }
-  .iss-tag { font-size: 8.5px; font-weight: 800; padding: 0 4px; border: 1px solid var(--pink); color: var(--pink); white-space: nowrap; }
-  .iss-tag.done { border-color: #c9e6db; color: var(--ok); }
-  .iss-tag.ip { border-color: var(--line-strong); color: var(--muted); }
-  .empty-note { color: var(--muted); padding: 8px 0; text-align: center; }
+  #fdhApp .iss-row { display: flex; justify-content: space-between; align-items: center; gap: 5px; padding: 2px 0; border-bottom: 1px dotted #efeff5; }
+  #fdhApp .iss-row a { color: var(--ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #fdhApp .iss-row a:hover { color: var(--pink); text-decoration: underline; }
+  #fdhApp .iss-tag { font-size: 8.5px; font-weight: 800; padding: 0 4px; border: 1px solid var(--pink); color: var(--pink); white-space: nowrap; }
+  #fdhApp .iss-tag.done { border-color: #c9e6db; color: var(--ok); }
+  #fdhApp .iss-tag.ip { border-color: var(--line-strong); color: var(--muted); }
+  #fdhApp .empty-note { color: var(--muted); padding: 8px 0; text-align: center; }
 
   /* Embedded In-3D Solar System Asset Inspector (Docked inside .graph-frame, non-modal) */
-  .graph-frame.solar-open .minimap-box { opacity: 0; pointer-events: none; }
-  .graph-frame.solar-open .legend-bar { opacity: 0; pointer-events: none; }
-  .solar-dock {
+  #fdhApp .graph-frame.solar-open .minimap-box { opacity: 0; pointer-events: none; }
+  #fdhApp .graph-frame.solar-open .legend-bar { opacity: 0; pointer-events: none; }
+  #fdhApp .solar-dock {
     position: absolute; top: 22px; right: 10px; bottom: 10px;
     width: 560px; max-width: 48%;
     background: rgba(255, 255, 255, 0.96);
@@ -255,84 +258,78 @@ layout: none
     display: none; flex-direction: column; overflow: hidden;
     z-index: 30;
   }
-  .solar-dock.open { display: flex; }
-  .solar-h {
+  #fdhApp .solar-dock.open { display: flex; }
+  #fdhApp .solar-h {
     flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between;
     padding: 5px 9px; border-bottom: 1px solid var(--line); background: var(--bg-sub); gap: 6px;
   }
-  .solar-h-l { display: flex; align-items: baseline; gap: 7px; min-width: 0; }
-  .solar-h-title { font-size: 12px; font-weight: 800; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .solar-h-repo { font-size: 9.5px; color: var(--muted); white-space: nowrap; }
-  .solar-h-r { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-  .solar-pill { font-size: 9px; font-weight: 800; padding: 1px 5px; color: #fff; background: var(--pink); }
-  .solar-stage {
+  #fdhApp .solar-h-l { display: flex; align-items: baseline; gap: 7px; min-width: 0; }
+  #fdhApp .solar-h-title { font-size: 12px; font-weight: 800; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #fdhApp .solar-h-repo { font-size: 9.5px; color: var(--muted); white-space: nowrap; }
+  #fdhApp .solar-h-r { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  #fdhApp .solar-pill { font-size: 9px; font-weight: 800; padding: 1px 5px; color: #fff; background: var(--pink); }
+  #fdhApp .solar-stage {
     flex: 1 1 auto; min-height: 170px; position: relative;
     border-bottom: 1px solid var(--line);
     background: radial-gradient(circle at 50% 50%, #ffffff 0%, #fafafe 72%, #f3f3fa 100%);
     overflow: hidden;
   }
-  canvas#solarCanvas { width: 100%; height: 100%; display: block; cursor: pointer; }
-  .solar-stage-lbl {
+  #fdhApp canvas#solarCanvas { width: 100%; height: 100%; display: block; cursor: pointer; }
+  #fdhApp .solar-stage-lbl {
     position: absolute; top: 5px; left: 8px; font-size: 8px; color: var(--muted);
     letter-spacing: 0.06em; pointer-events: none;
   }
-  .solar-stage-foot {
+  #fdhApp .solar-stage-foot {
     position: absolute; bottom: 4px; left: 8px; right: 8px; font-size: 8px; color: var(--muted);
     display: flex; justify-content: space-between; pointer-events: none;
   }
-  .solar-drawer {
+  #fdhApp .solar-drawer {
     flex: 0 0 146px; display: grid; grid-template-columns: 265px 1fr; min-height: 0;
   }
-  .solar-side-l {
+  #fdhApp .solar-side-l {
     display: flex; flex-direction: column; min-height: 0; padding: 5px 7px; gap: 4px;
     border-right: 1px solid var(--line); overflow-y: auto;
   }
-  .solar-side-r {
+  #fdhApp .solar-side-r {
     display: flex; flex-direction: column; min-height: 0; padding: 5px 7px; gap: 4px;
   }
-  .solar-stat-grid {
+  #fdhApp .solar-stat-grid {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
   }
-  .solar-stat { background: var(--bg-sub); border: 1px solid var(--line); padding: 2px 4px; }
-  .solar-stat .sk { font-size: 7.5px; color: var(--muted); }
-  .solar-stat .sv { font-size: 9.5px; font-weight: 800; color: var(--ink); }
-  .planet-list { display: flex; flex-direction: column; gap: 2.5px; }
-  .planet-row {
+  #fdhApp .solar-stat { background: var(--bg-sub); border: 1px solid var(--line); padding: 2px 4px; }
+  #fdhApp .solar-stat .sk { font-size: 7.5px; color: var(--muted); }
+  #fdhApp .solar-stat .sv { font-size: 9.5px; font-weight: 800; color: var(--ink); }
+  #fdhApp .planet-list { display: flex; flex-direction: column; gap: 2.5px; }
+  #fdhApp .planet-row {
     display: grid; grid-template-columns: 74px 1fr 42px 48px; gap: 4px;
     align-items: center; padding: 2px 4px; border: 1px solid var(--line);
     cursor: pointer; font-size: 9px;
   }
-  .planet-row:hover { background: var(--pink-soft); }
-  .planet-row.active { border-color: var(--pink); background: var(--pink-soft); }
-  .solar-files {
+  #fdhApp .planet-row:hover { background: var(--pink-soft); }
+  #fdhApp .planet-row.active { border-color: var(--pink); background: var(--pink-soft); }
+  #fdhApp .solar-files {
     flex: 1 1 auto; min-height: 0; overflow-y: auto;
     border: 1px solid var(--line); background: var(--bg-sub); padding: 3px 5px; font-size: 8.5px;
   }
-  .sfile-row {
+  #fdhApp .sfile-row {
     display: flex; justify-content: space-between; gap: 5px; padding: 1.5px 0;
     border-bottom: 1px dotted #e7e7f0;
   }
-  .sfile-nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); text-decoration: none; cursor: pointer; }
-  a.sfile-nm:hover { color: var(--pink); text-decoration: underline; }
-  .sfile-sz { color: var(--muted); white-space: nowrap; }
-  .solar-links { display: flex; justify-content: space-between; font-size: 9px; }
-  .solar-links a { color: var(--pink); text-decoration: none; font-weight: 800; }
-  .solar-links a:hover { text-decoration: underline; }
+  #fdhApp .sfile-nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); text-decoration: none; cursor: pointer; }
+  #fdhApp a.sfile-nm:hover { color: var(--pink); text-decoration: underline; }
+  #fdhApp .sfile-sz { color: var(--muted); white-space: nowrap; }
+  #fdhApp .solar-links { display: flex; justify-content: space-between; font-size: 9px; }
+  #fdhApp .solar-links a { color: var(--pink); text-decoration: none; font-weight: 800; }
+  #fdhApp .solar-links a:hover { text-decoration: underline; }
 </style>
-</head>
-<body>
-<div class="shell">
+<div id="fdhApp" class="shell">
   <!-- Band 1 -->
-  <div class="topbar">
-    <div class="brand">
-      <a class="back-home" href="/" title="Back to brain.labsolver.org">← brain.labsolver.org</a>
+  <div class="fdh-bar">
+    <div class="fdh-bar-l">
       <h1>FIBER DATA HUB</h1>
-      <span class="sub" id="subHeader">brain.labsolver.org · interactive explorer</span>
+      <span class="sub" id="subHeader">brain.labsolver.org · client-side GitHub API</span>
     </div>
     <div class="top-controls">
-      <a class="nav-pill" href="/repos.html">REPOS</a>
-      <a class="nav-pill" href="/qc.html">QC</a>
-      <a class="nav-pill" href="/download.html">DOWNLOAD</a>
       <span id="statusBadge"><span class="live-dot"></span>LIVE</span>
       <button class="btn active" id="btnAuto">AUTO</button>
       <button class="btn" id="btnReset">RESET 3D</button>
@@ -492,8 +489,9 @@ layout: none
     </div>
   </div>
 </div>
-
 <script>
+const MONO_FONT = '"JetBrains Mono", "Fira Code", "Cascadia Mono", Consolas, monospace';
+
 const DOM_COLOR = {
   human:   { hex: "#e11d74", rgb: "225, 29, 116", label: "HUMAN" },
   disease: { hex: "#9333ea", rgb: "147, 51, 234", label: "DISEASE" },
@@ -1308,7 +1306,7 @@ function drawUniverse(ts) {
     arm.tipSx = tp.x; arm.tipSy = tp.y;
     if (!isArmDimmed) {
       const txt = `${arm.label} · ${arm.repoCount}r`;
-      ctx.font = "800 8.5px " + getComputedStyle(document.body).fontFamily;
+      ctx.font = "800 8.5px " + MONO_FONT;
       const tw = ctx.measureText(txt).width;
       const bx = tp.x - tw / 2, by = tp.y;
       ctx.fillStyle = isArmFiltered ? arm.color : "rgba(255,255,255,0.92)";
@@ -1391,7 +1389,7 @@ function drawUniverse(ts) {
       }
 
       if (!dim && (isSel || isHov || (STATE.zoom >= 1.55 && st.ds.samples >= 30))) {
-        ctx.font = "700 8.5px " + getComputedStyle(document.body).fontFamily;
+        ctx.font = "700 8.5px " + MONO_FONT;
         ctx.fillStyle = isSel ? dom.hex : "#2a2a38";
         ctx.fillText(st.ds.tag, q.x + r + 4, q.y + 3);
       }
@@ -1405,7 +1403,7 @@ function drawUniverse(ts) {
     // Repo label
     if (!dim && !isRepoSel) {
       const lbl = `${String(c.idx + 1).padStart(2, "0")} ${c.repo.key.replace("data-", "")}`;
-      ctx.font = "600 8.5px " + getComputedStyle(document.body).fontFamily;
+      ctx.font = "600 8.5px " + MONO_FONT;
       const tw = ctx.measureText(lbl).width;
       const lx = p.x - tw / 2, ly = p.y - Math.max(14, c.screenR * 0.92) - 4;
       ctx.fillStyle = "rgba(255,255,255,0.82)";
@@ -1452,7 +1450,7 @@ function drawUniverse(ts) {
     ctx.beginPath(); ctx.arc(q.x - r * 0.24, q.y - r * 0.24, Math.max(1.8, r * 0.24), 0, Math.PI * 2); ctx.fill();
 
     // Crisp label below orb
-    ctx.font = "800 8.5px " + getComputedStyle(document.body).fontFamily;
+    ctx.font = "800 8.5px " + MONO_FONT;
     const tw = ctx.measureText(res.label).width;
     ctx.fillStyle = "rgba(255,255,255,0.88)";
     ctx.fillRect(q.x - tw / 2 - 3, q.y + r + 5, tw + 6, 11);
@@ -1497,7 +1495,7 @@ function drawUniverse(ts) {
       ctx.stroke();
     }
 
-    ctx.font = "800 10px " + getComputedStyle(document.body).fontFamily;
+    ctx.font = "800 10px " + MONO_FONT;
     const tw = ctx.measureText(label).width;
     const px = Math.max(230, Math.min(W - tw - 125, x - tw / 2));
     const py = Math.max(26, y - r - 20);
@@ -1506,7 +1504,7 @@ function drawUniverse(ts) {
     ctx.fillStyle = "#ffffff";
     ctx.fillText(label, px, py);
 
-    ctx.font = "600 8.5px " + getComputedStyle(document.body).fontFamily;
+    ctx.font = "600 8.5px " + MONO_FONT;
     ctx.fillStyle = "#3a3a4a";
     ctx.fillText(meta, px - 3, py + 11);
 
@@ -1810,11 +1808,11 @@ function drawSolarSystem(ts) {
   ctx.lineWidth = 2.0;
   ctx.beginPath(); ctx.arc(cx, cy, sunR, 0, Math.PI * 2); ctx.stroke();
 
-  ctx.font = "800 9px " + getComputedStyle(document.body).fontFamily;
+  ctx.font = "800 9px " + MONO_FONT;
   ctx.fillStyle = dom.hex;
   ctx.textAlign = "center";
   ctx.fillText(`${(ds.samples || 0).toLocaleString()}`, cx, cy - 1);
-  ctx.font = "700 7px " + getComputedStyle(document.body).fontFamily;
+  ctx.font = "700 7px " + MONO_FONT;
   ctx.fillStyle = "#66667a";
   ctx.fillText("SAMPLES", cx, cy + 8);
   ctx.textAlign = "left";
@@ -1868,16 +1866,11 @@ function drawSolarSystem(ts) {
       }
 
       const lbl = `${ob.label} · ${ob.count.toLocaleString()}`;
-      ctx.font = "800 8.5px " + getComputedStyle(document.body).fontFamily;
+      ctx.font = (isSel ? "800 9.5px " : "800 8.5px ") + MONO_FONT;
       const tw = ctx.measureText(lbl).width;
       const lx = Math.max(6, Math.min(W - tw - 10, px + r + 5));
       const ly = Math.max(18, Math.min(H - 16, py + 3));
-      ctx.fillStyle = isSel ? ob.color : "rgba(255,255,255,0.92)";
-      ctx.fillRect(lx - 3, ly - 8, tw + 6, 11);
-      ctx.strokeStyle = ob.color;
-      ctx.lineWidth = 0.8;
-      ctx.strokeRect(lx - 3, ly - 8, tw + 6, 11);
-      ctx.fillStyle = isSel ? "#ffffff" : ob.color;
+      ctx.fillStyle = ob.color;
       ctx.fillText(lbl, lx, ly);
 
       hits.push({ key: ob.key, x: px, y: py, r: Math.max(13, r + 5) });
@@ -1887,7 +1880,7 @@ function drawSolarSystem(ts) {
       ctx.setLineDash([2, 2]);
       ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.stroke();
       ctx.setLineDash([]);
-      ctx.font = "700 8px " + getComputedStyle(document.body).fontFamily;
+      ctx.font = "700 8px " + MONO_FONT;
       ctx.fillStyle = "#8a8a9e";
       ctx.fillText(`${ob.label} · 0`, px + 7, py + 3);
       hits.push({ key: ob.key, x: px, y: py, r: 11 });
@@ -1926,13 +1919,11 @@ function drawSolarSystem(ts) {
 
     const shortNm = cm.name.length > 18 ? cm.name.slice(0, 16) + "…" : cm.name;
     const clbl = `☄ ${shortNm}`;
-    ctx.font = "700 7.5px " + getComputedStyle(document.body).fontFamily;
+    ctx.font = (isMetaSel ? "800 8.5px " : "700 7.5px ") + MONO_FONT;
     const tw = ctx.measureText(clbl).width;
     const lx = Math.max(6, Math.min(W - tw - 8, cm.x + 6));
     const ly = Math.max(16, Math.min(H - 14, cm.y - 5));
-    ctx.fillStyle = isMetaSel ? "#0284c7" : "rgba(255,255,255,0.88)";
-    ctx.fillRect(lx - 2, ly - 7, tw + 4, 9.5);
-    ctx.fillStyle = isMetaSel ? "#ffffff" : "#0369a1";
+    ctx.fillStyle = isMetaSel ? "#0284c7" : "#0369a1";
     ctx.fillText(clbl, lx, ly);
 
     hits.push({ key: "meta", x: cm.x, y: cm.y, r: 12 });
@@ -2271,7 +2262,6 @@ async function fetchGitHubPipeline() {
     };
     renderData(STATE.data);
   } catch (e) {
-    // Graceful fallback if unauthenticated GitHub API rate-limits
     const el = document.getElementById("pGh");
     if (el && !el.querySelector(".iss-row")) {
       el.innerHTML = '<div class="iss-row"><a href="https://github.com/frankyeh/FiberDataHub/issues" target="_blank">Browse FiberDataHub Issues on GitHub ↗</a><span class="iss-tag ip">github</span></div>';
@@ -2295,6 +2285,5 @@ async function fetchUniverse() {
 
 fetchUniverse();
 requestAnimationFrame(drawUniverse);
+
 </script>
-</body>
-</html>

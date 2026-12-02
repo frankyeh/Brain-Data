@@ -17,7 +17,7 @@
   {%- assign is_home = true -%}
 {%- endif -%}
 {%- assign is_doc = false -%}
-{%- if is_home == false and page.url != '/404.html' -%}
+{%- if is_home == false and page.url != '/404.html' and page.full_viewport != true -%}
   {%- assign is_doc = true -%}
 {%- endif -%}
 {%- assign prev_item = nil -%}
@@ -135,7 +135,7 @@
       </details>
       <a class="cta" href="https://dsi-studio.labsolver.org">DSI Studio ↗</a>
     </nav>
-{%- if is_home -%}
+{%- if is_home or page.full_viewport -%}
 {{ content }}
 {%- elsif is_doc -%}
     <div class="doc">
@@ -181,6 +181,7 @@
       </article>
     </main>
 {%- endif -%}
+{%- unless page.full_viewport -%}
     <footer class="foot">
       <div class="foot-in">
         <div>
@@ -214,6 +215,7 @@
       </div>
       <div class="cite">Cite: Yeh F-C. DSI Studio: an integrated tractography platform and fiber data hub for accelerating brain research. <i>Nature Methods</i> (2025). doi:10.1038/s41592-025-02762-8 &nbsp;<a class="dot" href="https://github.com/frankyeh/Brain-Data">.</a></div>
     </footer>
+{%- endunless -%}
     <script>
     (function () {
       var docs = document.getElementById("docs");
