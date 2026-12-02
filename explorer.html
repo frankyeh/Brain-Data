@@ -797,16 +797,20 @@ function rebuildGalaxy(data) {
       const pad = (tSpanEnd - tSpanStart) * 0.10;
       const tA = tSpanStart + pad, tB = tSpanEnd - pad;
 
+      const dsById = {};
+      for (const x of (data.datasets || [])) dsById[x.id] = x;
+
       const stars = (r.datasets || []).map((ds, di) => {
-        const srng = mulberry32(strHash(ds.id));
-        const fullDs = (data.datasets || []).find(x => x.id === ds.id) || { ...ds, repo_key: r.key, domain: r.domain, account: r.account };
-        const starSz = Math.min(5.6, Math.max(2.0, 1.55 + Math.log10(Math.max(1, ds.samples)) * 1.15));
+        const dsId = (typeof ds === "string") ? ds : ds.id;
+        const fullDs = dsById[dsId] || (typeof ds === "object" ? { ...ds, repo_key: r.key, domain: r.domain, account: r.account } : { id: dsId, tag: dsId.split("/").pop(), samples: 1, repo_key: r.key, domain: r.domain, account: r.account });
+        const srng = mulberry32(strHash(dsId));
+        const starSz = Math.min(5.6, Math.max(2.0, 1.55 + Math.log10(Math.max(1, fullDs.samples || 1)) * 1.15));
         if (r.datasets.length === 1) {
           return {
             ds: fullDs, dx: 0, dy: 0, dz: 0,
             size: starSz,
-            hiRes: ds.res_mm != null && ds.res_mm <= 1.55,
-            ultraB: ds.max_b != null && ds.max_b >= 3000,
+            hiRes: fullDs.res_mm != null && fullDs.res_mm <= 1.55,
+            ultraB: fullDs.max_b != null && fullDs.max_b >= 3000,
             sx: 0, sy: 0, sr: 3,
           };
         }
@@ -824,8 +828,8 @@ function rebuildGalaxy(data) {
           dy: (spt.y - cy) + dy,
           dz: (spt.z - cz) + radZ * lane,
           size: starSz,
-          hiRes: ds.res_mm != null && ds.res_mm <= 1.55,
-          ultraB: ds.max_b != null && ds.max_b >= 3000,
+          hiRes: fullDs.res_mm != null && fullDs.res_mm <= 1.55,
+          ultraB: fullDs.max_b != null && fullDs.max_b >= 3000,
           sx: 0, sy: 0, sr: 3,
         };
       });
@@ -2286,7 +2290,7 @@ async function fetchUniverse() {
       renderData(d);
       fetchGitHubPipeline();
     }
-  } catch (e) {}
+  } catch (e) { console.error("FDH Explorer load error:", e); }
 }
 
 fetchUniverse();
