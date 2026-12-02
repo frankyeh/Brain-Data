@@ -2036,8 +2036,8 @@ function drawSolarSystem(ts) {
     }
   }
 
-  // Draw Central Dataset Sun
-  const sunR = 20;
+  // Draw Central Dataset Sun (shows asset tag e.g. hcp-ya + sample hint n=...)
+  const sunR = 24;
   const sunGrad = ctx.createRadialGradient(cx, cy, 4, cx, cy, sunR * 2.1);
   sunGrad.addColorStop(0, `rgba(${dom.rgb}, 0.28)`);
   sunGrad.addColorStop(1, `rgba(${dom.rgb}, 0)`);
@@ -2050,13 +2050,15 @@ function drawSolarSystem(ts) {
   ctx.lineWidth = 2.0;
   ctx.beginPath(); ctx.arc(cx, cy, sunR, 0, Math.PI * 2); ctx.stroke();
 
-  ctx.font = "800 9px " + MONO_FONT;
+  const sunTag = String(ds.tag || "--");
+  const sunLbl = sunTag.length > 15 ? sunTag.slice(0, 14) + "…" : sunTag;
+  ctx.font = (sunLbl.length > 9 ? "800 7.5px " : "800 8.5px ") + MONO_FONT;
   ctx.fillStyle = dom.hex;
   ctx.textAlign = "center";
-  ctx.fillText(`${(ds.samples || 0).toLocaleString()}`, cx, cy - 1);
+  ctx.fillText(sunLbl, cx, cy - 1);
   ctx.font = "700 7px " + MONO_FONT;
   ctx.fillStyle = "#66667a";
-  ctx.fillText("SAMPLES", cx, cy + 8);
+  ctx.fillText(`n=${(ds.samples || 0).toLocaleString()}`, cx, cy + 9);
   ctx.textAlign = "left";
 
   // Draw the 3 Planets (.sz, .fz, .nii.gz) with size proportional to file count

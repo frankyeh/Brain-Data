@@ -54,10 +54,14 @@
         <a class="brand" href="/"><img src="/images/customLogo.png" alt="" style="height:30px;vertical-align:middle"> <span class="brandtxt" style="vertical-align:middle">Fiber Data Hub</span></a>
         <nav class="nav" aria-label="Primary">
           <a href="/explorer.html"{% if page.url == '/explorer.html' or page.url contains '/mds/' or page.url == '/repos.html' %} class="on"{% endif %}>Repositories</a>
-          <a href="/qc.html"{% if page.url == '/qc.html' %} class="on"{% endif %}>Quality control</a>
-          <a href="/hcp_template.html"{% if page.url == '/hcp_template.html' %} class="on"{% endif %}>Templates</a>
-          <a href="/hcp_trk_atlas.html"{% if page.url == '/hcp_trk_atlas.html' %} class="on"{% endif %}>Atlases</a>
-          <a href="/download.html"{% if page.url == '/download.html' %} class="on"{% endif %}>Download</a>
+          <div class="nav-dd sup-dd">
+            <a class="nav-item{% if page.url == '/hcp_template.html' or page.url == '/hcp_trk_atlas.html' %} on{% endif %}" id="tpl" href="/hcp_template.html">Templates &amp; atlases<span class="caret">▾</span></a>
+            <div class="sup-menu" id="tpl-menu">
+              <a href="/hcp_template.html">HCP-1065 templates</a>
+              <a href="/hcp_trk_atlas.html">Tractography atlas</a>
+            </div>
+          </div>
+          <a href="/download.html"{% if page.url == '/download.html' or page.url == '/qc.html' or page.url == '/qc_search.html' %} class="on"{% endif %}>Download</a>
           <div class="nav-dd sup-dd">
             <a class="nav-item" id="support" href="https://groups.google.com/g/dsi-studio?pli=1">Support<span class="caret">▾</span></a>
             <div class="sup-menu" id="sup-menu">
@@ -72,17 +76,12 @@
     </header>
     <nav class="sheet" id="sheet" aria-label="Mobile">
       <a href="/explorer.html">Repositories</a>
-      <a href="/download.html">Download</a>
-      <details>
-        <summary>Quality control</summary>
-        <a href="/qc.html">QC results</a>
-        <a href="/qc_search.html">Search by QC</a>
-      </details>
       <details>
         <summary>Templates &amp; atlases</summary>
         <a href="/hcp_template.html">HCP-1065 templates</a>
         <a href="/hcp_trk_atlas.html">Tractography atlas</a>
       </details>
+      <a href="/download.html">Download</a>
       <details>
         <summary>Support</summary>
         <a href="https://www.reddit.com/r/dsistudio/">Forum (Reddit)</a>
@@ -176,6 +175,8 @@
       var mega = document.getElementById("mega");
       var sup = document.getElementById("support");
       var supMenu = document.getElementById("sup-menu");
+      var tpl = document.getElementById("tpl");
+      var tplMenu = document.getElementById("tpl-menu");
       var burger = document.getElementById("burger");
       var chip = document.getElementById("section-chip");
       var sheet = document.getElementById("sheet");
@@ -184,13 +185,23 @@
         docs.addEventListener("click", function (e) {
           e.preventDefault();
           if (supMenu) supMenu.classList.remove("open");
+          if (tplMenu) tplMenu.classList.remove("open");
           mega.classList.toggle("open");
+        });
+      }
+      if (tpl && tplMenu) {
+        tpl.addEventListener("click", function (e) {
+          e.preventDefault();
+          if (mega) mega.classList.remove("open");
+          if (supMenu) supMenu.classList.remove("open");
+          tplMenu.classList.toggle("open");
         });
       }
       if (sup && supMenu) {
         sup.addEventListener("click", function (e) {
           e.preventDefault();
           if (mega) mega.classList.remove("open");
+          if (tplMenu) tplMenu.classList.remove("open");
           supMenu.classList.toggle("open");
         });
       }
@@ -209,6 +220,9 @@
         if (mega && docs && !mega.contains(e.target) && !docs.contains(e.target)) {
           mega.classList.remove("open");
         }
+        if (tplMenu && tpl && !tplMenu.contains(e.target) && !tpl.contains(e.target)) {
+          tplMenu.classList.remove("open");
+        }
         if (supMenu && sup && !supMenu.contains(e.target) && !sup.contains(e.target)) {
           supMenu.classList.remove("open");
         }
@@ -216,6 +230,7 @@
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") {
           if (mega) mega.classList.remove("open");
+          if (tplMenu) tplMenu.classList.remove("open");
           if (supMenu) supMenu.classList.remove("open");
           if (sheet) sheet.classList.remove("open");
         }
