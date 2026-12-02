@@ -53,7 +53,7 @@
       <div class="bar">
         <a class="brand" href="/"><img src="/images/customLogo.png" alt="" style="height:30px;vertical-align:middle"> <span class="brandtxt" style="vertical-align:middle">Fiber Data Hub</span></a>
         <nav class="nav" aria-label="Primary">
-          <a href="/explorer.html"{% if page.url == '/explorer.html' %} class="on"{% endif %}>Explorer</a>
+          <a href="/explorer.html"{% if page.url == '/explorer.html' or page.url contains '/mds/' or page.url == '/repos.html' %} class="on"{% endif %}>Repositories</a>
           <a href="/qc.html"{% if page.url == '/qc.html' %} class="on"{% endif %}>Quality control</a>
           <a href="/hcp_template.html"{% if page.url == '/hcp_template.html' %} class="on"{% endif %}>Templates</a>
           <a href="/hcp_trk_atlas.html"{% if page.url == '/hcp_trk_atlas.html' %} class="on"{% endif %}>Atlases</a>
@@ -71,7 +71,7 @@
       </div>
     </header>
     <nav class="sheet" id="sheet" aria-label="Mobile">
-      <a href="/explorer.html">Explorer</a>
+      <a href="/explorer.html">Repositories</a>
       <a href="/download.html">Download</a>
       <details>
         <summary>Quality control</summary>
@@ -147,8 +147,7 @@
         </div>
         <div>
           <h6>Data</h6>
-          <a href="/explorer.html">3D Explorer</a>
-          <a href="/#repository-list">Repositories</a>
+          <a href="/explorer.html">Repositories</a>
           <a href="/qc.html">QC results</a>
           <a href="/hcp_template.html">Templates</a>
           <a href="/hcp_trk_atlas.html">Atlases</a>

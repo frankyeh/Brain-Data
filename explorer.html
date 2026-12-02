@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Explorer
+title: Repositories
 full_viewport: true
 ---
 <style>
@@ -1293,13 +1293,6 @@ function drawUniverse(ts) {
     spinLbl = STATE.spinVel > 4e-5 ? "SLOWING" : "MANUAL";
   } else {
     STATE.spinVel += (targetCruise - STATE.spinVel) * 0.012;
-    // Gently return panned view center, zoom, and elevation back to original galactic framing while idling
-    STATE.panX += (0 - STATE.panX) * 0.010;
-    STATE.panY += (0 - STATE.panY) * 0.010;
-    STATE.zoom += (DEFAULT_ZOOM - STATE.zoom) * 0.010;
-    STATE.el   += (DEFAULT_EL - STATE.el) * 0.008;
-    if (Math.abs(STATE.panX) < 0.05) STATE.panX = 0;
-    if (Math.abs(STATE.panY) < 0.05) STATE.panY = 0;
     spinLbl = "SPIN";
   }
   STATE.az -= STATE.spinVel; // negative az follows spiral arm trailing direction
