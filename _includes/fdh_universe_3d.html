@@ -132,7 +132,7 @@
     position: absolute; pointer-events: none; display: none;
     background: rgba(26, 26, 34, 0.94); color: #fff;
     padding: 4px 7px; font-size: 9px; border-left: 2px solid var(--u-pink);
-    white-space: nowrap; z-index: 4;
+    white-space: nowrap; z-index: 2;
   }
 
   /* Embedded In-3D Solar System Inspector (z-index < site topbar z-index:10) */
@@ -816,6 +816,7 @@
     STATE.solar.open = true;
     STATE.solar.ds = ds;
     STATE.solar.activePlanet = "all";
+    hoverTip.style.display = "none";
     const dom = DOM_COLOR[ds.domain] || DOM_COLOR.human;
 
     document.getElementById("fdhSolarDock").classList.add("open");
