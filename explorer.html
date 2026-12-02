@@ -222,8 +222,9 @@ full_viewport: true
     grid-template-columns: 1fr;
     grid-template-rows: 1fr 1fr 1.1fr 1.1fr;
   }
-  #fdhApp.shell.layout-center .ds-row { grid-template-columns: 1fr 34px 36px 32px; }
-  #fdhApp.shell.layout-center .ds-row > span:nth-child(2) { display: none; }
+  #fdhApp.shell.layout-center #pDatasets .ds-row { grid-template-columns: 1fr 34px 36px 32px; }
+  #fdhApp.shell.layout-center #pDatasets .ds-row > span:nth-child(2) { display: none; }
+  #fdhApp.shell.layout-center .graph-meta-tl { max-width: 36%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #fdhApp.shell.layout-center .bar-row { grid-template-columns: 92px 1fr 44px; }
   #fdhApp.shell.layout-center .res-row { grid-template-columns: 80px 1fr 62px; }
   #fdhApp.shell.layout-center .search-input { width: 94px; }
@@ -248,7 +249,7 @@ full_viewport: true
     #fdhApp.shell.layout-center .solar-dock { top: 22px; left: auto; right: 8px; bottom: 8px; width: 480px; max-width: 52%; height: auto; }
   }
 
-  #fdhApp .panel { border: 1px solid var(--line); background: var(--bg); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  #fdhApp .panel { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 0; padding: 0; box-shadow: none; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
   #fdhApp .panel-h {
     flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between;
     padding: 3px 7px; border-bottom: 1px solid var(--line); background: var(--bg-sub); font-size: 9.5px; gap: 6px;
@@ -297,7 +298,7 @@ full_viewport: true
   #fdhApp .dot-animal { background: var(--animal); }
 
   #fdhApp .iss-row { display: flex; justify-content: space-between; align-items: center; gap: 5px; padding: 2px 0; border-bottom: 1px dotted #efeff5; }
-  #fdhApp .iss-row a { color: var(--ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #fdhApp .iss-row a { color: var(--ink) !important; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #fdhApp .iss-row a:hover { color: var(--pink); text-decoration: underline; }
   #fdhApp .iss-tag { font-size: 8.5px; font-weight: 800; padding: 0 4px; border: 1px solid var(--pink); color: var(--pink); white-space: nowrap; }
   #fdhApp .iss-tag.done { border-color: #c9e6db; color: var(--ok); }
