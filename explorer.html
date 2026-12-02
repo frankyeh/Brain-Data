@@ -5,7 +5,7 @@ full_viewport: true
 ---
 <style>
 
-  /* Full-viewport flex container: exact pixel fit below brain.labsolver.org top menu, zero bottom cutoff! */
+  /* Full-viewport flex container: exact pixel fit below brain.labsolver.org top menu, centered 1240px format! */
   html:has(body.fdh-viewport), body.fdh-viewport { height: 100dvh; height: 100vh; margin: 0; overflow: hidden; }
   body.fdh-viewport { display: flex; flex-direction: column; }
   body.fdh-viewport > header.topbar { flex: 0 0 auto; z-index: 60 !important; }
@@ -13,7 +13,7 @@ full_viewport: true
   @media (max-height: 620px) {
     html:has(body.fdh-viewport), body.fdh-viewport { height: auto; overflow-y: auto; }
     #fdhApp.shell { flex: none; height: auto; overflow: visible; }
-    #fdhApp .graph-frame { height: 320px; }
+    #fdhApp .graph-frame { height: 340px; }
   }
   #fdhApp {
     --bg: #ffffff;
@@ -42,12 +42,10 @@ full_viewport: true
   #fdhApp * { box-sizing: border-box; }
   #fdhApp .graph-hud-tr {
     position: absolute; top: 4px; right: 9px;
-    display: flex; align-items: center; gap: 6px; z-index: 12;
+    display: flex; align-items: center; gap: 5px; z-index: 12;
   }
-  #fdhApp .graph-hud-tr .graph-meta-tr {
-    position: static; pointer-events: none;
-  }
-  #fdhApp .graph-hud-tr .btn { padding: 1px 6px; font-size: 8.5px; }
+  #fdhApp .graph-hud-tr .graph-meta-tr { position: static; pointer-events: none; font-size: 8.5px; }
+  #fdhApp .graph-hud-tr .btn { padding: 1px 5px; font-size: 8.5px; }
   #fdhApp .graph-hud-tr #statusBadge { font-size: 8.5px; font-weight: 800; color: var(--ink); }
 
 
@@ -56,10 +54,10 @@ full_viewport: true
     min-height: 0;
     height: auto;
     width: 100%;
-    padding: 4px 10px 6px;
+    padding: 6px 24px 8px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
     overflow: hidden;
   }
 
@@ -78,7 +76,7 @@ full_viewport: true
     background: var(--pink); box-shadow: 0 0 6px #ff2a85; margin-right: 4px;
     animation: pulse 2s infinite;
   }
-  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.35;} }
+  #fdhApp @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.35;} }
   #fdhApp .btn { border-radius: 0; line-height: 1.2;
     font-family: var(--mono); font-size: 9.5px; font-weight: 700;
     padding: 2px 7px; border: 1px solid var(--line-strong);
@@ -106,7 +104,7 @@ full_viewport: true
   /* Band 2: Full-Height 3D Galaxy View */
   #fdhApp .graph-frame {
     flex: 1 1 0;
-    min-height: 150px;
+    min-height: 170px;
     position: relative;
     border: 1px solid var(--line);
     background: radial-gradient(circle at 50% 48%, #ffffff 0%, #fcfcfe 70%, #f5f5fa 100%);
@@ -188,9 +186,67 @@ full_viewport: true
   #fdhApp .pipe-item.active .spark i { background: var(--pink); }
   #fdhApp .pipe-num { font-size: 10.5px; font-weight: 800; }
 
-  /* Bands 4 & 5: Responsive Compact Bottom Panels */
-  #fdhApp .grid-3 { flex: 0 0 clamp(92px, 15.5vh, 138px); display: grid; grid-template-columns: 1.25fr 1.0fr 1.0fr; gap: 5px; min-height: 0; }
-  #fdhApp .grid-4 { flex: 0 0 clamp(86px, 14.5vh, 124px); display: grid; grid-template-columns: 0.95fr 0.95fr 1.15fr 1.05fr; gap: 5px; min-height: 0; }
+  /* Bands 2–5 Unified Workspace Grid (Supports BOTH Top 3D & Center 3D layouts!) */
+  #fdhApp .workspace {
+    flex: 1 1 0;
+    min-height: 0;
+    display: grid;
+    gap: 5px;
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(170px, 1fr) auto clamp(98px, 16vh, 148px) clamp(92px, 15vh, 132px);
+    grid-template-areas:
+      "graph"
+      "orgs"
+      "left"
+      "right";
+  }
+  #fdhApp .workspace > .graph-frame { grid-area: graph; min-height: 0; }
+  #fdhApp .workspace > .pipeline-strip { grid-area: orgs; }
+  #fdhApp .grid-3 { grid-area: left; display: grid; grid-template-columns: 1.25fr 1.0fr 1.0fr; gap: 5px; min-height: 0; }
+  #fdhApp .grid-4 { grid-area: right; display: grid; grid-template-columns: 0.95fr 0.95fr 1.15fr 1.05fr; gap: 5px; min-height: 0; }
+
+  /* Center 3D Layout (Matches brain.labsolver.org centered fixed-width 3-column doc/sidebar format!) */
+  #fdhApp.shell.layout-center { max-width: 1240px; margin: 0 auto; }
+  #fdhApp.shell.layout-center .workspace {
+    grid-template-columns: 248px minmax(0, 1fr) 238px;
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "left graph right"
+      "orgs orgs  orgs";
+  }
+  #fdhApp.shell.layout-center .grid-3 {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1.55fr 1fr 1fr;
+  }
+  #fdhApp.shell.layout-center .grid-4 {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr 1.1fr 1.1fr;
+  }
+  #fdhApp.shell.layout-center .ds-row { grid-template-columns: 1fr 34px 36px 32px; }
+  #fdhApp.shell.layout-center .ds-row > span:nth-child(2) { display: none; }
+  #fdhApp.shell.layout-center .bar-row { grid-template-columns: 92px 1fr 44px; }
+  #fdhApp.shell.layout-center .res-row { grid-template-columns: 80px 1fr 62px; }
+  #fdhApp.shell.layout-center .search-input { width: 94px; }
+  #fdhApp.shell.layout-center .counter-card { width: 185px; padding: 5px 8px; }
+  #fdhApp.shell.layout-center .counter-card .big { font-size: 20px; }
+  #fdhApp.shell.layout-center .spotlight-card { width: min(300px, calc(100% - 132px)); }
+  #fdhApp.shell.layout-center .graph-frame.solar-open .spotlight-card { opacity: 0; pointer-events: none; }
+  #fdhApp.shell.layout-center .solar-dock {
+    top: auto; left: 8px; right: 8px; bottom: 8px;
+    width: auto; max-width: none; height: 55%;
+  }
+  #fdhApp.shell.layout-center .solar-drawer { flex: 0 0 132px; grid-template-columns: 240px 1fr; }
+  #fdhApp.shell.layout-center .legend-bar { font-size: 8px; }
+  @media (max-width: 1020px) {
+    #fdhApp.shell.layout-center .workspace {
+      grid-template-columns: 1fr;
+      grid-template-rows: minmax(220px, 1fr) auto 128px 118px;
+      grid-template-areas: "graph" "orgs" "left" "right";
+    }
+    #fdhApp.shell.layout-center .grid-3 { grid-template-columns: 1.25fr 1fr 1fr; grid-template-rows: 1fr; }
+    #fdhApp.shell.layout-center .grid-4 { grid-template-columns: 1fr 1fr 1fr 1fr; grid-template-rows: 1fr; }
+    #fdhApp.shell.layout-center .solar-dock { top: 22px; left: auto; right: 8px; bottom: 8px; width: 480px; max-width: 52%; height: auto; }
+  }
 
   #fdhApp .panel { border: 1px solid var(--line); background: var(--bg); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
   #fdhApp .panel-h {
@@ -365,8 +421,8 @@ full_viewport: true
   #fdhApp .solar-links a { color: var(--pink); text-decoration: none; font-weight: 800; }
   #fdhApp .solar-links a:hover { text-decoration: underline; }
 </style>
-<div id="fdhApp" class="shell">
-  <!-- Band 1: Domain Tabs (sits directly beneath brain.labsolver.org top menu) -->
+<div id="fdhApp" class="shell layout-center">
+  <!-- Band 1: Domain Tabs (aligned inside brain.labsolver.org's 1240px centered frame) -->
 
   <div class="cat-bar">
     <div class="cat-tab active" data-domain="all"><span class="lbl"><i class="sq"></i>ALL DATASETS</span><span class="val" id="tAll">--</span></div>
@@ -377,6 +433,8 @@ full_viewport: true
     <div class="cat-tab" data-domain="all"><span class="lbl"><i class="sq"></i>FDH ISSUES</span><span class="val" id="tIss">--</span></div>
   </div>
 
+  <!-- Unified Workspace Grid (Top 3D or Center 3D) -->
+  <div class="workspace">
   <!-- Band 2: Full-Height 3D Galaxy -->
   <div class="graph-frame">
     <canvas id="uniCanvas"></canvas>
@@ -385,6 +443,7 @@ full_viewport: true
     <div class="graph-hud-tr">
       <span class="graph-meta-tr" id="graphMetaTR">AZ +00.0° · EL +14.0° · Z 900 (1.00x)</span>
       <span id="statusBadge"><span class="live-dot"></span>LIVE</span>
+      <button class="btn active" id="btnLayout" title="Switch between Center 3D and Top 3D layout">TOP 3D</button>
       <button class="btn active" id="btnAuto">AUTO</button>
       <button class="btn" id="btnReset">RESET 3D</button>
     </div>
@@ -526,6 +585,7 @@ full_viewport: true
       <div class="panel-b" id="pGh"></div>
     </div>
   </div>
+  </div><!-- /.workspace -->
 </div>
 <script>
 const MONO_FONT = '"JetBrains Mono", "Fira Code", "Cascadia Mono", Consolas, monospace';
@@ -573,6 +633,7 @@ const STATE = {
   lastUserInteractTs: -1e9,
   spinVel: BASE_SPIN,
   cxFrac: 0.52,
+  cyFrac: 0.49,
   panX: 0,
   panY: 0,
   panning: false,
@@ -1263,23 +1324,28 @@ function drawUniverse(ts) {
     }
   }
 
-  // Smoothly shift 3D galaxy center leftward when the in-3D Solar System panel is docked on the right,
+  // Smoothly shift 3D galaxy center away from the docked Solar System (leftward in Top 3D, upward in Center 3D),
   // plus zoom-locked middle-mouse camera target panning so zooming centers on any panned arm/star!
-  const targetCxFrac = STATE.solar.open ? 0.31 : 0.52;
+  const shellEl = document.querySelector(".shell");
+  const isCenterLayout = !!(shellEl && shellEl.classList.contains("layout-center") && window.innerWidth > 1020);
+  const targetCxFrac = isCenterLayout ? 0.50 : (STATE.solar.open ? 0.31 : 0.52);
+  const targetCyFrac = (isCenterLayout && STATE.solar.open) ? 0.25 : 0.49;
   STATE.cxFrac += (targetCxFrac - STATE.cxFrac) * 0.14;
+  STATE.cyFrac += (targetCyFrac - STATE.cyFrac) * 0.14;
   const cx0 = W * STATE.cxFrac + STATE.panX * STATE.zoom;
-  const cy0 = H * 0.49 + STATE.panY * STATE.zoom;
+  const cy0 = H * STATE.cyFrac + STATE.panY * STATE.zoom;
   const cosA = Math.cos(STATE.az), sinA = Math.sin(STATE.az);
   const cosE = Math.cos(STATE.el), sinE = Math.sin(STATE.el);
   const fov = 920;
+  const fitScale = Math.max(0.54, Math.min(1.0, W / 960));
 
   function project(x, y, z) {
     const rx = x * cosA - z * sinA;
     const rz0 = x * sinA + z * cosA;
     const ry = y * cosE - rz0 * sinE;
     const rz = y * sinE + rz0 * cosE;
-    const sc = (fov * STATE.zoom) / Math.max(80, fov + rz + 320);
-    return { x: cx0 + rx * sc * 1.38, y: cy0 + ry * sc, sc, rz };
+    const sc = (fov * STATE.zoom * fitScale) / Math.max(80, fov + rz + 320);
+    return { x: cx0 + rx * sc * (isCenterLayout ? 1.18 : 1.38), y: cy0 + ry * sc, sc, rz };
   }
 
   // Subtle crosshairs + orbital reference rings
@@ -1535,7 +1601,7 @@ function drawUniverse(ts) {
 
     ctx.font = "800 10px " + MONO_FONT;
     const tw = ctx.measureText(label).width;
-    const px = Math.max(230, Math.min(W - tw - 125, x - tw / 2));
+    const px = Math.max(isCenterLayout ? 12 : 230, Math.min(W - tw - (isCenterLayout ? 14 : 125), x - tw / 2));
     const py = Math.max(26, y - r - 20);
     ctx.fillStyle = color;
     ctx.fillRect(px - 5, py - 10, tw + 10, 14);
@@ -1552,20 +1618,36 @@ function drawUniverse(ts) {
       if (dockEl) {
         const dockRect = dockEl.getBoundingClientRect();
         const cRect = canvas.getBoundingClientRect();
-        const tx = dockRect.left - cRect.left;
-        const ty = Math.max(40, Math.min(H - 40, y));
-        if (tx > x + r + 8) {
-          ctx.save();
-          ctx.strokeStyle = color;
-          ctx.globalAlpha = 0.55;
-          ctx.lineWidth = 1.1;
-          ctx.setLineDash([4, 3]);
-          ctx.beginPath();
-          ctx.moveTo(x + r + 4, y);
-          ctx.lineTo((x + r + tx) * 0.5, y);
-          ctx.lineTo(tx, ty);
-          ctx.stroke();
-          ctx.restore();
+        if (isCenterLayout) {
+          const ty = dockRect.top - cRect.top;
+          if (ty > y + r + 8) {
+            ctx.save();
+            ctx.strokeStyle = color;
+            ctx.globalAlpha = 0.55;
+            ctx.lineWidth = 1.1;
+            ctx.setLineDash([4, 3]);
+            ctx.beginPath();
+            ctx.moveTo(x, y + r + 4);
+            ctx.lineTo(x, ty);
+            ctx.stroke();
+            ctx.restore();
+          }
+        } else {
+          const tx = dockRect.left - cRect.left;
+          const ty = Math.max(40, Math.min(H - 40, y));
+          if (tx > x + r + 8) {
+            ctx.save();
+            ctx.strokeStyle = color;
+            ctx.globalAlpha = 0.55;
+            ctx.lineWidth = 1.1;
+            ctx.setLineDash([4, 3]);
+            ctx.beginPath();
+            ctx.moveTo(x + r + 4, y);
+            ctx.lineTo((x + r + tx) * 0.5, y);
+            ctx.lineTo(tx, ty);
+            ctx.stroke();
+            ctx.restore();
+          }
         }
       }
     }
@@ -1733,13 +1815,25 @@ function renderSolarIntro(a, ds) {
     return;
   }
   const relName = (a && a.name || "").trim();
-  const relBody = (a && a.body || "").trim();
+  let relBody = (a && a.body || "").trim();
   if (!relName && !relBody) {
     box.className = "solar-intro";
     box.innerHTML = "";
     return;
   }
+  // Deduplicate leading markdown heading when it already repeats rel.name
   const showTitle = relName && relName.toLowerCase() !== (ds && ds.tag || "").toLowerCase();
+  if (showTitle && relBody) {
+    const bodyLines = relBody.replace(/\r\n/g, "\n").split("\n");
+    const firstNonEmpty = bodyLines.findIndex(l => l.trim().length > 0);
+    if (firstNonEmpty >= 0) {
+      const stripped = bodyLines[firstNonEmpty].trim().replace(/^#+\s*/, "").trim();
+      if (stripped.toLowerCase() === relName.toLowerCase()) {
+        bodyLines.splice(firstNonEmpty, 1);
+        relBody = bodyLines.join("\n").trim();
+      }
+    }
+  }
   const isLong = relBody.length > 260 || (relBody.match(/\n/g) || []).length >= 3;
   const mdHtml = relBody ? `<div class="solar-intro-md">${renderMarkdown(relBody)}</div>` : "";
   const barHtml = (showTitle || isLong)
@@ -2293,6 +2387,20 @@ document.getElementById("dsSearch").addEventListener("input", (ev) => {
   STATE.search = ev.target.value;
   renderDatasetsPanel();
 });
+const btnLayoutEl = document.getElementById("btnLayout");
+if (btnLayoutEl) {
+  const syncLayoutBtn = () => {
+    const isCenter = document.querySelector(".shell").classList.contains("layout-center");
+    btnLayoutEl.classList.toggle("active", isCenter);
+    btnLayoutEl.textContent = isCenter ? "TOP 3D" : "CENTER 3D";
+    btnLayoutEl.title = isCenter ? "Switch to original Top 3D layout" : "Switch to Center 3D sidebar layout";
+  };
+  syncLayoutBtn();
+  btnLayoutEl.addEventListener("click", () => {
+    document.querySelector(".shell").classList.toggle("layout-center");
+    syncLayoutBtn();
+  });
+}
 document.getElementById("btnAuto").addEventListener("click", (ev) => {
   STATE.autoCycle = !STATE.autoCycle;
   STATE.lastCycleTs = performance.now();
