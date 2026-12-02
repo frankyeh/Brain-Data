@@ -224,7 +224,7 @@ full_viewport: true
   }
   #fdhApp.shell.layout-center #pDatasets .ds-row { grid-template-columns: 1fr 34px 36px 32px; }
   #fdhApp.shell.layout-center #pDatasets .ds-row > span:nth-child(2) { display: none; }
-  #fdhApp.shell.layout-center .graph-meta-tl { max-width: 36%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #fdhApp.shell.layout-center .graph-meta-tl { max-width: 25%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #fdhApp.shell.layout-center .bar-row { grid-template-columns: 92px 1fr 44px; }
   #fdhApp.shell.layout-center .res-row { grid-template-columns: 80px 1fr 62px; }
   #fdhApp.shell.layout-center .search-input { width: 94px; }
@@ -1082,7 +1082,9 @@ function renderData(data) {
 
   rebuildGalaxy(data);
 
-  document.getElementById("graphMetaTL").textContent = `SPIRAL GALAXY / ${STATE.resources3d.length} CORE RESOURCES · ${STATE.spiralArms3d.length} RELATED ARMS · ${t.repos || 0} REPOS · ${t.datasets || 0} DATASET STARS`;
+  document.getElementById("graphMetaTL").textContent = document.getElementById("fdhApp").classList.contains("layout-center")
+    ? `GALAXY · ${t.repos || 0} REPOS · ${t.datasets || 0} SETS`
+    : `SPIRAL GALAXY / ${STATE.resources3d.length} CORE RESOURCES · ${STATE.spiralArms3d.length} RELATED ARMS · ${t.repos || 0} REPOS · ${t.datasets || 0} DATASET STARS`;
   document.getElementById("bigSamples").textContent = (t.samples || 0).toLocaleString();
   document.getElementById("bigSub").textContent = `${t.datasets || 0} sets · ${t.repos || 0} repos`;
 
@@ -2498,7 +2500,13 @@ async function fetchGitHubPipeline() {
       fetch("https://api.github.com/repos/frankyeh/FiberDataHub/issues?state=open&per_page=100", { headers: hdrs }),
       fetch("https://api.github.com/repos/frankyeh/FiberDataHub/issues?state=closed&per_page=8", { headers: hdrs }),
     ]);
-    if (!rOpen.ok) return;
+    if (!rOpen.ok) {
+      const el = document.getElementById("pGh");
+      if (el && !el.querySelector(".iss-row")) {
+        el.innerHTML = '<div class="iss-row"><a href="https://github.com/frankyeh/FiberDataHub/issues" target="_blank">Browse FiberDataHub Issues ↗</a><span class="iss-tag ip">github</span></div>';
+      }
+      return;
+    }
     const openRaw = (await rOpen.json()).filter(i => !i.pull_request);
     const closedRaw = rClosed.ok ? (await rClosed.json()).filter(i => !i.pull_request) : [];
     const need_review = [], in_progress = [];
