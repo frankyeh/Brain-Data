@@ -618,8 +618,23 @@ function classifyArmKey(account) {
 
 const IDLE_DELAY_MS = 10000;
 const BASE_SPIN     = 0.0012;
-const DEFAULT_EL    = 0.82;
-const DEFAULT_ZOOM  = 0.74;
+const DEFAULT_EL    = 0.72;
+const DEFAULT_ZOOM  = 0.96;
+
+function computeFdhFitView(W, H, isCenterLayout) {
+  if (!W || !H || W < 80 || H < 80) return { zoom: DEFAULT_ZOOM, el: DEFAULT_EL };
+  const fitScale = Math.max(0.54, Math.min(1.0, W / 960));
+  const xStretch = isCenterLayout ? 1.18 : 1.38;
+  const aspect = W / Math.max(1, H);
+  // Gently adapt elevation to viewport aspect so the spiral fills both wide Top 3D and taller Center 3D frames
+  const el = isCenterLayout ? 0.84 : (aspect > 2.2 ? 0.56 : 0.70);
+  const sinE = Math.max(0.45, Math.sin(el));
+  const rWorld = 610;
+  const zX = (W * 0.46) / (rWorld * xStretch * 0.742 * fitScale);
+  const zY = (H * 0.46) / (rWorld * sinE * 0.742 * fitScale);
+  const zoom = Math.max(0.78, Math.min(1.65, Math.min(zX, zY) * 1.06));
+  return { zoom, el };
+}
 
 const STATE = {
   data: null,
@@ -641,6 +656,7 @@ const STATE = {
   az: 0.35,
   el: DEFAULT_EL,
   zoom: DEFAULT_ZOOM,
+  didInitialFit: false,
   dragging: false,
   dragMoved: false,
   dragStartX: 0, dragStartY: 0,
@@ -1279,6 +1295,14 @@ function drawUniverse(ts) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const W = rect.width, H = rect.height;
   ctx.clearRect(0, 0, W, H);
+  if (!STATE.didInitialFit && W > 80 && H > 80) {
+    const _sh = document.querySelector(".shell");
+    const _isC = !!(_sh && _sh.classList.contains("layout-center") && window.innerWidth > 1020);
+    const fit = computeFdhFitView(W, H, _isC);
+    STATE.zoom = fit.zoom;
+    STATE.el = fit.el;
+    STATE.didInitialFit = true;
+  }
 
   // Smooth decelerating + zoom-coupled trailing spiral rotation:
   // slows gradually (never abruptly) on user 3D control, scales inversely with zoom FOV, and eases back in when idling
@@ -2491,9 +2515,20 @@ uniCanvas.addEventListener("wheel", (ev) => {
   STATE.zoom = Math.max(0.45, Math.min(4.5, STATE.zoom * factor));
 }, { passive: false });
 
+function applyFdhFitReset() {
+  const r = uniCanvas.getBoundingClientRect();
+  const sh = document.querySelector(".shell");
+  const isC = !!(sh && sh.classList.contains("layout-center") && window.innerWidth > 1020);
+  const fit = computeFdhFitView(r.width, r.height, isC);
+  STATE.zoom = fit.zoom;
+  STATE.el = fit.el;
+  STATE.panX = 0;
+  STATE.panY = 0;
+}
+
 uniCanvas.addEventListener("dblclick", () => {
   markUserControl();
-  STATE.zoom = DEFAULT_ZOOM; STATE.el = DEFAULT_EL; STATE.panX = 0; STATE.panY = 0;
+  applyFdhFitReset();
 });
 
 document.querySelectorAll(".cat-tab").forEach(tab => {
@@ -2523,6 +2558,7 @@ if (btnLayoutEl) {
   btnLayoutEl.addEventListener("click", () => {
     document.querySelector(".shell").classList.toggle("layout-center");
     syncLayoutBtn();
+    requestAnimationFrame(() => applyFdhFitReset());
   });
 }
 document.getElementById("btnAuto").addEventListener("click", (ev) => {
@@ -2532,7 +2568,7 @@ document.getElementById("btnAuto").addEventListener("click", (ev) => {
   ev.target.textContent = STATE.autoCycle ? "AUTO" : "LOCK";
 });
 document.getElementById("btnReset").addEventListener("click", () => {
-  STATE.zoom = DEFAULT_ZOOM; STATE.el = DEFAULT_EL; STATE.panX = 0; STATE.panY = 0; STATE.orgFilter = null; STATE.domainFilter = "all"; STATE.search = "";
+  applyFdhFitReset(); STATE.orgFilter = null; STATE.domainFilter = "all"; STATE.search = "";
   document.getElementById("dsSearch").value = "";
   document.querySelectorAll(".cat-tab").forEach((t, idx) => t.classList.toggle("active", idx === 0));
   if (STATE.data) renderData(STATE.data);
