@@ -627,12 +627,12 @@ function computeFdhFitView(W, H, isCenterLayout) {
   const xStretch = isCenterLayout ? 1.18 : 1.38;
   const aspect = W / Math.max(1, H);
   // Gently adapt elevation to viewport aspect so the spiral fills both wide Top 3D and taller Center 3D frames
-  const el = isCenterLayout ? 0.84 : (aspect > 2.2 ? 0.56 : 0.70);
+  const el = isCenterLayout ? 0.80 : (aspect > 2.2 ? 0.56 : 0.70);
   const sinE = Math.max(0.45, Math.sin(el));
-  const rWorld = 610;
-  const zX = (W * 0.46) / (rWorld * xStretch * 0.742 * fitScale);
+  const rWorld = isCenterLayout ? 495 : 535;
+  const zX = (W * 0.47) / (rWorld * xStretch * 0.742 * fitScale);
   const zY = (H * 0.46) / (rWorld * sinE * 0.742 * fitScale);
-  const zoom = Math.max(0.78, Math.min(1.65, Math.min(zX, zY) * 1.06));
+  const zoom = Math.max(0.86, Math.min(1.75, Math.min(zX, zY) * 1.06));
   return { zoom, el };
 }
 
@@ -667,7 +667,9 @@ const STATE = {
   allNodes3d: [], // flat clickable list for hit-test & hover
   solar: {
     open: false,
+    mode: "dataset", // "dataset" | "repo"
     ds: null,
+    repo: null,
     assets: null,
     loading: false,
     activePlanet: "all", // 'all' | 'sz' | 'fz' | 'nii' | 'dz' | 'meta'
@@ -1045,6 +1047,9 @@ function selectEntity(kind, id, from3D = false) {
   if (kind === "dataset") {
     const dsObj = (STATE.data && STATE.data.datasets || []).find(x => x.id === id);
     if (dsObj) openSolarCard(dsObj);
+  } else if (kind === "repo") {
+    const rObj = (STATE.data && STATE.data.repos || []).find(x => x.key === id);
+    if (rObj) openRepoCard(rObj);
   }
 }
 
@@ -1460,19 +1465,8 @@ function drawUniverse(ts) {
     const armDim = STATE.orgFilter && STATE.orgFilter !== c.armKey;
     const dim = dimOrbits || armDim || (STATE.domainFilter !== "all" && c.repo.domain !== STATE.domainFilter);
     const isRepoSel = STATE.selected && STATE.selected.kind === "repo" && STATE.selected.id === c.repo.key;
-
-    // Subtle constellation boundary halo on the spiral arm
-    if (!dim) {
-      ctx.strokeStyle = `rgba(${dom.rgb}, ${isRepoSel ? 0.42 : 0.14})`;
-      ctx.lineWidth = isRepoSel ? 1.2 : 0.75;
-      ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(11, c.screenR * 0.88), 0, Math.PI * 2); ctx.stroke();
-    }
-
-    if (isRepoSel) {
-      reticleTarget = { x: p.x, y: p.y, r: Math.max(26, c.screenR * 1.08), color: dom.hex, label: `${String(c.idx+1).padStart(2,"0")} ${c.repo.key}`, meta: `${c.armLabel} · ${c.repo.dataset_count} sets · ${c.repo.samples.toLocaleString()} samples` };
-    }
-
-    clickable.push({ kind: "repo", id: c.repo.key, x: p.x, y: p.y, r: Math.max(14, c.screenR * 0.52), priority: 3, tip: `${c.repo.key} (${c.armLabel}) · ${c.repo.dataset_count} sets · ${c.repo.samples.toLocaleString()} samples` });
+    const isRepoHov = STATE.hovered && STATE.hovered.kind === "repo" && STATE.hovered.id === c.repo.key;
+    const hubR = Math.max(5.5, Math.min(11.5, 4.2 + Math.log10(Math.max(1, c.repo.samples)) * 1.85)) * Math.min(1.28, p.sc);
 
     // Project and sort individual real dataset stars back-to-front
     const projStars = c.stars.map(st => {
@@ -1480,6 +1474,48 @@ function drawUniverse(ts) {
       st.sx = q.x; st.sy = q.y; st.sr = Math.max(1.8, st.size * Math.min(1.65, q.sc));
       return { st, q };
     }).sort((a, b) => b.q.rz - a.q.rz);
+
+    // Stylish soft-blurred Repo Nebula Hub Orb + constellation filaments connecting member stars on hover/select
+    if (!dim) {
+      if (isRepoSel || isRepoHov) {
+        ctx.save();
+        ctx.strokeStyle = `rgba(${dom.rgb}, ${isRepoSel ? 0.34 : 0.22})`;
+        ctx.lineWidth = isRepoSel ? 0.95 : 0.7;
+        for (const { q } of projStars) {
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Soft atmospheric nebula cloud behind repo hub
+      const nebR = hubR * (isRepoSel ? 3.2 : isRepoHov ? 2.8 : 2.3);
+      const nebG = ctx.createRadialGradient(p.x, p.y, hubR * 0.2, p.x, p.y, nebR);
+      nebG.addColorStop(0, `rgba(${dom.rgb}, ${isRepoSel ? 0.42 : isRepoHov ? 0.34 : 0.22})`);
+      nebG.addColorStop(0.55, `rgba(${dom.rgb}, ${isRepoSel ? 0.14 : 0.08})`);
+      nebG.addColorStop(1, `rgba(${dom.rgb}, 0)`);
+      ctx.fillStyle = nebG;
+      ctx.beginPath(); ctx.arc(p.x, p.y, nebR, 0, Math.PI * 2); ctx.fill();
+
+      // Blurry glowing Repo Hub dot + crisp orbital ring + bright center glint
+      drawSoftDot(ctx, p.x, p.y, hubR * (isRepoSel ? 1.15 : isRepoHov ? 1.08 : 0.95), dom.rgb, isRepoSel || isRepoHov ? 0.95 : 0.78);
+      ctx.save();
+      ctx.strokeStyle = `rgba(${dom.rgb}, ${isRepoSel ? 0.85 : isRepoHov ? 0.65 : 0.38})`;
+      ctx.lineWidth = isRepoSel ? 1.5 : 1.0;
+      if (!isRepoSel) ctx.setLineDash([2.5, 2.5]);
+      ctx.beginPath(); ctx.arc(p.x, p.y, hubR + 3.2, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+      ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(1.6, hubR * 0.28), 0, Math.PI * 2); ctx.fill();
+    }
+
+    if (isRepoSel) {
+      reticleTarget = { x: p.x, y: p.y, r: Math.max(22, hubR + 13), color: dom.hex, label: `${String(c.idx+1).padStart(2,"0")} ${c.repo.key}`, meta: `${c.armLabel} · ${c.repo.dataset_count} sets · ${c.repo.samples.toLocaleString()} samples` };
+    }
+
+    const repoTip = `REPO · ${c.repo.key} (${c.armLabel}) · ${c.repo.dataset_count} datasets · ${c.repo.samples.toLocaleString()} samples (click to inspect repo)`;
+    if (!dim) {
+      clickable.push({ kind: "repo", id: c.repo.key, x: p.x, y: p.y, r: Math.max(11, hubR + 5), priority: 1.5, tip: repoTip });
+    }
 
     for (const { st, q } of projStars) {
       const isSel = STATE.selected && STATE.selected.kind === "dataset" && STATE.selected.id === st.ds.id;
@@ -1524,16 +1560,24 @@ function drawUniverse(ts) {
       });
     }
 
-    // Repo label
+    // Directly clickable stylish Repo Label Pill above the Nebula Hub Orb
     if (!dim && !isRepoSel) {
-      const lbl = `${String(c.idx + 1).padStart(2, "0")} ${c.repo.key.replace("data-", "")}`;
-      ctx.font = "600 8.5px " + MONO_FONT;
+      const lbl = `${String(c.idx + 1).padStart(2, "0")} ${c.repo.key.replace("data-", "")} · ${c.repo.dataset_count}`;
+      ctx.font = (isRepoHov ? "800 9px " : "700 8.5px ") + MONO_FONT;
       const tw = ctx.measureText(lbl).width;
-      const lx = p.x - tw / 2, ly = p.y - Math.max(14, c.screenR * 0.92) - 4;
-      ctx.fillStyle = "rgba(255,255,255,0.82)";
-      ctx.fillRect(lx - 3, ly - 8, tw + 6, 10);
-      ctx.fillStyle = "#444458";
+      const lx = p.x - tw / 2, ly = p.y - hubR - 8;
+      if (isRepoHov) {
+        ctx.fillStyle = "rgba(255,255,255,0.95)";
+        ctx.fillRect(lx - 4, ly - 8.5, tw + 8, 12);
+        ctx.strokeStyle = dom.hex;
+        ctx.lineWidth = 1.0;
+        ctx.strokeRect(lx - 4, ly - 8.5, tw + 8, 12);
+        ctx.fillStyle = dom.hex;
+      } else {
+        ctx.fillStyle = "#3b3b50";
+      }
       ctx.fillText(lbl, lx, ly);
+      clickable.push({ kind: "repo", id: c.repo.key, x: p.x, y: ly - 3, r: Math.max(13, tw * 0.42), priority: 1.5, tip: repoTip });
     }
   }
 
@@ -1632,8 +1676,8 @@ function drawUniverse(ts) {
     ctx.fillStyle = "#3a3a4a";
     ctx.fillText(meta, px - 3, py + 11);
 
-    // Subtle leader tether from selected 3D star straight to the embedded Solar System dock
-    if (STATE.solar.open && STATE.selected && STATE.selected.kind === "dataset") {
+    // Subtle leader tether from selected 3D star or repo nebula hub straight to the embedded dock
+    if (STATE.solar.open && STATE.selected && (STATE.selected.kind === "dataset" || STATE.selected.kind === "repo")) {
       const dockEl = document.getElementById("solarDock");
       if (dockEl) {
         const dockRect = dockEl.getBoundingClientRect();
@@ -1712,8 +1756,83 @@ function renderSolarStats(ds, assets) {
   `;
 }
 
+function openRepoCard(repoObj) {
+  STATE.solar.open = true;
+  STATE.solar.mode = "repo";
+  STATE.solar.repo = repoObj;
+  STATE.solar.ds = null;
+  STATE.solar.loading = false;
+  STATE.solar.assets = null;
+  const dom = DOM_COLOR[repoObj.domain] || DOM_COLOR.human;
+  const ht = document.getElementById("hoverTip");
+  if (ht) ht.style.display = "none";
+
+  document.getElementById("solarDock").classList.add("open");
+  document.querySelector(".graph-frame").classList.add("solar-open");
+  document.getElementById("solarTitle").textContent = repoObj.key.replace(/^data-/, "");
+  const repoEl = document.getElementById("solarRepo");
+  repoEl.textContent = repoObj.key;
+  repoEl.style.cursor = "default";
+  repoEl.onclick = null;
+  document.getElementById("solarBadge").textContent = `${repoObj.dataset_count} sets · ${dom.label}`;
+  document.getElementById("solarBadge").style.background = dom.hex;
+  document.getElementById("solarTotalSize").textContent = `${repoObj.samples.toLocaleString()} samples`;
+  document.getElementById("solarLinks").innerHTML = `<a href="${esc(repoObj.gh_url)}" target="_blank">GitHub Releases ↗</a><span style="color:var(--muted)">click any dataset star to inspect</span>`;
+
+  const lblEl = document.querySelector(".solar-stage-lbl");
+  if (lblEl) lblEl.textContent = "REPOSITORY CONSTELLATION · CLICK ANY DATASET STAR + REPO VITALS RADAR";
+
+  const introBox = document.getElementById("solarIntro");
+  if (introBox) {
+    introBox.className = "solar-intro has-note";
+    introBox.innerHTML = `<div class="solar-intro-md"><strong>${esc(repoObj.key)}</strong> — ${repoObj.dataset_count} harmonized diffusion MRI datasets (${repoObj.samples.toLocaleString()} total scans). Median specs: ${repoObj.med_res ? repoObj.med_res + " mm" : "--"} · ${repoObj.med_b ? "b=" + repoObj.med_b : "--"} · NDC ${repoObj.med_ndc != null ? repoObj.med_ndc.toFixed(3) : "--"}.</div>`;
+  }
+
+  // Resolve full dataset objects belonging to this repo
+  const allDs = (STATE.data && STATE.data.datasets || []).filter(d => d.repo_key === repoObj.key);
+  allDs.sort((a, b) => (b.samples || 0) - (a.samples || 0));
+
+  document.getElementById("solarStats").innerHTML = `
+    <div class="solar-stat"><div class="sk">SETS</div><div class="sv">${repoObj.dataset_count}</div></div>
+    <div class="solar-stat"><div class="sk">MED RES</div><div class="sv">${repoObj.med_res ? repoObj.med_res + "mm" : "--"}</div></div>
+    <div class="solar-stat"><div class="sk">MED B</div><div class="sv">${repoObj.med_b ? "b=" + repoObj.med_b : "--"}</div></div>
+    <div class="solar-stat"><div class="sk">MED NDC</div><div class="sv" style="color:${dom.hex}">${repoObj.med_ndc != null ? repoObj.med_ndc.toFixed(3) : "--"}</div></div>
+  `;
+
+  // Left drawer: top 5 largest datasets in this repo as quick clickable bars
+  const maxS = allDs.length ? Math.max(1, allDs[0].samples || 1) : 1;
+  const plBox = document.getElementById("solarPlanets");
+  plBox.innerHTML = allDs.slice(0, 5).map(d => {
+    const w = Math.max(5, Math.round(100 * (d.samples || 0) / maxS));
+    return `<div class="planet-row" data-jump-ds="${esc(d.id)}" title="Open ${esc(d.tag)} Solar System">
+      <span style="font-weight:800;color:${dom.hex};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">★ ${esc(d.tag)}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${w}%;background:${dom.hex}"></div></div>
+      <span style="text-align:right;font-weight:800">n=${d.samples}</span>
+      <span style="text-align:right;color:var(--muted)">${d.res_mm ? d.res_mm + "mm" : "--"}</span>
+    </div>`;
+  }).join("") || '<div class="empty-note">No datasets</div>';
+  plBox.querySelectorAll(".planet-row[data-jump-ds]").forEach(el => {
+    el.addEventListener("click", () => selectEntity("dataset", el.getAttribute("data-jump-ds"), true));
+  });
+
+  // Right drawer: full clickable dataset list for this repository
+  const flBox = document.getElementById("solarFiles");
+  flBox.innerHTML = allDs.map(d => `
+    <div class="sfile-row">
+      <a class="sfile-nm" href="#" data-jump-ds="${esc(d.id)}" title="Inspect ${esc(d.tag)} Solar System">★ ${esc(d.tag)}</a>
+      <span class="sfile-sz">n=${d.samples.toLocaleString()} · ${d.res_mm ? d.res_mm + "mm" : "--"} · ${d.ndc != null ? d.ndc.toFixed(2) : "--"}</span>
+    </div>`).join("") || '<div class="empty-note">No datasets in this repository</div>';
+  flBox.querySelectorAll("a[data-jump-ds]").forEach(el => {
+    el.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      selectEntity("dataset", el.getAttribute("data-jump-ds"), true);
+    });
+  });
+}
+
 async function openSolarCard(ds) {
   STATE.solar.open = true;
+  STATE.solar.mode = "dataset";
   STATE.solar.ds = ds;
   STATE.solar.activePlanet = "all";
   const dom = DOM_COLOR[ds.domain] || DOM_COLOR.human;
@@ -1723,7 +1842,13 @@ async function openSolarCard(ds) {
   document.getElementById("solarDock").classList.add("open");
   document.querySelector(".graph-frame").classList.add("solar-open");
   document.getElementById("solarTitle").textContent = ds.tag;
-  document.getElementById("solarRepo").textContent = ds.repo_key;
+  const repoEl = document.getElementById("solarRepo");
+  repoEl.textContent = `← ${ds.repo_key}`;
+  repoEl.style.cursor = "pointer";
+  repoEl.title = `Back to ${ds.repo_key} repository constellation`;
+  repoEl.onclick = () => selectEntity("repo", ds.repo_key, true);
+  const lblEl = document.querySelector(".solar-stage-lbl");
+  if (lblEl) lblEl.textContent = "SOLAR SYSTEM · .sz / .fz / .nii.gz PLANETS + SCIENTIFIC VITALS RADAR";
   document.getElementById("solarBadge").textContent = `${ds.samples.toLocaleString()} · ${dom.label}`;
   document.getElementById("solarBadge").style.background = dom.hex;
   document.getElementById("solarTotalSize").textContent = "syncing...";
@@ -1983,6 +2108,154 @@ function drawSolarSystem(ts) {
   const solarW = showRadar ? W * 0.63 : W;
   const cx = showRadar ? solarW * 0.50 : W * 0.5;
   const cy = H * 0.52;
+
+  // Repository Constellation Mode: orbiting member dataset stars around Repo Nebula Sun + Aggregate Repo Vitals Radar
+  if (STATE.solar.mode === "repo" && STATE.solar.repo) {
+    const repo = STATE.solar.repo;
+    const dom = DOM_COLOR[repo.domain] || DOM_COLOR.human;
+    const allDs = (STATE.data && STATE.data.datasets || []).filter(d => d.repo_key === repo.key)
+      .sort((a, b) => (b.samples || 0) - (a.samples || 0));
+    const shownDs = allDs.slice(0, 14);
+    const fFam = MONO_FONT;
+
+    ctx.strokeStyle = "rgba(185, 185, 205, 0.22)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(14, cy); ctx.lineTo(solarW - 10, cy);
+    ctx.moveTo(cx, 22); ctx.lineTo(cx, H - 18);
+    ctx.stroke();
+
+    // 3 gentle concentric constellation rings
+    for (const frac of [0.34, 0.64, 0.92]) {
+      ctx.strokeStyle = `rgba(${dom.rgb}, 0.16)`;
+      ctx.lineWidth = 0.85;
+      ctx.setLineDash([3, 4]);
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, Math.min(solarW * 0.42, 152) * frac, Math.min(H * 0.40, 86) * frac, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+
+    // Central Repo Nebula Sun
+    const sunR = 23;
+    const nebG = ctx.createRadialGradient(cx, cy, 4, cx, cy, sunR * 2.4);
+    nebG.addColorStop(0, `rgba(${dom.rgb}, 0.34)`);
+    nebG.addColorStop(1, `rgba(${dom.rgb}, 0)`);
+    ctx.fillStyle = nebG;
+    ctx.beginPath(); ctx.arc(cx, cy, sunR * 2.4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath(); ctx.arc(cx, cy, sunR, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = dom.hex;
+    ctx.lineWidth = 2.0;
+    ctx.beginPath(); ctx.arc(cx, cy, sunR, 0, Math.PI * 2); ctx.stroke();
+
+    const shortRepo = repo.key.replace(/^data-/, "");
+    const rLbl = shortRepo.length > 14 ? shortRepo.slice(0, 13) + "…" : shortRepo;
+    ctx.textAlign = "center";
+    ctx.font = "800 7.5px " + fFam;
+    ctx.fillStyle = dom.hex;
+    ctx.fillText(rLbl, cx, cy - 1);
+    ctx.font = "700 6.8px " + fFam;
+    ctx.fillStyle = "#66667a";
+    ctx.fillText(`${repo.dataset_count} sets`, cx, cy + 8.5);
+    ctx.textAlign = "left";
+
+    // Orbiting dataset stars (clickable directly into their Solar System!)
+    const hits = [];
+    const maxS = shownDs.length ? Math.max(1, shownDs[0].samples || 1) : 1;
+    shownDs.forEach((d, i) => {
+      const ring = i < 4 ? 0.38 : (i < 9 ? 0.66 : 0.92);
+      const rx = Math.min(solarW * 0.42, 152) * ring;
+      const ry = Math.min(H * 0.40, 86) * ring;
+      const ang = (i * 2.39996) + ts * (0.00010 / (0.6 + ring));
+      const sx = cx + Math.cos(ang) * rx;
+      const sy = cy + Math.sin(ang) * ry;
+      const sr = 3.5 + 6.0 * Math.sqrt((d.samples || 1) / maxS);
+
+      ctx.strokeStyle = `rgba(${dom.rgb}, 0.22)`;
+      ctx.lineWidth = 0.75;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(sx, sy); ctx.stroke();
+      drawSoftDot(ctx, sx, sy, sr, dom.rgb, 0.95);
+      if (i < 6) {
+        const t = d.tag.length > 13 ? d.tag.slice(0, 12) + "…" : d.tag;
+        ctx.font = "700 7.5px " + fFam;
+        const tw = ctx.measureText(t).width;
+        ctx.fillStyle = "#2d2d3d";
+        ctx.fillText(t, Math.max(6, Math.min(solarW - tw - 6, sx + sr + 4)), Math.max(16, Math.min(H - 14, sy + 3)));
+      }
+      hits.push({ kind: "dataset", dsId: d.id, x: sx, y: sy, r: Math.max(10, sr + 4) });
+    });
+
+    // Right side: Repo Aggregate 6-Axis Scientific Vitals Radar Plot
+    if (showRadar) {
+      const divX = Math.round(solarW + 6) + 0.5;
+      ctx.save();
+      ctx.strokeStyle = "rgba(210, 210, 226, 0.7)";
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(divX, 20); ctx.lineTo(divX, H - 16); ctx.stroke();
+      ctx.setLineDash([]);
+
+      const rcx = divX + (W - divX) * 0.5;
+      const rcy = H * 0.53;
+      const rMax = Math.max(26, Math.min((W - divX) * 0.28, H * 0.31));
+      const clamp01 = (v) => Math.max(0.06, Math.min(1.0, v));
+      const medVolsArr = allDs.map(x => x.dwi_vols).filter(v => v != null && v > 0).sort((a, b) => a - b);
+      const medVols = medVolsArr.length ? medVolsArr[Math.floor(medVolsArr.length / 2)] : null;
+      const bLbl = repo.med_b == null ? "--" : (repo.med_b >= 10000 ? `${(repo.med_b / 1000).toFixed(0)}k` : `${repo.med_b}`);
+      const axes = [
+        { k: "SCANS", val: clamp01(Math.log10((repo.samples || 1) + 1) / Math.log10(8000)), txt: `${repo.samples.toLocaleString()}` },
+        { k: "RES",   val: repo.med_res != null ? clamp01((3.2 - repo.med_res) / 2.5) : 0.08, txt: repo.med_res != null ? `${repo.med_res}mm` : "--" },
+        { k: "MAX-B", val: repo.med_b != null ? clamp01(Math.log10(Math.max(1.2, repo.med_b / 200)) / Math.log10(125)) : 0.08, txt: bLbl },
+        { k: "VOLS",  val: medVols != null ? clamp01(Math.log10(medVols + 1) / Math.log10(500)) : 0.08, txt: medVols != null ? `${medVols}v` : "--" },
+        { k: "NDC",   val: repo.med_ndc != null ? clamp01((repo.med_ndc - 0.55) / 0.45) : 0.08, txt: repo.med_ndc != null ? repo.med_ndc.toFixed(2) : "--" },
+        { k: "SETS",  val: clamp01(Math.log10((repo.dataset_count || 1) + 1) / Math.log10(80)), txt: `${repo.dataset_count} sets` },
+      ];
+      const nAx = axes.length;
+      for (const frac of [0.33, 0.66, 1.0]) {
+        ctx.strokeStyle = frac === 1.0 ? "rgba(185, 185, 206, 0.72)" : "rgba(210, 210, 226, 0.55)";
+        ctx.lineWidth = frac === 1.0 ? 1.0 : 0.75;
+        ctx.beginPath();
+        for (let i = 0; i < nAx; i++) {
+          const ang = -Math.PI / 2 + (i / nAx) * Math.PI * 2;
+          const px = rcx + Math.cos(ang) * rMax * frac, py = rcy + Math.sin(ang) * rMax * frac;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath(); ctx.stroke();
+      }
+      ctx.strokeStyle = "rgba(205, 205, 222, 0.6)"; ctx.lineWidth = 0.75;
+      for (let i = 0; i < nAx; i++) {
+        const ang = -Math.PI / 2 + (i / nAx) * Math.PI * 2;
+        ctx.beginPath(); ctx.moveTo(rcx, rcy); ctx.lineTo(rcx + Math.cos(ang) * rMax, rcy + Math.sin(ang) * rMax); ctx.stroke();
+      }
+      ctx.fillStyle = `rgba(${dom.rgb}, 0.22)`; ctx.strokeStyle = dom.hex; ctx.lineWidth = 1.7;
+      ctx.beginPath();
+      const vPts = [];
+      for (let i = 0; i < nAx; i++) {
+        const ang = -Math.PI / 2 + (i / nAx) * Math.PI * 2;
+        const px = rcx + Math.cos(ang) * rMax * axes[i].val, py = rcy + Math.sin(ang) * rMax * axes[i].val;
+        vPts.push({ x: px, y: py, ang });
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      for (let i = 0; i < nAx; i++) {
+        const vp = vPts[i];
+        ctx.fillStyle = dom.hex; ctx.beginPath(); ctx.arc(vp.x, vp.y, 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(vp.x, vp.y, 1.0, 0, Math.PI * 2); ctx.fill();
+        const cosA = Math.cos(vp.ang), sinA = Math.sin(vp.ang);
+        const lx = rcx + cosA * (rMax + 11), ly = rcy + sinA * (rMax + 10);
+        ctx.textAlign = Math.abs(cosA) < 0.25 ? "center" : (cosA > 0 ? "left" : "right");
+        const yShift = sinA < -0.5 ? -3 : (sinA > 0.5 ? 7 : 0);
+        ctx.font = "800 7.5px " + fFam; ctx.fillStyle = "#525268"; ctx.fillText(axes[i].k, lx, ly + yShift);
+        ctx.font = "700 7.5px " + fFam; ctx.fillStyle = dom.hex; ctx.fillText(axes[i].txt, lx, ly + yShift + 8.5);
+      }
+      ctx.textAlign = "left";
+      ctx.restore();
+    }
+    STATE.solar.planetHits = hits;
+    return;
+  }
+
   const ds = STATE.solar.ds || {};
   const dom = DOM_COLOR[ds.domain] || DOM_COLOR.human;
   const a = STATE.solar.assets;
@@ -2335,6 +2608,10 @@ document.getElementById("solarCanvas").addEventListener("click", (ev) => {
   const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
   for (const h of STATE.solar.planetHits) {
     if (Math.hypot(h.x - mx, h.y - my) <= h.r) {
+      if (h.kind === "dataset" && h.dsId) {
+        selectEntity("dataset", h.dsId, true);
+        return;
+      }
       STATE.solar.activePlanet = (STATE.solar.activePlanet === h.key) ? "all" : h.key;
       renderSolarSidebar();
       return;
