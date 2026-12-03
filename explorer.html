@@ -1309,24 +1309,27 @@ function drawUniverse(ts) {
     STATE.didInitialFit = true;
   }
 
-  // Smooth decelerating + zoom-coupled trailing spiral rotation:
-  // slows gradually (never abruptly) on user 3D control, scales inversely with zoom FOV, and eases back in when idling
+  // Smooth frame-rate normalized trailing spiral rotation: gently slows to serene drift on select (never abruptly stops) and eases back to cruise
+  const dt = STATE.lastFrameTs ? Math.min(0.05, Math.max(0.001, (ts - STATE.lastFrameTs) / 1000)) : (1 / 60);
+  STATE.lastFrameTs = ts;
   const idleMs = ts - STATE.lastUserInteractTs;
   const targetCruise = BASE_SPIN / Math.pow(Math.max(0.7, STATE.zoom), 1.35);
-  let spinLbl = "SPIN";
+  const slowDrift = targetCruise * 0.22;
+  let targetVel, tau;
   if (STATE.dragging || STATE.panning) {
-    STATE.spinVel *= 0.88;
-    if (STATE.spinVel < 1e-5) STATE.spinVel = 0;
-    spinLbl = STATE.spinVel > 4e-5 ? "SLOWING" : "MANUAL";
-  } else if (idleMs < IDLE_DELAY_MS) {
-    STATE.spinVel *= 0.96;
-    if (STATE.spinVel < 1e-5) STATE.spinVel = 0;
-    spinLbl = STATE.spinVel > 4e-5 ? "SLOWING" : "MANUAL";
+    targetVel = 0;
+    tau = 0.22;
+  } else if (idleMs < IDLE_DELAY_MS || STATE.solar.open) {
+    targetVel = slowDrift;
+    tau = 0.90;
   } else {
-    STATE.spinVel += (targetCruise - STATE.spinVel) * 0.012;
-    spinLbl = "SPIN";
+    targetVel = targetCruise;
+    tau = 1.80;
   }
-  STATE.az -= STATE.spinVel; // negative az follows spiral arm trailing direction
+  const spinEase = 1 - Math.exp(-dt / tau);
+  STATE.spinVel += (targetVel - STATE.spinVel) * spinEase;
+  STATE.az -= STATE.spinVel * (dt * 60); // negative az follows spiral arm trailing direction
+  const spinLbl = (STATE.dragging || STATE.panning) ? "MANUAL" : (STATE.spinVel < targetCruise * 0.55 ? "DRIFT" : "SPIN");
 
   const deg = (((STATE.az * 180 / Math.PI) % 360) + 360) % 360;
   const elDeg = STATE.el * 180 / Math.PI;
