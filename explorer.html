@@ -206,6 +206,7 @@ full_viewport: true
   #fdhApp .grid-4 { grid-area: right; display: grid; grid-template-columns: 0.95fr 0.95fr 1.15fr 1.05fr; gap: 5px; min-height: 0; }
 
   /* Center 3D Layout (Matches brain.labsolver.org centered fixed-width 3-column doc/sidebar format!) */
+  #fdhApp .shell:fullscreen { width: 100%; height: 100%; max-width: none !important; padding: 6px 10px 8px; background: var(--bg); }
   #fdhApp.shell.layout-center { max-width: 1240px; margin: 0 auto; }
   #fdhApp.shell.layout-center .workspace {
     grid-template-columns: 248px minmax(0, 1fr) 238px;
@@ -445,6 +446,7 @@ full_viewport: true
       <span class="graph-meta-tr" id="graphMetaTR">AZ +00.0° · EL +14.0° · Z 900 (1.00x)</span>
       <span id="statusBadge"><span class="live-dot"></span>LIVE</span>
       <button class="btn active" id="btnLayout" title="Switch between Center 3D and Top 3D layout">TOP 3D</button>
+      <button class="btn" id="btnFullscreen" title="Toggle full screen (defaults to Top 3D view)">⛶ FULL</button>
       <button class="btn active" id="btnAuto">AUTO</button>
       <button class="btn" id="btnReset">RESET 3D</button>
     </div>
@@ -2900,8 +2902,9 @@ document.getElementById("dsSearch").addEventListener("input", (ev) => {
   renderDatasetsPanel();
 });
 const btnLayoutEl = document.getElementById("btnLayout");
+let syncLayoutBtn = () => {};
 if (btnLayoutEl) {
-  const syncLayoutBtn = () => {
+  syncLayoutBtn = () => {
     const isCenter = document.querySelector(".shell").classList.contains("layout-center");
     btnLayoutEl.classList.toggle("active", isCenter);
     btnLayoutEl.textContent = isCenter ? "TOP 3D" : "CENTER 3D";
@@ -2913,6 +2916,38 @@ if (btnLayoutEl) {
     syncLayoutBtn();
     requestAnimationFrame(() => applyFdhFitReset());
   });
+}
+const btnFsEl = document.getElementById("btnFullscreen");
+if (btnFsEl) {
+  let wasCenterBeforeFs = false;
+  let wasInFs = false;
+  const syncFsState = () => {
+    const sh = document.querySelector(".shell");
+    const isFs = !!document.fullscreenElement;
+    btnFsEl.classList.toggle("active", isFs);
+    btnFsEl.textContent = isFs ? "EXIT FULL" : "⛶ FULL";
+    if (isFs && !wasInFs) {
+      // Fullscreen always defaults to Top 3D view mode
+      wasCenterBeforeFs = sh.classList.contains("layout-center");
+      sh.classList.remove("layout-center");
+      syncLayoutBtn();
+    } else if (!isFs && wasInFs) {
+      // Restore previous layout mode when leaving fullscreen
+      if (wasCenterBeforeFs) sh.classList.add("layout-center");
+      else sh.classList.remove("layout-center");
+      syncLayoutBtn();
+    }
+    wasInFs = isFs;
+    requestAnimationFrame(() => requestAnimationFrame(() => applyFdhFitReset()));
+  };
+  btnFsEl.addEventListener("click", async () => {
+    const sh = document.querySelector(".shell");
+    try {
+      if (!document.fullscreenElement) await (sh.requestFullscreen ? sh.requestFullscreen() : document.documentElement.requestFullscreen());
+      else await document.exitFullscreen();
+    } catch (e) {}
+  });
+  document.addEventListener("fullscreenchange", syncFsState);
 }
 document.getElementById("btnAuto").addEventListener("click", (ev) => {
   STATE.autoCycle = !STATE.autoCycle;
