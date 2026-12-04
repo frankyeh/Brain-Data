@@ -17,19 +17,19 @@ full_viewport: true
   }
   #fdhApp {
     --bg: #ffffff;
-    --bg-sub: #fafafd;
-    --line: #dfdfe8;
-    --line-strong: #c8c8d6;
-    --ink: #1a1a22;
-    --muted: #78788a;
-    --pink: #e11d74;
-    --pink-soft: rgba(225, 29, 116, 0.08);
-    --pink-mid: rgba(225, 29, 116, 0.25);
-    --disease: #9333ea;
-    --animal: #0d9488;
-    --indigo: #6366f1;
-    --ok: #059669;
-    --amber: #d97706;
+    --bg-sub: #f8fafc;
+    --line: #dce2ea;
+    --line-strong: #c2ccd8;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --pink: #3b6d9c;
+    --pink-soft: rgba(59, 109, 156, 0.08);
+    --pink-mid: rgba(59, 109, 156, 0.24);
+    --disease: #6d649e;
+    --animal: #3f857b;
+    --indigo: #5c6f9c;
+    --ok: #3d7d63;
+    --amber: #a87c4f;
     --mono: "JetBrains Mono", "Fira Code", "Cascadia Mono", Consolas, monospace;
     background: var(--bg);
     color: var(--ink);
@@ -73,7 +73,7 @@ full_viewport: true
   #fdhApp .top-controls { display: flex; align-items: center; gap: 6px; font-size: 10px; }
   #fdhApp .live-dot {
     display: inline-block; width: 7px; height: 7px; border-radius: 50%;
-    background: var(--pink); box-shadow: 0 0 6px #ff2a85; margin-right: 4px;
+    background: var(--ok); box-shadow: 0 0 5px rgba(61, 125, 99, 0.55); margin-right: 4px;
     animation: pulse 2s infinite;
   }
   #fdhApp @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.35;} }
@@ -110,7 +110,7 @@ full_viewport: true
     background: radial-gradient(circle at 50% 48%, #ffffff 0%, #fcfcfe 70%, #f5f5fa 100%);
     overflow: hidden;
   }
-  #fdhApp canvas#uniCanvas { width: 100%; height: 100%; display: block; cursor: grab; user-select: none; }
+  #fdhApp canvas#uniCanvas { width: 100%; height: 100%; display: block; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; }
   #fdhApp canvas#uniCanvas.dragging { cursor: grabbing; }
   #fdhApp .graph-meta-tl { position: absolute; top: 5px; left: 9px; font-size: 9px; letter-spacing: 0.06em; color: var(--muted); pointer-events: none; }
   #fdhApp .graph-meta-tr { position: absolute; top: 5px; right: 9px; font-size: 9px; letter-spacing: 0.06em; color: var(--muted); pointer-events: none; }
@@ -375,7 +375,7 @@ full_viewport: true
     background: radial-gradient(circle at 50% 50%, #ffffff 0%, #fafafe 72%, #f3f3fa 100%);
     overflow: hidden;
   }
-  #fdhApp canvas#solarCanvas { width: 100%; height: 100%; display: block; cursor: grab; user-select: none; }
+  #fdhApp canvas#solarCanvas { width: 100%; height: 100%; display: block; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; }
   #fdhApp .solar-stage-lbl {
     position: absolute; top: 5px; left: 8px; font-size: 8px; color: var(--muted);
     letter-spacing: 0.06em; pointer-events: none;
@@ -574,8 +574,8 @@ full_viewport: true
 
     <div class="panel">
       <div class="panel-h">
-        <span class="title">06 FDH RESOURCES <span>core orbs</span></span>
-        <span class="right" id="hRes">6 orbs</span>
+        <span class="title">06 FDH RESOURCES <span>hub inspector</span></span>
+        <span class="right" id="hRes">6 items</span>
       </div>
       <div class="panel-b" id="pRes"></div>
     </div>
@@ -594,18 +594,18 @@ full_viewport: true
 const MONO_FONT = '"JetBrains Mono", "Fira Code", "Cascadia Mono", Consolas, monospace';
 
 const DOM_COLOR = {
-  human:   { hex: "#e11d74", rgb: "225, 29, 116", label: "HUMAN" },
-  disease: { hex: "#9333ea", rgb: "147, 51, 234", label: "DISEASE" },
-  animal:  { hex: "#0d9488", rgb: "13, 148, 136", label: "ANIMAL" },
+  human:   { hex: "#3b6d9c", rgb: "59, 109, 156", label: "HUMAN" },
+  disease: { hex: "#6d649e", rgb: "109, 100, 158", label: "DISEASE" },
+  animal:  { hex: "#3f857b", rgb: "63, 133, 123", label: "ANIMAL" },
 };
 
 const SPIRAL_ARMS = [
-  { key: "openneuro",   label: "OPENNEURO ARM",   baseAngle: 0.15,                   color: "#e11d74", rgb: "225, 29, 116" },
-  { key: "others",      label: "OTHERS ARM",      baseAngle: 0.15 + Math.PI / 3,     color: "#db2777", rgb: "219, 39, 119" },
-  { key: "hcp",         label: "HCP ARM",         baseAngle: 0.15 + 2 * Math.PI / 3, color: "#9333ea", rgb: "147, 51, 234" },
-  { key: "indi",        label: "INDI ARM",        baseAngle: 0.15 + Math.PI,         color: "#6366f1", rgb: "99, 102, 241" },
-  { key: "dandi_nitrc", label: "DANDI/NITRC ARM", baseAngle: 0.15 + 4 * Math.PI / 3, color: "#0d9488", rgb: "13, 148, 136" },
-  { key: "nih",         label: "NIH / ABCD ARM",  baseAngle: 0.15 + 5 * Math.PI / 3, color: "#d97706", rgb: "217, 119, 6"  },
+  { key: "openneuro",   label: "OPENNEURO ARM",   baseAngle: 0.15,                   color: "#4a78a3", rgb: "74, 120, 163" },
+  { key: "others",      label: "OTHERS ARM",      baseAngle: 0.15 + Math.PI / 3,     color: "#6e7f91", rgb: "110, 127, 145" },
+  { key: "hcp",         label: "HCP ARM",         baseAngle: 0.15 + 2 * Math.PI / 3, color: "#6d649e", rgb: "109, 100, 158" },
+  { key: "indi",        label: "INDI ARM",        baseAngle: 0.15 + Math.PI,         color: "#557a8a", rgb: "85, 122, 138" },
+  { key: "dandi_nitrc", label: "DANDI/NITRC ARM", baseAngle: 0.15 + 4 * Math.PI / 3, color: "#3f857b", rgb: "63, 133, 123" },
+  { key: "nih",         label: "NIH / ABCD ARM",  baseAngle: 0.15 + 5 * Math.PI / 3, color: "#a37b52", rgb: "163, 123, 82" },
 ];
 
 function classifyArmKey(account) {
@@ -767,7 +767,7 @@ function buildFdhResources(data) {
       label: "TOTAL SAMPLES",
       shortVal: `${samples.toLocaleString()} scans`,
       pct: Math.min(100, Math.round(100 * samples / 50000)),
-      color: "#e11d74",
+      color: "#3b6d9c",
       barCls: "",
       size: 10.6,
       detail: `Human ${(t.human_samples||0).toLocaleString()} · Disease ${(t.disease_samples||0).toLocaleString()} · Animal ${(t.animal_samples||0).toLocaleString()}`,
@@ -779,7 +779,7 @@ function buildFdhResources(data) {
       label: "DATASETS / REPOS",
       shortVal: `${dsCnt} · ${repoCnt}r`,
       pct: Math.min(100, Math.round(100 * (phs.ndc_hi || 0) / Math.max(1, dsCnt))),
-      color: "#9333ea",
+      color: "#6d649e",
       barCls: "disease",
       size: 9.8,
       detail: `${dsCnt} datasets in ${repoCnt} repo constellations · Hi-Res ≤1.5mm: ${phs.res_hi||0} · Ultra-b ≥3000: ${phs.b_ultra||0}`,
@@ -791,7 +791,7 @@ function buildFdhResources(data) {
       label: "OSN S3 MIRROR",
       shortVal: `${st.osn_used_tb.toFixed(2)} / ${st.osn_limit_tb.toFixed(0)} TB`,
       pct: Math.round(100 * st.osn_used_tb / st.osn_limit_tb),
-      color: "#0d9488",
+      color: "#3f857b",
       barCls: "animal",
       size: 10.0,
       detail: `Public S3 mirror: ${st.osn_used_tb.toFixed(2)} TB / ${st.osn_limit_tb.toFixed(0)} TB (${(100*st.osn_used_tb/st.osn_limit_tb).toFixed(1)}%) · ${(st.osn_files/1000).toFixed(1)}K files`,
@@ -803,7 +803,7 @@ function buildFdhResources(data) {
       label: "GITHUB ASSETS",
       shortVal: `${(st.gh_assets/1000).toFixed(0)}K files`,
       pct: 100,
-      color: "#6366f1",
+      color: "#5c6f9c",
       barCls: "indigo",
       size: 9.5,
       detail: `${st.gh_assets.toLocaleString()} release assets across ${st.gh_releases} releases in ${st.gh_accounts} GitHub accounts`,
@@ -815,7 +815,7 @@ function buildFdhResources(data) {
       label: "ANVIL ARCHIVE",
       shortVal: `${st.anvil_used_tb.toFixed(1)} / ${st.anvil_limit_tb.toFixed(0)} TB`,
       pct: Math.round(100 * st.anvil_used_tb / st.anvil_limit_tb),
-      color: "#059669",
+      color: "#3d7d63",
       barCls: "animal",
       size: 9.3,
       detail: `Canonical archive: ${st.anvil_used_tb.toFixed(2)} TB / ${st.anvil_limit_tb.toFixed(0)} TB (${(100*st.anvil_used_tb/st.anvil_limit_tb).toFixed(1)}%) · ${(st.anvil_files/1000).toFixed(0)}K files`,
@@ -827,7 +827,7 @@ function buildFdhResources(data) {
       label: "OPEN PIPELINE",
       shortVal: `${nrCnt} rev · ${openCnt} open`,
       pct: Math.min(100, Math.round(100 * (ipCnt + nrCnt) / Math.max(1, openCnt))),
-      color: nrCnt > 0 ? "#e11d74" : "#d97706",
+      color: "#a87c4f",
       barCls: "amber",
       size: 9.0,
       detail: `${openCnt} open issues · ${nrCnt} need review · ${ipCnt} in progress · ${waitCnt} waiting for data`,
@@ -981,8 +981,7 @@ function rebuildGalaxy(data) {
   STATE.constellations = constellations;
 
   if (!STATE.selected) {
-    if (STATE.resources3d.length) STATE.selected = { kind: "resource", id: STATE.resources3d[0].id };
-    else if (STATE.constellations.length) STATE.selected = { kind: "repo", id: STATE.constellations[0].repo.key };
+    STATE.selected = { kind: "hub", id: "fdh-hub" };
   }
 }
 
@@ -1062,6 +1061,8 @@ function selectEntity(kind, id, from3D = false) {
   } else if (kind === "repo") {
     const rObj = (STATE.data && STATE.data.repos || []).find(x => x.key === id);
     if (rObj) openRepoCard(rObj);
+  } else if (kind === "hub" || kind === "resource") {
+    openHubCard(kind === "resource" ? id : null);
   }
 }
 
@@ -1116,8 +1117,8 @@ function renderData(data) {
   rebuildGalaxy(data);
 
   document.getElementById("graphMetaTL").textContent = document.getElementById("fdhApp").classList.contains("layout-center")
-    ? `GALAXY · ${t.repos || 0} REPOS · ${t.datasets || 0} SETS`
-    : `SPIRAL GALAXY / ${STATE.resources3d.length} CORE RESOURCES · ${STATE.spiralArms3d.length} RELATED ARMS · ${t.repos || 0} REPOS · ${t.datasets || 0} DATASET STARS`;
+    ? `FIBER DATA HUB · ${t.repos || 0} REPOS · ${t.datasets || 0} SETS`
+    : `FIBER DATA HUB / ${STATE.spiralArms3d.length} SPIRAL ARMS · ${t.repos || 0} REPOS · ${t.datasets || 0} DATASET STARS`;
   document.getElementById("bigSamples").textContent = (t.samples || 0).toLocaleString();
   document.getElementById("bigSub").textContent = `${t.datasets || 0} sets · ${t.repos || 0} repos`;
 
@@ -1202,8 +1203,8 @@ function renderData(data) {
     hiRes.map(d => `<div class="ds-row" style="grid-template-columns:1fr 62px 42px" data-ds="${esc(d.id)}" data-repo="${esc(d.repo_key)}"><span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(d.tag)}</span><span style="color:var(--animal);font-weight:700;text-align:right;">${d.res_mm}mm</span><span style="color:var(--muted);text-align:right;">n=${d.samples}</span></div>`).join("");
   bindDatasetClicks("#pBench .ds-row");
 
-  // 06 FDH RESOURCES (Bidirectionally linked to Galactic Core Big Orbs)
-  document.getElementById("hRes").textContent = `${STATE.resources3d.length} core orbs`;
+  // 06 FDH RESOURCES (Shown inside FIBER DATA HUB Inspector on click)
+  document.getElementById("hRes").textContent = `${STATE.resources3d.length} items`;
   document.getElementById("pRes").innerHTML = STATE.resources3d.map(r => `
     <div class="res-row" data-res-id="${esc(r.id)}">
       <span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><i class="dot-dom" style="background:${r.color}"></i>${esc(r.label)}</span>
@@ -1257,10 +1258,25 @@ function updateSpotlight() {
   if (!STATE.selected) return;
   const { kind, id } = STATE.selected;
 
+  if (kind === "hub") {
+    const t = (STATE.data && STATE.data.totals) || {};
+    const gh = (STATE.data && STATE.data.github) || {};
+    const st = (STATE.data && STATE.data.storage) || { osn_used_tb: 1.02, osn_limit_tb: 10.0, anvil_used_tb: 1.10, anvil_limit_tb: 5.0 };
+    document.getElementById("spotTitle").textContent = "FIBER DATA HUB";
+    document.getElementById("spotBadge").textContent = `${(t.samples || 0).toLocaleString()} scans`;
+    document.getElementById("spotBadge").style.background = "#3b6d9c";
+    document.getElementById("spotDesc").textContent = `${t.datasets || 0} datasets · ${t.repos || 0} repos · Human ${(t.human_samples || 0).toLocaleString()} · Disease ${(t.disease_samples || 0).toLocaleString()} · Animal ${(t.animal_samples || 0).toLocaleString()}`;
+    document.getElementById("spotCli").textContent = `> OSN ${Number(st.osn_used_tb || 0).toFixed(2)}/${Number(st.osn_limit_tb || 10).toFixed(0)}TB · Anvil ${Number(st.anvil_used_tb || 0).toFixed(1)}/${Number(st.anvil_limit_tb || 5).toFixed(0)}TB · ${gh.open_total || 0} open issues`;
+    document.getElementById("spotLinks").innerHTML = `<a href="#" id="btnOpenHubSpot">Inspect Resources ◉</a><a href="https://brain.labsolver.org" target="_blank">brain.labsolver.org ↗</a><a href="https://github.com/frankyeh/FiberDataHub" target="_blank">GitHub ↗</a>`;
+    const bHub = document.getElementById("btnOpenHubSpot");
+    if (bHub) bHub.addEventListener("click", (ev) => { ev.preventDefault(); openHubCard(null); });
+    return;
+  }
+
   if (kind === "resource") {
     const r = STATE.resources3d.find(x => x.id === id);
     if (!r) return;
-    document.getElementById("spotTitle").textContent = `CORE RESOURCE · ${r.label}`;
+    document.getElementById("spotTitle").textContent = `FDH RESOURCE · ${r.label}`;
     document.getElementById("spotBadge").textContent = r.shortVal;
     document.getElementById("spotBadge").style.background = r.color;
     document.getElementById("spotDesc").textContent = r.detail;
@@ -1348,11 +1364,11 @@ function drawUniverse(ts) {
   const zRead = Math.round(900 / STATE.zoom);
   document.getElementById("graphMetaTR").textContent = `AZ +${deg.toFixed(1)}° · EL ${elDeg >= 0 ? '+' : ''}${elDeg.toFixed(1)}° · Z ${zRead} (${STATE.zoom.toFixed(2)}x) · ${spinLbl}`;
 
-  // Auto-cycle through core resources & top constellations when AUTO is active
+  // Auto-cycle through central FIBER DATA HUB & top constellations when AUTO is active
   if (STATE.autoCycle && !STATE.dragging && ts - STATE.lastCycleTs > 6500) {
     STATE.lastCycleTs = ts;
     const cycleList = [
-      ...STATE.resources3d.map(r => ({ kind: "resource", id: r.id })),
+      { kind: "hub", id: "fdh-hub" },
       ...STATE.constellations.slice(0, 10).map(c => ({ kind: "repo", id: c.repo.key })),
     ];
     if (cycleList.length > 1) {
@@ -1396,7 +1412,7 @@ function drawUniverse(ts) {
   ctx.moveTo(cx0, 0); ctx.lineTo(cx0, H);
   ctx.stroke();
 
-  for (const [ringR, col] of [[105, "rgba(225,29,116,0.22)"], [295, "rgba(195,195,215,0.20)"], [505, "rgba(195,195,215,0.16)"], [725, "rgba(195,195,215,0.12)"]]) {
+  for (const [ringR, col] of [[118, "rgba(100,130,160,0.20)"], [295, "rgba(180,190,206,0.22)"], [505, "rgba(180,190,206,0.16)"], [725, "rgba(180,190,206,0.12)"]]) {
     ctx.strokeStyle = col;
     ctx.beginPath();
     for (let s = 0; s <= 72; s++) {
@@ -1408,16 +1424,7 @@ function drawUniverse(ts) {
   }
 
   const coreC = project(0, 0, 0);
-  ctx.fillStyle = "rgba(225, 29, 116, 0.05)";
-  ctx.beginPath(); ctx.arc(coreC.x, coreC.y, 92 * coreC.sc, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = "#e11d74";
-  ctx.beginPath(); ctx.arc(coreC.x, coreC.y, 2.4, 0, Math.PI * 2); ctx.fill();
-
   const clickable = [];
-  clickable.push({
-    kind: "core", id: "galaxy-core", x: coreC.x, y: coreC.y, r: Math.max(28, 92 * coreC.sc), priority: 4,
-    tip: "GALAXY CENTER · Click to show all spiral arms"
-  });
   let reticleTarget = null;
   const dimOrbits = (STATE.domainFilter === "resources");
 
@@ -1571,7 +1578,7 @@ function drawUniverse(ts) {
 
       // Outer ring for hi-res (<=1.55mm) or ultra-b (>=3000)
       if (!dim && (st.hiRes || st.ultraB)) {
-        ctx.strokeStyle = st.ultraB ? "rgba(147, 51, 234, 0.45)" : "rgba(13, 148, 136, 0.45)";
+        ctx.strokeStyle = st.ultraB ? "rgba(109, 100, 158, 0.48)" : "rgba(63, 133, 123, 0.48)";
         ctx.lineWidth = 0.95;
         ctx.beginPath(); ctx.arc(q.x, q.y, r + 2.6, 0, Math.PI * 2); ctx.stroke();
       }
@@ -1612,58 +1619,146 @@ function drawUniverse(ts) {
     }
   }
 
-  // Draw Galactic Core Big Clickable FDH Resource Orbs (front-most core layer)
-  const projRes = STATE.resources3d.map(res => {
-    const q = project(res.x, res.y, res.z);
-    res.sx = q.x; res.sy = q.y; res.sr = Math.max(6.5, res.size * Math.min(1.5, q.sc));
-    return { res, q };
-  }).sort((a, b) => b.q.rz - a.q.rz);
+  // Draw Clean, Self-Contained FIBER DATA HUB Center Hub (NO cluttered core resource dots — resources show on click!)
+  const hubR = Math.max(46, Math.min(58, 52 * Math.min(1.15, coreC.sc)));
+  const isHubSel = STATE.selected && (STATE.selected.kind === "hub" || STATE.selected.kind === "resource");
+  const isHubHov = STATE.hovered && STATE.hovered.kind === "hub";
+  const totObj = (STATE.data && STATE.data.totals) || {};
+  const totScans = totObj.samples || 0;
+  const totDs = totObj.datasets || 0;
+  const totRepos = totObj.repos || 0;
+  const hScans = totObj.human_samples || 0;
+  const dScans = totObj.disease_samples || 0;
+  const aScans = totObj.animal_samples || 0;
+  const beat = 0.5 + 0.5 * Math.sin(ts * 0.0022);
 
-  const pendingCoreLabels = [];
-  for (const { res, q } of projRes) {
-    const isSel = STATE.selected && STATE.selected.kind === "resource" && STATE.selected.id === res.id;
-    const isHov = STATE.hovered && STATE.hovered.kind === "resource" && STATE.hovered.id === res.id;
-    const r = res.sr * (isSel ? 1.18 : isHov ? 1.1 : 1.0);
+  // Soft desaturated cool-slate aura
+  const aura = ctx.createRadialGradient(coreC.x, coreC.y, hubR * 0.35, coreC.x, coreC.y, hubR * (1.62 + 0.10 * beat));
+  aura.addColorStop(0, isHubSel || isHubHov ? "rgba(59, 109, 156, 0.20)" : "rgba(59, 109, 156, 0.10)");
+  aura.addColorStop(1, "rgba(59, 109, 156, 0)");
+  ctx.fillStyle = aura;
+  ctx.beginPath(); ctx.arc(coreC.x, coreC.y, hubR * (1.62 + 0.10 * beat), 0, Math.PI * 2); ctx.fill();
 
-    // Tether to center
-    ctx.strokeStyle = isSel ? res.color : "rgba(180,180,200,0.45)";
-    ctx.lineWidth = isSel ? 1.4 : 0.8;
-    ctx.beginPath(); ctx.moveTo(coreC.x, coreC.y); ctx.lineTo(q.x, q.y); ctx.stroke();
-
-    // Soft halo
-    ctx.fillStyle = "rgba(255,255,255,0.92)";
-    ctx.beginPath(); ctx.arc(q.x, q.y, r + 3, 0, Math.PI * 2); ctx.fill();
-
-    // Usage / capacity outer arc ring
-    ctx.strokeStyle = "rgba(210,210,224,0.8)";
-    ctx.lineWidth = 2.2;
-    ctx.beginPath(); ctx.arc(q.x, q.y, r + 2.5, 0, Math.PI * 2); ctx.stroke();
-
-    const pctAngle = -Math.PI / 2 + (Math.max(5, Math.min(100, res.pct)) / 100) * Math.PI * 2;
-    ctx.strokeStyle = res.color;
-    ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.arc(q.x, q.y, r + 2.5, -Math.PI / 2, pctAngle); ctx.stroke();
-
-    // Soft blurry-edge core orb + specular highlight (matching cowork dot style)
-    drawSoftDot(ctx, q.x, q.y, r * 0.92, res.color, 1.0);
-    ctx.fillStyle = "rgba(255,255,255,0.78)";
-    ctx.beginPath(); ctx.arc(q.x - r * 0.24, q.y - r * 0.24, Math.max(1.8, r * 0.24), 0, Math.PI * 2); ctx.fill();
-
-    if (isSel || isHov || STATE.zoom >= 0.86) {
-      pendingCoreLabels.push({ res, q, r, isSel, isHov });
+  // Outer Circular Proportional Domain Band hugging the FIBER DATA HUB disc (Human / Disease / Animal)
+  const bandR = hubR + 5.5;
+  const bandW = isHubSel || isHubHov ? 5.0 : 4.2;
+  const domSegs = [
+    { n: hScans, col: DOM_COLOR.human.hex },
+    { n: dScans, col: DOM_COLOR.disease.hex },
+    { n: aScans, col: DOM_COLOR.animal.hex },
+  ].filter(sg => sg.n > 0);
+  const domTot = domSegs.reduce((acc, sg) => acc + sg.n, 0);
+  ctx.strokeStyle = "rgba(198, 209, 222, 0.55)";
+  ctx.lineWidth = bandW;
+  ctx.beginPath(); ctx.arc(coreC.x, coreC.y, bandR, 0, Math.PI * 2); ctx.stroke();
+  if (domTot > 0) {
+    const gapAng = domSegs.length > 1 ? 0.05 : 0;
+    const availAng = Math.PI * 2 - gapAng * domSegs.length;
+    let aCur = -Math.PI / 2;
+    for (const sg of domSegs) {
+      const span = Math.max(0.08, (sg.n / domTot) * availAng);
+      ctx.strokeStyle = sg.col;
+      ctx.lineWidth = bandW;
+      ctx.beginPath();
+      ctx.arc(coreC.x, coreC.y, bandR, aCur, aCur + span);
+      ctx.stroke();
+      aCur += span + gapAng;
     }
+  }
 
-    if (isSel) {
-      reticleTarget = {
-        x: q.x, y: q.y, r: r + 14, color: res.color,
-        label: `CORE · ${res.label}`, meta: `${res.shortVal} · ${res.detail.slice(0, 48)}`
-      };
-    }
+  // Soft desaturated ice-slate center core (no animated dashed line)
+  const coreGrad = ctx.createRadialGradient(coreC.x - hubR * 0.24, coreC.y - hubR * 0.26, hubR * 0.08, coreC.x, coreC.y, hubR * 1.08);
+  coreGrad.addColorStop(0, "#f5f9fc");
+  coreGrad.addColorStop(0.58, "#e1ebf4");
+  coreGrad.addColorStop(1, "#c8d9e9");
+  ctx.fillStyle = coreGrad;
+  ctx.beginPath(); ctx.arc(coreC.x, coreC.y, hubR - 0.5, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "#7b9bb8";
+  ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.arc(coreC.x, coreC.y, hubR - 0.5, 0, Math.PI * 2); ctx.stroke();
 
-    clickable.push({
-      kind: "resource", id: res.id, x: q.x, y: q.y, r: r + 7, priority: 1,
-      tip: `CORE RESOURCE · ${res.label}: ${res.shortVal} (${res.detail})`
+  // Subtle 4-point inner compass ticks
+  ctx.strokeStyle = "rgba(59, 109, 156, 0.25)";
+  ctx.lineWidth = 0.95;
+  for (let k = 0; k < 4; k++) {
+    const a = k * Math.PI / 2;
+    ctx.beginPath();
+    ctx.moveTo(coreC.x + Math.cos(a) * (hubR - 5.5), coreC.y + Math.sin(a) * (hubR - 5.5));
+    ctx.lineTo(coreC.x + Math.cos(a) * (hubR - 1.5), coreC.y + Math.sin(a) * (hubR - 1.5));
+    ctx.stroke();
+  }
+
+  // ALL FiberDataHub summary info cleanly inside the disc!
+  ctx.fillStyle = "#3d7d63";
+  ctx.beginPath(); ctx.arc(coreC.x, coreC.y - hubR * 0.72, 2.5, 0, Math.PI * 2); ctx.fill();
+
+  ctx.textAlign = "center";
+  ctx.font = "800 8.5px " + fFam;
+  ctx.fillStyle = "#1e354d";
+  ctx.fillText("FIBER DATA HUB", coreC.x, coreC.y - hubR * 0.34);
+  ctx.font = "700 6.5px " + fFam;
+  ctx.fillStyle = "#526f8a";
+  ctx.fillText("brain.labsolver.org", coreC.x, coreC.y - hubR * 0.14);
+
+  // Hairline divider inside core
+  ctx.strokeStyle = "rgba(59, 109, 156, 0.20)";
+  ctx.lineWidth = 0.9;
+  ctx.beginPath();
+  ctx.moveTo(coreC.x - hubR * 0.62, coreC.y - hubR * 0.01);
+  ctx.lineTo(coreC.x + hubR * 0.62, coreC.y - hubR * 0.01);
+  ctx.stroke();
+
+  const scansStr = totScans >= 1000 ? `${(totScans / 1000).toFixed(1)}K` : String(totScans);
+  ctx.font = "800 8px " + fFam;
+  ctx.fillStyle = "#1e354d";
+  ctx.fillText(`${scansStr} · ${totDs}d · ${totRepos}r`, coreC.x, coreC.y + hubR * 0.24);
+
+  // Domain micro-dots row inside core: ●H · ●D · ●A
+  const drawHubRow = (rItems, yPos, fPx, gapPx) => {
+    ctx.textAlign = "left";
+    ctx.font = `800 ${fPx}px ` + fFam;
+    let twSum = 0;
+    const meas = rItems.map(it => {
+      const iw = 6;
+      const tw = ctx.measureText(it.txt).width;
+      twSum += iw + tw;
+      return { ...it, iw, w: iw + tw };
     });
+    twSum += gapPx * Math.max(0, meas.length - 1);
+    let rx = coreC.x - twSum / 2;
+    for (const it of meas) {
+      ctx.fillStyle = it.col;
+      ctx.beginPath(); ctx.arc(rx + 2.1, yPos - fPx * 0.34, 2.0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillText(it.txt, rx + it.iw, yPos);
+      rx += it.w + gapPx;
+    }
+  };
+  drawHubRow([
+    { txt: `${totObj.human_datasets || 0}H`, col: DOM_COLOR.human.hex },
+    { txt: `${totObj.disease_datasets || 0}D`, col: DOM_COLOR.disease.hex },
+    { txt: `${totObj.animal_datasets || 0}A`, col: DOM_COLOR.animal.hex },
+  ], coreC.y + hubR * 0.49, 7.2, 5.5);
+
+  ctx.textAlign = "center";
+  ctx.font = "700 6.2px " + fFam;
+  ctx.fillStyle = "#64748b";
+  ctx.fillText("click for resources", coreC.x, coreC.y + hubR * 0.72);
+  ctx.textAlign = "left";
+
+  // Reserve hub area so orbiting labels never paint over the central hub
+  tryPlaceLabel(coreC.x - hubR - 8, coreC.y - hubR - 8, coreC.x + hubR + 8, coreC.y + hubR + 8, 4, 4, true);
+
+  clickable.push({
+    kind: "hub", id: "fdh-hub", x: coreC.x, y: coreC.y, r: hubR + 8, priority: 1,
+    tip: `FIBER DATA HUB · ${totScans.toLocaleString()} scans · ${totDs} datasets · Click to inspect storage & resources`
+  });
+
+  if (isHubSel) {
+    reticleTarget = {
+      x: coreC.x, y: coreC.y, r: hubR + 12, color: "#3b6d9c",
+      label: "FIBER DATA HUB",
+      meta: `${totScans.toLocaleString()} scans · ${totDs} sets · ${totRepos} repos`
+    };
   }
 
   // Reserve reticle label box first so no other label collides with the active target badge
@@ -1673,18 +1768,6 @@ function drawUniverse(ts) {
     const rpx = Math.max(isCenterLayout ? 12 : 230, Math.min(W - rtw - (isCenterLayout ? 14 : 125), reticleTarget.x - rtw / 2));
     const rpy = Math.max(26, reticleTarget.y - reticleTarget.r - 20);
     tryPlaceLabel(rpx - 6, rpy - 12, rpx + rtw + 6, rpy + 15, 6, 4, true);
-  }
-
-  // Place Core Resource Orb labels (zoom-aware & collision-free)
-  pendingCoreLabels.sort((a, b) => (b.isSel || b.isHov ? 1 : 0) - (a.isSel || a.isHov ? 1 : 0));
-  for (const { res, q, r, isSel, isHov } of pendingCoreLabels) {
-    ctx.font = "800 8.5px " + fFam;
-    const tw = ctx.measureText(res.label).width;
-    const lx = q.x - tw / 2, ly = q.y + r + 13;
-    if (tryPlaceLabel(lx - 3, ly - 9, lx + tw + 3, ly + 2, 5, 3, isSel || isHov)) {
-      ctx.fillStyle = isSel ? res.color : "#1a1a22";
-      ctx.fillText(res.label, lx, ly);
-    }
   }
 
   // Place Repo Nebula labels (zoom-aware LOD + strict screen-space collision avoidance — ZERO overlaps!)
@@ -1764,8 +1847,8 @@ function drawUniverse(ts) {
     ctx.fillStyle = "#3a3a4a";
     ctx.fillText(meta, px - 3, py + 11);
 
-    // Subtle leader tether from selected 3D star or repo nebula hub straight to the embedded dock
-    if (STATE.solar.open && STATE.selected && (STATE.selected.kind === "dataset" || STATE.selected.kind === "repo")) {
+    // Subtle leader tether from selected 3D star, repo nebula hub, or FDH hub straight to the embedded dock
+    if (STATE.solar.open && STATE.selected && (STATE.selected.kind === "dataset" || STATE.selected.kind === "repo" || STATE.selected.kind === "hub" || STATE.selected.kind === "resource")) {
       const dockEl = document.getElementById("solarDock");
       if (dockEl) {
         const dockRect = dockEl.getBoundingClientRect();
@@ -1850,6 +1933,100 @@ function resetSolarCamera() {
   STATE.solar.zoom = 1.0;
   STATE.solar.panX = 0;
   STATE.solar.panY = 0;
+}
+
+function openHubCard(focusResId = null) {
+  STATE.solar.open = true;
+  STATE.solar.mode = "hub";
+  STATE.solar.repo = null;
+  STATE.solar.ds = null;
+  STATE.solar.loading = false;
+  STATE.solar.assets = null;
+  STATE.solar.focusResId = focusResId || null;
+  resetSolarCamera();
+  const ht = document.getElementById("hoverTip");
+  if (ht) ht.style.display = "none";
+
+  const data = STATE.data || {};
+  const t = data.totals || {};
+  const phs = data.physics || {};
+  const gh = data.github || {};
+  const st = data.storage || {
+    osn_used_tb: 1.02, osn_limit_tb: 10.0, osn_files: 111800,
+    gh_accounts: 8, gh_releases: 505, gh_assets: 276974,
+    anvil_used_tb: 1.10, anvil_limit_tb: 5.0, anvil_files: 142000,
+  };
+  const resources = STATE.resources3d || [];
+
+  document.getElementById("solarDock").classList.add("open");
+  document.querySelector(".graph-frame").classList.add("solar-open");
+  document.getElementById("solarTitle").textContent = "FIBER DATA HUB";
+  const repoEl = document.getElementById("solarRepo");
+  repoEl.textContent = "brain.labsolver.org · storage & resources";
+  repoEl.style.cursor = "default";
+  repoEl.onclick = null;
+  document.getElementById("solarBadge").textContent = `${(t.samples || 0).toLocaleString()} scans`;
+  document.getElementById("solarBadge").style.background = "#3b6d9c";
+  document.getElementById("solarTotalSize").textContent = `${t.datasets || 0} sets · ${t.repos || 0} repos`;
+  document.getElementById("solarLinks").innerHTML = `<a href="https://brain.labsolver.org" target="_blank">brain.labsolver.org ↗</a><a href="https://uma1.osn.mghpcc.org/fiber-data-hub-public/" target="_blank">OSN S3 Mirror ↗</a><a href="https://github.com/frankyeh/FiberDataHub/issues" target="_blank">GitHub Pipeline ↗</a>`;
+
+  const lblEl = document.querySelector(".solar-stage-lbl");
+  if (lblEl) lblEl.textContent = "FIBER DATA HUB / RESOURCES · STORAGE MIRRORS · DOMAIN BREAKDOWN";
+
+  const focusRes = focusResId ? resources.find(r => r.id === focusResId) : null;
+  const introBox = document.getElementById("solarIntro");
+  if (introBox) {
+    introBox.className = "solar-intro has-note";
+    introBox.innerHTML = focusRes
+      ? `<div class="solar-intro-md"><strong>${esc(focusRes.label)}</strong> (${esc(focusRes.shortVal)}) — ${esc(focusRes.detail)}</div>`
+      : `<div class="solar-intro-md"><strong>Fiber Data Hub</strong> — ${(t.samples || 0).toLocaleString()} harmonized diffusion MRI scans across ${t.datasets || 0} datasets &amp; ${t.repos || 0} repositories. Dual-mirrored on <strong>OSN S3</strong> (${st.osn_used_tb.toFixed(2)}/${st.osn_limit_tb.toFixed(0)} TB), <strong>GitHub Releases</strong> (${(st.gh_assets/1000).toFixed(0)}K files), and <strong>Anvil</strong> (${st.anvil_used_tb.toFixed(1)}/${st.anvil_limit_tb.toFixed(0)} TB).</div>`;
+  }
+
+  document.getElementById("solarStats").innerHTML = `
+    <div class="solar-stat"><div class="sk">HUMAN</div><div class="sv" style="color:${DOM_COLOR.human.hex}">${(t.human_samples || 0).toLocaleString()}</div></div>
+    <div class="solar-stat"><div class="sk">DISEASE</div><div class="sv" style="color:${DOM_COLOR.disease.hex}">${(t.disease_samples || 0).toLocaleString()}</div></div>
+    <div class="solar-stat"><div class="sk">ANIMAL</div><div class="sv" style="color:${DOM_COLOR.animal.hex}">${(t.animal_samples || 0).toLocaleString()}</div></div>
+    <div class="solar-stat"><div class="sk">PIPELINE</div><div class="sv" style="color:#a87c4f">${(gh.need_review || []).length}r · ${gh.open_total || 0}o</div></div>
+  `;
+
+  // Left drawer: All 6 FDH Resources (clickable to highlight detail!)
+  const plBox = document.getElementById("solarPlanets");
+  plBox.innerHTML = resources.map(r => {
+    const active = focusResId === r.id;
+    return `<div class="planet-row ${active ? "active" : ""}" data-hub-res="${esc(r.id)}" title="${esc(r.detail)}">
+      <span style="font-weight:800;color:${r.color};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">● ${esc(r.label)}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.max(4, Math.min(100, r.pct))}%;background:${r.color}"></div></div>
+      <span style="text-align:right;font-weight:800;white-space:nowrap">${esc(r.shortVal)}</span>
+      <span style="text-align:right;color:var(--muted)">${r.pct}%</span>
+    </div>`;
+  }).join("") || '<div class="empty-note">No resources</div>';
+  plBox.querySelectorAll(".planet-row[data-hub-res]").forEach(el => {
+    el.addEventListener("click", () => openHubCard(el.getAttribute("data-hub-res")));
+  });
+
+  // Right drawer: Spiral Arm Organizations (clickable to filter) + Acquisition Physics highlights
+  const flBox = document.getElementById("solarFiles");
+  const armsHtml = (STATE.spiralArms3d || []).map(a => `
+    <div class="sfile-row">
+      <a class="sfile-nm" href="#" data-hub-arm="${esc(a.key)}" style="color:${a.color}">◉ ${esc(a.label)} (${a.repoCount} repos)</a>
+      <span class="sfile-sz">${(a.samples || 0).toLocaleString()} scans</span>
+    </div>`).join("");
+  const physHtml = [
+    { k: "Hi-Res ≤ 1.5mm", v: `${phs.res_hi || 0} datasets` },
+    { k: "Ultra-b ≥ 3000", v: `${phs.b_ultra || 0} datasets` },
+    { k: "High NDC ≥ 0.90", v: `${phs.ndc_hi || 0} / ${t.datasets || 0}` },
+    { k: "OSN S3 Files", v: `${(st.osn_files || 0).toLocaleString()} mirrored` },
+    { k: "Anvil Archive", v: `${(st.anvil_files || 0).toLocaleString()} canonical` },
+  ].map(x => `<div class="sfile-row"><span style="color:var(--ink);font-weight:700">${esc(x.k)}</span><span class="sfile-sz">${esc(x.v)}</span></div>`).join("");
+  flBox.innerHTML = armsHtml + physHtml;
+  flBox.querySelectorAll("a[data-hub-arm]").forEach(el => {
+    el.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      const ak = el.getAttribute("data-hub-arm");
+      STATE.orgFilter = (STATE.orgFilter === ak) ? null : ak;
+      if (STATE.data) renderData(STATE.data);
+    });
+  });
 }
 
 function openRepoCard(repoObj) {
@@ -2141,11 +2318,11 @@ function renderSolarSidebar() {
 
   const maxCnt = Math.max(1, sz.count, fz.count, nii.count, dz.count, meta.count);
   const rows = [
-    { key: "sz",   label: "● .sz",       color: "#e11d74", count: sz.count,   bytes: sz.bytes,   dl: sz.downloads || 0 },
-    { key: "fz",   label: "● .fz",       color: "#9333ea", count: fz.count,   bytes: fz.bytes,   dl: fz.downloads || 0 },
-    { key: "nii",  label: "● .nii.gz",   color: "#0d9488", count: nii.count,  bytes: nii.bytes,  dl: nii.downloads || 0 },
-    { key: "dz",   label: "◐ .dz moon",  color: "#d97706", count: dz.count,   bytes: dz.bytes,   dl: dz.downloads || 0 },
-    { key: "meta", label: "☄ meta",      color: "#0284c7", count: meta.count, bytes: meta.bytes, dl: meta.downloads || 0 },
+    { key: "sz",   label: "● .sz",       color: "#3b6d9c", count: sz.count,   bytes: sz.bytes,   dl: sz.downloads || 0 },
+    { key: "fz",   label: "● .fz",       color: "#6d649e", count: fz.count,   bytes: fz.bytes,   dl: fz.downloads || 0 },
+    { key: "nii",  label: "● .nii.gz",   color: "#3f857b", count: nii.count,  bytes: nii.bytes,  dl: nii.downloads || 0 },
+    { key: "dz",   label: "◐ .dz moon",  color: "#a87c4f", count: dz.count,   bytes: dz.bytes,   dl: dz.downloads || 0 },
+    { key: "meta", label: "☄ meta",      color: "#557a8a", count: meta.count, bytes: meta.bytes, dl: meta.downloads || 0 },
   ];
 
   plBox.innerHTML = rows.map(r => {
@@ -2245,6 +2422,59 @@ function drawSolarSystem(ts) {
     }
     sLabels.push({ x1: bx1, y1: by1, x2: bx2, y2: by2 });
     return true;
+  }
+
+  // Hub Resources Inspector Mode: Clean Domain Radial Gauge + Storage & Infrastructure Bars
+  if (STATE.solar.mode === "hub") {
+    const t = (STATE.data && STATE.data.totals) || {};
+    const resources = STATE.resources3d || [];
+    const gx = Math.min(96, W * 0.22), gy = H * 0.53, gr = Math.min(46, H * 0.30);
+    const segs = [
+      { n: t.human_samples || 0, col: DOM_COLOR.human.hex },
+      { n: t.disease_samples || 0, col: DOM_COLOR.disease.hex },
+      { n: t.animal_samples || 0, col: DOM_COLOR.animal.hex },
+    ].filter(s => s.n > 0);
+    const sTot = Math.max(1, segs.reduce((acc, s) => acc + s.n, 0));
+    ctx.strokeStyle = "rgba(200, 210, 224, 0.55)";
+    ctx.lineWidth = 7.5;
+    ctx.beginPath(); ctx.arc(gx, gy, gr, 0, Math.PI * 2); ctx.stroke();
+    let aCur = -Math.PI / 2;
+    for (const s of segs) {
+      const span = (s.n / sTot) * Math.PI * 2;
+      ctx.strokeStyle = s.col;
+      ctx.lineWidth = 7.5;
+      ctx.beginPath(); ctx.arc(gx, gy, gr, aCur, aCur + Math.max(0.06, span - 0.04)); ctx.stroke();
+      aCur += span;
+    }
+    ctx.textAlign = "center";
+    ctx.font = "800 9.5px " + fFam; ctx.fillStyle = "#1e354d"; ctx.fillText("FDH HUB", gx, gy - 5);
+    ctx.font = "800 10px " + fFam; ctx.fillStyle = "#3b6d9c"; ctx.fillText(`${((t.samples || 0) / 1000).toFixed(1)}K`, gx, gy + 8);
+    ctx.font = "700 7px " + fFam; ctx.fillStyle = "#64748b"; ctx.fillText(`${t.datasets || 0} sets · ${t.repos || 0}r`, gx, gy + 19);
+    ctx.textAlign = "left";
+
+    const rx = gx + gr + 26, rw = Math.max(120, W - rx - 16);
+    const shownRes = resources.slice(0, 6);
+    const rowH = Math.max(18, Math.min(26, (H - 36) / Math.max(1, shownRes.length)));
+    const y0 = 26;
+    const hits = [];
+    shownRes.forEach((res, idx) => {
+      const y = y0 + idx * rowH;
+      const isFoc = STATE.solar.focusResId === res.id;
+      ctx.font = (isFoc ? "800 8px " : "700 7.8px ") + fFam;
+      ctx.fillStyle = isFoc ? res.color : "#334155";
+      ctx.fillText(res.label, rx, y);
+      ctx.textAlign = "right";
+      ctx.fillStyle = res.color;
+      ctx.fillText(res.shortVal, rx + rw, y);
+      ctx.textAlign = "left";
+      ctx.fillStyle = "rgba(210, 218, 228, 0.55)";
+      ctx.fillRect(rx, y + 3.5, rw, 4.5);
+      ctx.fillStyle = res.color;
+      ctx.fillRect(rx, y + 3.5, Math.max(4, rw * Math.min(1, (res.pct || 0) / 100)), 4.5);
+      hits.push({ kind: "hub_res", key: res.id, x: rx + rw * 0.5, y: y + 4, r: 16 });
+    });
+    STATE.solar.planetHits = hits;
+    return;
   }
 
   // Repository Constellation Mode: True 3D rotatable & zoomable member stars around Repo Sun + Repo Vitals Radar
@@ -2450,9 +2680,9 @@ function drawSolarSystem(ts) {
 
   const baseScale = Math.min(solarW * 0.44, H * 0.56, 152);
   const orbits = [
-    { key: "sz",  label: ".sz",     color: "#e11d74", rgb: "225, 29, 116", rad: baseScale * 0.46, inc: 0.04, speed: 0.00018,  phase: 0.4, count: pData.sz.count || 0,  bytes: pData.sz.bytes || 0 },
-    { key: "fz",  label: ".fz",     color: "#9333ea", rgb: "147, 51, 234", rad: baseScale * 0.72, inc: -0.06, speed: 0.00011, phase: 2.5, count: pData.fz.count || 0,  bytes: pData.fz.bytes || 0 },
-    { key: "nii", label: ".nii.gz", color: "#0d9488", rgb: "13, 148, 136", rad: baseScale * 0.98, inc: 0.05, speed: 0.000072, phase: 4.4, count: pData.nii.count || 0, bytes: pData.nii.bytes || 0 },
+    { key: "sz",  label: ".sz",     color: "#3b6d9c", rgb: "59, 109, 156", rad: baseScale * 0.46, inc: 0.04, speed: 0.00018,  phase: 0.4, count: pData.sz.count || 0,  bytes: pData.sz.bytes || 0 },
+    { key: "fz",  label: ".fz",     color: "#6d649e", rgb: "109, 100, 158", rad: baseScale * 0.72, inc: -0.06, speed: 0.00011, phase: 2.5, count: pData.fz.count || 0,  bytes: pData.fz.bytes || 0 },
+    { key: "nii", label: ".nii.gz", color: "#3f857b", rgb: "63, 133, 123", rad: baseScale * 0.98, inc: 0.05, speed: 0.000072, phase: 4.4, count: pData.nii.count || 0, bytes: pData.nii.bytes || 0 },
   ];
 
   // Draw the 3 true-3D planetary orbits
@@ -2777,61 +3007,214 @@ document.getElementById("btnCloseSolar").addEventListener("click", closeSolarCar
 window.addEventListener("keydown", (ev) => {
   if (ev.key === "Escape" && STATE.solar.open) closeSolarCard();
 });
-const solarCanvasEl = document.getElementById("solarCanvas");
-solarCanvasEl.addEventListener("auxclick", (ev) => {
-  if (ev.button === 1) ev.preventDefault();
-});
-solarCanvasEl.addEventListener("mousedown", (ev) => {
-  if (ev.button === 1 || (ev.button === 0 && ev.shiftKey)) {
+function bind3DGestures(canvasEl, cfg) {
+  const pointers = new Map();
+  let pinchDist = 0, pinchMidX = 0, pinchMidY = 0, hadPinch = false;
+
+  function syncPinch() {
+    const pts = Array.from(pointers.values());
+    if (pts.length >= 2) {
+      pinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      pinchMidX = (pts[0].x + pts[1].x) * 0.5;
+      pinchMidY = (pts[0].y + pts[1].y) * 0.5;
+    } else {
+      pinchDist = 0;
+    }
+  }
+  function setDraggingUi(on) {
+    if (cfg.useDraggingClass) canvasEl.classList.toggle("dragging", on);
+    else canvasEl.style.cursor = on ? "grabbing" : "grab";
+  }
+  function resetGestures() {
+    pointers.clear();
+    pinchDist = 0;
+    hadPinch = false;
+    cfg.state.dragging = false;
+    cfg.state.panning = false;
+    cfg.state.dragMoved = false;
+    setDraggingUi(false);
+    canvasEl.style.cursor = "grab";
+  }
+  function finishPointer(ev, isCancel) {
+    const isTouch = ev.pointerType !== "mouse";
+    if (isTouch) {
+      if (!pointers.has(ev.pointerId)) return;
+      try { canvasEl.releasePointerCapture(ev.pointerId); } catch (e) {}
+      pointers.delete(ev.pointerId);
+      if (pointers.size >= 2) {
+        syncPinch();
+        return;
+      }
+      if (pointers.size === 1) {
+        pinchDist = 0;
+        return;
+      }
+      const shouldTap = !isCancel && !cfg.state.dragMoved && !hadPinch;
+      pinchDist = 0;
+      hadPinch = false;
+      cfg.state.dragging = false;
+      cfg.state.panning = false;
+      setDraggingUi(false);
+      canvasEl.style.cursor = "grab";
+      if (shouldTap && cfg.onTap) {
+        const rect = canvasEl.getBoundingClientRect();
+        cfg.onTap(ev.clientX - rect.left, ev.clientY - rect.top);
+      }
+      return;
+    }
+    try { canvasEl.releasePointerCapture(ev.pointerId); } catch (e) {}
+    if (cfg.state.panning) {
+      cfg.state.panning = false;
+      canvasEl.style.cursor = "grab";
+      return;
+    }
+    if (!cfg.state.dragging) return;
+    cfg.state.dragging = false;
+    setDraggingUi(false);
+    if (!isCancel && !cfg.state.dragMoved && ev.target === canvasEl && cfg.onTap) {
+      const rect = canvasEl.getBoundingClientRect();
+      cfg.onTap(ev.clientX - rect.left, ev.clientY - rect.top);
+    }
+  }
+
+  canvasEl.addEventListener("auxclick", (ev) => {
+    if (ev.button === 1) ev.preventDefault();
+  });
+  canvasEl.addEventListener("pointerdown", (ev) => {
+    const isTouch = ev.pointerType !== "mouse";
+    if (isTouch) {
+      if (ev.cancelable) ev.preventDefault();
+      try { canvasEl.setPointerCapture(ev.pointerId); } catch (e) {}
+      if (cfg.onInteract) cfg.onInteract();
+      if (cfg.onHideHover) cfg.onHideHover();
+      pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY, startX: ev.clientX, startY: ev.clientY });
+      cfg.state.panning = false;
+      cfg.state.dragging = true;
+      setDraggingUi(true);
+      if (pointers.size === 1) {
+        cfg.state.dragMoved = false;
+        hadPinch = false;
+        pinchDist = 0;
+      } else {
+        hadPinch = true;
+        cfg.state.dragMoved = true;
+        syncPinch();
+      }
+      return;
+    }
+    if (ev.button === 1 || (ev.button === 0 && ev.shiftKey)) {
+      ev.preventDefault();
+      try { canvasEl.setPointerCapture(ev.pointerId); } catch (e) {}
+      if (cfg.onInteract) cfg.onInteract();
+      cfg.state.panning = true;
+      cfg.state.dragMoved = false;
+      cfg.state.dragStartX = cfg.state.dragLastX = ev.clientX;
+      cfg.state.dragStartY = cfg.state.dragLastY = ev.clientY;
+      canvasEl.style.cursor = "move";
+      return;
+    }
+    if (ev.button !== 0) return;
+    try { canvasEl.setPointerCapture(ev.pointerId); } catch (e) {}
+    if (cfg.onInteract) cfg.onInteract();
+    cfg.state.dragging = true;
+    cfg.state.dragMoved = false;
+    cfg.state.dragStartX = cfg.state.dragLastX = ev.clientX;
+    cfg.state.dragStartY = cfg.state.dragLastY = ev.clientY;
+    setDraggingUi(true);
+  });
+  window.addEventListener("pointermove", (ev) => {
+    if (ev.pointerType !== "mouse") {
+      const p = pointers.get(ev.pointerId);
+      if (!p) return;
+      if (ev.cancelable) ev.preventDefault();
+      if (cfg.onInteract) cfg.onInteract();
+      if (cfg.onHideHover) cfg.onHideHover();
+      const dx = ev.clientX - p.x, dy = ev.clientY - p.y;
+      p.x = ev.clientX; p.y = ev.clientY;
+      if (pointers.size >= 2) {
+        const pts = Array.from(pointers.values());
+        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        const midX = (pts[0].x + pts[1].x) * 0.5, midY = (pts[0].y + pts[1].y) * 0.5;
+        if (pinchDist > 8 && dist > 8) {
+          cfg.state.zoom = Math.max(cfg.minZoom, Math.min(cfg.maxZoom, cfg.state.zoom * (dist / pinchDist)));
+          cfg.state.panX += (midX - pinchMidX) / Math.max(cfg.panMinZoom, cfg.state.zoom);
+          cfg.state.panY += (midY - pinchMidY) / Math.max(cfg.panMinZoom, cfg.state.zoom);
+        }
+        pinchDist = dist; pinchMidX = midX; pinchMidY = midY;
+        cfg.state.dragMoved = true;
+        return;
+      }
+      if (Math.hypot(p.x - p.startX, p.y - p.startY) > 6) cfg.state.dragMoved = true;
+      cfg.state.az += dx * cfg.rotAz;
+      cfg.state.el = Math.max(cfg.minEl, Math.min(cfg.maxEl, cfg.state.el + dy * cfg.rotEl));
+      return;
+    }
+    if (cfg.state.panning) {
+      if (cfg.onInteract) cfg.onInteract();
+      const dx = ev.clientX - cfg.state.dragLastX;
+      const dy = ev.clientY - cfg.state.dragLastY;
+      cfg.state.dragLastX = ev.clientX;
+      cfg.state.dragLastY = ev.clientY;
+      if (Math.hypot(ev.clientX - cfg.state.dragStartX, ev.clientY - cfg.state.dragStartY) > 4) cfg.state.dragMoved = true;
+      cfg.state.panX += dx / Math.max(cfg.panMinZoom, cfg.state.zoom);
+      cfg.state.panY += dy / Math.max(cfg.panMinZoom, cfg.state.zoom);
+      if (cfg.onHideHover) cfg.onHideHover();
+      return;
+    }
+    if (cfg.state.dragging) {
+      if (cfg.onInteract) cfg.onInteract();
+      const dx = ev.clientX - cfg.state.dragLastX;
+      const dy = ev.clientY - cfg.state.dragLastY;
+      cfg.state.dragLastX = ev.clientX;
+      cfg.state.dragLastY = ev.clientY;
+      if (Math.hypot(ev.clientX - cfg.state.dragStartX, ev.clientY - cfg.state.dragStartY) > 4) cfg.state.dragMoved = true;
+      cfg.state.az += dx * cfg.rotAz;
+      cfg.state.el = Math.max(cfg.minEl, Math.min(cfg.maxEl, cfg.state.el + dy * cfg.rotEl));
+      if (cfg.onHideHover) cfg.onHideHover();
+      return;
+    }
+    if (cfg.onHover) cfg.onHover(ev);
+  });
+  window.addEventListener("pointerup", (ev) => finishPointer(ev, false));
+  window.addEventListener("pointercancel", (ev) => finishPointer(ev, true));
+  canvasEl.addEventListener("lostpointercapture", (ev) => {
+    if (pointers.has(ev.pointerId)) finishPointer(ev, true);
+  });
+  window.addEventListener("blur", () => {
+    if (pointers.size || cfg.state.dragging || cfg.state.panning) resetGestures();
+  });
+  canvasEl.addEventListener("touchstart", (ev) => { if (ev.cancelable) ev.preventDefault(); }, { passive: false });
+  canvasEl.addEventListener("touchmove", (ev) => { if (ev.cancelable) ev.preventDefault(); }, { passive: false });
+  canvasEl.addEventListener("gesturestart", (ev) => { ev.preventDefault(); }, { passive: false });
+  canvasEl.addEventListener("gesturechange", (ev) => { ev.preventDefault(); }, { passive: false });
+  canvasEl.addEventListener("wheel", (ev) => {
     ev.preventDefault();
-    STATE.solar.panning = true;
-    STATE.solar.dragMoved = false;
-    STATE.solar.dragStartX = STATE.solar.dragLastX = ev.clientX;
-    STATE.solar.dragStartY = STATE.solar.dragLastY = ev.clientY;
-    solarCanvasEl.style.cursor = "move";
-    return;
+    if (cfg.stopWheelPropagation) ev.stopPropagation();
+    if (cfg.onInteract) cfg.onInteract();
+    const factor = Math.exp(-ev.deltaY * cfg.wheelScale);
+    cfg.state.zoom = Math.max(cfg.minZoom, Math.min(cfg.maxZoom, cfg.state.zoom * factor));
+  }, { passive: false });
+  if (cfg.onDblClick) {
+    canvasEl.addEventListener("dblclick", () => cfg.onDblClick());
   }
-  if (ev.button !== 0) return;
-  STATE.solar.dragging = true;
-  STATE.solar.dragMoved = false;
-  STATE.solar.dragStartX = STATE.solar.dragLastX = ev.clientX;
-  STATE.solar.dragStartY = STATE.solar.dragLastY = ev.clientY;
-  solarCanvasEl.style.cursor = "grabbing";
-});
-window.addEventListener("mousemove", (ev) => {
-  if (STATE.solar.panning) {
-    const dx = ev.clientX - STATE.solar.dragLastX, dy = ev.clientY - STATE.solar.dragLastY;
-    STATE.solar.dragLastX = ev.clientX; STATE.solar.dragLastY = ev.clientY;
-    if (Math.hypot(ev.clientX - STATE.solar.dragStartX, ev.clientY - STATE.solar.dragStartY) > 4) STATE.solar.dragMoved = true;
-    STATE.solar.panX += dx / Math.max(0.3, STATE.solar.zoom);
-    STATE.solar.panY += dy / Math.max(0.3, STATE.solar.zoom);
-    return;
-  }
-  if (STATE.solar.dragging) {
-    const dx = ev.clientX - STATE.solar.dragLastX, dy = ev.clientY - STATE.solar.dragLastY;
-    STATE.solar.dragLastX = ev.clientX; STATE.solar.dragLastY = ev.clientY;
-    if (Math.hypot(ev.clientX - STATE.solar.dragStartX, ev.clientY - STATE.solar.dragStartY) > 4) STATE.solar.dragMoved = true;
-    STATE.solar.az += dx * 0.010;
-    STATE.solar.el = Math.max(-1.35, Math.min(1.35, STATE.solar.el + dy * 0.009));
-    return;
-  }
-});
-window.addEventListener("mouseup", (ev) => {
-  if (STATE.solar.panning) {
-    STATE.solar.panning = false;
-    solarCanvasEl.style.cursor = "grab";
-    return;
-  }
-  if (!STATE.solar.dragging) return;
-  STATE.solar.dragging = false;
-  solarCanvasEl.style.cursor = "grab";
-  if (!STATE.solar.dragMoved && ev.target === solarCanvasEl) {
-    const rect = solarCanvasEl.getBoundingClientRect();
-    const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
+}
+
+const solarCanvasEl = document.getElementById("solarCanvas");
+bind3DGestures(solarCanvasEl, {
+  state: STATE.solar,
+  rotAz: 0.010, rotEl: 0.009,
+  minEl: -1.35, maxEl: 1.35,
+  minZoom: 0.55, maxZoom: 3.4, panMinZoom: 0.3,
+  wheelScale: 0.0015, stopWheelPropagation: true,
+  onTap: (mx, my) => {
     for (const h of STATE.solar.planetHits) {
       if (Math.hypot(h.x - mx, h.y - my) <= h.r) {
         if (h.kind === "dataset" && h.dsId) {
           selectEntity("dataset", h.dsId, true);
+          return;
+        }
+        if (h.kind === "hub_res" && h.key) {
+          openHubCard(h.key);
           return;
         }
         STATE.solar.activePlanet = (STATE.solar.activePlanet === h.key) ? "all" : h.key;
@@ -2839,16 +3222,8 @@ window.addEventListener("mouseup", (ev) => {
         return;
       }
     }
-  }
-});
-solarCanvasEl.addEventListener("wheel", (ev) => {
-  ev.preventDefault();
-  ev.stopPropagation();
-  const factor = Math.exp(-ev.deltaY * 0.0015);
-  STATE.solar.zoom = Math.max(0.55, Math.min(3.4, STATE.solar.zoom * factor));
-}, { passive: false });
-solarCanvasEl.addEventListener("dblclick", () => {
-  resetSolarCamera();
+  },
+  onDblClick: () => resetSolarCamera(),
 });
 
 function drawMiniMap() {
@@ -2884,12 +3259,9 @@ function drawMiniMap() {
     });
     ctx.stroke();
   }
-  for (const res of STATE.resources3d) {
-    const x = mx0 + res.x * scale, y = my0 + res.z * scale;
-    const sel = STATE.selected && STATE.selected.kind === "resource" && STATE.selected.id === res.id;
-    ctx.fillStyle = sel ? res.color : "rgba(225,29,116,0.55)";
-    ctx.beginPath(); ctx.arc(x, y, sel ? 3.2 : 2.0, 0, Math.PI * 2); ctx.fill();
-  }
+  // Single clean central FIBER DATA HUB marker on minimap
+  ctx.fillStyle = "#3b6d9c";
+  ctx.beginPath(); ctx.arc(mx0, my0, 3.6, 0, Math.PI * 2); ctx.fill();
   for (const c of STATE.constellations) {
     const x = mx0 + c.cx * scale, y = my0 + c.cz * scale;
     const sel = STATE.selected && (
@@ -2915,114 +3287,9 @@ function hitTest(mx, my) {
   return best;
 }
 
-// 3D Controls: left-drag rotate, middle-drag (or Shift+left-drag) pan view center, wheel zoom, hover tooltip, click select, dblclick reset
+// 3D Controls: left-drag / 1-finger touch rotate, middle-drag (or Shift+left-drag) pan, wheel / 2-finger pinch zoom, hover tooltip, click/tap select, dblclick reset
 const uniCanvas = document.getElementById("uniCanvas");
 const hoverTip = document.getElementById("hoverTip");
-
-uniCanvas.addEventListener("auxclick", (ev) => {
-  if (ev.button === 1) ev.preventDefault();
-});
-
-uniCanvas.addEventListener("mousedown", (ev) => {
-  if (ev.button === 1 || (ev.button === 0 && ev.shiftKey)) {
-    ev.preventDefault();
-    markUserControl();
-    STATE.panning = true;
-    STATE.dragMoved = false;
-    STATE.dragStartX = STATE.dragLastX = ev.clientX;
-    STATE.dragStartY = STATE.dragLastY = ev.clientY;
-    uniCanvas.style.cursor = "move";
-    return;
-  }
-  if (ev.button !== 0) return;
-  markUserControl();
-  STATE.dragging = true;
-  STATE.dragMoved = false;
-  STATE.dragStartX = STATE.dragLastX = ev.clientX;
-  STATE.dragStartY = STATE.dragLastY = ev.clientY;
-  uniCanvas.classList.add("dragging");
-});
-
-window.addEventListener("mousemove", (ev) => {
-  if (STATE.panning) {
-    markUserControl();
-    const dx = ev.clientX - STATE.dragLastX;
-    const dy = ev.clientY - STATE.dragLastY;
-    STATE.dragLastX = ev.clientX;
-    STATE.dragLastY = ev.clientY;
-    if (Math.hypot(ev.clientX - STATE.dragStartX, ev.clientY - STATE.dragStartY) > 4) STATE.dragMoved = true;
-    STATE.panX += dx / Math.max(0.25, STATE.zoom);
-    STATE.panY += dy / Math.max(0.25, STATE.zoom);
-    hoverTip.style.display = "none";
-    return;
-  }
-  if (STATE.dragging) {
-    markUserControl();
-    const dx = ev.clientX - STATE.dragLastX;
-    const dy = ev.clientY - STATE.dragLastY;
-    STATE.dragLastX = ev.clientX;
-    STATE.dragLastY = ev.clientY;
-    if (Math.hypot(ev.clientX - STATE.dragStartX, ev.clientY - STATE.dragStartY) > 4) STATE.dragMoved = true;
-    STATE.az += dx * 0.0075;
-    STATE.el = Math.max(-1.3, Math.min(1.3, STATE.el + dy * 0.0065));
-    hoverTip.style.display = "none";
-    return;
-  }
-  if (ev.target === uniCanvas) {
-    const rect = uniCanvas.getBoundingClientRect();
-    const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
-    const hit = hitTest(mx, my);
-    if (hit) {
-      STATE.hovered = { kind: hit.kind, id: hit.id };
-      uniCanvas.style.cursor = "pointer";
-      hoverTip.textContent = hit.tip;
-      hoverTip.style.display = "block";
-      hoverTip.style.left = Math.min(rect.width - 280, mx + 12) + "px";
-      hoverTip.style.top = Math.max(8, my - 26) + "px";
-    } else {
-      STATE.hovered = null;
-      uniCanvas.style.cursor = "grab";
-      hoverTip.style.display = "none";
-    }
-  } else {
-    STATE.hovered = null;
-    hoverTip.style.display = "none";
-  }
-});
-
-window.addEventListener("mouseup", (ev) => {
-  if (STATE.panning) {
-    STATE.panning = false;
-    uniCanvas.style.cursor = "grab";
-    return;
-  }
-  if (!STATE.dragging) return;
-  STATE.dragging = false;
-  uniCanvas.classList.remove("dragging");
-  if (!STATE.dragMoved && ev.target === uniCanvas) {
-    const rect = uniCanvas.getBoundingClientRect();
-    const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
-    const hit = hitTest(mx, my);
-    if (hit) {
-      if (hit.kind === "core") {
-        markUserControl();
-        showAllArms();
-      } else if (hit.kind === "arm") {
-        STATE.orgFilter = (STATE.orgFilter === hit.id) ? null : hit.id;
-        if (STATE.data) renderData(STATE.data);
-      } else {
-        selectEntity(hit.kind, hit.id, true);
-      }
-    }
-  }
-});
-
-uniCanvas.addEventListener("wheel", (ev) => {
-  ev.preventDefault();
-  markUserControl();
-  const factor = Math.exp(-ev.deltaY * 0.0014);
-  STATE.zoom = Math.max(0.45, Math.min(4.5, STATE.zoom * factor));
-}, { passive: false });
 
 function applyFdhFitReset() {
   const r = uniCanvas.getBoundingClientRect();
@@ -3035,9 +3302,57 @@ function applyFdhFitReset() {
   STATE.panY = 0;
 }
 
-uniCanvas.addEventListener("dblclick", () => {
-  markUserControl();
-  applyFdhFitReset();
+bind3DGestures(uniCanvas, {
+  state: STATE,
+  useDraggingClass: true,
+  rotAz: 0.0075, rotEl: 0.0065,
+  minEl: -1.3, maxEl: 1.3,
+  minZoom: 0.45, maxZoom: 4.5, panMinZoom: 0.25,
+  wheelScale: 0.0014,
+  onInteract: markUserControl,
+  onHideHover: () => { hoverTip.style.display = "none"; },
+  onHover: (ev) => {
+    if (ev.target === uniCanvas) {
+      const rect = uniCanvas.getBoundingClientRect();
+      const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
+      const hit = hitTest(mx, my);
+      if (hit) {
+        STATE.hovered = { kind: hit.kind, id: hit.id };
+        uniCanvas.style.cursor = "pointer";
+        hoverTip.textContent = hit.tip;
+        hoverTip.style.display = "block";
+        hoverTip.style.left = Math.min(rect.width - 280, mx + 12) + "px";
+        hoverTip.style.top = Math.max(8, my - 26) + "px";
+      } else {
+        STATE.hovered = null;
+        uniCanvas.style.cursor = "grab";
+        hoverTip.style.display = "none";
+      }
+    } else {
+      STATE.hovered = null;
+      hoverTip.style.display = "none";
+    }
+  },
+  onTap: (mx, my) => {
+    const hit = hitTest(mx, my);
+    if (hit) {
+      if (hit.kind === "hub") {
+        selectEntity("hub", "fdh-hub", true);
+      } else if (hit.kind === "core") {
+        markUserControl();
+        showAllArms();
+      } else if (hit.kind === "arm") {
+        STATE.orgFilter = (STATE.orgFilter === hit.id) ? null : hit.id;
+        if (STATE.data) renderData(STATE.data);
+      } else {
+        selectEntity(hit.kind, hit.id, true);
+      }
+    }
+  },
+  onDblClick: () => {
+    markUserControl();
+    applyFdhFitReset();
+  },
 });
 
 document.querySelectorAll(".cat-tab").forEach(tab => {
