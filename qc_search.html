@@ -1,207 +1,302 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <title>Fiber Data Hub – QC TSV Search</title>
-  <style>
-    body { font-family: sans-serif; max-width: 1200px; margin: 1em auto; }
-    input { padding: 3px 5px; margin: 2px 4px; font-size: 13px; }
-    label { font-size: 13px; }
-    button { padding: 3px 8px; margin: 4px; }
-    table { border-collapse: collapse; margin-top: 1em; width: 100%; font-size: 12px; }
-    th, td { border: 1px solid #ccc; padding: 3px 5px; white-space: nowrap; }
-    th { position: sticky; top: 0; background: #f8f8f8; }
-    .filters { border: 1px solid #ddd; padding: 6px; margin-top: 0.5em; }
-  </style>
-</head>
-<body>
-  <h2>Fiber Data Hub – QC TSV Search</h2>
+---
+layout: default
+title: QC TSV Search
+full_viewport: true
+---
+<style>
+  #qcApp {
+    --bg-sub: #faf9f7;
+    --line: #e2dfd9;
+    --line-strong: #cbc5bc;
+    --ink: #242322;
+    --muted: #6f6c66;
+    --accent: #44749d;
+    --accent-soft: rgba(68, 116, 157, 0.08);
+    --accent-mid: rgba(68, 116, 157, 0.24);
+    --ok: #528a6b;
+  }
+  #qcApp .qc-filters {
+    flex: 0 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+    padding: 6px 9px;
+    border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--bg-sub);
+  }
+  #qcApp .qc-grp { display: inline-flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
+  #qcApp .qc-grp label {
+    font-size: 9px; font-weight: 800; letter-spacing: 0.04em; color: var(--muted); white-space: nowrap;
+  }
+  #qcApp .qc-inp {
+    font-family: var(--mono); font-size: 10px; color: var(--ink);
+    background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--r-inp);
+    padding: 2px 6px; height: 22px; outline: none; width: 112px;
+  }
+  #qcApp .qc-inp.num { width: 64px; }
+  #qcApp .qc-inp:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  #qcApp .qc-grid {
+    flex: 1 1 0; min-height: 0;
+    display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 6px;
+  }
+  #qcApp .ds-item {
+    display: grid; grid-template-columns: minmax(0, 1fr) 54px auto; gap: 6px; align-items: center;
+    padding: 4px 5px; border-bottom: 1px dotted var(--line); cursor: pointer; border-radius: var(--r-seg);
+  }
+  #qcApp .ds-item:hover { background: var(--accent-soft); }
+  #qcApp .ds-item.sel { background: var(--accent-soft); outline: 1px solid var(--accent); }
+  #qcApp .ds-nm { font-weight: 700; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #qcApp .ds-cnt { font-weight: 800; color: var(--accent); text-align: right; font-variant-numeric: tabular-nums; }
+  #qcApp .qc-tbl-wrap { flex: 1 1 0; min-height: 0; overflow: auto; }
+  #qcApp table.qc-tbl { width: 100%; border-collapse: collapse; font-size: 10px; font-variant-numeric: tabular-nums; }
+  #qcApp table.qc-tbl th, #qcApp table.qc-tbl td {
+    border-bottom: 1px solid var(--line); padding: 4px 7px; text-align: left; white-space: nowrap;
+  }
+  #qcApp table.qc-tbl th {
+    position: sticky; top: 0; z-index: 2; background: var(--bg-sub); color: var(--muted);
+    font-size: 9px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  #qcApp table.qc-tbl tbody tr:hover { background: var(--accent-soft); }
+  #qcApp .qc-more {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 5px 8px; border-top: 1px solid var(--line); background: var(--bg-sub);
+    font-size: 9.5px; color: var(--muted);
+  }
+  @media (max-width: 860px) {
+    #qcApp .qc-grid { grid-template-columns: 1fr; grid-template-rows: 170px minmax(0, 1fr); }
+  }
+</style>
 
-  <div id="status">Loading qc_compact.tsv…</div>
-
-  <div class="filters">
-    <div>
-      <label>resolution:</label>
-      <input id="f_resolution" placeholder="e.g. 1.5 1.5 1.5">
-      <label>dwi count(b0/dwi):</label>
-      <input id="f_dwicount" placeholder="e.g. 28/370">
+<div id="qcApp" class="ux-app shell ux-contained">
+  <div class="topbar">
+    <div class="top-l">
+      <div class="brand">
+        <span class="live-dot"></span>
+        <h1>QC TSV SEARCH</h1>
+        <span class="brand-ver" title="Built {{ site.time | date: '%Y-%m-%d %H:%M:%S UTC' }} · ux_common">{{ site.time | date: "v%Y-%m-%d %H:%M" }}</span>
+      </div>
     </div>
-    <div>
-      <label>max b-value:</label>
-      <input id="f_bmin" placeholder="min">
-      <input id="f_bmax" placeholder="max">
+    <div class="top-c">
+      <span class="tb-meta-chip" id="status">Loading qc_compact.tsv…</span>
     </div>
-    <div>
-      <label>DWI contrast:</label>
-      <input id="f_cmin" placeholder="min">
-      <input id="f_cmax" placeholder="max">
+    <div class="top-r">
+      <button class="tb-pill primary" id="btnFilter" type="button">Apply filter</button>
+      <button class="tb-pill" id="btnClear" type="button">Clear</button>
+      <span class="tb-div"></span>
+      <a class="tb-pill" href="/explorer.html" style="text-decoration:none;">3D Explorer ↗</a>
     </div>
-    <div>
-      <label>neighboring corr:</label>
-      <input id="f_nmin" placeholder="min">
-      <input id="f_nmax" placeholder="max">
-    </div>
-    <div>
-      <label>neighboring corr (masked):</label>
-      <input id="f_mmin" placeholder="min">
-      <input id="f_mmax" placeholder="max">
-    </div>
-    <button id="btnFilter">Apply filter</button>
-    <button id="btnClear">Clear</button>
   </div>
 
-  <div id="matchSummary" style="margin-top:1em;"></div>
-  <div id="results"></div>
+  <div class="qc-filters">
+    <span class="qc-grp"><label for="f_resolution">RES</label><input class="qc-inp" id="f_resolution" placeholder="e.g. 1.5 1.5 1.5"></span>
+    <span class="qc-grp"><label for="f_dwicount">B0/DWI</label><input class="qc-inp" id="f_dwicount" placeholder="e.g. 28/370"></span>
+    <span class="qc-grp"><label for="f_bmin">MAX B</label><input class="qc-inp num" id="f_bmin" placeholder="min"><input class="qc-inp num" id="f_bmax" placeholder="max"></span>
+    <span class="qc-grp"><label for="f_cmin">CONTRAST</label><input class="qc-inp num" id="f_cmin" placeholder="min"><input class="qc-inp num" id="f_cmax" placeholder="max"></span>
+    <span class="qc-grp"><label for="f_nmin">NDC</label><input class="qc-inp num" id="f_nmin" placeholder="min"><input class="qc-inp num" id="f_nmax" placeholder="max"></span>
+    <span class="qc-grp"><label for="f_mmin">MASKED NDC</label><input class="qc-inp num" id="f_mmin" placeholder="min"><input class="qc-inp num" id="f_mmax" placeholder="max"></span>
+  </div>
 
-  <script>
-    let allRows = []
-    let headers = []
+  <div class="qc-grid">
+    <section class="panel">
+      <div class="panel-h">
+        <span class="title">01 MATCHED DATASETS<span>click</span></span>
+        <span class="right" id="dsCount">--</span>
+      </div>
+      <div class="panel-b" id="matchSummary"><div class="empty-note">Loading…</div></div>
+    </section>
 
-    const toNumber = x => {
-      const v = parseFloat(x)
-      return Number.isNaN(v) ? null : v
-    }
+    <section class="panel">
+      <div class="panel-h">
+        <span class="title">02 QC SAMPLES<span>qc_compact.tsv</span></span>
+        <span class="right" id="rowCount">--</span>
+      </div>
+      <div class="qc-tbl-wrap" id="results"><div class="empty-note">Loading qc_compact.tsv…</div></div>
+      <div class="qc-more" id="moreBar" style="display:none;">
+        <span id="moreInfo"></span>
+        <button class="btn soft" id="btnMore" type="button">Show +500 rows</button>
+      </div>
+    </section>
+  </div>
+</div>
 
-    async function loadCompactTSV() {
-      const status = document.getElementById("status")
-      try {
-        const res = await fetch("qc_compact.tsv")
-        if (!res.ok) throw new Error("Failed to load qc_compact.tsv")
-        const text = await res.text()
-        const lines = text.split(/\r?\n/).filter(l => l.trim().length)
-        if (!lines.length) {
-          status.textContent = "qc_compact.tsv is empty."
-          return
-        }
+<script src="{{ '/assets/js/ux_common.js?v=' | append: site.github.build_revision | relative_url }}"></script>
+<script>
+  let allRows = [];
+  let filteredRows = [];
+  let headers = [];
+  let activeSource = "";
+  let visibleLimit = 500;
 
-        headers = lines[0].split("\t")
-        for (let i = 1; i < lines.length; i++) {
-          const cols = lines[i].split("\t")
-          const row = {}
-          headers.forEach((name, idx) => row[name] = cols[idx] ?? "")
-          row._sourcePath = row["source_path"] || ""
-          allRows.push(row)
-        }
+  const toNumber = x => {
+    const v = parseFloat(x);
+    return Number.isNaN(v) ? null : v;
+  };
 
-        status.textContent = `Loaded ${allRows.length} rows from qc_compact.tsv.`
-        renderTable(allRows)
-        renderMatchSummary(allRows)
-      } catch (e) {
-        status.textContent = "Error: " + e.message
+  async function loadCompactTSV() {
+    const status = document.getElementById("status");
+    try {
+      const res = await fetch("qc_compact.tsv");
+      if (!res.ok) throw new Error("Failed to load qc_compact.tsv");
+      const text = await res.text();
+      const lines = text.split(/\r?\n/).filter(l => l.trim().length);
+      if (!lines.length) {
+        status.textContent = "qc_compact.tsv is empty.";
+        return;
       }
-    }
-
-    function applyFilter() {
-      const resText = document.getElementById("f_resolution").value.trim().toLowerCase()
-      const dwiText = document.getElementById("f_dwicount").value.trim().toLowerCase()
-
-      const bmin = toNumber(document.getElementById("f_bmin").value)
-      const bmax = toNumber(document.getElementById("f_bmax").value)
-      const cmin = toNumber(document.getElementById("f_cmin").value)
-      const cmax = toNumber(document.getElementById("f_cmax").value)
-      const nmin = toNumber(document.getElementById("f_nmin").value)
-      const nmax = toNumber(document.getElementById("f_nmax").value)
-      const mmin = toNumber(document.getElementById("f_mmin").value)
-      const mmax = toNumber(document.getElementById("f_mmax").value)
-
-      const rows = allRows.filter(row => {
-        const res = (row["resolution"] || "").toLowerCase()
-        const dwc = (row["dwi count(b0/dwi)"] || "").toLowerCase()
-        const bval = toNumber(row["max b-value"])
-        const dwiC = toNumber(row["DWI contrast"])
-        const nCorr = toNumber(row["neighboring DWI correlation"])
-        const mCorr = toNumber(row["neighboring DWI correlation(masked)"])
-
-        if (resText && !res.includes(resText)) return false
-        if (dwiText && !dwc.includes(dwiText)) return false
-
-        if (bmin != null && (bval == null || bval < bmin)) return false
-        if (bmax != null && (bval == null || bval > bmax)) return false
-        if (cmin != null && (dwiC == null || dwiC < cmin)) return false
-        if (cmax != null && (dwiC == null || dwiC > cmax)) return false
-        if (nmin != null && (nCorr == null || nCorr < nmin)) return false
-        if (nmax != null && (nCorr == null || nCorr > nmax)) return false
-        if (mmin != null && (mCorr == null || mCorr < mmin)) return false
-        if (mmax != null && (mCorr == null || mCorr > mmax)) return false
-
-        return true
-      })
-
-      renderTable(rows)
-      renderMatchSummary(rows)
-      document.getElementById("status").textContent =
-        `Showing ${rows.length} / ${allRows.length} rows.`
-    }
-
-    function clearFilter() {
-      document.querySelectorAll("input[id^='f_']").forEach(i => i.value = "")
-      renderTable(allRows)
-      renderMatchSummary(allRows)
-      document.getElementById("status").textContent =
-        `Showing ${allRows.length} / ${allRows.length} rows.`
-    }
-
-    function renderMatchSummary(rows) {
-      const container = document.getElementById("matchSummary")
-      if (!container) return
-
-      if (!rows.length) {
-        container.innerHTML = "<p>No matches.</p>"
-        return
+      headers = lines[0].split("\t");
+      for (let i = 1; i < lines.length; i++) {
+        const cols = lines[i].split("\t");
+        const row = {};
+        headers.forEach((name, idx) => row[name] = cols[idx] ?? "");
+        row._sourcePath = row["source_path"] || "";
+        allRows.push(row);
       }
-
-      const counts = {}
-      for (const r of rows) {
-        const base = r._sourcePath || "unknown"
-        counts[base] = (counts[base] || 0) + 1
-      }
-
-      let html = "<h3>Matched Datasets</h3><ul>"
-      for (const [fname, n] of Object.entries(counts)) {
-        html += `<li><b>${fname}</b> — ${n} rows</li>`
-      }
-      html += "</ul>"
-
-      container.innerHTML = html
+      filteredRows = allRows;
+      status.textContent = `Loaded ${allRows.length.toLocaleString()} QC rows`;
+      renderAll();
+    } catch (e) {
+      status.textContent = "Error: " + e.message;
     }
+  }
 
-    function renderTable(rows) {
-      const div = document.getElementById("results")
-      if (!rows.length) {
-        div.innerHTML = "<p>No rows.</p>"
-        return
-      }
+  function applyFilter() {
+    const resText = document.getElementById("f_resolution").value.trim().toLowerCase();
+    const dwiText = document.getElementById("f_dwicount").value.trim().toLowerCase();
+    const bmin = toNumber(document.getElementById("f_bmin").value);
+    const bmax = toNumber(document.getElementById("f_bmax").value);
+    const cmin = toNumber(document.getElementById("f_cmin").value);
+    const cmax = toNumber(document.getElementById("f_cmax").value);
+    const nmin = toNumber(document.getElementById("f_nmin").value);
+    const nmax = toNumber(document.getElementById("f_nmax").value);
+    const mmin = toNumber(document.getElementById("f_mmin").value);
+    const mmax = toNumber(document.getElementById("f_mmax").value);
 
-      const cols = ["_sourcePath", "file name", "resolution",
-                    "dwi count(b0/dwi)", "max b-value", "DWI contrast",
-                    "neighboring DWI correlation",
-                    "neighboring DWI correlation(masked)"]
+    filteredRows = allRows.filter(row => {
+      const res = (row["resolution"] || "").toLowerCase();
+      const dwc = (row["dwi count(b0/dwi)"] || "").toLowerCase();
+      const bval = toNumber(row["max b-value"]);
+      const dwiC = toNumber(row["DWI contrast"]);
+      const nCorr = toNumber(row["neighboring DWI correlation"]);
+      const mCorr = toNumber(row["neighboring DWI correlation(masked)"]);
 
-      let html = "<table><thead><tr>"
-      cols.forEach(c => html += `<th>${c === "_sourcePath" ? "source path" : c}</th>`)
-      html += "</tr></thead><tbody>"
+      if (resText && !res.includes(resText)) return false;
+      if (dwiText && !dwc.includes(dwiText)) return false;
+      if (bmin != null && (bval == null || bval < bmin)) return false;
+      if (bmax != null && (bval == null || bval > bmax)) return false;
+      if (cmin != null && (dwiC == null || dwiC < cmin)) return false;
+      if (cmax != null && (dwiC == null || dwiC > cmax)) return false;
+      if (nmin != null && (nCorr == null || nCorr < nmin)) return false;
+      if (nmax != null && (nCorr == null || nCorr > nmax)) return false;
+      if (mmin != null && (mCorr == null || mCorr < mmin)) return false;
+      if (mmax != null && (mCorr == null || mCorr > mmax)) return false;
+      return true;
+    });
 
-      for (const row of rows) {
-        html += "<tr>"
-        cols.forEach(c => {
-          const val = c === "_sourcePath" ? row._sourcePath : (row[c] ?? "")
-          html += `<td>${val}</td>`
-        })
-        html += "</tr>"
-      }
+    activeSource = "";
+    visibleLimit = 500;
+    document.getElementById("status").textContent =
+      `${filteredRows.length.toLocaleString()} / ${allRows.length.toLocaleString()} rows`;
+    renderAll();
+  }
 
-      html += "</tbody></table>"
-      div.innerHTML = html
+  function clearFilter() {
+    document.querySelectorAll("input[id^='f_']").forEach(i => i.value = "");
+    activeSource = "";
+    visibleLimit = 500;
+    filteredRows = allRows;
+    document.getElementById("status").textContent =
+      `${allRows.length.toLocaleString()} / ${allRows.length.toLocaleString()} rows`;
+    renderAll();
+  }
+
+  function renderAll() {
+    renderMatchSummary(filteredRows);
+    const viewRows = activeSource ? filteredRows.filter(r => r._sourcePath === activeSource) : filteredRows;
+    renderTable(viewRows);
+  }
+
+  function renderMatchSummary(rows) {
+    const container = document.getElementById("matchSummary");
+    const cntEl = document.getElementById("dsCount");
+    if (!rows.length) {
+      cntEl.textContent = "0 datasets";
+      container.innerHTML = '<div class="empty-note">No matches.</div>';
+      return;
     }
+    const counts = {};
+    for (const r of rows) {
+      const base = r._sourcePath || "unknown";
+      counts[base] = (counts[base] || 0) + 1;
+    }
+    const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    const maxN = entries[0][1] || 1;
+    cntEl.textContent = `${entries.length} datasets`;
+    container.innerHTML = entries.map(([fname, n]) => {
+      const pct = Math.max(3, Math.round((n / maxN) * 100));
+      const sel = activeSource === fname ? " sel" : "";
+      return `<div class="ds-item${sel}" data-src="${esc(fname)}" title="${esc(fname)} · ${n.toLocaleString()} rows">` +
+        `<span class="ds-nm">${esc(fname)}</span>` +
+        `<span class="bar-track"><span class="bar-fill" style="display:block;width:${pct}%"></span></span>` +
+        `<span class="ds-cnt">${n.toLocaleString()}</span></div>`;
+    }).join("");
+    container.querySelectorAll(".ds-item").forEach(el => {
+      el.addEventListener("click", () => {
+        const src = el.dataset.src || "";
+        activeSource = (activeSource === src) ? "" : src;
+        visibleLimit = 500;
+        renderAll();
+      });
+    });
+  }
 
-    document.getElementById("btnFilter").onclick = applyFilter
-    document.getElementById("btnClear").onclick = clearFilter
-    document.addEventListener("keydown", e => {
-      if (e.key === "Enter" && e.target.id && e.target.id.startsWith("f_"))
-        applyFilter()
-    })
+  function renderTable(rows) {
+    const div = document.getElementById("results");
+    const rowCount = document.getElementById("rowCount");
+    const moreBar = document.getElementById("moreBar");
+    const moreInfo = document.getElementById("moreInfo");
+    rowCount.textContent = activeSource
+      ? `${rows.length.toLocaleString()} rows (${activeSource})`
+      : `${rows.length.toLocaleString()} rows`;
+    if (!rows.length) {
+      moreBar.style.display = "none";
+      div.innerHTML = '<div class="empty-note">No matching QC rows.</div>';
+      return;
+    }
+    const cols = ["_sourcePath", "file name", "resolution",
+                  "dwi count(b0/dwi)", "max b-value", "DWI contrast",
+                  "neighboring DWI correlation",
+                  "neighboring DWI correlation(masked)"];
+    const shown = rows.slice(0, visibleLimit);
+    let html = '<table class="qc-tbl"><thead><tr>';
+    cols.forEach(c => html += `<th>${esc(c === "_sourcePath" ? "source path" : c)}</th>`);
+    html += "</tr></thead><tbody>";
+    for (const row of shown) {
+      html += "<tr>";
+      cols.forEach(c => {
+        const val = c === "_sourcePath" ? row._sourcePath : (row[c] ?? "");
+        html += `<td>${esc(val)}</td>`;
+      });
+      html += "</tr>";
+    }
+    html += "</tbody></table>";
+    div.innerHTML = html;
 
-    loadCompactTSV()
-  </script>
-</body>
-</html>
+    if (rows.length > shown.length) {
+      moreBar.style.display = "flex";
+      moreInfo.textContent = `Showing ${shown.length.toLocaleString()} of ${rows.length.toLocaleString()} matching rows`;
+    } else {
+      moreBar.style.display = "none";
+    }
+  }
+
+  document.getElementById("btnFilter").onclick = applyFilter;
+  document.getElementById("btnClear").onclick = clearFilter;
+  document.getElementById("btnMore").onclick = () => {
+    visibleLimit += 500;
+    const viewRows = activeSource ? filteredRows.filter(r => r._sourcePath === activeSource) : filteredRows;
+    renderTable(viewRows);
+  };
+  document.addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target.id && e.target.id.startsWith("f_")) applyFilter();
+  });
+
+  loadCompactTSV();
+</script>

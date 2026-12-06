@@ -8,6 +8,7 @@
     {% endif %}
 {% seo %}
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ '/assets/css/ux_common.css?v=' | append: site.github.build_revision | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
   </head>
   <body{% if page.full_viewport %} class="fdh-viewport"{% endif %}>
@@ -140,7 +141,7 @@
       <div class="foot-in">
         <div>
           <h6>Author</h6>
-          <p><b style="color:#16181d">Fang-Cheng (Frank) Yeh</b></p>
+          <p><b style="color:var(--ink)">Fang-Cheng (Frank) Yeh</b></p>
           <p>E-mail: frank.yeh@gmail.com</p>
           <p><a style="display:inline" href="https://www.dropbox.com/s/ej2ujl6fmcvwx8f/Frank_CV.pdf?dl=0">CV</a> · <a style="display:inline" href="https://scholar.google.com/citations?user=QdfsoJ4AAAAJ&amp;hl=en">Google Scholar</a> · <a style="display:inline" href="https://www.webofscience.com/wos/author/record/101404">Web of Science</a></p>
         </div>
@@ -166,7 +167,7 @@
           <a href="https://www.youtube.com/c/FrankYeh">YouTube</a>
         </div>
       </div>
-      <div class="cite">Cite: Yeh F-C. DSI Studio: an integrated tractography platform and fiber data hub for accelerating brain research. <i>Nature Methods</i> (2025). doi:10.1038/s41592-025-02762-8 &nbsp;<a class="dot" href="https://github.com/frankyeh/Brain-Data">.</a></div>
+      <div class="cite">Cite: Yeh F-C. DSI Studio: an integrated tractography platform and fiber data hub for accelerating brain research. <i>Nature Methods</i> (2025). doi:10.1038/s41592-025-02762-8 &nbsp;<a class="dot" href="https://github.com/frankyeh/Brain-Data">.</a> &nbsp;<span class="site-ver" title="Built {{ site.time | date: '%Y-%m-%d %H:%M:%S UTC' }} · ux_common">· {{ site.time | date: "v%Y-%m-%d %H:%M" }}</span></div>
     </footer>
 {%- endunless -%}
     <script>
@@ -245,7 +246,7 @@
         var hs = art.querySelectorAll("h2[id], h3[id]");
         if (hs.length > 0) {
           var h6 = document.createElement("h6");
-          h6.style.cssText = "margin:0 0 8px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#5b616e";
+          h6.style.cssText = "margin:0 0 8px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)";
           h6.textContent = "On this page";
           toc.appendChild(h6);
           for (var i = 0; i < hs.length; i++) {
