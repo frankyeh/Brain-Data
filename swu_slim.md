@@ -12,7 +12,7 @@ License: Creative Commons License: Attribution - Non-Commercial
 
 Reference: Liu W, Wei D, Chen Q, Yang W, Meng J, Wu G, Bi T, Zhang Q, Zuo XN, Qiu J. Longitudinal test-retest neuroimaging data from healthy young adults in southwest China. Scientific data. 2017 Feb 14;4(1):1-9. [link](https://www.nature.com/articles/sdata201717)
 
-Official website: [link](https://fcon_1000.projects.nitrc.org/indi/retro/southwestuni_qiu_index.html)
+Official website: [link](http://fcon_1000.projects.nitrc.org/indi/retro/southwestuni_qiu_index.html)
 
 # Download
 

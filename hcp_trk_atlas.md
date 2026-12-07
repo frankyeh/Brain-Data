@@ -6,7 +6,7 @@
 
 > License: [Creative Commons Attribution-ShareAlike 4.0 International License](http://creativecommons.org/licenses/by-sa/4.0/).
 
-The population-based tractography atlases and associated tract-to-region connectome were constructed using [HCP young adult](/hcp-ya.html) data. 
+The population-based tractography atlases and associated tract-to-region connectome were constructed using [HCP young adult](/hcp_ya.html) data. 
 
 ## Download
 
@@ -63,5 +63,5 @@ The HCP842 tractography atlas uses [FSL's FA map](https://fsl.fmrib.ox.ac.uk/fsl
 | [HCP842 Population-averaged tractography atlas (volume)](https://zenodo.org/record/3627772#.Xi0q02hKiUk) | NIFTI | |
 | [HCP1065 Population-averaged tractography atlas (figures, supersedes HCP842)](https://github.com/data-others/atlas/releases/download/hcp1065/hcp1065_prob_coverage_jpg.zip) | JPG | Superseded by HCP1065 on Fiber Data Hub |
 | [HCP1065 Tract-to-region connectome (EXCEL, supersedes HCP842)](https://github.com/data-others/atlas/releases/download/hcp1065/tract_to_region_connectome.xlsx) | Excel | Superseded by HCP1065 on Fiber Data Hub |
-| [HCP842 Abbreviations](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6921501/bin/NIHMS1062874-supplement-1.pdf) | PDF | |
+| [HCP842 Abbreviations (PMC article)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6921501/) / [HCP1065 Abbreviations](https://github.com/data-others/atlas/releases/download/hcp1065/abbreviation.xlsx) | PMC / Excel | |
 

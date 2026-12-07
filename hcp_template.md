@@ -14,7 +14,7 @@ The HCP 1065 template was constructed from a total of 1065 subjects' diffusion M
 ## Download
 
 The templates are averaged from HCP data of the WU-Minn HCP Consortium and distributed under the WU-Minn HCP open access data use term.\
-To view this template or perform fiber tracking, please download [DSI Studio](http://dsi-studio.labsolver.org/dsi-studio-download) and open it in STEP3 Fiber Tracking.
+To view this template or perform fiber tracking, please download [DSI Studio](https://dsi-studio.labsolver.org/download.html) and open it in STEP3 Fiber Tracking.
 
 HCP Templates from 1065 subjects:
 
@@ -23,11 +23,11 @@ HCP Templates from 1065 subjects:
 | FIB | 0.5-mm | fiber orientation maps | [Fiber Data Hub](https://github.com/data-others/atlas/releases/download/hcp1065/ICBM152_adult.05mm.fz) | 0.5-mm population-averaged FIB file in the ICBM152 space. |
 | FIB | 1-mm | fiber orientation maps | [Fiber Data Hub](https://github.com/data-others/atlas/releases/download/hcp1065/ICBM152_adult.1mm.fz) | 1-mm population-averaged FIB file in the ICBM152 space. The FIB file is ready for DSI Studio to run fiber tracking. |
 | FIB | 1-mm / 2-mm signal template | diffusion signal & QSDR templates | [Fiber Data Hub (`human`)](https://github.com/data-others/atlas/releases/tag/human) | 1-mm and 2-mm population-averaged diffusion signal (`*.sz`) and QSDR (`*.qsdr.fz`) templates in ICBM152 space. |
-| FIB | 2-mm | fiber orientation maps | [Github](https://github.com/frankyeh/DSI-Studio-atlas/raw/main/ICBM152_adult/ICBM152_adult.fib.gz) | 2-mm population-averaged FIB file in the ICBM152 space. |
+| FIB | 2-mm | fiber orientation maps | [Fiber Data Hub](https://github.com/data-others/atlas/releases/download/human/human.qsdr.fz) | 2-mm population-averaged FIB file in the ICBM152 space. |
 | Connectometry DB | 2-mm | anisotropy of 1065 subjects | [Zenodo](https://zenodo.org/record/6324701/files/HCP1065.2mm.db.fib.gz?download=1) | 2-mm anisotropy of 1065 subjects in the ICBM152 space |
-| NIFTI | 1-mm | Quantitative anisotropy (QA) | [Github](https://github.com/frankyeh/DSI-Studio-atlas/raw/main/ICBM152_adult/ICBM152_adult.QA.nii.gz) | 1-mm QA map derived from population-averaged ODF |
+| NIFTI | 1-mm | Quantitative anisotropy (QA) | [Fiber Data Hub](https://github.com/data-others/atlas/releases/download/hcp1065/ICBM152_adult.QA.nii.gz) | 1-mm QA map derived from population-averaged ODF |
 | NIFTI | 1-mm | generalized fractional anisotropy (GFA) | [Zenodo](https://zenodo.org/record/6324701/files/HCP1065_gfa.nii.gz?download=1) |  1-mm GFA map derived from population-averaged ODF |
-| NIFTI | 1-mm | isotropic diffusion (ISO) | [Github](https://github.com/frankyeh/DSI-Studio-atlas/raw/main/ICBM152_adult/ICBM152_adult.ISO.nii.gz) | 1-mm ISO map derived from population-averaged ODF |
+| NIFTI | 1-mm | isotropic diffusion (ISO) | [Fiber Data Hub](https://github.com/data-others/atlas/releases/download/hcp1065/ICBM152_adult.ISO.nii.gz) | 1-mm ISO map derived from population-averaged ODF |
 
 
 # HCP-842 Young Adult Fiber Templates
@@ -47,7 +47,7 @@ M: 372 F:470 ages: 20~40 (2015 Q4, 900-subject release)
 ## Download
 
 The hcp842 templates are averaged from HCP data of the WU-Minn HCP Consortium (Q1-Q3, 2014) and distributed under the WU-Minn HCP open access data use term.\
-To view this template or perform fiber tracking, please download [DSI Studio](http://dsi-studio.labsolver.org/dsi-studio-download) and open it in STEP3 Fiber Tracking.
+To view this template or perform fiber tracking, please download [DSI Studio](https://dsi-studio.labsolver.org/download.html) and open it in STEP3 Fiber Tracking.
 
 | File Format | Resolution | Modality/Content | Link | Details |
 | --- | --- | --- | --- | --- |
@@ -137,5 +137,5 @@ The dHCP group average template was constructed from a total of 584 subjects. Th
 
 ## Download
 
-- [dHCP population-average templates (QA/ISO/FIB) ](https://github.com/frankyeh/DSI-Studio-atlas/tree/main/dHCP_neonate)
+- [dHCP population-average templates (QA/ISO/T1w/T2w/TT)](https://github.com/frankyeh/DSI-Studio-atlas/tree/main/human-neonate)
 

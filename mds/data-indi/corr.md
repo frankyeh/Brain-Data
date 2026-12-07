@@ -277,7 +277,7 @@ The derivatives in this repository are intended to complement the official CoRR 
 
 Use of CoRR datasets is governed by the **INDI / CoRR Data Use Agreement**:
 
-> [http://fcon_1000.projects.nitrc.org/indi/corr/html/data_citation.html](http://fcon_1000.projects.nitrc.org/indi/corr/html/data_citation.html)
+> [http://fcon_1000.projects.nitrc.org/indi/CoRR/html/data_citation.html](http://fcon_1000.projects.nitrc.org/indi/CoRR/html/data_citation.html)
 
 In general:
 

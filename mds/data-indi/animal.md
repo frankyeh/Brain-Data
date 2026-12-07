@@ -6,7 +6,7 @@ title: data-indi/animal
 
 The **PRIMatE Data Exchange (PRIME-DE)** (`data-indi/animal`) is an open science initiative for **non-human primate (NHP) neuroimaging** that aggregates and shares multi-site MRI datasets from laboratories worldwide.
 
-- **Original portal:** [INDI PRIME-DE](https://fcon_1000.projects.nitrc.org/indi/indiPRIME.html)
+- **Original portal:** [INDI PRIME-DE](http://fcon_1000.projects.nitrc.org/indi/indiPRIME.html)
 - **Quality control & search:** [QC results](/qc.html) · [Search datasets using the QC report](/qc_search.html)
 - **Download instructions:** [Download guide](/download.html) (file formats, DSI Studio GUI, CLI, and Python)
 - **Secondary direct assets:** [GitHub Releases ↗](https://github.com/data-indi/animal/releases)

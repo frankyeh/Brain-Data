@@ -389,7 +389,7 @@ curl -s https://api.github.com/repos/data-others/animal/releases/tags/riken-marm
 ### PRIME-DE Rhesus – Structural T1/T2 (`prime-de-rhesus-t1t2`)
 
 **Title:** PRIMatE Data Exchange (T1W/T2W Structural Subset)
-**Source:** [https://fcon_1000.projects.nitrc.org/indi/indiPRIME.html](https://fcon_1000.projects.nitrc.org/indi/indiPRIME.html)
+**Source:** [http://fcon_1000.projects.nitrc.org/indi/indiPRIME.html](http://fcon_1000.projects.nitrc.org/indi/indiPRIME.html)
 **Species:** Rhesus macaque across multiple sites
 
 **Modalities**
@@ -426,7 +426,7 @@ curl -s https://api.github.com/repos/data-others/animal/releases/tags/prime-de-r
 ### PRIME-DE Global Collections (`prime-de-rhesus`)
 
 **Title:** PRIMatE Data Exchange (PRIME-DE) – Global NHP Collections
-**Source:** [https://fcon_1000.projects.nitrc.org/indi/indiPRIME.html](https://fcon_1000.projects.nitrc.org/indi/indiPRIME.html)
+**Source:** [http://fcon_1000.projects.nitrc.org/indi/indiPRIME.html](http://fcon_1000.projects.nitrc.org/indi/indiPRIME.html)
 **Species:** Multiple macaque cohorts across international sites
 
 **Modalities**

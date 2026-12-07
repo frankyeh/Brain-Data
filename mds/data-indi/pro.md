@@ -45,7 +45,7 @@ The current release represents the adult portion of a larger normative connectiv
 > ⚠️ Some participants also appear in **NewYork_a** (FCP classic) and **NYU_Cocaine** (INDI retrospective). De-duplicate before pooling.
 
 **Upstream source:**
-Project page — [http://fcon_1000.projects.nitrc.org/indi/retro/nyu_ipn.html](http://fcon_1000.projects.nitrc.org/indi/retro/nyu_ipn.html)
+Project page — [http://fcon_1000.projects.nitrc.org/indi/pro/](http://fcon_1000.projects.nitrc.org/indi/pro/)
 
 ### Download (Linux / macOS — bash)
 
@@ -88,7 +88,7 @@ This dataset is well suited for:
 * Multimodal test–retest analyses across R-fMRI and DTI
 
 **Upstream source:**
-Enhanced NKI-RS page — [http://fcon_1000.projects.nitrc.org/indi/enhanced/nki_rs.html](http://fcon_1000.projects.nitrc.org/indi/enhanced/nki_rs.html)
+Enhanced NKI-RS page — [http://fcon_1000.projects.nitrc.org/indi/enhanced/](http://fcon_1000.projects.nitrc.org/indi/enhanced/)
 
 **Typical assets in this repo:**
 
@@ -136,7 +136,7 @@ All participants undergo semi-structured psychiatric interviews plus a comprehen
 * Method development in large, heterogeneous samples
 
 **Upstream source:**
-Enhanced NKI-RS main page — [http://fcon_1000.projects.nitrc.org/indi/enhanced/nki_rs.html](http://fcon_1000.projects.nitrc.org/indi/enhanced/nki_rs.html)
+Enhanced NKI-RS main page — [http://fcon_1000.projects.nitrc.org/indi/enhanced/](http://fcon_1000.projects.nitrc.org/indi/enhanced/)
 
 **This repo:**
 Provides selected derivatives (when available) and helper tables to simplify working with the NKI/Rockland releases.
@@ -177,7 +177,7 @@ Participants completed both R-fMRI TR conditions in a single session, supporting
 * Combined structure/function analyses with DTI
 
 **Upstream source:**
-Project page — [http://fcon_1000.projects.nitrc.org/indi/retro/BeijingShortTR.html](http://fcon_1000.projects.nitrc.org/indi/retro/BeijingShortTR.html)
+Project page — [http://fcon_1000.projects.nitrc.org/indi/pro/BeijingShortTR.html](http://fcon_1000.projects.nitrc.org/indi/pro/BeijingShortTR.html)
 
 **Note:** Data were released in multiple LiteNIFTI batches (BeijingShortTR.001.001 – BeijingShortTR.009.001) totaling 28 subjects.
 
