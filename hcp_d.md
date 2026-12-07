@@ -10,9 +10,9 @@ The FIB files and tractography files are shared using [Creative Commons Attribu
 
 # Download
 
-- [FIB files](https://pitt-my.sharepoint.com/:f:/g/personal/yehfc_pitt_edu/Esgw2vN45mNJu3gYi2hjqrYBbFTDry10x8KX4u3kmYmjTQ?e=T8PoKA) (Ready-to-track using [DSI Studio](https://dsi-studio.labsolver.org))
+- [FIB files (Fiber Data Hub)](https://github.com/data-hcp/lifespan/releases/tag/hcp-d) (Ready-to-track using [DSI Studio](https://dsi-studio.labsolver.org))
 - EDDY/TOPUP-processed SRC files: ***NDA requires me to share SRC files only to those who also have NDA access to HCP-D repository. Once you email me your NDA agreement, I will send the private link to you.***
-- [Connectometry DB](https://pitt-my.sharepoint.com/:f:/g/personal/yehfc_pitt_edu/EgTq8mpY5zZEhKhwHhZMbPABMzRLckaiaRnwm4tMWSg3Fw?e=4m95Mf) for correlational or differential tractography
+- [Connectometry DB (`sub-all.dz`)](https://github.com/data-hcp/lifespan/releases/download/hcp-d_1/sub-all.dz) for correlational or differential tractography
 - [Demographics](https://www.humanconnectome.org/storage/app/media/documentation/LS2.0/HCD_LS_2.0_subject_completeness.csv)
 - [Behavioral data "Crosswalk" Data Dictionary](https://www.humanconnectome.org/storage/app/media/documentation/LS2.0/LS2.0_Crosswalk_Behavioral_Data_Dictionary.xlsx): excel spreadsheet to translate NDA data structures/elements to HCP behavioral variables and instruments
 - [Behavioral & Clinical Instrument Details](https://www.humanconnectome.org/storage/app/media/documentation/LS2.0/LS_2.0_Release_Appendix_2.pdf "https://www.humanconnectome.org/storage/app/media/documentation/LS2.0/LS_2.0_Release_Appendix_2.pdf")

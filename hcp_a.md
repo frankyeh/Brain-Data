@@ -10,15 +10,13 @@ The FIB files and tractography files are shared using [Creative Commons Attribu
 
 # Download
 
-- [Native-space FIB files (GQI)](https://pitt-my.sharepoint.com/:f:/g/personal/yehfc_pitt_edu/ErwU3whz_sFOkBhhSzz0pH0B40RP0nxp004d0ViISrz_Kw?e=D0TKee)(Ready-to-track using [DSI Studio](https://dsi-studio.labsolver.org))
-- [MNI-space FIB files (QSDR)](https://pitt-my.sharepoint.com/:f:/g/personal/yehfc_pitt_edu/ErFgwQYdu0xBuUy1y9y4LPsB0eycXzIhSAAiUL0SwRH3qQ?e=TdoFQK)(Ready-to-track using [DSI Studio](https://dsi-studio.labsolver.org))
+- [Native-space FIB files (GQI, `*.gqi.fz`)](https://github.com/data-hcp/lifespan/releases/tag/hcp-a) (Ready-to-track using [DSI Studio](https://dsi-studio.labsolver.org))
+- [MNI-space FIB files (QSDR, `*.qsdr.fz`)](https://github.com/data-hcp/lifespan/releases/tag/hcp-a) (Ready-to-track using [DSI Studio](https://dsi-studio.labsolver.org))
 - EDDY/TOPUP-processed SRC files: ***NDA requires me to share SRC files only to those who also have NDA access to HCP-A repository. Once you email me your NDA agreement, I will send the private link to you.***
-- [Connectometry DB](https://pitt-my.sharepoint.com/:f:/g/personal/yehfc_pitt_edu/EvdTx_lhJJBCmek2G0IfNhkBmr7CkGKU79H6JC1OH2aWmA?e=xtSbtb) for correlational or differential tractography 
+- Connectometry DB: [`HCA.qa.db.fz`](https://github.com/data-hcp/lifespan/releases/download/hcp-a/HCA.qa.db.fz), [`HCA.dti_fa.db.fz`](https://github.com/data-hcp/lifespan/releases/download/hcp-a/HCA.dti_fa.db.fz) for correlational or differential tractography
 - [Demographics](https://www.humanconnectome.org/storage/app/media/documentation/LS2.0/HCA_LS_2.0_subject_completeness.csv)
 - [Behavioral data "Crosswalk" Data Dictionary](https://www.humanconnectome.org/storage/app/media/documentation/LS2.0/LS2.0_Crosswalk_Behavioral_Data_Dictionary.xlsx):  Excel spreadsheet to translate NDA data structures/elements to HCP behavioral variables and instruments
 - [Behavioral & Clinical Instrument Details](https://www.humanconnectome.org/storage/app/media/documentation/LS2.0/LS_2.0_Release_Appendix_2.pdf)
-
-Download OneDrive data using [OneDrive Linux GUI](https://github.com/bpozdena/OneDriveGUI)
 
 # Methods
 > A multishell diffusion scheme was used, and the b-values were 1500 and 3000 s/mm². The number of diffusion sampling directions was 93 and 92, respectively. The in-plane resolution was 1.5 mm. The slice thickness was 1.5 mm. The susceptibility and eddy current artifacts were corrected using

@@ -20,9 +20,9 @@ HCP Templates from 1065 subjects:
 
 | File Format | Resolution | Modality/Content | Link | Details |
 |-------------|---|---|---------|----|
-| FIB | 1-mm | fiber orientation maps| [OneDrive](https://pitt-my.sharepoint.com/:u:/g/personal/yehfc_pitt_edu/EVqdp-lm0_NCgsFkSNDZeP0Bb3PpiSJRGpOKFhvVgZihVQ?e=GhUuOc) | 1-mm population=averaged FIB file in the ICBM152 space. The FIB file is ready for DSI Studio to run fiber tracking. |
-| FIB | 1.25-mm | fiber orientation maps| [OneDrive](https://pitt-my.sharepoint.com/:u:/g/personal/yehfc_pitt_edu/EfOJxSVJm71IppKBAzlEksoBjL7cFsjtZvAVkiCsgFWQGg?e=q3zoTd) | 1.25-mm population-averaged FIB file in the ICBM152 space. |
-| FIB | 1.25-mm with ODF| fiber orientation maps and ODFs | [OneDrive](https://pitt-my.sharepoint.com/:u:/g/personal/yehfc_pitt_edu/EaLgkttMzG1Ml_u2u27KkP4BmITleZTCusTCLHt6e58rpw?e=5bJZJu) | 1.25-mm population-averaged ODFs |
+| FIB | 0.5-mm | fiber orientation maps | [Fiber Data Hub](https://github.com/data-others/atlas/releases/download/hcp1065/ICBM152_adult.05mm.fz) | 0.5-mm population-averaged FIB file in the ICBM152 space. |
+| FIB | 1-mm | fiber orientation maps | [Fiber Data Hub](https://github.com/data-others/atlas/releases/download/hcp1065/ICBM152_adult.1mm.fz) | 1-mm population-averaged FIB file in the ICBM152 space. The FIB file is ready for DSI Studio to run fiber tracking. |
+| FIB | 1-mm / 2-mm signal template | diffusion signal & QSDR templates | [Fiber Data Hub (`human`)](https://github.com/data-others/atlas/releases/tag/human) | 1-mm and 2-mm population-averaged diffusion signal (`*.sz`) and QSDR (`*.qsdr.fz`) templates in ICBM152 space. |
 | FIB | 2-mm | fiber orientation maps | [Github](https://github.com/frankyeh/DSI-Studio-atlas/raw/main/ICBM152_adult/ICBM152_adult.fib.gz) | 2-mm population-averaged FIB file in the ICBM152 space. |
 | Connectometry DB | 2-mm | anisotropy of 1065 subjects | [Zenodo](https://zenodo.org/record/6324701/files/HCP1065.2mm.db.fib.gz?download=1) | 2-mm anisotropy of 1065 subjects in the ICBM152 space |
 | NIFTI | 1-mm | Quantitative anisotropy (QA) | [Github](https://github.com/frankyeh/DSI-Studio-atlas/raw/main/ICBM152_adult/ICBM152_adult.QA.nii.gz) | 1-mm QA map derived from population-averaged ODF |
@@ -69,16 +69,16 @@ The HCP1065 DTI template is redistributed from FSL (<https://fsl.fmrib.ox.ac.uk/
 
 | File Format | Modality/Content | Link |
 | --- | --- | --- |
-| NIFTI | FSL-HCP1065-FA | <https://pitt-my.sharepoint.com/:u:/g/personal/yehfc_pitt_edu/EV3F_eZvN6NDv-PN4I05dzwBu1kLrqnK_N6VplznsVQv0Q?e=wXGOo7> |
-| NIFTI | FSL-HCP1065-L1 | <https://pitt-my.sharepoint.com/:u:/g/personal/yehfc_pitt_edu/EbAIqQWpo0tMmel0FVtjeacBjF9KLRf-_vKaRnWOK_Ef8w?e=PIShEa> |
-| NIFTI | FSL-HCP1065-L2 | <https://pitt-my.sharepoint.com/:u:/g/personal/yehfc_pitt_edu/EbbouNOBp5dPsZJAuxU3tZoBkt-FSYgdw2Q5ZTweIe0_KA?e=YGXl1V> |
-| NIFTI | FSL-HCP1065-L3 | <https://pitt-my.sharepoint.com/:u:/g/personal/yehfc_pitt_edu/EYx7wMxbv_RHh7rNwl8dUzABOzpn0QWLu92VyEUzL-OPjQ?e=XyaUtb> |
-| NIFTI | FSL-HCP1065-MD | <https://pitt-my.sharepoint.com/:u:/g/personal/yehfc_pitt_edu/ET4LVhH8yKBEof3pMAio56QBEhSaDTCYR_s84ieukNVyiA?e=cnkgsR> |
-| NIFTI | FSL-HCP1065-MO | <https://pitt-my.sharepoint.com/:u:/g/personal/yehfc_pitt_edu/EcPg8Rq-_uJHiiIxgSbUE1gB-TwVY7JBEwpFVap5Y_zckQ?e=g4yj8W> |
-| NIFTI | FSL-HCP1065-tensor | <https://pitt-my.sharepoint.com/:u:/g/personal/yehfc_pitt_edu/ERC8xjhG46VKiYd5cGFSJPIBQ04_a10Q9WcgYS4fLyfyDw?e=gbxKov> |
-| NIFTI | FSL-HCP1065-V1 | <https://pitt-my.sharepoint.com/:u:/g/personal/yehfc_pitt_edu/EaV0OpFqYDVFtOTp8KHFNTgBh9xMLBe_opFtoK9X-KZ2HA?e=f5CpEO> |
-| NIFTI | FSL-HCP1065-V2 | <https://pitt-my.sharepoint.com/:u:/g/personal/yehfc_pitt_edu/ERKhajyiyRlOkli5ww9BUX4Bn52Sk1femjFYuS8zyMx-nA?e=dANhRT> |
-| NIFTI | FSL-HCP1065-V3 | <https://pitt-my.sharepoint.com/:u:/g/personal/yehfc_pitt_edu/EdS1toEEnntIkGwyytqGoB4Bwxht> |
+| NIFTI | FSL-HCP1065-FA | <https://git.fmrib.ox.ac.uk/fsl/data_standard/-/raw/master/FSL_HCP1065_FA_1mm.nii.gz> |
+| NIFTI | FSL-HCP1065-L1 | <https://git.fmrib.ox.ac.uk/fsl/data_standard/-/raw/master/FSL_HCP1065_L1_1mm.nii.gz> |
+| NIFTI | FSL-HCP1065-L2 | <https://git.fmrib.ox.ac.uk/fsl/data_standard/-/raw/master/FSL_HCP1065_L2_1mm.nii.gz> |
+| NIFTI | FSL-HCP1065-L3 | <https://git.fmrib.ox.ac.uk/fsl/data_standard/-/raw/master/FSL_HCP1065_L3_1mm.nii.gz> |
+| NIFTI | FSL-HCP1065-MD | <https://git.fmrib.ox.ac.uk/fsl/data_standard/-/raw/master/FSL_HCP1065_MD_1mm.nii.gz> |
+| NIFTI | FSL-HCP1065-MO | <https://git.fmrib.ox.ac.uk/fsl/data_standard/-/raw/master/FSL_HCP1065_MO_1mm.nii.gz> |
+| NIFTI | FSL-HCP1065-tensor | <https://git.fmrib.ox.ac.uk/fsl/data_standard/-/raw/master/FSL_HCP1065_tensor_1mm.nii.gz> |
+| NIFTI | FSL-HCP1065-V1 | <https://git.fmrib.ox.ac.uk/fsl/data_standard/-/raw/master/FSL_HCP1065_V1_1mm.nii.gz> |
+| NIFTI | FSL-HCP1065-V2 | <https://git.fmrib.ox.ac.uk/fsl/data_standard/-/raw/master/FSL_HCP1065_V2_1mm.nii.gz> |
+| NIFTI | FSL-HCP1065-V3 | <https://git.fmrib.ox.ac.uk/fsl/data_standard/-/raw/master/FSL_HCP1065_V3_1mm.nii.gz> |
 
 # Pitt DSI Fiber Templates
 
@@ -100,8 +100,7 @@ The following data were group averages of normal subjects scanned by Grid 258-di
 | NII.gz | - | AD Template | [GRID AD template](https://zenodo.org/record/6324701/files/Grid258_ad.nii.gz?download=1) | Axial Diffusivity (AD) template in the NIfTI format. |
 | NII.gz | - | MD Template | [GRID MD template](https://zenodo.org/record/6324701/files/Grid258_md.nii.gz?download=1) | Mean Diffusivity (MD) template in the NIfTI format. |
 | NII.gz | - | RD Template | [GRID RD template](https://zenodo.org/record/6324701/files/Grid258_rd.nii.gz?download=1) | Radial Diffusivity (RD) template in the NIfTI format. |
-| DB.FIB | - | Connectometry DB  | [QA Connectometry DB](https://pitt-my.sharepoint.com/:u:/g/personal/yehfc_pitt_edu/EeNCSd5Aql9Nv3m_0yhkRhYB4sOy1YpM4JeOS1hYim7lCQ?e=ntESpg) | Quantitative anisotropy of the subjects |
-| DB.FIB | - | Connectometry DB  | [FA Connectometry DB](https://pitt-my.sharepoint.com/:u:/g/personal/yehfc_pitt_edu/EU5pNgbm1iJEiC4zLUIO8RMB17JLvWsJ0mFma45TsoalXw?e=v7QGcj) | Fractional anisotropy of the subjects |
+| DB.FIB | - | Connectometry DB  | [Zenodo archive](https://zenodo.org/record/6324701) / [Fiber Data Hub (`human`)](https://github.com/data-others/atlas/releases/tag/human) | Superseded by HCP1065 / FDH human templates |
 
 
 # CMU-60 DSI Young Adult Template

@@ -4,7 +4,7 @@
 
 ## Download
 
-- [MNI space images in NIFTI files](https://pitt-my.sharepoint.com/:f:/g/personal/yehfc_pitt_edu/EpfUIKeDq0RHiayNGkt2kTEBwN_MsWerxfCxgHM2IWVe2Q?e=LdY3Nj)
+- [MNI space images in NIFTI files (Fiber Data Hub `data-others/atlas` `bigbrain`)](https://github.com/data-others/atlas/releases/tag/bigbrain)
 
 ## License
 

@@ -15,11 +15,11 @@ Users using the files should follow agreement and [cite/acknowledge the source](
 
 > This analysis used Bridges-2 at Pittsburgh Supercomputer Center through allocation CIS200026 from the Advanced Cyberinfrastructure Coordination Ecosystem: Services & Support (ACCESS) program (Boerner TJ, Deems S, Furlani TR, Knuth SL, Towns J. Access: Advancing innovation: Nsf’s advanced cyberinfrastructure coordination ecosystem: Services & support. InPractice and Experience in Advanced Research Computing 2023 Jul 23 pp. 173-176).
 
-- [642 FIB files](https://pitt-my.sharepoint.com/:f:/g/personal/yehfc_pitt_edu/EjTFYS254-ZJpHOiyb3dQnYBYKSIrsSp2WaymT9ZGAstGA?e=hHWVWT) (Ready-to-track using [DSI Studio](https://dsi-studio.labsolver.org))
-- [642 SRC files](https://pitt-my.sharepoint.com/:f:/g/personal/yehfc_pitt_edu/EpU-Q0UfT41Koq0hQSAAJDMBvSVaWp8DjRqVagvjOcqWUA?e=fmDWQE) (none repeated scans, including twins)
-- [164 Scan-Rescan SRC files (n=82)](https://pitt-my.sharepoint.com/:f:/g/personal/yehfc_pitt_edu/EoIm-xClb-RFvdkozLRwr1wBgmbpzga-fdqt7-AlMzSArQ?e=EdSwd7) Repeated scan of the same subjects. All subjects are also included in the 642 SRC files above. These SRC files are preprocessed results from [the diffusion SHARD pipeline](https://biomedia.github.io/dHCP-release-notes/dwi-shard.html). The background signals are zeroed and image dimension cropped. The data are largely reduced and CANNOT be reversed back to the original data distribution.
-- [Connectometry DB](https://pitt-my.sharepoint.com/:f:/g/personal/yehfc_pitt_edu/EtpIYIZ9Xt5Dvvd4-mmX6NIBDXnIBVBwMswWmbPILA_dWg?e=O3BoDn) for correlational or differential tractography
-- [Demographics](https://biomedia.github.io/dHCP-release-notes/supplementary_files/combined.tsv)
+- [642 FIB files (`*.gqi.fz`, `*.qsdr.fz`)](https://github.com/data-hcp/lifespan/releases/tag/dhcp) (Ready-to-track using [DSI Studio](https://dsi-studio.labsolver.org))
+- [642 SRC files (`*.sz`)](https://github.com/data-hcp/lifespan/releases/tag/dhcp) (none repeated scans, including twins)
+- [164 Scan-Rescan SRC & FIB files (n=82)](https://github.com/data-hcp/lifespan/releases/tag/dhcp-retest) Repeated scan of the same subjects. All subjects are also included in the 642 SRC files above. These SRC files are preprocessed results from [the diffusion SHARD pipeline](https://biomedia.github.io/dHCP-release-notes/dwi-shard.html). The background signals are zeroed and image dimension cropped. The data are largely reduced and CANNOT be reversed back to the original data distribution.
+- Connectometry DB: build from `*.qsdr.fz` in the [Fiber Data Hub `dhcp` release](https://github.com/data-hcp/lifespan/releases/tag/dhcp) using DSI Studio `[Step C1]` for correlational or differential tractography
+- [Demographics (`participants.tsv`)](https://github.com/data-hcp/lifespan/releases/download/dhcp_1/participants.tsv) and [Phenotypes (`phenotypes.tsv`)](https://github.com/data-hcp/lifespan/releases/download/dhcp_1/phenotypes.tsv)
 
 # Processing Steps
 

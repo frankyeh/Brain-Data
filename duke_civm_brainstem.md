@@ -2,11 +2,8 @@
 
 ## Download
 
-Program-data package
-
-- [Windows version](https://pitt-my.sharepoint.com/:u:/g/personal/yehfc_pitt_edu/EWRM_KlfAMZHoHnrKsb_U18BbTeS7MpD3xbyhZtohxvFaA?download=1) (534MB zip file, no installation needed, unzip and run)
-
-- [Mac version](https://pitt-my.sharepoint.com/:u:/g/personal/yehfc_pitt_edu/ERiXjbVEss5DgQlDjKodKwcBw6SPRR2ECJjDtJw7oHLWRA?download=1) (592MB dmg file, no installation needed, open and run)
+- [Fiber Data Hub release (`data-others/brain` `duke-civm`)](https://github.com/data-others/brain/releases/tag/duke-civm) — includes ready-to-track FIB files (`duke-civm.brainstem.gqi.fz`, `duke-civm.brainstem.qsdr.fz`), structural GRE (`duke-civm.brainstem.gre.nii.gz`), and brainstem atlas (`duke-civm.brainstem.atlas.nii.gz`, `duke-civm.brainstem.atlas.txt`).
+  - Open the `.fz` files using [DSI Studio](https://dsi-studio.labsolver.org) at `[Step T3: Fiber Tracking]`.
 
   **Method**
   > A HARDI scheme was used, and a total of 120 diffusion sampling directions were acquired. The b-value was 4000 s/mm2. The in-plane resolution was 0.2 mm. The slice thickness was 0.2 mm. The b-table was checked by an automatic quality control routine to ensure its accuracy (Schilling et al. MRI, 2019). The restricted diffusion was quantified using restricted diffusion imaging (Yeh et al., MRM, 77:603--612 (2017)). The diffusion data were reconstructed using generalized q-sampling imaging (Yeh et al., IEEE TMI, ;29(9):1626-35, 2010) with a diffusion sampling length ratio of 0.4.

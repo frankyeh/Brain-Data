@@ -93,7 +93,7 @@ curl -s https://api.github.com/repos/data-others/brain/releases/tags/mit-casl | 
 * **Modalities:** Eddy-corrected DWI (SRC/FIB), T1w, demographics; behavioral assessments
 * **License:** **CC BY-NC**
 * **Reference:** Liu et al., *Sci Data*, 2017
-* **Source:** CoRR / SLIM project; OneDrive links in release
+* **Source:** CoRR / SLIM project; hosted on Fiber Data Hub (`data-others/brain` `swu-slim`)
 * **Typical uses:** Reliability studies, longitudinal modeling, diffusion reconstruction benchmarks.
 
 ### GitHub one-line download (`swu-slim`)

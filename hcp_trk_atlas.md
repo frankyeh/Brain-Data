@@ -59,9 +59,9 @@ The HCP842 tractography atlas uses [FSL's FA map](https://fsl.fmrib.ox.ac.uk/fsl
 
 | Data | Format  | Note    |
 |----|-----|-----|
-| [HCP842 Population-averaged tractography atlas (streamline)](https://pitt-my.sharepoint.com/:f:/g/personal/yehfc_pitt_edu/EvV49cgSEWpFmJOwtRO28moB7b_yXTDUIx5lnP0opd-waA?e=6w2v4J) | TRK | |
+| [HCP1065 Population-averaged tractography atlas (streamline, supersedes HCP842)](https://github.com/data-others/atlas/releases/download/hcp1065/hcp1065_avg_tracts_trk.zip) | TRK | Superseded by HCP1065 on Fiber Data Hub |
 | [HCP842 Population-averaged tractography atlas (volume)](https://zenodo.org/record/3627772#.Xi0q02hKiUk) | NIFTI | |
-| [HCP842 Population-averaged tractography atlas (figure)](https://pitt-my.sharepoint.com/:f:/g/personal/yehfc_pitt_edu/ErvN3WnoP7FHlJjinNVNq3IB753wSm4QGvHgzMACOURP8Q?e=VmySKx) | JPG | |
-| [HCP842 Connectivity matrix (EXCEL) and connectograms in (PNG)](https://pitt-my.sharepoint.com/:f:/g/personal/yehfc_pitt_edu/EmzLbtr_IA9LrKMCfC1aC6cB_ag6Ivwj8DJA5o71_kHm9w?e=QYnZVK) | Excel PNG | |
+| [HCP1065 Population-averaged tractography atlas (figures, supersedes HCP842)](https://github.com/data-others/atlas/releases/download/hcp1065/hcp1065_prob_coverage_jpg.zip) | JPG | Superseded by HCP1065 on Fiber Data Hub |
+| [HCP1065 Tract-to-region connectome (EXCEL, supersedes HCP842)](https://github.com/data-others/atlas/releases/download/hcp1065/tract_to_region_connectome.xlsx) | Excel | Superseded by HCP1065 on Fiber Data Hub |
 | [HCP842 Abbreviations](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6921501/bin/NIHMS1062874-supplement-1.pdf) | PDF | |
 

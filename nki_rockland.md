@@ -29,12 +29,10 @@ The NKI-Rockland phenotypic battery primarily focuses on dimensional mental heal
 
 | File Format | Modality/Content | Link | Details |
 |-------------|---|---|---------|
-| SRC | Eddy corrected DWI | [OneDrive](https://pitt-my.sharepoint.com/:f:/g/personal/yehfc_pitt_edu/EqZQ-MtXjsJIrsSR6NG-UdoBsAbG02mIFjLIhkxYh-9vhQ?e=hxJ4rN) | The SRC files contain raw dMRI signals for modeling. They can be reconstructed in DSI Studio to generate FIB files. The original NIFTI files can be downloaded from the HCP's connectome db website. |
-| FIB | Fiber orientation maps in the native space| [OneDrive](https://pitt-my.sharepoint.com/:f:/g/personal/yehfc_pitt_edu/EoBg23PFRJJDhyadw9m6zmcBe9MAk_AmMET936jMdrXTTQ?e=TEwhB0) | GQI reconstructed FIB file in the native space. The FIB files are track-ready files for DSI Studio to run fiber tracking. |
-| NIFTI | T1W/T2W | [OneDrive](https://pitt-my.sharepoint.com/:f:/g/personal/yehfc_pitt_edu/EpS8KXagRYxBjw6AO4B6QFkBx9O5xqJiMcnwC-BlfsBzAw?e=5uQKUT) |  |
-| Text file | basic demographics (age sex) | [OneDrive](https://pitt-my.sharepoint.com/:u:/g/personal/yehfc_pitt_edu/Ebt-DMl-V-xEt3IbMk_mPB8BMMCteOQIrqm1gu44jM1HBw?e=tibzFF) | |
-
-Download OneDrive data using [OneDrive Linux GUI](https://github.com/bpozdena/OneDriveGUI)
+| SRC | Eddy corrected DWI | [Fiber Data Hub](https://github.com/data-others/brain/releases/tag/nki-rockland) | The SRC files contain raw dMRI signals for modeling. They can be reconstructed in DSI Studio to generate FIB files. |
+| FIB | Fiber orientation maps in the native/MNI space| [Fiber Data Hub](https://github.com/data-others/brain/releases/tag/nki-rockland) | GQI (`*.gqi.fz`) and QSDR (`*.qsdr.fz`) reconstructed FIB files. The FIB files are track-ready files for DSI Studio to run fiber tracking. |
+| NIFTI | T1W/T2W | [Fiber Data Hub](https://github.com/data-others/brain/releases/tag/nki-rockland) |  |
+| Text file | basic demographics (age sex) | [participants.tsv](https://github.com/data-others/brain/releases/download/nki-rockland_1/participants.tsv) | |
 
 - BAS1: BASELINE1
 - BAS2: BASELINE2
