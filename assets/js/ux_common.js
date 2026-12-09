@@ -1,5 +1,12 @@
-/* Generated from AI-Skill/ux/ux_common.py (v2026-12-05 21:28 · ux_common.py · modified 2026-12-05 21:28:30) — do not hand-edit. */
+/* Generated from AI-Skill/ux/ux_common.py (v2026-12-09 14:31 · ux_common.py · modified 2026-12-09 14:31:15) — do not hand-edit. */
 
+const UX_ICO_MAP = {"orbit":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"2.2\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9.5\" ry=\"4\" transform=\"rotate(-24 12 12)\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9.5\" ry=\"4\" transform=\"rotate(24 12 12)\"/></svg>","reset":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"7\"/><line x1=\"12\" y1=\"2\" x2=\"12\" y2=\"5\"/><line x1=\"12\" y1=\"19\" x2=\"12\" y2=\"22\"/><line x1=\"2\" y1=\"12\" x2=\"5\" y2=\"12\"/><line x1=\"19\" y1=\"12\" x2=\"22\" y2=\"12\"/></svg>","sync":"<svg viewBox=\"0 0 24 24\"><polyline points=\"23 4 23 10 17 10\"/><polyline points=\"1 20 1 14 7 14\"/><path d=\"M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15\"/></svg>","fullscreen":"<svg viewBox=\"0 0 24 24\"><path d=\"M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3\"/></svg>","settings":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z\"/></svg>","restart":"<svg viewBox=\"0 0 24 24\"><path d=\"M23 4v6h-6\"/><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"/></svg>","search":"<svg viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"/></svg>","more":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"19\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"5\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/></svg>","sliders":"<svg viewBox=\"0 0 24 24\"><line x1=\"4\" y1=\"21\" x2=\"4\" y2=\"14\"/><line x1=\"4\" y1=\"10\" x2=\"4\" y2=\"3\"/><line x1=\"12\" y1=\"21\" x2=\"12\" y2=\"12\"/><line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"3\"/><line x1=\"20\" y1=\"21\" x2=\"20\" y2=\"16\"/><line x1=\"20\" y1=\"12\" x2=\"20\" y2=\"3\"/><line x1=\"1\" y1=\"14\" x2=\"7\" y2=\"14\"/><line x1=\"9\" y1=\"8\" x2=\"15\" y2=\"8\"/><line x1=\"17\" y1=\"16\" x2=\"23\" y2=\"16\"/></svg>","up":"<svg viewBox=\"0 0 24 24\"><line x1=\"12\" y1=\"19\" x2=\"12\" y2=\"5\"/><polyline points=\"5 12 12 5 19 12\"/></svg>","folder-plus":"<svg viewBox=\"0 0 24 24\"><path d=\"M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z\"/><line x1=\"12\" y1=\"11\" x2=\"12\" y2=\"17\"/><line x1=\"9\" y1=\"14\" x2=\"15\" y2=\"14\"/></svg>","folder-open":"<svg viewBox=\"0 0 24 24\"><path d=\"M2 6a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v2H2V6z\"/><path d=\"M2 10h20l-2 9a2 2 0 0 1-2 1H6a2 2 0 0 1-2-1l-2-9z\"/></svg>","upload":"<svg viewBox=\"0 0 24 24\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"17 8 12 3 7 8\"/><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"15\"/></svg>","cut":"<svg viewBox=\"0 0 24 24\"><circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><line x1=\"20\" y1=\"4\" x2=\"8.12\" y2=\"15.88\"/><line x1=\"14.47\" y1=\"14.48\" x2=\"20\" y2=\"20\"/><line x1=\"8.12\" y1=\"8.12\" x2=\"12\" y2=\"12\"/></svg>","copy":"<svg viewBox=\"0 0 24 24\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/></svg>","paste":"<svg viewBox=\"0 0 24 24\"><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/></svg>","trash":"<svg viewBox=\"0 0 24 24\"><polyline points=\"3 6 5 6 21 6\"/><path d=\"M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6\"/><path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2\"/></svg>","external":"<svg viewBox=\"0 0 24 24\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"/></svg>","cloud":"<svg viewBox=\"0 0 24 24\"><path d=\"M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z\"/></svg>","expand":"<svg viewBox=\"0 0 24 24\"><polyline points=\"15 3 21 3 21 9\"/><polyline points=\"9 21 3 21 3 15\"/><line x1=\"21\" y1=\"3\" x2=\"14\" y2=\"10\"/><line x1=\"3\" y1=\"21\" x2=\"10\" y2=\"14\"/></svg>","close":"<svg viewBox=\"0 0 24 24\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"/><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"/></svg>","locate":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3m0 14v3M2 12h3m14 0h3\"/><circle cx=\"12\" cy=\"12\" r=\"8\"/></svg>","pulse":"<svg viewBox=\"0 0 24 24\"><polyline points=\"22 12 18 12 15 21 9 3 6 12 2 12\"/></svg>","fly":"<svg viewBox=\"0 0 24 24\"><polygon points=\"3 11 22 2 13 21 11 13 3 11\"/></svg>","mic":"<svg viewBox=\"0 0 24 24\"><path d=\"M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><line x1=\"12\" y1=\"19\" x2=\"12\" y2=\"23\"/><line x1=\"8\" y1=\"23\" x2=\"16\" y2=\"23\"/></svg>","pause":"<svg viewBox=\"0 0 24 24\"><rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/></svg>","group":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"7\" height=\"16\" rx=\"1.5\"/><rect x=\"14\" y=\"4\" width=\"7\" height=\"16\" rx=\"1.5\"/><line x1=\"10\" y1=\"12\" x2=\"14\" y2=\"12\"/></svg>","login":"<svg viewBox=\"0 0 24 24\"><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\"/><polyline points=\"10 17 15 12 10 7\"/><line x1=\"15\" y1=\"12\" x2=\"3\" y2=\"12\"/></svg>","layout":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"9\" y1=\"3\" x2=\"9\" y2=\"21\"/></svg>","shuffle":"<svg viewBox=\"0 0 24 24\"><polyline points=\"16 3 21 3 21 8\"/><line x1=\"4\" y1=\"20\" x2=\"21\" y2=\"3\"/><polyline points=\"21 16 21 21 16 21\"/><line x1=\"15\" y1=\"15\" x2=\"21\" y2=\"21\"/><line x1=\"4\" y1=\"4\" x2=\"9\" y2=\"9\"/></svg>","check":"<svg viewBox=\"0 0 24 24\"><polyline points=\"20 6 9 17 4 12\"/></svg>","play":"<svg viewBox=\"0 0 24 24\"><polygon points=\"6 4 20 12 6 20 6 4\"/></svg>","reply":"<svg viewBox=\"0 0 24 24\"><polyline points=\"9 14 4 9 9 4\"/><path d=\"M20 20v-7a4 4 0 0 0-4-4H4\"/></svg>","send":"<svg viewBox=\"0 0 24 24\"><line x1=\"22\" y1=\"2\" x2=\"11\" y2=\"13\"/><polygon points=\"22 2 15 22 11 13 2 9 22 2\"/></svg>","sparkle":"<svg viewBox=\"0 0 24 24\"><path d=\"M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z\"/></svg>","shield":"<svg viewBox=\"0 0 24 24\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/></svg>","calendar":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/></svg>","calendar-plus":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/><line x1=\"12\" y1=\"13\" x2=\"12\" y2=\"19\"/><line x1=\"9\" y1=\"16\" x2=\"15\" y2=\"16\"/></svg>","star":"<svg viewBox=\"0 0 24 24\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg>","terminal":"<svg viewBox=\"0 0 24 24\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>","download":"<svg viewBox=\"0 0 24 24\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\"/></svg>","back":"<svg viewBox=\"0 0 24 24\"><line x1=\"19\" y1=\"12\" x2=\"5\" y2=\"12\"/><polyline points=\"12 19 5 12 12 5\"/></svg>","undo":"<svg viewBox=\"0 0 24 24\"><polyline points=\"9 14 4 9 9 4\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 0 11H11\"/></svg>","globe":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9.5\"/><ellipse cx=\"12\" cy=\"12\" rx=\"4.2\" ry=\"9.5\"/><line x1=\"2.5\" y1=\"12\" x2=\"21.5\" y2=\"12\"/></svg>","split":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><line x1=\"12\" y1=\"4\" x2=\"12\" y2=\"20\"/></svg>","volume":"<svg viewBox=\"0 0 24 24\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"/><path d=\"M15.54 8.46a5 5 0 0 1 0 7.07\"/><path d=\"M19.07 4.93a10 10 0 0 1 0 14.14\"/></svg>","volume-mute":"<svg viewBox=\"0 0 24 24\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"/><line x1=\"23\" y1=\"9\" x2=\"17\" y2=\"15\"/><line x1=\"17\" y1=\"9\" x2=\"23\" y2=\"15\"/></svg>","edit":"<svg viewBox=\"0 0 24 24\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z\"/></svg>","save":"<svg viewBox=\"0 0 24 24\"><path d=\"M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z\"/><polyline points=\"17 21 17 13 7 13 7 21\"/><polyline points=\"7 3 7 8 15 8\"/></svg>","eye":"<svg viewBox=\"0 0 24 24\"><path d=\"M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>","wrap":"<svg viewBox=\"0 0 24 24\"><line x1=\"3\" y1=\"6\" x2=\"21\" y2=\"6\"/><path d=\"M3 12h15a3 3 0 1 1 0 6h-4\"/><polyline points=\"16 16 14 18 16 20\"/><line x1=\"3\" y1=\"18\" x2=\"9\" y2=\"18\"/></svg>","users":"<svg viewBox=\"0 0 24 24\"><path d=\"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M23 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/></svg>","clock":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><polyline points=\"12 7 12 12 15.5 14\"/></svg>","chat":"<svg viewBox=\"0 0 24 24\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/></svg>","list":"<svg viewBox=\"0 0 24 24\"><line x1=\"8\" y1=\"6\" x2=\"21\" y2=\"6\"/><line x1=\"8\" y1=\"12\" x2=\"21\" y2=\"12\"/><line x1=\"8\" y1=\"18\" x2=\"21\" y2=\"18\"/><circle cx=\"4\" cy=\"6\" r=\"1\"/><circle cx=\"4\" cy=\"12\" r=\"1\"/><circle cx=\"4\" cy=\"18\" r=\"1\"/></svg>","paperclip":"<svg viewBox=\"0 0 24 24\"><path d=\"M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48\"/></svg>","home":"<svg viewBox=\"0 0 24 24\"><path d=\"M3 10.5L12 3l9 7.5\"/><path d=\"M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5\"/></svg>","music":"<svg viewBox=\"0 0 24 24\"><path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/></svg>","timeline":"<svg viewBox=\"0 0 24 24\"><line x1=\"3\" y1=\"12\" x2=\"21\" y2=\"12\"/><circle cx=\"7\" cy=\"12\" r=\"2.2\"/><circle cx=\"13\" cy=\"12\" r=\"2.2\"/><circle cx=\"19\" cy=\"12\" r=\"2.2\"/></svg>","clusters":"<svg viewBox=\"0 0 24 24\"><circle cx=\"7\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"7\" r=\"2.5\"/><circle cx=\"13\" cy=\"17\" r=\"3.5\"/></svg>","columns":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"5\" height=\"16\" rx=\"1\"/><rect x=\"9.5\" y=\"4\" width=\"5\" height=\"16\" rx=\"1\"/><rect x=\"16\" y=\"4\" width=\"5\" height=\"16\" rx=\"1\"/></svg>","unified":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"10\" width=\"18\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"16\" width=\"18\" height=\"4\" rx=\"1\"/></svg>","image":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><polyline points=\"21 15 16 10 5 21\"/></svg>"};
+function uxIco(name, sz) {
+  const raw = UX_ICO_MAP[name];
+  if (!raw) return '';
+  const n = sz || 12;
+  return raw.replace('<svg ', `<svg style="width:${n}px;height:${n}px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex-shrink:0" `);
+}
 const MONO_FONT = '"JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace';
 function isAppFocused() {
   try {
@@ -34,31 +41,116 @@ function strHash(s) {
   for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
   return h >>> 0;
 }
+const _CANVAS_CACHE = new WeakMap();
+const _CANVAS_RO = (typeof ResizeObserver === "function")
+  ? new ResizeObserver((entries) => {
+      for (const e of entries) {
+        const entry = _CANVAS_CACHE.get(e.target);
+        if (entry) { entry.W = e.contentRect.width; entry.H = e.contentRect.height; }
+      }
+    })
+  : null;
 function prepCanvas(canvas, maxDpr = 1.5) {
   if (!canvas) return null;
-  const rect = canvas.getBoundingClientRect();
-  if (rect.width < 10 || rect.height < 10) return null;
+  let entry = _CANVAS_CACHE.get(canvas);
+  if (!entry) {
+    const r = canvas.getBoundingClientRect();
+    entry = { W: r.width, H: r.height, ctx: canvas.getContext("2d") };
+    if (_CANVAS_RO) {
+      _CANVAS_CACHE.set(canvas, entry);
+      _CANVAS_RO.observe(canvas);
+    }
+  }
+  if (entry.W < 10 || entry.H < 10) {
+    const r = canvas.getBoundingClientRect();
+    if (r.width < 10 || r.height < 10) return null;
+    entry.W = r.width;
+    entry.H = r.height;
+  }
+  const W = entry.W, H = entry.H;
   const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
-  const pw = Math.round(rect.width * dpr), ph = Math.round(rect.height * dpr);
+  const pw = Math.round(W * dpr), ph = Math.round(H * dpr);
   if (canvas.width !== pw || canvas.height !== ph) {
     canvas.width = pw;
     canvas.height = ph;
   }
-  const ctx = canvas.getContext("2d");
+  const ctx = entry.ctx;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, rect.width, rect.height);
-  return { ctx, W: rect.width, H: rect.height, rect };
+  ctx.clearRect(0, 0, W, H);
+  return { ctx, W, H, dpr, rect: { width: W, height: H } };
 }
 function bindVisibilityWake(onWake) {
   document.addEventListener("visibilitychange", () => {
     if (!isViewportHidden()) onWake();
   });
-  let wasZero = (window.innerWidth === 0 || window.innerHeight === 0);
   window.addEventListener("resize", () => {
-    const isZero = (window.innerWidth === 0 || window.innerHeight === 0);
-    if (wasZero && !isZero && !document.hidden) onWake();
-    wasZero = isZero;
+    if (!isViewportHidden()) onWake();
   });
+  window.addEventListener("focus", () => {
+    if (!isViewportHidden()) onWake();
+  });
+  window.addEventListener("message", (ev) => {
+    if (ev && ev.data && ev.data.type === "cb-chrome" && !isViewportHidden()) onWake();
+  });
+}
+const _HEX_RGB_CACHE = new Map();
+function hexRgb(hex) {
+  const k = String(hex || "#2563eb");
+  let hit = _HEX_RGB_CACHE.get(k);
+  if (hit) return hit;
+  const m = k.replace("#", "");
+  const n = parseInt(m.length === 3 ? m[0] + m[0] + m[1] + m[1] + m[2] + m[2] : m, 16);
+  hit = Number.isFinite(n) ? [(n >> 16) & 255, (n >> 8) & 255, n & 255] : [37, 99, 235];
+  if (_HEX_RGB_CACHE.size > 256) _HEX_RGB_CACHE.clear();
+  _HEX_RGB_CACHE.set(k, hit);
+  return hit;
+}
+function rgba(hex, a) {
+  const [r, g, b] = hexRgb(hex);
+  return `rgba(${r},${g},${b},${a})`;
+}
+function hash01(str) { return (strHash(str) % 10000) / 10000; }
+function drawPoly3D(ctx, pts, fill, stroke, lw = 1) {
+  const n = pts.length;
+  if (!n) return;
+  ctx.beginPath();
+  ctx.moveTo(pts[0].sx, pts[0].sy);
+  for (let i = 1; i < n; i++) ctx.lineTo(pts[i].sx, pts[i].sy);
+  ctx.closePath();
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+}
+function pointInPoly(px, py, pts) {
+  let inside = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const xi = pts[i].sx != null ? pts[i].sx : pts[i].x, yi = pts[i].sy != null ? pts[i].sy : pts[i].y;
+    const xj = pts[j].sx != null ? pts[j].sx : pts[j].x, yj = pts[j].sy != null ? pts[j].sy : pts[j].y;
+    if (((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / ((yj - yi) || 1e-9) + xi)) inside = !inside;
+  }
+  return inside;
+}
+function drawHubMiniBar(c, bx, by, bw, bh, segs, trackCol, totalOverride) {
+  c.save();
+  c.beginPath();
+  c.roundRect(bx, by, bw, bh, bh * 0.5);
+  c.fillStyle = trackCol || "rgba(203, 213, 225, 0.55)";
+  c.fill();
+  c.clip();
+  let sum = 0;
+  for (let i = 0; i < segs.length; i++) sum += (segs[i].v || 0);
+  const tot = (totalOverride && totalOverride > 0) ? Math.max(totalOverride, sum) : sum;
+  if (tot > 0 && sum > 0) {
+    let cx = bx;
+    for (let i = 0; i < segs.length; i++) {
+      const sg = segs[i];
+      if (!sg.v || sg.v <= 0) continue;
+      const sw = (sg.v / tot) * bw;
+      c.fillStyle = sg.col;
+      c.fillRect(cx, by, Math.max(1.5, sw), bh);
+      cx += sw;
+    }
+  }
+  c.restore();
 }
 function detectUXFormFactor() {
   const w = window.innerWidth || 1280, h = window.innerHeight || 800;
@@ -71,7 +163,7 @@ function detectUXFormFactor() {
     layout = (w >= h) ? "horizontal" : "upright";
   } else if ((hasTouch && longSide <= 1400) || w <= 1080) {
     device = "tablet";
-    layout = (aspect < 0.92) ? "upright" : "horizontal";
+    layout = (aspect < 1.15) ? "upright" : "horizontal";
   }
   return { device, layout, w, h, aspect, hasTouch };
 }
@@ -79,64 +171,104 @@ function ensureMobileUXStyle(scope = "") {
   if (document.getElementById("uxMobileStyle")) return;
   const s = scope ? scope + " " : "";
   const sShell = scope ? scope + ".shell" : ".shell";
+  const u = 'html[data-ux-layout="upright"]';
+  const h = 'html[data-ux-layout="horizontal"]';
+  const m = 'html:is([data-ux-layout="upright"],[data-ux-layout="horizontal"])';
+  const ph = 'html[data-ux-device="phone"]';
+  const ms = `${m} ${s}`;
+  const ps = `${ph} ${s}`;
   const st = document.createElement("style");
   st.id = "uxMobileStyle";
   st.textContent = `
     .ux-mgrid { flex: 1 1 0; min-height: 0; min-width: 0; display: flex; gap: 5px; overflow: hidden; }
-    html[data-ux-layout="upright"] .ux-mgrid { flex-direction: column; }
-    html[data-ux-layout="horizontal"] .ux-mgrid { flex-direction: row; }
-    html[data-ux-layout="upright"] .ux-mstage { flex: 1 1 56% !important; min-height: 180px !important; width: 100% !important; }
-    html[data-ux-layout="horizontal"] .ux-mstage { flex: 1 1 58% !important; min-width: 220px !important; height: 100% !important; }
+    ${u} .ux-mgrid { flex-direction: column; }
+    ${h} .ux-mgrid { flex-direction: row; }
+    ${u} .ux-mstage { flex: 1 1 59% !important; min-height: 185px !important; width: 100% !important; }
+    ${u}[data-ux-device="tablet"] .ux-mstage { flex: 1 1 62% !important; min-height: 240px !important; }
+    ${h} .ux-mstage { flex: 1 1 58% !important; min-width: 220px !important; height: 100% !important; }
     .ux-mdock {
       display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden;
       border: 1px solid var(--line-strong, #c8d0e0); background: var(--bg, #fff);
       transition: flex-basis 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .ux-mdock.ux-mdragging { transition: none !important; }
-    html[data-ux-layout="upright"] .ux-mdock { flex: 0 0 44%; min-height: 175px; }
-    html[data-ux-layout="upright"][data-ux-device="phone"] .ux-mdock { flex: 0 0 45%; min-height: 165px; }
-    html[data-ux-layout="upright"] .ux-mdock.ux-mdock-collapsed { flex: 0 0 auto !important; min-height: 0 !important; }
-    html[data-ux-layout="upright"] .ux-mdock.ux-mdock-collapsed .ux-mtabs,
-    html[data-ux-layout="upright"] .ux-mdock.ux-mdock-collapsed .ux-mbody { display: none !important; }
-    html[data-ux-layout="horizontal"] .ux-mdock { flex: 0 0 42%; min-width: 230px; max-width: 440px; }
-    html[data-ux-layout="horizontal"][data-ux-device="phone"] .ux-mdock { flex: 0 0 44%; min-width: 220px; max-width: 390px; }
+    ${u} .ux-mdock { flex: 0 0 41%; min-height: 165px; }
+    ${u}[data-ux-device="tablet"] .ux-mdock { flex: 0 0 38%; min-height: 190px; }
+    ${u}[data-ux-device="phone"] .ux-mdock { flex: 0 0 41%; min-height: 158px; }
+    ${u} .ux-mdock.ux-mdock-collapsed { flex: 0 0 auto !important; min-height: 0 !important; }
+    ${u} .ux-mdock.ux-mdock-collapsed :is(.ux-mbar, .ux-mbody) { display: none !important; }
+    ${h} .ux-mdock { flex: 0 0 42%; min-width: 230px; max-width: 440px; }
+    ${h}[data-ux-device="phone"] .ux-mdock { flex: 0 0 44%; min-width: 220px; max-width: 390px; }
+    ${m} .ux-mdock.ux-mdock-expanded {
+      position: fixed !important; inset: 0 !important; z-index: 55 !important;
+      flex: none !important; width: 100% !important; max-width: none !important; min-width: 0 !important;
+      height: 100vh !important; height: 100dvh !important; min-height: 0 !important;
+      border: 0 !important; border-radius: 0 !important;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) !important;
+      background: var(--bg, #ffffff) !important; transition: none !important;
+    }
+    ${m}[data-cb-merged="1"] .ux-mdock.ux-mdock-expanded {
+      top: var(--cb-bar-h, 34px) !important;
+      height: calc(100vh - var(--cb-bar-h, 34px)) !important;
+      height: calc(100dvh - var(--cb-bar-h, 34px)) !important;
+      padding-top: 0 !important; border-top: 1px solid var(--line-strong, #c8d0e0) !important;
+    }
+    html[data-ux-dock-fs="1"]:not([data-cb-merged="1"]) :is(${s}.topbar, ${s}header.top) { z-index: 10 !important; }
     .ux-mhandle {
       display: none; flex: 0 0 auto; align-items: center; justify-content: center; gap: 6px;
-      min-height: 18px; padding: 4px 10px 3px; background: var(--bg-sub, #f7f9fc);
+      width: 100%; border: 0; appearance: none; -webkit-appearance: none;
+      min-height: 15px; padding: 3px 10px 2px; background: var(--bg-sub, #f7f9fc);
       border-bottom: 1px solid var(--line, #e2e6f0);
       cursor: ns-resize; touch-action: none; user-select: none; -webkit-user-select: none;
     }
-    html[data-ux-layout="upright"] .ux-mhandle { display: flex; }
-    html[data-ux-layout="upright"] .ux-mdock.ux-mdock-collapsed .ux-mhandle {
-      min-height: 26px; padding: 5px 10px; border-bottom: 0;
-    }
+    ${u} .ux-mhandle { display: flex; }
+    ${u} .ux-mdock.ux-mdock-collapsed .ux-mhandle { min-height: 24px; padding: 4px 10px; border-bottom: 0; }
     .ux-mgrip {
-      width: 36px; height: 4px; border-radius: 999px;
+      width: 36px; height: 3.5px; border-radius: 999px;
       background: var(--line-strong, #c5cee0); transition: background 0.15s, width 0.15s;
     }
-    .ux-mhandle:active .ux-mgrip, .ux-mdock.ux-mdragging .ux-mgrip {
-      width: 44px; background: var(--pink, var(--accent, #2563eb));
-    }
+    .ux-mhandle:active .ux-mgrip, .ux-mdock.ux-mdragging .ux-mgrip { width: 44px; background: var(--pink, var(--accent, #2563eb)); }
     .ux-mhandle-lbl {
       display: none; font-family: var(--mono); font-size: 9px; font-weight: 800;
       letter-spacing: 0.05em; color: var(--muted, #697489); white-space: nowrap;
     }
-    html[data-ux-layout="upright"] .ux-mdock.ux-mdock-collapsed .ux-mhandle-lbl { display: inline; }
+    ${u} .ux-mdock.ux-mdock-collapsed .ux-mhandle-lbl { display: inline; }
     .ux-mhandle-chev {
       width: 11px; height: 11px; stroke: var(--muted, #697489); fill: none;
       stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
       transition: transform 0.2s ease; flex-shrink: 0;
     }
-    html[data-ux-layout="upright"] .ux-mdock.ux-mdock-collapsed .ux-mhandle-chev { transform: rotate(180deg); }
-    .ux-mtabs {
-      flex: 0 0 auto; display: flex; align-items: stretch; gap: 2px; padding: 3px 4px;
+    ${u} .ux-mdock.ux-mdock-collapsed .ux-mhandle-chev { transform: rotate(180deg); }
+    .ux-mbar {
+      flex: 0 0 auto; display: flex; align-items: stretch; min-width: 0;
       background: var(--bg-sub, #f7f9fc); border-bottom: 1px solid var(--line, #e2e6f0);
+    }
+    .ux-mtabs {
+      flex: 1 1 auto; min-width: 0; display: flex; align-items: stretch; gap: 2px; padding: 2px 4px;
       overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; touch-action: pan-x;
     }
     .ux-mtabs::-webkit-scrollbar { display: none; }
+    .ux-mfs-btn {
+      flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      min-width: 30px; min-height: 24px; padding: 0 7px; border: 0;
+      border-left: 1px solid var(--line, #e2e6f0); background: var(--bg-sub, #f7f9fc);
+      color: var(--muted, #697489); font-family: var(--mono); font-size: 8.5px; font-weight: 800;
+      letter-spacing: 0.03em; cursor: pointer; touch-action: manipulation; white-space: nowrap;
+      transition: background 0.14s, color 0.14s;
+    }
+    .ux-mfs-btn svg {
+      width: 12px; height: 12px; stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0;
+    }
+    .ux-mfs-btn:active, .ux-mdock.ux-mdock-expanded .ux-mfs-btn {
+      color: var(--pink, var(--accent, #2563eb));
+      background: var(--pink-soft, var(--accent-soft, rgba(37,99,235,0.08)));
+    }
+    .ux-mfs-btn:active { background: var(--pink-soft, var(--accent-soft, rgba(37,99,235,0.12))); }
+    .ux-mdock.ux-mdock-expanded .ux-mfs-btn { padding: 0 9px; min-height: 28px; }
     .ux-mtab {
       position: relative; flex: 0 0 auto; font-family: var(--mono); font-size: 9px; font-weight: 800;
-      letter-spacing: 0.03em; padding: 5px 8px; border: 1px solid transparent; background: transparent;
+      letter-spacing: 0.03em; padding: 4px 7px; border: 1px solid transparent; background: transparent;
       color: var(--muted, #697489); cursor: pointer; white-space: nowrap; touch-action: manipulation;
       overflow: hidden;
     }
@@ -144,196 +276,203 @@ function ensureMobileUXStyle(scope = "") {
       color: var(--pink, var(--accent, #2563eb)); border-color: var(--pink, var(--accent, #2563eb));
       background: var(--pink-soft, var(--accent-soft, rgba(37,99,235,0.08)));
     }
-    .ux-mtab-prog {
-      position: absolute; left: 0; bottom: 0; height: 2px; width: 0%;
-      background: var(--pink, var(--accent, #2563eb)); opacity: 0.85; pointer-events: none;
-    }
-    .ux-mtab-auto {
-      margin-left: auto; flex: 0 0 auto; font-family: var(--mono); font-size: 8.5px; font-weight: 800;
-      padding: 4px 7px; border: 1px solid var(--line-strong, #c8d0e0); background: var(--bg, #fff);
-      color: var(--muted, #697489); cursor: pointer; white-space: nowrap; touch-action: manipulation;
-    }
-    .ux-mtab-auto.on { color: #239168; border-color: #239168; background: rgba(35,145,104,0.08); }
     .ux-mbody { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+    .ux-mdock.ux-mdock-expanded .ux-mbody { overscroll-behavior: contain; }
     .ux-mbody > * { display: none !important; }
     .ux-mbody > .ux-mpanel-active {
       display: flex !important; flex-direction: column !important; flex: 1 1 0 !important;
-      min-height: 0 !important; width: 100% !important; height: 100% !important;
-      border: 0 !important; margin: 0 !important;
+      min-height: 0 !important; max-height: none !important; max-width: none !important;
+      width: 100% !important; height: 100% !important; border: 0 !important; margin: 0 !important;
     }
-    html[data-ux-layout="upright"] .ux-mhide, html[data-ux-layout="horizontal"] .ux-mhide { display: none !important; }
-    html[data-ux-layout="upright"] ${sShell}, html[data-ux-layout="horizontal"] ${sShell} {
+    .ux-mbody > .panel > .panel-h { padding: 1.5px 6px; font-size: 8.5px; }
+    ${m} .ux-mhide { display: none !important; }
+    ${m} ${sShell} {
       padding: max(4px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(5px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
       gap: 4px;
     }
-    html[data-ux-layout="upright"] ${s}.topbar, html[data-ux-layout="horizontal"] ${s}.topbar {
-      flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 3px; gap: 6px;
-    }
-    html[data-ux-layout="upright"] ${s}.topbar::-webkit-scrollbar, html[data-ux-layout="horizontal"] ${s}.topbar::-webkit-scrollbar { display: none; }
-    html[data-ux-layout="upright"] ${s}.tb-pop, html[data-ux-layout="horizontal"] ${s}.tb-pop {
+    ${ms}.topbar { flex-wrap: nowrap; overflow: hidden; padding-bottom: 0; gap: 5px; }
+    ${ms}.topbar :is(.top-l, .top-r) { flex-shrink: 0; }
+    ${ms}.topbar .top-c { flex: 1 1 auto; min-width: 0; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    ${ms}.topbar .top-c::-webkit-scrollbar { display: none; }
+    ${ms}.tb-pop {
       position: fixed !important; top: max(38px, calc(env(safe-area-inset-top) + 34px));
       right: max(8px, env(safe-area-inset-right)) !important; left: auto !important;
       width: min(304px, calc(100vw - 16px)) !important; max-width: calc(100vw - 16px) !important;
       max-height: calc(100dvh - 52px) !important; overflow-y: auto !important;
       -webkit-overflow-scrolling: touch; z-index: 950 !important;
     }
-    html[data-ux-layout="upright"] ${s}.tb-pop.filters, html[data-ux-layout="horizontal"] ${s}.tb-pop.filters {
+    ${ms}.tb-pop.filters {
       left: max(8px, env(safe-area-inset-left)) !important;
       right: max(8px, env(safe-area-inset-right)) !important;
       width: auto !important;
     }
-    html[data-ux-layout="upright"] ${s}.tb-pop-mhdr, html[data-ux-layout="horizontal"] ${s}.tb-pop-mhdr { display: flex; }
-    html[data-ux-layout="upright"] ${s}.brand .sub, html[data-ux-layout="horizontal"] ${s}.brand .sub { display: none; }
-    html[data-ux-device="phone"] ${s}.brand h1 { font-size: 12px; }
-    html[data-ux-device="phone"] ${s}.brand-ver { font-size: 8.5px; }
-    html[data-ux-device="phone"] ${s}.counter-card, html[data-ux-device="phone"] ${s}.minimap-box, html[data-ux-device="phone"] ${s}.legend-bar { display: none !important; }
-    html[data-ux-device="phone"] ${s}.spotlight-card { width: calc(100% - 14px); left: 7px; bottom: 5px; padding: 4px 7px; }
-    html[data-ux-device="phone"] ${s}.graph-meta-tr { display: none; }
-    html[data-ux-layout="horizontal"][data-ux-device="phone"] ${s}.spotlight-card { display: none; }
-    html[data-ux-device="tablet"] ${s}.legend-bar { display: none !important; }
+    ${ms}.tb-pop-mhdr { display: flex; }
+    ${ms}.brand .sub { display: none; }
+    ${ph}[data-in-iframe="1"] ${s}.topbar .brand { display: none !important; }
+    ${ps}.brand h1 { font-size: 12px; }
+    ${ps}.brand-ver { font-size: 8.5px; }
+    ${ps}:is(.counter-card, .minimap-box) { display: none !important; }
+    ${ps}.spotlight-card { width: calc(100% - 12px); left: 6px; bottom: 4px; padding: 2.5px 7px; border-radius: 6px; }
+    ${ps}.spotlight-card .spot-head { margin-bottom: 0; }
+    ${ps}.spotlight-card .spot-title { font-size: 9.5px; }
+    ${ps}.spotlight-card .spot-badge { font-size: 8px; padding: 1px 6px; }
+    ${ps}.spotlight-card :is(.spot-desc, .spot-cli, .spot-foot) { display: none !important; }
+    ${h}[data-ux-device="phone"] ${s}.spotlight-card { display: none; }
     html[data-ux-device="tablet"] ${s}.counter-card { width: 175px; padding: 4px 7px; }
     html[data-ux-device="tablet"] ${s}.counter-card .big { font-size: 18px; }
     html[data-ux-device="tablet"] ${s}.spotlight-card { width: 255px; padding: 4px 7px; }
-    html[data-ux-layout="upright"] ${s}.btn, html[data-ux-layout="horizontal"] ${s}.btn { padding: 3px 7px; font-size: 9.5px; flex-shrink: 0; }
+    ${ms}.btn { padding: 3px 7px; font-size: 9.5px; flex-shrink: 0; }
+    ${ms}.btn.ibtn { padding: 0 4px; }
   `;
   document.head.appendChild(st);
 }
 function initResponsiveUX(cfg) {
   const stageEl = typeof cfg.stageEl === "string" ? document.querySelector(cfg.stageEl) : cfg.stageEl;
   ensureMobileUXStyle(cfg.scope || (stageEl && stageEl.closest && stageEl.closest(".ux-app") ? ".ux-app" : ""));
-  const panels = (cfg.panels || []).map(p => ({
+  const panels = (cfg.panels || []).map((p, ord) => ({
     ...p,
+    _ord: ord,
     el: typeof p.el === "string" ? document.querySelector(p.el) : p.el,
   })).filter(p => p.el);
   if (!stageEl || !panels.length) return null;
+  if (panels.some(p => Number.isFinite(Number(p.priority)))) {
+    panels.sort((a, b) => {
+      const pa = Number.isFinite(Number(a.priority)) ? Number(a.priority) : -Infinity;
+      const pb = Number.isFinite(Number(b.priority)) ? Number(b.priority) : -Infinity;
+      return pb !== pa ? pb - pa : a._ord - b._ord;
+    });
+  }
 
-  const rotateMs = cfg.rotateMs || 7000;
-  const resumeIdleMs = cfg.resumeIdleMs || 20000;
-  const hideEls = cfg.hideSelector ? Array.from(document.querySelectorAll(cfg.hideSelector)) : [];
-  hideEls.forEach(el => el.classList.add("ux-mhide"));
+  if (cfg.hideSelector) document.querySelectorAll(cfg.hideSelector).forEach(el => el.classList.add("ux-mhide"));
 
   const stageOrig = { parent: stageEl.parentNode, next: stageEl.nextSibling };
   const panelOrig = panels.map(p => ({ parent: p.el.parentNode, next: p.el.nextSibling }));
+  const mk = (tag, cls, attrs) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (attrs) for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    return el;
+  };
 
-  const gridEl = document.createElement("div");
-  gridEl.className = "ux-mgrid";
-  const dockEl = document.createElement("div");
-  dockEl.className = "ux-mdock";
-  const handleEl = document.createElement("div");
-  handleEl.className = "ux-mhandle";
-  handleEl.setAttribute("role", "button");
-  handleEl.setAttribute("tabindex", "0");
-  handleEl.setAttribute("aria-expanded", "true");
-  handleEl.setAttribute("aria-label", "Drag down or tap to collapse bottom panel");
+  const gridEl = mk("div", "ux-mgrid");
+  const dockEl = mk("div", "ux-mdock");
+  const handleEl = mk("button", "ux-mhandle", { type: "button", "aria-expanded": "true", "aria-label": "Drag down or tap to collapse bottom panel" });
   handleEl.innerHTML = `<span class="ux-mgrip"></span><span class="ux-mhandle-lbl"></span><svg class="ux-mhandle-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`;
   const handleLbl = handleEl.querySelector(".ux-mhandle-lbl");
-  const tabsEl = document.createElement("div");
-  tabsEl.className = "ux-mtabs";
-  const bodyEl = document.createElement("div");
-  bodyEl.className = "ux-mbody";
-  dockEl.append(handleEl, tabsEl, bodyEl);
+  const barEl = mk("div", "ux-mbar");
+  const tabsEl = mk("div", "ux-mtabs", { role: "tablist" });
+  const fsBtn = mk("button", "ux-mfs-btn", { type: "button" });
+  barEl.append(tabsEl, fsBtn);
+  const bodyEl = mk("div", "ux-mbody");
+  dockEl.append(handleEl, barEl, bodyEl);
 
-  let activeIdx = 0, autoOn = true, manualLock = false, collapsed = false;
-  let lastInteractTs = 0, stepStartTs = Date.now(), curInfo = { layout: "desktop", device: "desktop" };
+  let activeIdx = 0, dockMode = "normal";
+  let curInfo = { layout: "desktop", device: "desktop" };
   let dragState = null, dragRaf = 0, suppressClickUntil = 0, lastTouchEndTs = 0;
+  const fsOverlayId = "ux-mdock-fs:" + Math.random().toString(36).slice(2, 8);
+  const ICO_FS_ON = `<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>`;
+  const ICO_FS_OFF = `<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg><span>EXIT</span>`;
 
-  function notifyResize() {
-    if (cfg.onLayoutChange) {
-      requestAnimationFrame(() => requestAnimationFrame(() => cfg.onLayoutChange(curInfo)));
-    }
+  function notifyResize(delayMs = 0) {
+    if (!cfg.onLayoutChange) return;
+    requestAnimationFrame(() => requestAnimationFrame(() => cfg.onLayoutChange(curInfo)));
+    if (delayMs > 0) setTimeout(() => cfg.onLayoutChange(curInfo), delayMs);
+  }
+  function syncFsBtn() {
+    const isExp = dockMode === "expanded";
+    fsBtn.innerHTML = isExp ? ICO_FS_OFF : ICO_FS_ON;
+    fsBtn.setAttribute("aria-pressed", isExp ? "true" : "false");
+    setUXTip(fsBtn, isExp ? "Restore split view" : "Expand panel to full screen", isExp ? "Exit full screen panel" : "Expand panel to full screen");
   }
   function syncHandleLabel() {
     const cur = panels[activeIdx];
     if (handleLbl) handleLbl.textContent = cur ? cur.label : "PANEL";
-    handleEl.setAttribute("aria-expanded", collapsed ? "false" : "true");
-    handleEl.setAttribute("aria-label", collapsed ? "Drag up or tap to reopen bottom panel" : "Drag down or tap to collapse bottom panel");
+    handleEl.setAttribute("aria-expanded", dockMode === "collapsed" ? "false" : "true");
+    handleEl.setAttribute("aria-label", dockMode === "expanded"
+      ? "Drag down or tap to exit full screen panel"
+      : (dockMode === "collapsed" ? "Drag up or tap to reopen bottom panel" : "Drag down or tap to collapse bottom panel"));
   }
-  function setCollapsed(next, silent = false) {
-    const want = Boolean(next) && curInfo.layout === "upright";
+  function setDockMode(nextMode, silent = false) {
+    const want = (nextMode === "expanded" && curInfo.layout !== "desktop") ? "expanded"
+      : (nextMode === "collapsed" && curInfo.layout === "upright") ? "collapsed"
+      : "normal";
     dockEl.style.flexBasis = "";
     dockEl.classList.remove("ux-mdragging");
-    const changed = collapsed !== want;
-    collapsed = want;
-    dockEl.classList.toggle("ux-mdock-collapsed", collapsed);
-    if (collapsed) pauseByUser();
-    syncHandleLabel();
-    syncAutoUi();
-    if (!silent) {
-      notifyResize();
-      if (changed) setTimeout(() => { if (cfg.onLayoutChange) cfg.onLayoutChange(curInfo); }, 240);
+    const prev = dockMode;
+    const changed = prev !== want;
+    dockMode = want;
+    const isExp = want === "expanded";
+    dockEl.classList.toggle("ux-mdock-expanded", isExp);
+    dockEl.classList.toggle("ux-mdock-collapsed", want === "collapsed");
+    if (isExp) document.documentElement.setAttribute("data-ux-dock-fs", "1");
+    else document.documentElement.removeAttribute("data-ux-dock-fs");
+    if (prev !== "expanded" && isExp) {
+      if (typeof window.uxNavPushOverlay === "function") {
+        window.uxNavPushOverlay(fsOverlayId, () => { setDockMode("normal"); return true; }, () => dockMode === "expanded");
+      }
+      syncFsBtn();
+    } else if (prev === "expanded" && !isExp) {
+      if (typeof window.uxNavPopOverlay === "function") window.uxNavPopOverlay(fsOverlayId);
+      syncFsBtn();
     }
+    syncHandleLabel();
+    if (silent) return;
+    if (isExp || prev === "expanded") {
+      const cur = panels[activeIdx];
+      if (cur && cur.onShow) requestAnimationFrame(() => cur.onShow(curInfo));
+    }
+    notifyResize(changed ? ((isExp || prev === "expanded") ? 180 : 240) : 0);
+  }
+  const toggleHandle = () => setDockMode(dockMode === "normal" ? "collapsed" : "normal");
+
+  syncFsBtn();
+  fsBtn.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    if (performance.now() < suppressClickUntil) return;
+    setDockMode(dockMode === "expanded" ? "normal" : "expanded");
+  });
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key !== "Escape" || dockMode !== "expanded") return;
+    if (document.querySelector(".modal-bg.show, .modal-bg.open, .canvas-preview.show, .tb-pop.open, .ctx-menu.show")) return;
+    ev.preventDefault();
+    setDockMode("normal");
+  });
+  if (typeof MutationObserver === "function") {
+    const stageObs = new MutationObserver(() => {
+      if (dockMode !== "expanded") return;
+      if (stageEl.querySelector(".reader-panel.open, .job-solar-dock.open, .solar-dock.open, .canvas-preview.show:not(.fullscreen)")) {
+        setDockMode("normal");
+      }
+    });
+    stageObs.observe(stageEl, { subtree: true, attributes: true, attributeFilter: ["class", "style"] });
   }
 
   const tabBtns = panels.map((p, idx) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "ux-mtab";
+    const b = mk("button", "ux-mtab", { type: "button", role: "tab", "aria-selected": "false" });
     b.dataset.mtab = p.id;
-    b.innerHTML = `${esc(p.label)}<span class="ux-mtab-prog"></span>`;
+    b.textContent = p.label;
     b.addEventListener("click", () => {
       if (performance.now() < suppressClickUntil) return;
-      if (collapsed) setCollapsed(false);
-      pauseByUser();
+      if (dockMode === "collapsed") setDockMode("normal");
       setActive(idx, true);
     });
     tabsEl.appendChild(b);
     return b;
   });
 
-  const autoBtn = document.createElement("button");
-  autoBtn.type = "button";
-  autoBtn.className = "ux-mtab-auto on";
-  autoBtn.title = "Toggle auto-rotating info panels";
-  autoBtn.addEventListener("click", () => {
-    if (autoOn) { manualLock = true; autoOn = false; }
-    else { manualLock = false; autoOn = true; stepStartTs = Date.now(); }
-    syncAutoUi();
-  });
-  tabsEl.appendChild(autoBtn);
-
-  function syncAutoUi() {
-    autoBtn.classList.toggle("on", autoOn);
-    autoBtn.textContent = autoOn ? "↻ AUTO" : "⏸ HOLD";
-    tabBtns.forEach((b, i) => {
-      const pr = b.querySelector(".ux-mtab-prog");
-      if (!pr) return;
-      if (!autoOn || i !== activeIdx) {
-        pr.style.transition = "none";
-        pr.style.width = "0%";
-      }
-    });
-    if (autoOn && curInfo.layout !== "desktop" && !collapsed) {
-      const pr = tabBtns[activeIdx] && tabBtns[activeIdx].querySelector(".ux-mtab-prog");
-      if (pr) {
-        pr.style.transition = "none";
-        pr.style.width = "0%";
-        requestAnimationFrame(() => {
-          pr.style.transition = `width ${rotateMs}ms linear`;
-          pr.style.width = "100%";
-        });
-      }
-    }
-  }
-
-  function pauseByUser() {
-    lastInteractTs = Date.now();
-    if (autoOn) {
-      autoOn = false;
-      syncAutoUi();
-    }
-  }
-
   function setActive(idx, scrollTab = false) {
     if (!panels.length) return;
     activeIdx = ((idx % panels.length) + panels.length) % panels.length;
     panels.forEach((p, i) => p.el.classList.toggle("ux-mpanel-active", i === activeIdx));
-    tabBtns.forEach((b, i) => b.classList.toggle("active", i === activeIdx));
-    stepStartTs = Date.now();
+    tabBtns.forEach((b, i) => {
+      const on = i === activeIdx;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
     if (scrollTab && tabBtns[activeIdx]) {
       try { tabBtns[activeIdx].scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" }); } catch (e) {}
     }
     syncHandleLabel();
-    syncAutoUi();
     const cur = panels[activeIdx];
     if (cur && cur.onShow) requestAnimationFrame(() => cur.onShow(curInfo));
     if (cfg.onTabChange) requestAnimationFrame(() => cfg.onTabChange(cur, activeIdx, curInfo));
@@ -344,9 +483,7 @@ function initResponsiveUX(cfg) {
     let el = target && target.nodeType === 1 ? target : null;
     while (el && el !== boundary && el !== document.body) {
       const oy = window.getComputedStyle(el).overflowY;
-      if ((oy === "auto" || oy === "scroll" || oy === "overlay") && el.scrollHeight > el.clientHeight + 2) {
-        return el;
-      }
+      if ((oy === "auto" || oy === "scroll" || oy === "overlay") && el.scrollHeight > el.clientHeight + 2) return el;
       el = el.parentElement;
     }
     return null;
@@ -356,21 +493,20 @@ function initResponsiveUX(cfg) {
     return Math.max(170, Math.round(gh * (curInfo.device === "phone" ? 0.45 : 0.44)));
   }
   function startDrag(zone, x, y, target, isMouse) {
-    if (curInfo.layout !== "upright") return;
+    if (curInfo.layout !== "upright" || (dockMode === "expanded" && zone !== "handle")) return;
     let scrollEl = null;
     if (zone === "body") {
-      if (collapsed) return;
+      if (dockMode === "collapsed") return;
       if (target && target.closest && target.closest("input, textarea, select, [contenteditable], canvas")) return;
       scrollEl = findScrollableAncestor(target, bodyEl);
       if (scrollEl && scrollEl.scrollTop > 1) return;
     }
-    const openPx = collapsed ? defaultOpenPx() : Math.max(165, dockEl.getBoundingClientRect().height || defaultOpenPx());
+    const openPx = dockMode === "collapsed" ? defaultOpenPx() : Math.max(165, dockEl.getBoundingClientRect().height || defaultOpenPx());
     const minPx = Math.max(26, handleEl.getBoundingClientRect().height || 26);
     dragState = {
       zone, isMouse: Boolean(isMouse), scrollEl,
       startX: x, startY: y, lastY: y, lastTs: performance.now(), velY: 0,
-      startCollapsed: collapsed, openPx, minPx,
-      locked: false, aborted: false, moved: false,
+      startMode: dockMode, openPx, minPx, locked: false, aborted: false, moved: false,
     };
   }
   function moveDrag(x, y, ev) {
@@ -378,30 +514,29 @@ function initResponsiveUX(cfg) {
     if (!ds || ds.aborted) return;
     const dx = x - ds.startX, dy = y - ds.startY;
     if (!ds.locked) {
-      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+      const thresh = ds.zone === "handle" ? 14 : 6;
+      if (Math.abs(dx) < thresh && Math.abs(dy) < thresh) return;
       ds.moved = true;
-      if (ds.zone === "handle") {
-        if (Math.abs(dx) > Math.abs(dy) * 1.4) { ds.aborted = true; return; }
-      } else if (ds.zone === "tabs") {
-        if (!(dy > 12 && dy > Math.abs(dx) * 1.4)) { ds.aborted = true; return; }
-      } else {
-        if (ds.scrollEl && ds.scrollEl.scrollTop > 1) { ds.aborted = true; return; }
-        if (!(dy > 14 && dy > Math.abs(dx) * 1.5)) { ds.aborted = true; return; }
-      }
+      const badDrag = ds.startMode === "expanded" ? !(dy > 10 && dy > Math.abs(dx) * 1.4)
+        : ds.zone === "handle" ? (Math.abs(dx) > Math.abs(dy) * 1.4)
+        : ds.zone === "tabs" ? !(dy > 12 && dy > Math.abs(dx) * 1.4)
+        : ((ds.scrollEl && ds.scrollEl.scrollTop > 1) || !(dy > 14 && dy > Math.abs(dx) * 1.5));
+      if (badDrag) { ds.aborted = true; return; }
       ds.locked = true;
-      pauseByUser();
-      dockEl.classList.add("ux-mdragging");
-      if (ds.startCollapsed) dockEl.classList.remove("ux-mdock-collapsed");
+      if (ds.startMode !== "expanded") {
+        dockEl.classList.add("ux-mdragging");
+        if (ds.startMode === "collapsed") dockEl.classList.remove("ux-mdock-collapsed");
+      }
     }
     if (ev && ev.cancelable) ev.preventDefault();
     const now = performance.now();
-    const dt = Math.max(1, now - ds.lastTs);
-    ds.velY = (y - ds.lastY) / dt;
+    ds.velY = (y - ds.lastY) / Math.max(1, now - ds.lastTs);
     ds.lastY = y;
     ds.lastTs = now;
-    const baseH = ds.startCollapsed ? ds.minPx : ds.openPx;
-    const nextH = Math.max(ds.minPx, Math.min(ds.openPx + 24, baseH - dy));
-    dockEl.style.flexBasis = Math.round(nextH) + "px";
+    if (ds.startMode === "expanded") return;
+    const baseH = ds.startMode === "collapsed" ? ds.minPx : ds.openPx;
+    const maxH = Math.max(ds.openPx + 24, gridEl.clientHeight || window.innerHeight);
+    dockEl.style.flexBasis = Math.round(Math.max(ds.minPx, Math.min(maxH, baseH - dy))) + "px";
     if (!dragRaf && cfg.onLayoutChange) {
       dragRaf = requestAnimationFrame(() => { dragRaf = 0; cfg.onLayoutChange(curInfo); });
     }
@@ -412,71 +547,64 @@ function initResponsiveUX(cfg) {
     dragState = null;
     if (dragRaf) { cancelAnimationFrame(dragRaf); dragRaf = 0; }
     if (!ds.locked) {
-      if (!cancelled && !ds.moved && !ds.aborted && ds.zone === "handle") {
+      if (!ds.isMouse && !cancelled && !ds.moved && !ds.aborted && ds.zone === "handle") {
         suppressClickUntil = performance.now() + 350;
-        setCollapsed(!collapsed);
+        toggleHandle();
       }
       return;
     }
     suppressClickUntil = performance.now() + 350;
-    if (cancelled) { setCollapsed(ds.startCollapsed); return; }
-    const dy = ds.lastY - ds.startY;
-    const curH = dockEl.getBoundingClientRect().height;
-    const midH = ds.minPx + (ds.openPx - ds.minPx) * (ds.startCollapsed ? 0.30 : 0.62);
-    if (ds.startCollapsed) {
-      const open = dy < -32 || (dy < -14 && ds.velY < -0.32) || curH > midH;
-      setCollapsed(!open);
-    } else {
-      const close = dy > 44 || (dy > 18 && ds.velY > 0.32) || curH < midH;
-      setCollapsed(close);
+    if (cancelled) {
+      if (ds.startMode !== "expanded") setDockMode(ds.startMode);
+      return;
     }
+    const dy = ds.lastY - ds.startY;
+    if (ds.startMode === "expanded") {
+      if (dy > 44 || (dy > 18 && ds.velY > 0.32)) setDockMode("normal");
+      return;
+    }
+    if (ds.zone === "handle" && Math.abs(dy) < 22) {
+      setDockMode(ds.startMode === "collapsed" ? "normal" : "collapsed");
+      return;
+    }
+    if (ds.startMode === "normal" && ds.zone === "handle" && (dy < -56 || (dy < -28 && ds.velY < -0.45))) {
+      setDockMode("expanded");
+      return;
+    }
+    const curH = dockEl.getBoundingClientRect().height;
+    const midH = ds.minPx + (ds.openPx - ds.minPx) * (ds.startMode === "collapsed" ? 0.30 : 0.62);
+    const wantOpen = ds.startMode === "collapsed"
+      ? (dy < -32 || (dy < -14 && ds.velY < -0.32) || curH > midH)
+      : !(dy > 44 || (dy > 18 && ds.velY > 0.32) || curH < midH);
+    setDockMode(wantOpen ? "normal" : "collapsed");
   }
 
-  handleEl.addEventListener("touchstart", (ev) => {
-    if (ev.touches.length === 1) startDrag("handle", ev.touches[0].clientX, ev.touches[0].clientY, ev.target, false);
-  }, { passive: true });
-  tabsEl.addEventListener("touchstart", (ev) => {
-    if (ev.touches.length === 1) startDrag("tabs", ev.touches[0].clientX, ev.touches[0].clientY, ev.target, false);
-  }, { passive: true });
-  bodyEl.addEventListener("touchstart", (ev) => {
-    if (ev.touches.length === 1) startDrag("body", ev.touches[0].clientX, ev.touches[0].clientY, ev.target, false);
-  }, { passive: true });
+  for (const [el, zone] of [[handleEl, "handle"], [tabsEl, "tabs"], [bodyEl, "body"]]) {
+    el.addEventListener("touchstart", (ev) => {
+      if (ev.touches.length === 1) startDrag(zone, ev.touches[0].clientX, ev.touches[0].clientY, ev.target, false);
+    }, { passive: true });
+  }
   window.addEventListener("touchmove", (ev) => {
     if (!dragState || dragState.isMouse) return;
     if (ev.touches.length !== 1) { endDrag(true); return; }
     moveDrag(ev.touches[0].clientX, ev.touches[0].clientY, ev);
   }, { passive: false });
-  window.addEventListener("touchend", () => {
-    if (dragState && !dragState.isMouse) { lastTouchEndTs = performance.now(); endDrag(false); }
-  }, { passive: true });
-  window.addEventListener("touchcancel", () => {
-    if (dragState && !dragState.isMouse) { lastTouchEndTs = performance.now(); endDrag(true); }
-  }, { passive: true });
+  for (const [evName, cancel] of [["touchend", false], ["touchcancel", true]]) {
+    window.addEventListener(evName, () => {
+      if (dragState && !dragState.isMouse) { lastTouchEndTs = performance.now(); endDrag(cancel); }
+    }, { passive: true });
+  }
 
   handleEl.addEventListener("mousedown", (ev) => {
     if (ev.button !== 0 || (performance.now() - lastTouchEndTs) < 500) return;
     startDrag("handle", ev.clientX, ev.clientY, ev.target, true);
   });
-  window.addEventListener("mousemove", (ev) => {
-    if (dragState && dragState.isMouse) moveDrag(ev.clientX, ev.clientY, ev);
-  });
-  window.addEventListener("mouseup", () => {
-    if (dragState && dragState.isMouse) endDrag(false);
-  });
+  window.addEventListener("mousemove", (ev) => { if (dragState && dragState.isMouse) moveDrag(ev.clientX, ev.clientY, ev); });
+  window.addEventListener("mouseup", () => { if (dragState && dragState.isMouse) endDrag(false); });
   handleEl.addEventListener("click", () => {
-    if (performance.now() < suppressClickUntil) return;
-    if (curInfo.layout === "upright") setCollapsed(!collapsed);
+    if (performance.now() < suppressClickUntil || curInfo.layout !== "upright") return;
+    toggleHandle();
   });
-  handleEl.addEventListener("keydown", (ev) => {
-    if ((ev.key === "Enter" || ev.key === " ") && curInfo.layout === "upright") {
-      ev.preventDefault();
-      setCollapsed(!collapsed);
-    }
-  });
-
-  for (const evName of ["pointerdown", "touchstart", "wheel", "input", "focusin"]) {
-    bodyEl.addEventListener(evName, pauseByUser, { passive: true });
-  }
 
   let mountedMobile = false;
   function mountMobile() {
@@ -493,9 +621,7 @@ function initResponsiveUX(cfg) {
     mountedMobile = false;
     dragState = null;
     if (dragRaf) { cancelAnimationFrame(dragRaf); dragRaf = 0; }
-    collapsed = false;
-    dockEl.style.flexBasis = "";
-    dockEl.classList.remove("ux-mdock-collapsed", "ux-mdragging");
+    setDockMode("normal", true);
     stageEl.classList.remove("ux-mstage");
     stageOrig.parent.insertBefore(stageEl, stageOrig.next && stageOrig.next.parentNode === stageOrig.parent ? stageOrig.next : gridEl);
     panels.forEach((p, i) => {
@@ -517,61 +643,174 @@ function initResponsiveUX(cfg) {
     if (info.layout === "desktop") restoreDesktop();
     else {
       mountMobile();
-      if (info.layout !== "upright" && collapsed) setCollapsed(false, true);
+      if (info.layout !== "upright" && dockMode === "collapsed") setDockMode("normal", true);
     }
     if (changed) {
       syncHandleLabel();
-      syncAutoUi();
-      if (cfg.onLayoutChange) requestAnimationFrame(() => requestAnimationFrame(() => cfg.onLayoutChange(info)));
+      notifyResize();
     }
   }
 
-  let rszTimer = null;
-  const onResize = () => {
-    clearTimeout(rszTimer);
-    rszTimer = setTimeout(() => applyLayout(false), 80);
-  };
-  window.addEventListener("resize", onResize);
+  let rszRaf = 0;
+  window.addEventListener("resize", () => {
+    if (rszRaf) cancelAnimationFrame(rszRaf);
+    rszRaf = requestAnimationFrame(() => { rszRaf = 0; applyLayout(false); });
+  });
   window.addEventListener("orientationchange", () => setTimeout(() => applyLayout(true), 120));
-
-  setInterval(() => {
-    if (curInfo.layout === "desktop" || collapsed || isViewportHidden()) return;
-    const now = Date.now();
-    const ae = document.activeElement;
-    const typingInDock = Boolean(ae && dockEl.contains(ae) && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.tagName === "SELECT"));
-    if (!autoOn) {
-      if (!manualLock && !typingInDock && lastInteractTs > 0 && (now - lastInteractTs) >= resumeIdleMs) {
-        autoOn = true;
-        stepStartTs = now;
-        syncAutoUi();
-      }
-      return;
-    }
-    if (typingInDock) return;
-    if ((now - stepStartTs) >= rotateMs) {
-      setActive((activeIdx + 1) % panels.length, true);
-    }
-  }, 500);
 
   applyLayout(true);
   return {
     getInfo: () => curInfo,
     isMobile: () => curInfo.layout !== "desktop",
-    isCollapsed: () => collapsed,
-    setCollapsed: (v) => setCollapsed(Boolean(v)),
+    isCollapsed: () => dockMode === "collapsed",
+    setCollapsed: (v) => setDockMode(v ? "collapsed" : (dockMode === "collapsed" ? "normal" : dockMode)),
+    isExpanded: () => dockMode === "expanded",
+    setExpanded: (v) => setDockMode(v ? "expanded" : (dockMode === "expanded" ? "normal" : dockMode)),
+    getActiveTab: () => (panels[activeIdx] ? panels[activeIdx].id : null),
+    getTabs: () => panels.map(p => p.id),
     setTab: (id) => { const i = panels.findIndex(p => p.id === id); if (i >= 0) setActive(i, true); },
     focusTab: (id) => {
       if (curInfo.layout === "desktop") return;
       const i = panels.findIndex(p => p.id === id);
       if (i >= 0) {
-        if (collapsed) setCollapsed(false);
-        pauseByUser();
+        if (dockMode === "collapsed") setDockMode("normal");
         setActive(i, true);
       }
     },
-    pause: pauseByUser,
+    pause: () => {},
     sync: () => applyLayout(true),
   };
+}
+function setUXTip(el, text, label = null) {
+  if (!el) return;
+  const t = String(text || "").trim();
+  if (t) {
+    el.dataset.tip = t;
+    el.removeAttribute("title");
+    el.setAttribute("aria-label", label ? String(label).trim() : t);
+  }
+}
+function initUXTooltips() {
+  if (typeof document === "undefined" || !document.addEventListener || window.__uxTooltipsInit) return;
+  window.__uxTooltipsInit = true;
+  const TIP_SEL = 'button, a.btn, [role="button"], .tb-ibtn, .tb-pill, .cam-pill, .cb-ibtn';
+  let tipEl = null, activeEl = null, lpTimer = 0, hideTimer = 0;
+  let lpStart = null, suppressClickEl = null, suppressClickUntil = 0;
+
+  function ensureTipEl() {
+    if (tipEl && tipEl.parentNode) return tipEl;
+    tipEl = document.createElement("div");
+    tipEl.className = "ux-tip";
+    tipEl.setAttribute("role", "tooltip");
+    document.body.appendChild(tipEl);
+    return tipEl;
+  }
+  function getTipText(el) {
+    if (!el || el.closest(".ux-mhandle")) return "";
+    const tAttr = el.getAttribute("title");
+    if (tAttr && tAttr.trim()) {
+      el.dataset.tip = tAttr.trim();
+      el.removeAttribute("title");
+    }
+    return (el.dataset.tip || el.getAttribute("aria-label") || "").trim();
+  }
+  function hideTip() {
+    clearTimeout(hideTimer);
+    activeEl = null;
+    if (tipEl) tipEl.classList.remove("show");
+  }
+  function showTip(el, autoHideMs = 0) {
+    const txt = getTipText(el);
+    if (!txt) return false;
+    const box = ensureTipEl();
+    activeEl = el;
+    box.textContent = txt;
+    box.classList.add("show");
+    const r = el.getBoundingClientRect();
+    const bw = box.offsetWidth || 120, bh = box.offsetHeight || 24;
+    const vw = window.innerWidth || 390, vh = window.innerHeight || 844;
+    const left = Math.max(8, Math.min(vw - bw - 8, Math.round(r.left + r.width / 2 - bw / 2)));
+    const above = r.top - bh - 7;
+    const top = above >= 8 ? Math.round(above) : Math.min(vh - bh - 8, Math.round(r.bottom + 7));
+    box.style.left = left + "px";
+    box.style.top = top + "px";
+    clearTimeout(hideTimer);
+    if (autoHideMs > 0) hideTimer = setTimeout(hideTip, autoHideMs);
+    return true;
+  }
+  function pickTarget(node) {
+    const el = node && node.closest ? node.closest(TIP_SEL) : null;
+    return (el && !el.closest(".ux-mhandle")) ? el : null;
+  }
+
+  document.addEventListener("mouseover", (ev) => {
+    if (performance.now() < suppressClickUntil) return;
+    const el = pickTarget(ev.target);
+    if (el && el !== activeEl && getTipText(el)) showTip(el);
+  }, true);
+  document.addEventListener("mouseout", (ev) => {
+    if (activeEl && (!ev.relatedTarget || !activeEl.contains(ev.relatedTarget))) hideTip();
+  }, true);
+  document.addEventListener("focusin", (ev) => {
+    const el = pickTarget(ev.target);
+    if (el && getTipText(el)) showTip(el);
+  }, true);
+  document.addEventListener("focusout", () => { hideTip(); }, true);
+  document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") hideTip(); }, true);
+  window.addEventListener("scroll", hideTip, true);
+
+  // Touch long-press hint (420ms hold, zero accidental click activation)
+  document.addEventListener("touchstart", (ev) => {
+    clearTimeout(lpTimer);
+    lpStart = null;
+    if (!ev.touches || ev.touches.length !== 1) return;
+    const el = pickTarget(ev.target);
+    if (!el || !getTipText(el)) { hideTip(); return; }
+    const t = ev.touches[0];
+    lpStart = { el, x: t.clientX, y: t.clientY, triggered: false };
+    lpTimer = setTimeout(() => {
+      if (!lpStart || lpStart.el !== el) return;
+      lpStart.triggered = true;
+      suppressClickEl = el;
+      suppressClickUntil = performance.now() + 750;
+      showTip(el, 2400);
+    }, 420);
+  }, { passive: true, capture: true });
+  document.addEventListener("touchmove", (ev) => {
+    if (!lpStart || !ev.touches || !ev.touches.length) return;
+    const t = ev.touches[0];
+    if (Math.hypot(t.clientX - lpStart.x, t.clientY - lpStart.y) > 10) {
+      clearTimeout(lpTimer);
+      lpStart = null;
+    }
+  }, { passive: true, capture: true });
+  const endTouch = () => {
+    clearTimeout(lpTimer);
+    if (lpStart && lpStart.triggered) {
+      suppressClickUntil = performance.now() + 750;
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(hideTip, 2200);
+    }
+    lpStart = null;
+  };
+  document.addEventListener("touchend", endTouch, { passive: true, capture: true });
+  document.addEventListener("touchcancel", endTouch, { passive: true, capture: true });
+  document.addEventListener("contextmenu", (ev) => {
+    if ((lpStart && lpStart.triggered) || performance.now() < suppressClickUntil) ev.preventDefault();
+  }, true);
+  document.addEventListener("click", (ev) => {
+    if (performance.now() < suppressClickUntil && suppressClickEl && (ev.target === suppressClickEl || suppressClickEl.contains(ev.target))) {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      suppressClickEl = null;
+      return;
+    }
+    hideTip();
+  }, true);
+}
+if (typeof document !== "undefined") {
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initUXTooltips, { once: true });
+  else initUXTooltips();
 }
 function enhanceTopbarPopover(btn, menu, closeFn, title = "SETTINGS") {
   if (!btn || !menu) return () => {};
@@ -595,14 +834,24 @@ function enhanceTopbarPopover(btn, menu, closeFn, title = "SETTINGS") {
     if (!menu.classList.contains("open")) return;
     if (getComputedStyle(menu).position !== "fixed") {
       menu.style.top = "";
+      menu.style.right = "";
       menu.style.maxHeight = "";
       return;
     }
     const tb = btn.closest(".topbar, header") || btn;
     const tr = tb.getBoundingClientRect();
-    const topPx = Math.max(8, Math.min(window.innerHeight - 120, Math.round(tr.bottom + 6)));
+    const br = btn.getBoundingClientRect();
+    const vw = window.innerWidth || 1280;
+    const vh = window.innerHeight || 800;
+    const topPx = Math.max(8, Math.min(vh - 120, Math.round(tr.bottom + 6)));
     menu.style.top = topPx + "px";
-    menu.style.maxHeight = Math.max(120, window.innerHeight - topPx - 10) + "px";
+    menu.style.maxHeight = Math.max(120, vh - topPx - 10) + "px";
+    if (!menu.classList.contains("filters") && vw > 900 && br.width > 0) {
+      const rightPx = Math.max(8, Math.min(vw - 290, Math.round(vw - br.right)));
+      menu.style.right = rightPx + "px";
+    } else {
+      menu.style.right = "";
+    }
   };
   const syncHasContent = () => {
     const items = Array.from(menu.querySelectorAll("button, select, input, label, .tb-pop-stat, .tb-pop-sub, .fcell")).filter(el => !el.closest(".tb-pop-mhdr"));
@@ -626,20 +875,93 @@ function initTopbarMenu(btnId = "btnTopMore", menuId = "topMoreMenu", title = "S
     menu.classList.remove("open");
     btn.classList.remove("open");
     menu.style.top = "";
+    menu.style.right = "";
     menu.style.maxHeight = "";
   };
+  if (!menu.hasAttribute("tabindex")) { menu.setAttribute("tabindex", "-1"); menu.style.outline = "none"; }
   const posFn = enhanceTopbarPopover(btn, menu, close, title);
   btn.addEventListener("click", (ev) => {
     ev.stopPropagation();
-    const nowOpen = menu.classList.toggle("open");
-    btn.classList.toggle("open", nowOpen);
-    if (nowOpen) posFn();
-    else { menu.style.top = ""; menu.style.maxHeight = ""; }
+    if (menu.classList.contains("open")) { close(); return; }
+    menu.classList.add("open");
+    btn.classList.add("open");
+    posFn();
+    try { menu.focus({ preventScroll: true }); } catch (e) {}
   });
   menu.addEventListener("click", (ev) => ev.stopPropagation());
   document.addEventListener("click", close);
   document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") close(); });
   return close;
+}
+function bindFullscreenToggle(btn, opts = {}) {
+  const el = typeof btn === "string" ? document.getElementById(btn) : btn;
+  if (!el) return null;
+  const activeCls = opts.activeClass || "active";
+  const enterTitle = opts.enterTitle || "Toggle full screen";
+  const exitTitle = opts.exitTitle || "Exit full screen";
+  const isFull = () => Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+  const sync = () => {
+    const on = isFull();
+    el.classList.toggle(activeCls, on);
+    el.title = on ? exitTitle : enterTitle;
+    if (opts.onChange) opts.onChange(on, el);
+  };
+  const toggle = async () => {
+    try {
+      if (isFull()) {
+        const ex = document.exitFullscreen || document.webkitExitFullscreen;
+        if (ex) await ex.call(document);
+        return;
+      }
+      const rawT = typeof opts.target === "function" ? opts.target()
+        : (typeof opts.target === "string" ? document.querySelector(opts.target) : opts.target);
+      const tgt = rawT || document.documentElement;
+      const req = tgt.requestFullscreen || tgt.webkitRequestFullscreen
+        || document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+      if (!req) throw new Error("Fullscreen API unavailable in this browser");
+      await req.call((tgt.requestFullscreen || tgt.webkitRequestFullscreen) ? tgt : document.documentElement);
+    } catch (err) {
+      if (opts.onError) opts.onError(err);
+    }
+  };
+  el.addEventListener("click", toggle);
+  document.addEventListener("fullscreenchange", sync);
+  document.addEventListener("webkitfullscreenchange", sync);
+  return { isFull, toggle, sync };
+}
+function bindModalClose(bg, closeBtns = [], opts = {}) {
+  const bgEl = typeof bg === "string" ? document.getElementById(bg) : bg;
+  const close = () => {
+    if (bgEl) bgEl.classList.remove("open", "show");
+    if (opts.onClose) opts.onClose();
+  };
+  const list = Array.isArray(closeBtns) ? closeBtns : (closeBtns ? [closeBtns] : []);
+  for (const b of list) {
+    const el = typeof b === "string" ? document.getElementById(b) : b;
+    if (el) el.addEventListener("click", close);
+  }
+  if (bgEl && opts.backdrop !== false) {
+    bgEl.addEventListener("click", (ev) => { if (ev.target === bgEl) close(); });
+  }
+  return close;
+}
+function bindEscapeDismiss(steps, opts = {}) {
+  const blurInputs = opts.blurInputs !== false;
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key !== "Escape") return;
+    const ae = document.activeElement;
+    if (blurInputs && ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName || "")) {
+      try { ae.blur(); } catch (_) {}
+    }
+    for (const step of steps) {
+      if (typeof step === "function") { if (step(ev)) return; continue; }
+      const [cond, act] = step;
+      const el = typeof cond === "string" ? document.getElementById(cond) : (cond && cond.nodeType === 1 ? cond : null);
+      const hit = typeof cond === "function" ? Boolean(cond(ev))
+        : Boolean(el && (el.classList.contains("open") || el.classList.contains("show")));
+      if (hit) { act(ev); return; }
+    }
+  });
 }
 function bindTwoStepRestart(btn, opts) {
   if (!btn) return;
@@ -898,7 +1220,137 @@ function draw3DHoverCallout(ctx, opts) {
   return { ease, animating: ease < 0.999, sx0, sy0, ex, ey, side, contentW };
 }
 
+let _uxToastTimer = null;
+function showUXToast(msg, isErr = false, opts = {}) {
+  const el = document.getElementById(opts.id || "toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.style.borderLeftColor = isErr ? (opts.errColor || "#c9564e") : (opts.okColor || "#2563eb");
+  el.classList.add("show");
+  clearTimeout(_uxToastTimer);
+  _uxToastTimer = setTimeout(() => el.classList.remove("show"), opts.durationMs || 2700);
+}
+
+function createUXApiClient(cfg = {}) {
+  const checkOk = !!cfg.checkOk;
+  async function _parseJsonResp(r) {
+    const raw = await r.text();
+    if (!raw || !raw.trim()) return { _nonJson: true, ok: false, error: `Empty response (HTTP ${r.status})` };
+    try { return JSON.parse(raw); } catch (_) {
+      return { _nonJson: true, ok: false, error: `Invalid server response (HTTP ${r.status})` };
+    }
+  }
+  async function apiGet(url) {
+    const r = await fetch(url, { cache: "no-store" });
+    const j = await _parseJsonResp(r);
+    if (checkOk && (!r.ok || j.ok === false)) throw new Error(j.error || `HTTP ${r.status}`);
+    return j;
+  }
+  async function apiPost(url, body = {}, opts = {}, _retried = false) {
+    const headers = { "Content-Type": "application/json" };
+    if (cfg.csrfHeader && typeof cfg.getToken === "function") headers[cfg.csrfHeader] = cfg.getToken();
+    const fetchOpts = { method: "POST", headers, body: JSON.stringify(body || {}) };
+    if (opts && opts.signal) fetchOpts.signal = opts.signal;
+    const r = await fetch(url, fetchOpts);
+    const j = await _parseJsonResp(r);
+    if (!_retried && j._nonJson && (r.status === 502 || r.status === 503 || r.status === 504 || r.status === 200)) {
+      await new Promise(res => setTimeout(res, 350));
+      return apiPost(url, body, opts, true);
+    }
+    if (r.status === 403 && !_retried && typeof cfg.on403Refresh === "function" && (!cfg.csrfHeader || String((j && j.error) || "").includes(cfg.csrfHeader))) {
+      if (await cfg.on403Refresh()) return apiPost(url, body, opts, true);
+    }
+    if (checkOk && (!r.ok || j.ok === false)) throw new Error(j.error || `HTTP ${r.status}`);
+    return j;
+  }
+  return { apiGet, apiPost };
+}
+
+function projectIso3D(cam, wx, wy, wz, W, H, opts = {}) {
+  const ca = Math.cos(cam.az), sa = Math.sin(cam.az);
+  const ce = Math.cos(cam.el), se = Math.sin(cam.el);
+  const x1 = wx * ca - wz * sa;
+  const z1 = wx * sa + wz * ca;
+  const y2 = wy * ce - z1 * se;
+  const z2 = wy * se + z1 * ce;
+  const camD = opts.camD || 1040;
+  const baseSc = Math.min(W / (opts.divW || 565), H / (opts.divH || 410));
+  const persp = camD / Math.max(240, camD - z2);
+  const sc = baseSc * cam.zoom * persp;
+  return {
+    sx: W * 0.50 + cam.panX * cam.zoom + x1 * sc,
+    sy: H * (opts.cyFrac != null ? opts.cyFrac : 0.50) + cam.panY * cam.zoom - y2 * sc,
+    sc, persp, depth: z2,
+  };
+}
+
+// 4x oversampled diegetic 3D floor typography (shared across isometric stage UXs)
+function drawUXFloorText3D(ctx, pFn, text, wx, wz, fontSizeWorld, colorStr, opts = {}) {
+  if (!text) return;
+  const wy = opts.wy != null ? opts.wy : 0.25;
+  const o = pFn(wx, wy, wz);
+  const px = pFn(wx + 10, wy, wz);
+  const pz = pFn(wx, wy, wz + 10);
+  let ux = (px.sx - o.sx) / 10, uy = (px.sy - o.sy) / 10;
+  let vx = (pz.sx - o.sx) / 10, vy = (pz.sy - o.sy) / 10;
+  if (ux < 0) { ux = -ux; uy = -uy; vx = -vx; vy = -vy; }
+  if (Math.hypot(ux, uy) < 0.02 || Math.hypot(vx, vy) < 0.01) return;
+  const S = 4;
+  const zBoost = opts.zBoost != null ? opts.zBoost : 1.0;
+  ctx.save();
+  if (opts.alpha != null) ctx.globalAlpha = opts.alpha;
+  ctx.transform(ux / S, uy / S, (vx * zBoost) / S, (vy * zBoost) / S, o.sx, o.sy);
+  const fam = opts.fontFamily || (opts.mono ? '"JetBrains Mono", Consolas, monospace' : '"Segoe UI", Inter, -apple-system, BlinkMacSystemFont, sans-serif');
+  const fs = fontSizeWorld * S;
+  ctx.font = `${opts.weight || "500"} ${fs.toFixed(1)}px ${fam}`;
+  if ("letterSpacing" in ctx) ctx.letterSpacing = opts.tracking ? `${(opts.tracking * fs).toFixed(2)}px` : "0px";
+  ctx.textAlign = opts.align || "center";
+  ctx.textBaseline = opts.baseline || "middle";
+  const maxW = opts.maxW && opts.maxW > 0 ? opts.maxW * S : 0;
+  const maxLines = opts.maxLines || 1;
+  let lines = [String(text)];
+  if (maxW > 0) {
+    if (maxLines > 1 && typeof opts.wrapFn === "function") {
+      lines = opts.wrapFn(ctx, text, maxW, maxLines);
+    } else if (ctx.measureText(lines[0]).width > maxW) {
+      let s = lines[0];
+      while (s.length > 2 && ctx.measureText(s + "…").width > maxW) s = s.slice(0, -1);
+      lines = [s + "…"];
+    }
+  }
+  const lineH = fs * (opts.lineHeight || 1.15);
+  const yStart = -((lines.length - 1) * lineH) * 0.5;
+  if (opts.strokeColor) {
+    ctx.strokeStyle = opts.strokeColor;
+    ctx.lineWidth = (opts.strokeWidth || 0.75) * S;
+    ctx.lineJoin = "round";
+  }
+  ctx.fillStyle = colorStr;
+  for (let i = 0; i < lines.length; i++) {
+    const yy = yStart + i * lineH;
+    if (opts.strokeColor) ctx.strokeText(lines[i], 0, yy);
+    if (!opts.strokeOnly) ctx.fillText(lines[i], 0, yy);
+  }
+  ctx.restore();
+}
+
 const DOT_SPRITE_CACHE = {};
+const GLOW_SPRITE_CACHE = {};
+const RING_GLYPH_CACHE = new Map();
+const _UNIT_CIRC_CACHE = {};
+function getUnitCircle(steps) {
+  let tbl = _UNIT_CIRC_CACHE[steps];
+  if (tbl) return tbl;
+  const cs = new Float32Array(steps + 1), sn = new Float32Array(steps + 1);
+  for (let i = 0; i <= steps; i++) {
+    const a = (i / steps) * Math.PI * 2;
+    cs[i] = Math.cos(a);
+    sn[i] = Math.sin(a);
+  }
+  tbl = { cs, sn };
+  _UNIT_CIRC_CACHE[steps] = tbl;
+  return tbl;
+}
 function hexToRgbStr(col) {
   if (col.includes(",")) return col;
   const h = col.replace("#", "");
@@ -928,6 +1380,67 @@ function drawSoftDot(ctx, x, y, r, col, alpha = 1) {
   ctx.globalAlpha = prev * alpha;
   ctx.drawImage(spr, x - sz, y - sz, sz * 2, sz * 2);
   ctx.globalAlpha = prev;
+}
+function getGlowSprite(col) {
+  const rgb = hexToRgbStr(col);
+  if (GLOW_SPRITE_CACHE[rgb]) return GLOW_SPRITE_CACHE[rgb];
+  const c = document.createElement("canvas");
+  c.width = c.height = 64;
+  const g = c.getContext("2d");
+  const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0.00, `rgba(${rgb}, 1.00)`);
+  gr.addColorStop(0.48, `rgba(${rgb}, 0.42)`);
+  gr.addColorStop(0.76, `rgba(${rgb}, 0.13)`);
+  gr.addColorStop(1.00, `rgba(${rgb}, 0.00)`);
+  g.fillStyle = gr;
+  g.fillRect(0, 0, 64, 64);
+  GLOW_SPRITE_CACHE[rgb] = c;
+  return c;
+}
+function drawGlowSprite(ctx, x, y, r, col, alpha = 1) {
+  if (r <= 0.5 || alpha <= 0.003) return;
+  const prev = ctx.globalAlpha;
+  ctx.globalAlpha = prev * alpha;
+  ctx.drawImage(getGlowSprite(col), x - r, y - r, r * 2, r * 2);
+  ctx.globalAlpha = prev;
+}
+function getRingGlyphStamp(ch, col, haloCol, fontFamily) {
+  const key = `${ch}|${col}|${haloCol}|${fontFamily}`;
+  const hit = RING_GLYPH_CACHE.get(key);
+  if (hit) return hit;
+  const refFs = 24, cw = 36, chH = 40;
+  const c = document.createElement("canvas");
+  c.width = cw; c.height = chH;
+  const g = c.getContext("2d");
+  g.font = `800 ${refFs}px ` + fontFamily;
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.lineJoin = "round";
+  g.strokeStyle = haloCol;
+  g.lineWidth = refFs * 0.28;
+  g.strokeText(ch, cw * 0.5, chH * 0.5);
+  g.fillStyle = col;
+  g.fillText(ch, cw * 0.5, chH * 0.5);
+  const stamp = { cvs: c, refFs, hx: cw * 0.5, hy: chH * 0.5 };
+  if (RING_GLYPH_CACHE.size > 512) RING_GLYPH_CACHE.delete(RING_GLYPH_CACHE.keys().next().value);
+  RING_GLYPH_CACHE.set(key, stamp);
+  return stamp;
+}
+const SURFACE_STAMP_CACHE = new Map();
+function getSurfaceStamp(key, w, h, drawFn) {
+  const hit = SURFACE_STAMP_CACHE.get(key);
+  if (hit) return hit;
+  const scale = 2;
+  const c = document.createElement("canvas");
+  c.width = Math.ceil(w * scale);
+  c.height = Math.ceil(h * scale);
+  const g = c.getContext("2d");
+  g.setTransform(scale, 0, 0, scale, c.width * 0.5, c.height * 0.5);
+  drawFn(g);
+  const entry = { cvs: c, w, h, hx: w * 0.5, hy: h * 0.5 };
+  if (SURFACE_STAMP_CACHE.size > 128) SURFACE_STAMP_CACHE.delete(SURFACE_STAMP_CACHE.keys().next().value);
+  SURFACE_STAMP_CACHE.set(key, entry);
+  return entry;
 }
 function makeLabelPlacer() {
   const placed = [];
@@ -1016,41 +1529,33 @@ function drawTargetingReticle(ctx, target, ts, opts) {
     ctx.lineJoin = "miter";
     tracePolygon(ctx, x, y, r, shape === "oct" ? 8 : 6, shape === "oct" ? OCT_ROT : HEX_ROT);
     ctx.stroke();
-  } else if (solid) {
-    ctx.strokeStyle = col;
-    ctx.globalAlpha = 0.80;
-    ctx.lineWidth = 1.4;
-    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
-    ctx.globalAlpha = 1;
-    const b = r + 6, arm = 6.5;
-    ctx.strokeStyle = "#1a1a22";
-    ctx.lineWidth = 1.15;
-    for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
-      ctx.beginPath();
-      ctx.moveTo(x + sx * b, y + sy * (b - arm));
-      ctx.lineTo(x + sx * b, y + sy * b);
-      ctx.lineTo(x + sx * (b - arm), y + sy * b);
-      ctx.stroke();
-    }
   } else {
-    ctx.translate(x, y);
-    ctx.rotate(ts * 0.00045);
-    ctx.strokeStyle = col;
-    ctx.setLineDash([4, 4]);
-    ctx.lineWidth = 1.2;
-    ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
-    ctx.restore();
-    ctx.save();
-    const b = r + 7, arm = 7;
+    if (solid) {
+      ctx.strokeStyle = col;
+      ctx.globalAlpha = 0.80;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
+      ctx.globalAlpha = 1;
+    } else {
+      ctx.translate(x, y);
+      ctx.rotate(ts * 0.00045);
+      ctx.strokeStyle = col;
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+      ctx.save();
+    }
+    const b = r + (solid ? 6 : 7), arm = solid ? 6.5 : 7;
     ctx.strokeStyle = "#1a1a22";
-    ctx.lineWidth = 1.2;
+    ctx.lineWidth = solid ? 1.15 : 1.2;
+    ctx.beginPath();
     for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
-      ctx.beginPath();
       ctx.moveTo(x + sx * b, y + sy * (b - arm));
       ctx.lineTo(x + sx * b, y + sy * b);
       ctx.lineTo(x + sx * (b - arm), y + sy * b);
-      ctx.stroke();
     }
+    ctx.stroke();
   }
   ctx.restore();
 
@@ -1303,59 +1808,88 @@ function createSaturn3DHelpers(ctx, cam) {
     return { a, b, c, d, e: p0.x, f: p0.y, frontDot, p0 };
   }
 
-  function drawTilted3DOrbit(cx, cy, cz, rad, tiltX, tiltZ, segs, lineW, centerRz, drawBack) {
+  function buildRingCamBasis(cx, cy, cz, maxR, tiltX, tiltZ, needY = false) {
     const cCam = toCam(cx, cy, cz);
-    if (fov + cCam.rz + 320 <= rad + 80) return;
+    if (fov + cCam.rz + 320 <= maxR + 80) return null;
     const vx = cCam.rx, vy = cCam.ry, vz = cCam.rz + fov + 320;
     const vm = Math.hypot(vx, vy, vz) || 1;
     const vUx = vx / vm, vUy = vy / vm, vUz = vz / vm;
-    const totalSteps = 72;
+    const eX = rotLocal3([1, 0, 0], 0, tiltX, tiltZ);
+    const eZ = rotLocal3([0, 0, 1], 0, tiltX, tiltZ);
+    const eXc = camDir(eX[0], eX[1], eX[2]);
+    const eZc = camDir(eZ[0], eZ[1], eZ[2]);
+    const dX = eXc[0] * vUx + eXc[1] * vUy + eXc[2] * vUz;
+    const dZ = eZc[0] * vUx + eZc[1] * vUy + eZc[2] * vUz;
+    let ringFaceDot = 1;
+    if (needY) {
+      const eY = rotLocal3([0, 1, 0], 0, tiltX, tiltZ);
+      const eYc = camDir(eY[0], eY[1], eY[2]);
+      ringFaceDot = Math.abs(eYc[0] * vUx + eYc[1] * vUy + eYc[2] * vUz);
+    }
+    return { cCam, eXc, eZc, dX, dZ, ringFaceDot };
+  }
+
+  function drawTilted3DOrbit(cx, cy, cz, rad, tiltX, tiltZ, segs, lineW, centerRz, drawBack) {
+    const rb = buildRingCamBasis(cx, cy, cz, rad, tiltX, tiltZ);
+    if (!rb) return;
+    const { cCam, eXc, eZc, dX, dZ } = rb;
+    const fScale = fov * scaleMul;
+    const totalSteps = 48;
+    const unit48 = getUnitCircle(totalSteps);
+    const TWO_PI = Math.PI * 2;
 
     ctx.save();
     ctx.lineJoin = "round";
     for (const sg of segs) {
       const span = sg.a1 - sg.a0;
       if (Math.abs(span) < 1e-5) continue;
-      const steps = Math.max(6, Math.ceil((Math.abs(span) / (Math.PI * 2)) * totalSteps));
-      const pts = [];
-      for (let i = 0; i <= steps; i++) {
-        const a = sg.a0 + (i / steps) * span;
-        const v = rotLocal3([Math.cos(a) * rad, 0, Math.sin(a) * rad], 0, tiltX, tiltZ);
-        const pc = toCam(cx + v[0], cy + v[1], cz + v[2]);
-        const scP = (fov * scaleMul) / Math.max(minDenom, fov + pc.rz + 320);
-        const depth = (pc.rx - cCam.rx) * vUx + (pc.ry - cCam.ry) * vUy + (pc.rz - cCam.rz) * vUz;
-        pts.push({ x: cx0 + pc.rx * scP, y: cy0 + pc.ry * scP, depth });
-      }
+      const isFull = Math.abs(span) >= TWO_PI - 1e-4 && Math.abs(sg.a0) < 1e-4;
+      const steps = isFull ? totalSteps : Math.max(6, Math.ceil((Math.abs(span) / TWO_PI) * totalSteps));
+
       ctx.strokeStyle = sg.col;
       ctx.lineWidth = sg.lw || lineW;
       ctx.lineCap = sg.cap || "butt";
       ctx.globalAlpha = (sg.alpha != null ? sg.alpha : 1.0) * (drawBack ? 0.44 : 0.96);
       if (sg.dash) ctx.setLineDash(sg.dash); else ctx.setLineDash([]);
 
-      let openRun = false;
+      let openRun = false, prevX = 0, prevY = 0, prevD = 0, prevIn = false;
       ctx.beginPath();
-      for (let i = 0; i < steps; i++) {
-        const A = pts[i], B = pts[i + 1];
-        const aIn = drawBack ? (A.depth > 0) : (A.depth <= 0);
-        const bIn = drawBack ? (B.depth > 0) : (B.depth <= 0);
-        if (aIn && bIn) {
-          if (!openRun) { ctx.moveTo(A.x, A.y); openRun = true; }
-          ctx.lineTo(B.x, B.y);
-        } else if (aIn !== bIn) {
-          const t = A.depth / ((A.depth - B.depth) || 1e-6);
-          const mx = A.x + (B.x - A.x) * t, my = A.y + (B.y - A.y) * t;
-          if (aIn) {
-            if (!openRun) ctx.moveTo(A.x, A.y);
-            ctx.lineTo(mx, my);
-            openRun = false;
-          } else {
-            ctx.moveTo(mx, my);
-            ctx.lineTo(B.x, B.y);
-            openRun = true;
-          }
+      for (let i = 0; i <= steps; i++) {
+        let ca, sa;
+        if (isFull) {
+          ca = unit48.cs[i]; sa = unit48.sn[i];
         } else {
-          openRun = false;
+          const a = sg.a0 + (i / steps) * span;
+          ca = Math.cos(a); sa = Math.sin(a);
         }
+        const rx = cCam.rx + rad * (ca * eXc[0] + sa * eZc[0]);
+        const ry = cCam.ry + rad * (ca * eXc[1] + sa * eZc[1]);
+        const rz = cCam.rz + rad * (ca * eXc[2] + sa * eZc[2]);
+        const scP = fScale / Math.max(minDenom, fov + rz + 320);
+        const sx = cx0 + rx * scP, sy = cy0 + ry * scP;
+        const depth = ca * dX + sa * dZ;
+        const curIn = drawBack ? (depth > 0) : (depth <= 0);
+        if (i > 0) {
+          if (prevIn && curIn) {
+            if (!openRun) { ctx.moveTo(prevX, prevY); openRun = true; }
+            ctx.lineTo(sx, sy);
+          } else if (prevIn !== curIn) {
+            const t = prevD / ((prevD - depth) || 1e-6);
+            const mx = prevX + (sx - prevX) * t, my = prevY + (sy - prevY) * t;
+            if (prevIn) {
+              if (!openRun) ctx.moveTo(prevX, prevY);
+              ctx.lineTo(mx, my);
+              openRun = false;
+            } else {
+              ctx.moveTo(mx, my);
+              ctx.lineTo(sx, sy);
+              openRun = true;
+            }
+          } else {
+            openRun = false;
+          }
+        }
+        prevX = sx; prevY = sy; prevD = depth; prevIn = curIn;
       }
       ctx.stroke();
     }
@@ -1366,153 +1900,114 @@ function createSaturn3DHelpers(ctx, cam) {
   }
 
   function drawSaturnRingText(cx, cy, cz, textR3, tiltX, tiltZ, segs, fontWorldPx, spinAng, drawBack, sc, haloCol = "rgba(255, 255, 255, 0.90)") {
-    if (!segs || !segs.length) return;
-    if (fontWorldPx * sc < 4.2) return;
-    const cCam = toCam(cx, cy, cz);
-    if (fov + cCam.rz + 320 <= textR3 + 80) return;
-    const vx = cCam.rx, vy = cCam.ry, vz = cCam.rz + fov + 320;
-    const vm = Math.hypot(vx, vy, vz) || 1;
-    const vUx = vx / vm, vUy = vy / vm, vUz = vz / vm;
+    if (!segs || !segs.length || fontWorldPx * sc < 4.2) return;
+    const rb = buildRingCamBasis(cx, cy, cz, textR3, tiltX, tiltZ, true);
+    if (!rb || rb.ringFaceDot < 0.14) return;
+    const { cCam, eXc, eZc, dX, dZ, ringFaceDot } = rb;
+    const fScale = fov * scaleMul;
 
-    const eX = rotLocal3([1, 0, 0], 0, tiltX, tiltZ);
-    const eY = rotLocal3([0, 1, 0], 0, tiltX, tiltZ);
-    const eZ = rotLocal3([0, 0, 1], 0, tiltX, tiltZ);
-    const eYc = camDir(eY[0], eY[1], eY[2]);
-    const ringFaceDot = Math.abs(eYc[0] * vUx + eYc[1] * vUy + eYc[2] * vUz);
-    if (ringFaceDot < 0.14) return;
-
-    const eXc = camDir(eX[0], eX[1], eX[2]);
-    const eZc = camDir(eZ[0], eZ[1], eZ[2]);
-    const dA = eXc[0] * vUx + eXc[1] * vUy + eXc[2] * vUz;
-    const dB = eZc[0] * vUx + eZc[1] * vUy + eZc[2] * vUz;
-    const aFront = Math.atan2(-dB, -dA);
-
-    const sampleRingBasis = (ang) => {
+    const sampleAnalytic = (ang) => {
       const ca = Math.cos(ang), sa = Math.sin(ang);
-      const rxW = ca * eX[0] + sa * eZ[0], ryW = ca * eX[1] + sa * eZ[1], rzW = ca * eX[2] + sa * eZ[2];
-      const txW = -sa * eX[0] + ca * eZ[0], tyW = -sa * eX[1] + ca * eZ[1], tzW = -sa * eX[2] + ca * eZ[2];
-      const wx = cx + rxW * textR3, wy = cy + ryW * textR3, wz = cz + rzW * textR3;
-      const pc = toCam(wx, wy, wz);
-      const depth = (pc.rx - cCam.rx) * vUx + (pc.ry - cCam.ry) * vUy + (pc.rz - cCam.rz) * vUz;
-      const eps = 6;
-      const p0 = project(wx, wy, wz);
-      const pT = project(wx + txW * eps, wy + tyW * eps, wz + tzW * eps);
-      const pR = project(wx + rxW * eps, wy + ryW * eps, wz + rzW * eps);
+      const rCx = ca * eXc[0] + sa * eZc[0], rCy = ca * eXc[1] + sa * eZc[1], rCz = ca * eXc[2] + sa * eZc[2];
+      const tCx = -sa * eXc[0] + ca * eZc[0], tCy = -sa * eXc[1] + ca * eZc[1], tCz = -sa * eXc[2] + ca * eZc[2];
+      const px = cCam.rx + rCx * textR3, py = cCam.ry + rCy * textR3, pz = cCam.rz + rCz * textR3;
+      const denom = Math.max(minDenom, fov + pz + 320);
+      const scP = fScale / denom;
+      const invD = 1 / denom;
       return {
-        x: p0.x, y: p0.y, depth,
-        t2x: (pT.x - p0.x) / eps, t2y: (pT.y - p0.y) / eps,
-        r2x: (pR.x - p0.x) / eps, r2y: (pR.y - p0.y) / eps,
+        x: cx0 + px * scP, y: cy0 + py * scP,
+        depth: ca * dX + sa * dZ,
+        t2x: (tCx - px * tCz * invD) * scP, t2y: (tCy - py * tCz * invD) * scP,
+        r2x: (rCx - px * rCz * invD) * scP, r2y: (rCy - py * rCz * invD) * scP,
       };
     };
 
-    const fB = sampleRingBasis(aFront);
+    const fB = sampleAnalytic(Math.atan2(-dZ, -dX));
     const advSign = fB.t2x >= 0 ? 1 : -1;
-    const rawDet = advSign * (fB.t2x * fB.r2y - fB.t2y * fB.r2x);
-    const radSign = rawDet >= 0 ? 1 : -1;
+    const radSign = (advSign * (fB.t2x * fB.r2y - fB.t2y * fB.r2x)) >= 0 ? 1 : -1;
 
-    const glyphs = [];
-    for (const sg of segs) {
-      const s = String(sg.txt || "");
-      for (let i = 0; i < s.length; i++) glyphs.push({ ch: s[i], col: sg.col });
-    }
-    if (!glyphs.length) return;
+    let totalChars = 0;
+    for (const sg of segs) totalChars += String(sg.txt || "").length;
+    if (!totalChars) return;
 
-    const charW = fontWorldPx * 0.63;
-    const da = charW / textR3;
-    const totalArc = glyphs.length * da;
+    const da = (fontWorldPx * 0.63) / textR3;
+    const totalArc = totalChars * da;
     const copies = totalArc <= Math.PI * 0.88 ? 2 : 1;
     const tiltAlpha = Math.min(1, (ringFaceDot - 0.14) / 0.24);
-
-    ctx.save();
-    ctx.font = `800 ${fontWorldPx.toFixed(2)}px ` + fontFamily;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.lineJoin = "round";
-    ctx.strokeStyle = haloCol;
-    ctx.lineWidth = Math.max(1.8, fontWorldPx * 0.28);
+    const bm = ctx.getTransform();
+    const prevAlpha = ctx.globalAlpha;
 
     for (let cp = 0; cp < copies; cp++) {
       const baseAng = spinAng + cp * Math.PI - advSign * (totalArc * 0.5);
-      for (let gi = 0; gi < glyphs.length; gi++) {
-        const g = glyphs[gi];
-        if (g.ch === " ") continue;
-        const ang = baseAng + advSign * ((gi + 0.5) * da);
-        const b = sampleRingBasis(ang);
-        const isBehind = b.depth > 0;
-        if (isBehind !== drawBack) continue;
-        const mA = advSign * b.t2x, mB = advSign * b.t2y;
-        const mC = radSign * b.r2x, mD = radSign * b.r2y;
-        if (mA * mD - mB * mC <= 1e-4) continue;
-        const frontness = Math.min(1, Math.abs(b.depth) / (textR3 * 0.35 + 1e-4));
-        const charAlpha = tiltAlpha * (drawBack ? (0.16 + 0.22 * frontness) : (0.42 + 0.56 * frontness));
-        ctx.save();
-        ctx.globalAlpha = charAlpha;
-        ctx.transform(mA, mB, mC, mD, b.x, b.y);
-        ctx.strokeText(g.ch, 0, 0);
-        ctx.fillStyle = g.col;
-        ctx.fillText(g.ch, 0, 0);
-        ctx.restore();
+      let gi = 0;
+      for (const sg of segs) {
+        const s = String(sg.txt || "");
+        for (let ci = 0; ci < s.length; ci++, gi++) {
+          const ch = s[ci];
+          if (ch === " ") continue;
+          const b = sampleAnalytic(baseAng + advSign * ((gi + 0.5) * da));
+          if ((b.depth > 0) !== drawBack) continue;
+          const mA = advSign * b.t2x, mB = advSign * b.t2y;
+          const mC = radSign * b.r2x, mD = radSign * b.r2y;
+          if (mA * mD - mB * mC <= 1e-4) continue;
+          const stamp = getRingGlyphStamp(ch, sg.col, haloCol, fontFamily);
+          const u = fontWorldPx / stamp.refFs;
+          const aU = mA * u, bU = mB * u, cU = mC * u, dU = mD * u;
+          const frontness = Math.min(1, Math.abs(b.depth) / 0.35);
+          ctx.globalAlpha = prevAlpha * tiltAlpha * (drawBack ? (0.16 + 0.22 * frontness) : (0.42 + 0.56 * frontness));
+          ctx.setTransform(
+            bm.a * aU + bm.c * bU, bm.b * aU + bm.d * bU,
+            bm.a * cU + bm.c * dU, bm.b * cU + bm.d * dU,
+            bm.a * b.x + bm.c * b.y + bm.e, bm.b * b.x + bm.d * b.y + bm.f
+          );
+          ctx.drawImage(stamp.cvs, -stamp.hx, -stamp.hy);
+        }
       }
     }
-    ctx.textAlign = "left";
-    ctx.textBaseline = "alphabetic";
-    ctx.restore();
+    ctx.setTransform(bm);
+    ctx.globalAlpha = prevAlpha;
   }
 
   function drawTilted3DAnnularSector(cx, cy, cz, innerR3, outerR3, tiltX, tiltZ, a0, a1, drawBack, style) {
     const span = a1 - a0;
     if (Math.abs(span) < 1e-5 || outerR3 <= innerR3) return;
-    const cCam = toCam(cx, cy, cz);
-    if (fov + cCam.rz + 320 <= outerR3 + 80) return;
-    const vx = cCam.rx, vy = cCam.ry, vz = cCam.rz + fov + 320;
-    const vm = Math.hypot(vx, vy, vz) || 1;
-    const vUx = vx / vm, vUy = vy / vm, vUz = vz / vm;
-
-    const eX = rotLocal3([1, 0, 0], 0, tiltX, tiltZ);
-    const eZ = rotLocal3([0, 0, 1], 0, tiltX, tiltZ);
-    const eXc = camDir(eX[0], eX[1], eX[2]);
-    const eZc = camDir(eZ[0], eZ[1], eZ[2]);
-    const dX = eXc[0] * vUx + eXc[1] * vUy + eXc[2] * vUz;
-    const dZ = eZc[0] * vUx + eZc[1] * vUy + eZc[2] * vUz;
-
+    const rb = buildRingCamBasis(cx, cy, cz, outerR3, tiltX, tiltZ);
+    if (!rb) return;
+    const { cCam, eXc, eZc, dX, dZ } = rb;
+    const fScale = fov * scaleMul;
     const isFullCircle = Math.abs(span) >= Math.PI * 2 - 1e-4;
-    const steps = Math.max(8, Math.ceil((Math.abs(span) / (Math.PI * 2)) * 96));
+    const steps = Math.max(8, Math.ceil((Math.abs(span) / (Math.PI * 2)) * 64));
 
     const sampleRay = (ang) => {
       const ca = Math.cos(ang), sa = Math.sin(ang);
-      const ux = ca * eX[0] + sa * eZ[0], uy = ca * eX[1] + sa * eZ[1], uz = ca * eX[2] + sa * eZ[2];
-      const d = ca * dX + sa * dZ;
-      const pIn  = project(cx + ux * innerR3, cy + uy * innerR3, cz + uz * innerR3);
-      const pOut = project(cx + ux * outerR3, cy + uy * outerR3, cz + uz * outerR3);
-      return { ang, d, inX: pIn.x, inY: pIn.y, outX: pOut.x, outY: pOut.y };
+      const uCx = ca * eXc[0] + sa * eZc[0], uCy = ca * eXc[1] + sa * eZc[1], uCz = ca * eXc[2] + sa * eZc[2];
+      const scIn  = fScale / Math.max(minDenom, fov + cCam.rz + uCz * innerR3 + 320);
+      const scOut = fScale / Math.max(minDenom, fov + cCam.rz + uCz * outerR3 + 320);
+      return {
+        ang, d: ca * dX + sa * dZ,
+        inX: cx0 + (cCam.rx + uCx * innerR3) * scIn,   inY: cy0 + (cCam.ry + uCy * innerR3) * scIn,
+        outX: cx0 + (cCam.rx + uCx * outerR3) * scOut, outY: cy0 + (cCam.ry + uCy * outerR3) * scOut,
+      };
     };
 
-    const pts = [];
-    for (let i = 0; i <= steps; i++) {
-      pts.push(sampleRay(a0 + (i / steps) * span));
-    }
+    const pts = new Array(steps + 1);
+    for (let i = 0; i <= steps; i++) pts[i] = sampleRay(a0 + (i / steps) * span);
 
-    const inHalf = (d) => (drawBack ? (d > 0) : (d <= 0));
     const runs = [];
     let cur = null;
     for (let i = 0; i < steps; i++) {
       const A = pts[i], B = pts[i + 1];
-      const aIn = inHalf(A.d), bIn = inHalf(B.d);
+      const aIn = drawBack ? (A.d > 0) : (A.d <= 0);
+      const bIn = drawBack ? (B.d > 0) : (B.d <= 0);
       if (aIn && bIn) {
-        if (!cur) {
-          cur = { pts: [A], isTrueStart: i === 0, isTrueEnd: false };
-          runs.push(cur);
-        }
+        if (!cur) { cur = { pts: [A], isTrueStart: i === 0, isTrueEnd: false }; runs.push(cur); }
         cur.pts.push(B);
         if (i === steps - 1) cur.isTrueEnd = true;
       } else if (aIn !== bIn) {
-        const t = A.d / ((A.d - B.d) || 1e-9);
-        const M = sampleRay(A.ang + (B.ang - A.ang) * Math.max(0, Math.min(1, t)));
+        const t = Math.max(0, Math.min(1, A.d / ((A.d - B.d) || 1e-9)));
+        const M = sampleRay(A.ang + (B.ang - A.ang) * t);
         if (aIn) {
-          if (!cur) {
-            cur = { pts: [A], isTrueStart: i === 0, isTrueEnd: false };
-            runs.push(cur);
-          }
+          if (!cur) { cur = { pts: [A], isTrueStart: i === 0, isTrueEnd: false }; runs.push(cur); }
           cur.pts.push(M);
           cur = null;
         } else {
@@ -1541,17 +2036,15 @@ function createSaturn3DHelpers(ctx, cam) {
       if (style.fillCol) {
         ctx.fillStyle = style.fillCol;
         ctx.beginPath();
+        ctx.moveTo(rp[0].outX, rp[0].outY);
+        for (let i = 1; i < rp.length; i++) ctx.lineTo(rp[i].outX, rp[i].outY);
         if (isFullLoop) {
-          ctx.moveTo(rp[0].outX, rp[0].outY);
-          for (let i = 1; i < rp.length; i++) ctx.lineTo(rp[i].outX, rp[i].outY);
           ctx.closePath();
           ctx.moveTo(rp[rp.length - 1].inX, rp[rp.length - 1].inY);
           for (let i = rp.length - 2; i >= 0; i--) ctx.lineTo(rp[i].inX, rp[i].inY);
           ctx.closePath();
           ctx.fill("evenodd");
         } else {
-          ctx.moveTo(rp[0].outX, rp[0].outY);
-          for (let i = 1; i < rp.length; i++) ctx.lineTo(rp[i].outX, rp[i].outY);
           for (let i = rp.length - 1; i >= 0; i--) ctx.lineTo(rp[i].inX, rp[i].inY);
           ctx.closePath();
           ctx.fill();
@@ -1565,30 +2058,22 @@ function createSaturn3DHelpers(ctx, cam) {
         ctx.beginPath();
         ctx.moveTo(rp[0].outX, rp[0].outY);
         for (let i = 1; i < rp.length; i++) ctx.lineTo(rp[i].outX, rp[i].outY);
-        ctx.stroke();
-        ctx.beginPath();
         ctx.moveTo(rp[0].inX, rp[0].inY);
         for (let i = 1; i < rp.length; i++) ctx.lineTo(rp[i].inX, rp[i].inY);
         ctx.stroke();
-        ctx.setLineDash([]);
+        if (style.dash) ctx.setLineDash([]);
       }
 
-      if (!isFullCircle && style.capCol && style.capW > 0) {
+      if (!isFullCircle && style.capCol && style.capW > 0 && (run.isTrueStart || run.isTrueEnd)) {
         ctx.strokeStyle = style.capCol;
         ctx.lineWidth = style.capW;
-        if (run.isTrueStart) {
-          ctx.beginPath();
-          ctx.moveTo(rp[0].inX, rp[0].inY);
-          ctx.lineTo(rp[0].outX, rp[0].outY);
-          ctx.stroke();
-        }
+        ctx.beginPath();
+        if (run.isTrueStart) { ctx.moveTo(rp[0].inX, rp[0].inY); ctx.lineTo(rp[0].outX, rp[0].outY); }
         if (run.isTrueEnd) {
           const last = rp[rp.length - 1];
-          ctx.beginPath();
-          ctx.moveTo(last.inX, last.inY);
-          ctx.lineTo(last.outX, last.outY);
-          ctx.stroke();
+          ctx.moveTo(last.inX, last.inY); ctx.lineTo(last.outX, last.outY);
         }
+        ctx.stroke();
       }
     }
     ctx.restore();

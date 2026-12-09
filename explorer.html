@@ -33,11 +33,14 @@ full_viewport: true
 #fdhApp canvas#uniCanvas.dragging { cursor: grabbing; }
 #fdhApp .dom-bar { display: flex; height: 6px; gap: 1.5px; margin-top: 3px; }
 #fdhApp .dom-legend { display: flex; justify-content: space-between; font-size: 8.5px; color: var(--muted); margin-top: 2px; }
-#fdhApp .spot-links { font-size: 9px; margin-top: 4px; display: flex; justify-content: space-between; gap: 8px; }
-#fdhApp .spot-links a { color: var(--pink); text-decoration: none; font-weight: 700; }
+#fdhApp .spot-links { font-size: 8.5px; margin-top: 4px; display: flex; justify-content: space-between; gap: 6px; flex-wrap: nowrap; min-width: 0; }
+#fdhApp .spot-links a { color: var(--pink); text-decoration: none; font-weight: 700; white-space: nowrap; }
 #fdhApp .spot-links a:hover { text-decoration: underline; }
 #fdhApp .pipe-item { cursor: pointer; }
 #fdhApp .pipe-item:hover { border-color: var(--pink-mid); }
+#fdhApp .pipe-share { flex: 1 1 38px; min-width: 28px; max-width: 68px; height: 5px; border-radius: 999px; background: #e8ecf5; overflow: hidden; }
+#fdhApp .pipe-share i { display: block; height: 100%; border-radius: 999px; background: var(--pink); }
+#fdhApp .panel-h { height: 22px; min-height: 22px; }
 /* Bands 2–5 Unified Workspace Grid (Supports BOTH Top 3D & Center 3D layouts!) */
 #fdhApp .workspace {
     flex: 1 1 0;
@@ -60,7 +63,7 @@ full_viewport: true
 #fdhApp.shell:fullscreen { width: 100%; height: 100%; max-width: none !important; padding: 6px 10px 8px; background: var(--bg); }
 #fdhApp.shell.layout-center { max-width: 1240px; margin: 0 auto; }
 #fdhApp.shell.layout-center .workspace {
-    grid-template-columns: 248px minmax(0, 1fr) 238px;
+    grid-template-columns: 274px minmax(0, 1fr) 264px;
     grid-template-rows: minmax(0, 1fr) auto;
     grid-template-areas:
       "left graph right"
@@ -74,13 +77,12 @@ full_viewport: true
     grid-template-columns: 1fr;
     grid-template-rows: 1fr 1fr 1.1fr 1.1fr;
   }
-#fdhApp.shell.layout-center #pDatasets .ds-row { grid-template-columns: 1fr 34px 36px 32px; }
+#fdhApp.shell.layout-center #pDatasets .ds-row { grid-template-columns: minmax(0, 1fr) 34px 36px 32px; }
 #fdhApp.shell.layout-center #pDatasets .ds-row > span:nth-child(2) { display: none; }
-#fdhApp.shell.layout-center .graph-meta-tl { max-width: 25%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#fdhApp.shell.layout-center .bar-row { grid-template-columns: 92px 1fr 44px; }
-#fdhApp.shell.layout-center .res-row { grid-template-columns: 80px 1fr 62px; }
-#fdhApp.shell.layout-center .search-input { width: 94px; }
-#fdhApp.shell.layout-center .counter-card { width: 185px; padding: 5px 8px; }
+#fdhApp.shell.layout-center .bar-row { grid-template-columns: minmax(76px, 0.9fr) minmax(30px, 1fr) auto; }
+#fdhApp.shell.layout-center .res-row { grid-template-columns: minmax(72px, 0.85fr) minmax(28px, 1fr) auto; }
+#fdhApp.shell.layout-center .search-input { width: 88px; }
+#fdhApp.shell.layout-center .counter-card { width: 178px; padding: 5px 8px; }
 #fdhApp.shell.layout-center .counter-card .big { font-size: 20px; }
 #fdhApp.shell.layout-center .spotlight-card { width: min(300px, calc(100% - 132px)); }
 #fdhApp.shell.layout-center .graph-frame.solar-open .spotlight-card { opacity: 0; pointer-events: none; }
@@ -88,8 +90,7 @@ full_viewport: true
     top: auto; left: 8px; right: 8px; bottom: 8px;
     width: auto; max-width: none; height: 55%;
   }
-#fdhApp.shell.layout-center .solar-drawer { flex: 0 0 132px; grid-template-columns: 240px 1fr; }
-#fdhApp.shell.layout-center .legend-bar { font-size: 8px; }
+#fdhApp.shell.layout-center .solar-drawer { flex: 0 0 152px; grid-template-columns: 240px 1fr; }
 @media (max-width: 1020px) {
   #fdhApp.shell.layout-center .workspace {
         grid-template-columns: 1fr;
@@ -101,26 +102,26 @@ full_viewport: true
   #fdhApp.shell.layout-center .solar-dock { top: 22px; left: auto; right: 8px; bottom: 8px; width: 480px; max-width: 52%; height: auto; }
 }
 #fdhApp .search-input {
-    font-family: var(--mono); font-size: 9px; padding: 2px 7px;
-    border: 1px solid var(--line-strong); border-radius: 6px; outline: none; width: 120px; background: #fff;
+    font-family: var(--mono); font-size: 9px; line-height: 1; height: 17px; padding: 0 7px;
+    border: 1px solid var(--line-strong); border-radius: var(--r-btn); outline: none; width: 118px; background: #fff;
   }
 #fdhApp .search-input:focus { border-color: var(--pink); }
 #fdhApp .ds-row {
-    display: grid; grid-template-columns: 1fr 76px 44px 42px 38px;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(50px, 74px) 42px 40px 36px;
     gap: 4px; padding: 2px 3px; border-bottom: 1px dotted #efeff5;
-    align-items: center; cursor: pointer;
+    align-items: center; cursor: pointer; min-width: 0;
   }
 #fdhApp .ds-row:hover { background: var(--pink-soft); }
 #fdhApp .bar-row {
-    display: grid; grid-template-columns: 106px 1fr 52px;
+    display: grid; grid-template-columns: minmax(84px, 0.95fr) minmax(34px, 1fr) auto;
     gap: 5px; padding: 2px 3px; border-bottom: 1px dotted #efeff5;
-    align-items: center; cursor: pointer;
+    align-items: center; cursor: pointer; min-width: 0;
   }
 #fdhApp .bar-row:hover { background: var(--pink-soft); }
 #fdhApp .res-row {
-    display: grid; grid-template-columns: 92px 1fr 74px;
+    display: grid; grid-template-columns: minmax(82px, 0.92fr) minmax(32px, 1fr) auto;
     gap: 5px; padding: 2.5px 3px; border-bottom: 1px dotted #efeff5;
-    align-items: center; cursor: pointer;
+    align-items: center; cursor: pointer; min-width: 0;
   }
 #fdhApp .res-row:hover { background: var(--pink-soft); }
 #fdhApp .bar-fill.disease { background: var(--disease); }
@@ -134,19 +135,19 @@ full_viewport: true
 #fdhApp .iss-row { display: flex; justify-content: space-between; align-items: center; gap: 5px; padding: 2px 0; border-bottom: 1px dotted #efeff5; }
 #fdhApp .iss-row a { color: var(--ink) !important; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #fdhApp .iss-row a:hover { color: var(--pink); text-decoration: underline; }
-#fdhApp .iss-tag { font-size: 8px; font-weight: 800; padding: 1px 6.5px; border: 1px solid var(--pink); border-radius: 999px; color: var(--pink); white-space: nowrap; }
+#fdhApp .iss-tag { display: inline-flex; align-items: center; justify-content: center; height: 16px; line-height: 1; font-size: 8px; font-weight: 800; padding: 0 7px; border: 1px solid var(--pink); border-radius: var(--r-pill); color: var(--pink); white-space: nowrap; }
+#fdhApp .spot-badge { display: inline-flex; align-items: center; justify-content: center; height: 16px; line-height: 1; padding: 0 7px; }
 #fdhApp .iss-tag.done { border-color: #c9e6db; color: var(--ok); }
 #fdhApp .iss-tag.ip { border-color: var(--line-strong); color: var(--muted); }
 /* Embedded In-3D Solar System Asset Inspector (Docked inside .graph-frame, non-modal) */
 #fdhApp .graph-frame.solar-open .minimap-box { opacity: 0; pointer-events: none; }
-#fdhApp .graph-frame.solar-open .legend-bar { opacity: 0; pointer-events: none; }
 #fdhApp .solar-dock {
     position: absolute; top: 26px; right: 10px; bottom: 8px;
     width: 560px; max-width: 48%;
     background: rgba(255, 255, 255, 0.98);
     border: 1.5px solid var(--pink); border-radius: 9px;
     box-shadow: 0 10px 30px rgba(26, 26, 34, 0.13);
-    display: none; flex-direction: column; overflow: hidden;
+    display: none; flex-direction: column; overflow: hidden; outline: none;
     z-index: 30;
   }
 #fdhApp .solar-dock.open { display: flex; }
@@ -156,16 +157,22 @@ html[data-ux-layout="upright"] #fdhApp .workspace, html[data-ux-layout="horizont
 html[data-ux-layout="upright"] #fdhApp .solar-dock, html[data-ux-layout="horizontal"] #fdhApp .solar-dock, html[data-ux-layout="upright"] #fdhApp.shell.layout-center .solar-dock, html[data-ux-layout="horizontal"] #fdhApp.shell.layout-center .solar-dock {
     inset: 4px !important; width: auto !important; max-width: none !important; height: auto !important;
   }
-html[data-ux-device="phone"] #fdhApp #btnLayout { display: none; }
+html[data-ux-layout="upright"] #fdhApp #btnLayout, html[data-ux-layout="horizontal"] #fdhApp #btnLayout, html[data-ux-layout="upright"] #fdhApp .top-r > .tb-div, html[data-ux-layout="horizontal"] #fdhApp .top-r > .tb-div, html[data-ux-device="phone"] #fdhApp #btnFullscreen { display: none !important; }
+html[data-ux-device="phone"] #fdhApp .ux-mtab { padding: 3.5px 5.5px; font-size: 8.5px; letter-spacing: 0.01em; }
+html[data-ux-device="phone"] #fdhApp .topbar .top-c { flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+html[data-ux-device="tablet"] #fdhApp .topbar .top-c { flex: 1 1 auto; min-width: 0; justify-content: center; overflow-x: auto; scrollbar-width: none; }
+html[data-ux-device="tablet"] #fdhApp .counter-card { top: 8px; left: 8px; width: 156px; padding: 4px 7px; }
+html[data-ux-device="tablet"] #fdhApp .counter-card .big { font-size: 17px; }
+html[data-ux-device="tablet"] #fdhApp .spotlight-card { width: 268px; }
 #fdhApp .solar-h {
     flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between;
-    padding: 5px 9px; border-bottom: 1px solid var(--line); background: var(--bg-sub); gap: 6px;
+    padding: 5px 9px; border-bottom: 1px solid var(--line); background: var(--bg-sub); gap: 6px; min-width: 0;
   }
-#fdhApp .solar-h-l { display: flex; align-items: baseline; gap: 7px; min-width: 0; }
-#fdhApp .solar-h-title { font-size: 12px; font-weight: 800; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#fdhApp .solar-h-repo { font-size: 9.5px; color: var(--muted); white-space: nowrap; }
+#fdhApp .solar-h-l { display: flex; align-items: baseline; gap: 6px; min-width: 0; flex: 1 1 auto; overflow: hidden; }
+#fdhApp .solar-h-title { font-size: 12px; font-weight: 800; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex-shrink: 0; max-width: 60%; }
+#fdhApp .solar-h-repo { font-size: 9.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 #fdhApp .solar-h-r { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-#fdhApp .solar-pill { font-size: 8.5px; font-weight: 800; padding: 1.5px 8px; border-radius: 999px; color: #fff; background: var(--pink); }
+#fdhApp .solar-pill { display: inline-flex; align-items: center; justify-content: center; height: 24px; line-height: 1; font-size: 8.5px; font-weight: 800; padding: 0 9px; border-radius: var(--r-pill); color: #fff; background: var(--pink); white-space: nowrap; }
 #fdhApp .solar-intro {
     flex: 0 0 auto; display: none; position: relative;
     padding: 6px 10px; border-bottom: 1px solid var(--line);
@@ -184,8 +191,9 @@ html[data-ux-device="phone"] #fdhApp #btnLayout { display: none; }
     font-size: 11.5px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em;
   }
 #fdhApp .solar-intro-toggle {
+    display: inline-flex; align-items: center; justify-content: center; height: 16px; line-height: 1;
     font-family: var(--mono); font-size: 8px; font-weight: 800; color: var(--pink);
-    background: var(--pink-soft); border: 1px solid var(--pink-mid); padding: 0 5px;
+    background: var(--pink-soft); border: 1px solid var(--pink-mid); border-radius: var(--r-pill); padding: 0 6px;
     cursor: pointer; white-space: nowrap; flex-shrink: 0;
   }
 #fdhApp .solar-intro-toggle:hover { background: var(--pink); color: #fff; }
@@ -217,37 +225,40 @@ html[data-ux-device="phone"] #fdhApp #btnLayout { display: none; }
     position: absolute; top: 5px; left: 8px; font-size: 8px; color: var(--muted);
     letter-spacing: 0.06em; pointer-events: none;
   }
-#fdhApp .solar-stage-foot {
-    position: absolute; bottom: 4px; left: 8px; right: 8px; font-size: 8px; color: var(--muted);
-    display: flex; justify-content: space-between; pointer-events: none;
-  }
 #fdhApp .solar-drawer {
-    flex: 0 0 132px; display: grid; grid-template-columns: 265px 1fr; min-height: 0;
+    flex: 0 0 156px; display: grid; grid-template-columns: 256px minmax(0, 1fr); min-height: 0; min-width: 0;
   }
 #fdhApp .solar-side-l {
-    display: flex; flex-direction: column; min-height: 0; padding: 4px 6px; gap: 3px;
+    display: flex; flex-direction: column; min-height: 0; min-width: 0; padding: 4px 6px; gap: 3px;
     border-right: 1px solid var(--line); overflow-y: auto;
   }
 #fdhApp .solar-side-r {
-    display: flex; flex-direction: column; min-height: 0; padding: 4px 6px; gap: 3px;
+    display: flex; flex-direction: column; min-height: 0; min-width: 0; padding: 4px 6px; gap: 3px; overflow: hidden;
   }
 #fdhApp .solar-stat-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px;
   }
-#fdhApp .solar-stat { background: var(--bg-sub); border: 1px solid var(--line); padding: 2px 4px; }
+#fdhApp .solar-stat { background: var(--bg-sub); border: 1px solid var(--line); border-radius: var(--r-btn); padding: 2px 4px; min-width: 0; }
 #fdhApp .solar-stat .sk { font-size: 7.5px; color: var(--muted); }
-#fdhApp .solar-stat .sv { font-size: 9.5px; font-weight: 800; color: var(--ink); }
-#fdhApp .planet-list { display: flex; flex-direction: column; gap: 2.5px; }
+#fdhApp .solar-stat .sv { font-size: 9px; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#fdhApp .planet-list { display: flex; flex-direction: column; gap: 2px; }
 #fdhApp .planet-row {
-    display: grid; grid-template-columns: 74px 1fr 42px 48px; gap: 4px;
-    align-items: center; padding: 2px 5px; border: 1px solid var(--line); border-radius: 5px;
-    cursor: pointer; font-size: 9px;
+    display: grid; grid-template-columns: 70px minmax(0, 1fr) 38px 46px; gap: 4px;
+    align-items: center; padding: 1.5px 5px; border: 1px solid var(--line); border-radius: 5px;
+    cursor: pointer; font-size: 8.5px; min-width: 0;
   }
+html[data-ux-device="phone"] #fdhApp .solar-stage { min-height: 110px; }
+html[data-ux-device="phone"] #fdhApp .solar-drawer {
+    flex: 0 0 auto; max-height: 54%; grid-template-columns: minmax(0, 1fr); overflow-y: auto;
+  }
+html[data-ux-device="phone"] #fdhApp .solar-side-l { border-right: 0; border-bottom: 1px solid var(--line); overflow-y: visible; padding-bottom: 6px; }
+html[data-ux-device="phone"] #fdhApp .solar-side-r { overflow: visible; }
+html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
 #fdhApp .planet-row:hover { background: var(--pink-soft); }
 #fdhApp .planet-row.active { border-color: var(--pink); background: var(--pink-soft); }
 #fdhApp .solar-files {
     flex: 1 1 auto; min-height: 0; overflow-y: auto;
-    border: 1px solid var(--line); background: var(--bg-sub); padding: 3px 5px; font-size: 8.5px;
+    border: 1px solid var(--line); border-radius: var(--r-btn); background: var(--bg-sub); padding: 3px 5px; font-size: 8.5px;
   }
 #fdhApp .sfile-row {
     display: flex; justify-content: space-between; gap: 5px; padding: 1.5px 0;
@@ -265,7 +276,7 @@ html[data-ux-device="phone"] #fdhApp #btnLayout { display: none; }
     <div class="top-l">
       <div class="brand">
         <span class="live-dot"></span>
-        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-05 21:15:40">v2026-12-05 21:15</span>
+        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-09 14:37:04">v2026-12-09 14:37</span>
       </div>
     </div>
     <div class="top-c">
@@ -275,12 +286,11 @@ html[data-ux-device="phone"] #fdhApp #btnLayout { display: none; }
         <div class="cat-tab" data-domain="disease"><span class="lbl"><i class="sq"></i>DISEASE</span><span class="val" id="tDisease">--</span></div>
         <div class="cat-tab" data-domain="animal"><span class="lbl"><i class="sq"></i>ANIMAL</span><span class="val" id="tAnimal">--</span></div>
         <div class="cat-tab" data-domain="resources"><span class="lbl"><i class="sq"></i>CORE</span><span class="val" id="tRepos">--</span></div>
-        <div class="cat-tab" data-domain="all"><span class="lbl"><i class="sq"></i>ISSUES</span><span class="val" id="tIss">--</span></div>
       </div>
     </div>
     <div class="top-r">
       <span id="statusBadge"><span class="live-dot"></span>LIVE</span>
-      <button class="tb-pill active" id="btnLayout" type="button" title="Switch between Center 3D and Top 3D layout">Top 3D</button>
+      <button class="tb-ibtn active" id="btnLayout" type="button" title="Switch to Center 3D sidebar layout" aria-label="Toggle Center 3D and Top 3D layout"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg></button>
       <span class="tb-div"></span>
       <button class="tb-ibtn active" id="btnAuto" type="button" title="Auto-orbit active (click to lock camera)" aria-label="Toggle auto-orbit"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-24 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(24 12 12)"/></svg></button>
       <button class="tb-ibtn" id="btnReset" type="button" title="Reset 3D camera view" aria-label="Reset 3D view"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg></button>
@@ -293,8 +303,6 @@ html[data-ux-device="phone"] #fdhApp #btnLayout { display: none; }
   <!-- Band 2: Full-Height 3D Galaxy -->
   <div class="graph-frame">
     <canvas id="uniCanvas"></canvas>
-    <div class="graph-meta-tl" id="graphMetaTL">SPIRAL GALAXY / 0 CORE RESOURCES · 0 REPOS · 0 DATASET STARS</div>
-    <div class="graph-meta-tr" id="graphMetaTR">AZ +00.0° · EL +14.0° · Z 900 (1.00x)</div>
 
     <div class="counter-card">
       <div class="k">TOTAL FIBER SAMPLES</div>
@@ -315,16 +323,9 @@ html[data-ux-device="phone"] #fdhApp #btnLayout { display: none; }
         <span class="spot-title" id="spotTitle">Loading Fiber Data Hub...</span>
         <span class="spot-badge" id="spotBadge">--</span>
       </div>
-      <div class="spot-desc" id="spotDesc">Click any dot in 3D (core = FDH resource, orbit = dataset)</div>
-      <div class="spot-cli" id="spotCli">&gt; frankyeh/FiberDataHub@qc-data</div>
+      <div class="spot-desc" id="spotDesc">Select any resource or dataset</div>
+      <div class="spot-cli" id="spotCli">&gt; loading catalog...</div>
       <div class="spot-links" id="spotLinks"></div>
-    </div>
-
-    <div class="legend-bar">
-      <span class="lg-i"><i class="lg-d" style="background:var(--pink)"></i>HUMAN</span>
-      <span class="lg-i"><i class="lg-d" style="background:var(--disease)"></i>DISEASE</span>
-      <span class="lg-i"><i class="lg-d" style="background:var(--animal)"></i>ANIMAL</span>
-      <span>· size = log(samples) · ring = hi-res/ultra-b · core = resources · drag: rotate · mid-drag: pan · wheel: zoom</span>
     </div>
 
     <div class="minimap-box">
@@ -333,7 +334,7 @@ html[data-ux-device="phone"] #fdhApp #btnLayout { display: none; }
     </div>
 
     <!-- Embedded In-3D Solar System Asset Inspector (non-modal, docked inside 3D viewport) -->
-    <div class="solar-dock" id="solarDock">
+    <div class="solar-dock" id="solarDock" tabindex="-1">
       <div class="solar-h">
         <div class="solar-h-l">
           <span class="solar-h-title" id="solarTitle">--</span>
@@ -341,18 +342,14 @@ html[data-ux-device="phone"] #fdhApp #btnLayout { display: none; }
         </div>
         <div class="solar-h-r">
           <span class="solar-pill" id="solarBadge">--</span>
-          <span style="font-size:9px;font-weight:800;color:var(--ink)" id="solarTotalSize">--</span>
-          <button class="btn" id="btnCloseSolar">×</button>
+          <span style="font-size:9px;font-weight:800;color:var(--ink);white-space:nowrap" id="solarTotalSize">--</span>
+          <button class="btn ibtn" id="btnCloseSolar" type="button" title="Close dataset inspector (Esc)" aria-label="Close dataset inspector"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
         </div>
       </div>
       <div class="solar-intro" id="solarIntro"></div>
       <div class="solar-stage">
-        <div class="solar-stage-lbl">SOLAR SYSTEM · .sz / .fz / .nii.gz PLANETS + SCIENTIFIC VITALS RADAR</div>
+        <div class="solar-stage-lbl">SOLAR SYSTEM · .sz / .fz / .nii.gz</div>
         <canvas id="solarCanvas"></canvas>
-        <div class="solar-stage-foot">
-          <span>drag: rotate 3D · wheel: zoom · dbl-click: reset</span>
-          <span>click body to inspect · ESC to close</span>
-        </div>
       </div>
       <div class="solar-drawer">
         <div class="solar-side-l">
@@ -376,7 +373,7 @@ html[data-ux-device="phone"] #fdhApp #btnLayout { display: none; }
   <div class="grid-3">
     <div class="panel">
       <div class="panel-h">
-        <span class="title">01 DATASET EXPLORER <span id="hDsCount">0</span></span>
+        <span class="title">DATASETS <span id="hDsCount">0</span></span>
         <input class="search-input" id="dsSearch" type="text" placeholder="filter tag / repo..." />
       </div>
       <div class="panel-b" id="pDatasets"></div>
@@ -384,7 +381,7 @@ html[data-ux-device="phone"] #fdhApp #btnLayout { display: none; }
 
     <div class="panel">
       <div class="panel-h">
-        <span class="title">02 LARGEST COHORTS <span>by samples</span></span>
+        <span class="title">LARGEST COHORTS <span>by samples</span></span>
         <span class="right" id="hTopDs">--</span>
       </div>
       <div class="panel-b" id="pTopDs"></div>
@@ -392,7 +389,7 @@ html[data-ux-device="phone"] #fdhApp #btnLayout { display: none; }
 
     <div class="panel">
       <div class="panel-h">
-        <span class="title">03 REPO CONSTELLATIONS <span>groups</span></span>
+        <span class="title">REPOS <span>constellations</span></span>
         <span class="right" id="hRepos">--</span>
       </div>
       <div class="panel-b" id="pRepos"></div>
@@ -403,7 +400,7 @@ html[data-ux-device="phone"] #fdhApp #btnLayout { display: none; }
   <div class="grid-4">
     <div class="panel">
       <div class="panel-h">
-        <span class="title">04 ACQUISITION PROFILE <span>physics</span></span>
+        <span class="title">PHYSICS <span>acquisition</span></span>
         <span class="right" id="hPhys">--</span>
       </div>
       <div class="panel-b" id="pPhys"></div>
@@ -411,7 +408,7 @@ html[data-ux-device="phone"] #fdhApp #btnLayout { display: none; }
 
     <div class="panel">
       <div class="panel-h">
-        <span class="title">05 HIGH-B &amp; HI-RES <span>benchmarks</span></span>
+        <span class="title">BENCHMARKS <span>hi-b / hi-res</span></span>
         <span class="right">b / mm</span>
       </div>
       <div class="panel-b" id="pBench"></div>
@@ -419,7 +416,7 @@ html[data-ux-device="phone"] #fdhApp #btnLayout { display: none; }
 
     <div class="panel">
       <div class="panel-h">
-        <span class="title">06 FDH RESOURCES <span>hub inspector</span></span>
+        <span class="title">RESOURCES <span>storage</span></span>
         <span class="right" id="hRes">6 items</span>
       </div>
       <div class="panel-b" id="pRes"></div>
@@ -427,7 +424,7 @@ html[data-ux-device="phone"] #fdhApp #btnLayout { display: none; }
 
     <div class="panel">
       <div class="panel-h">
-        <span class="title">07 FDH PIPELINE <span>github</span></span>
+        <span class="title">GITHUB <span>pipeline</span></span>
         <span class="right" id="hGh">--</span>
       </div>
       <div class="panel-b" id="pGh"></div>
@@ -435,7 +432,7 @@ html[data-ux-device="phone"] #fdhApp #btnLayout { display: none; }
   </div>
   </div><!-- /.workspace -->
 </div>
-<script src="/assets/js/ux_common.js?v=202612052128"></script>
+<script src="/assets/js/ux_common.js?v=202612091431"></script>
 <script>
 const DOM_COLOR = {
   human:   { hex: "#44749d", rgb: "68, 116, 157",  label: "HUMAN" },
@@ -476,9 +473,9 @@ function computeFdhFitView(W, H, isCenterLayout) {
   const el = isCenterLayout ? 0.80 : (aspect > 2.2 ? 0.56 : 0.70);
   const sinE = Math.max(0.45, Math.sin(el));
   const rWorld = isCenterLayout ? 620 : 665;
-  const zX = (W * 0.46) / (rWorld * xStretch * 0.742 * fitScale);
-  const zY = (H * 0.45) / (rWorld * sinE * 0.742 * fitScale);
-  const zoom = Math.max(0.76, Math.min(1.65, Math.min(zX, zY) * 1.06));
+  const zX = (W * 0.43) / (rWorld * xStretch * 0.742 * fitScale);
+  const zY = (H * 0.44) / (rWorld * sinE * 0.742 * fitScale);
+  const zoom = Math.max(0.68, Math.min(1.65, Math.min(zX, zY) * 1.02));
   return { zoom, el };
 }
 
@@ -539,15 +536,29 @@ function markUserControl() {
   STATE.lastUserInteractTs = performance.now();
 }
 
+const DEFAULT_STORAGE = {
+  osn_used_tb: 1.02, osn_limit_tb: 10.0, osn_files: 111800,
+  gh_accounts: 8, gh_releases: 505, gh_assets: 276974,
+  archive_label: "HPC ARCHIVE", archive_subtitle: "Canonical HPC Archive", archive_path: "/archive/fdh",
+  archive_used_tb: 1.10, archive_limit_tb: 5.0, archive_files: 142000,
+};
+
+function getStorageMetrics(data) {
+  const raw = (data && data.storage) || {};
+  return {
+    ...DEFAULT_STORAGE,
+    ...raw,
+    archive_used_tb: Number(raw.archive_used_tb ?? raw.anvil_used_tb ?? DEFAULT_STORAGE.archive_used_tb),
+    archive_limit_tb: Number(raw.archive_limit_tb ?? raw.anvil_limit_tb ?? DEFAULT_STORAGE.archive_limit_tb),
+    archive_files: Number(raw.archive_files ?? raw.anvil_files ?? DEFAULT_STORAGE.archive_files),
+  };
+}
+
 function buildFdhResources(data) {
   const t = data.totals || {};
   const phs = data.physics || {};
   const gh = data.github || {};
-  const st = data.storage || {
-    osn_used_tb: 1.02, osn_limit_tb: 10.0, osn_files: 111800,
-    gh_accounts: 8, gh_releases: 505, gh_assets: 276974,
-    anvil_used_tb: 1.10, anvil_limit_tb: 5.0, anvil_files: 142000,
-  };
+  const st = getStorageMetrics(data);
   const samples = t.samples || 0;
   const dsCnt = t.datasets || 0;
   const repoCnt = t.repos || 0;
@@ -606,16 +617,16 @@ function buildFdhResources(data) {
       links: `<a href="https://github.com/frankyeh/FiberDataHub" target="_blank">FiberDataHub ↗</a><span style="color:var(--muted)">${st.gh_releases} releases</span>`,
     },
     {
-      id: "fdh:anvil",
-      label: "ANVIL ARCHIVE",
-      shortVal: `${st.anvil_used_tb.toFixed(1)} / ${st.anvil_limit_tb.toFixed(0)} TB`,
-      pct: Math.round(100 * st.anvil_used_tb / st.anvil_limit_tb),
+      id: "fdh:archive",
+      label: st.archive_label,
+      shortVal: `${st.archive_used_tb.toFixed(1)} / ${st.archive_limit_tb.toFixed(0)} TB`,
+      pct: Math.round(100 * st.archive_used_tb / Math.max(0.1, st.archive_limit_tb)),
       color: "#528a6b",
       barCls: "animal",
       size: 9.3,
-      detail: `Canonical archive: ${st.anvil_used_tb.toFixed(2)} TB / ${st.anvil_limit_tb.toFixed(0)} TB (${(100*st.anvil_used_tb/st.anvil_limit_tb).toFixed(1)}%) · ${(st.anvil_files/1000).toFixed(0)}K files`,
-      cli: `> /anvil/projects/x-cis200026/fdh (canonical HPC backup)`,
-      links: `<span style="color:var(--muted)">Purdue Anvil · x-cis200026</span><span style="color:var(--muted)">${(st.anvil_files/1000).toFixed(0)}K files</span>`,
+      detail: `Canonical archive: ${st.archive_used_tb.toFixed(2)} TB / ${st.archive_limit_tb.toFixed(0)} TB (${(100*st.archive_used_tb/Math.max(0.1, st.archive_limit_tb)).toFixed(1)}%) · ${(st.archive_files/1000).toFixed(0)}K files`,
+      cli: `> ${st.archive_path} (canonical HPC backup)`,
+      links: `<span style="color:var(--muted)">${esc(st.archive_subtitle)}</span><span style="color:var(--muted)">${(st.archive_files/1000).toFixed(0)}K files</span>`,
     },
     {
       id: "fdh:pipeline",
@@ -774,15 +785,26 @@ function getFilteredDatasets() {
   });
 }
 
-function showAllArms() {
+function resetDomainTab() {
+  STATE.domainFilter = "all";
+  document.querySelectorAll(".cat-tab").forEach((t, idx) => t.classList.toggle("active", idx === 0));
+}
+
+function clearArmFilters() {
   let changed = false;
-  if (STATE.orgFilter !== null) { STATE.orgFilter = null; changed = true; }
-  if (STATE.domainFilter !== "all") {
-    STATE.domainFilter = "all";
-    document.querySelectorAll(".cat-tab").forEach((t, idx) => t.classList.toggle("active", idx === 0));
+  if (STATE.orgFilter !== null) {
+    STATE.orgFilter = null;
     changed = true;
   }
-  if (changed && STATE.data) renderData(STATE.data);
+  if (STATE.domainFilter !== "all") {
+    resetDomainTab();
+    changed = true;
+  }
+  return changed;
+}
+
+function showAllArms() {
+  if (clearArmFilters() && STATE.data) renderData(STATE.data);
 }
 
 function selectEntity(kind, id, from3D = false) {
@@ -792,40 +814,23 @@ function selectEntity(kind, id, from3D = false) {
   const autoBtn = document.getElementById("btnAuto");
   if (autoBtn) { autoBtn.classList.remove("active"); autoBtn.title = "Camera locked (click to enable auto-orbit)"; }
 
+  const obj = kind === "dataset"
+    ? (STATE.data && STATE.data.datasets || []).find(x => x.id === id)
+    : (kind === "repo" ? (STATE.data && STATE.data.repos || []).find(x => x.key === id) : null);
+
   let filterChanged = false;
-  if (kind === "dataset") {
-    const dsObj = (STATE.data && STATE.data.datasets || []).find(x => x.id === id);
-    if (dsObj) {
-      const armKey = classifyArmKey(dsObj.account);
-      if (STATE.orgFilter && STATE.orgFilter !== armKey) {
-        STATE.orgFilter = armKey;
-        filterChanged = true;
-      }
-      if (STATE.domainFilter === "resources") {
-        STATE.domainFilter = "all";
-        document.querySelectorAll(".cat-tab").forEach((t, idx) => t.classList.toggle("active", idx === 0));
-        filterChanged = true;
-      }
+  if (obj) {
+    const armKey = classifyArmKey(obj.account);
+    if (STATE.orgFilter && STATE.orgFilter !== armKey) {
+      STATE.orgFilter = armKey;
+      filterChanged = true;
     }
-  } else if (kind === "repo") {
-    const rObj = (STATE.data && STATE.data.repos || []).find(x => x.key === id);
-    if (rObj) {
-      const armKey = classifyArmKey(rObj.account);
-      if (STATE.orgFilter && STATE.orgFilter !== armKey) {
-        STATE.orgFilter = armKey;
-        filterChanged = true;
-      }
+    if (kind === "dataset" && STATE.domainFilter === "resources") {
+      resetDomainTab();
+      filterChanged = true;
     }
   } else if (kind === "resource" && from3D) {
-    if (STATE.orgFilter !== null) {
-      STATE.orgFilter = null;
-      filterChanged = true;
-    }
-    if (STATE.domainFilter !== "all") {
-      STATE.domainFilter = "all";
-      document.querySelectorAll(".cat-tab").forEach((t, idx) => t.classList.toggle("active", idx === 0));
-      filterChanged = true;
-    }
+    filterChanged = clearArmFilters();
   }
 
   if (filterChanged && STATE.data) {
@@ -833,12 +838,10 @@ function selectEntity(kind, id, from3D = false) {
   }
   updateSpotlight();
   syncBottomSelection(from3D);
-  if (kind === "dataset") {
-    const dsObj = (STATE.data && STATE.data.datasets || []).find(x => x.id === id);
-    if (dsObj) openSolarCard(dsObj);
-  } else if (kind === "repo") {
-    const rObj = (STATE.data && STATE.data.repos || []).find(x => x.key === id);
-    if (rObj) openRepoCard(rObj);
+  if (kind === "dataset" && obj) {
+    openSolarCard(obj);
+  } else if (kind === "repo" && obj) {
+    openRepoCard(obj);
   } else if (kind === "hub" || kind === "resource") {
     openHubCard(kind === "resource" ? id : null);
   }
@@ -891,15 +894,9 @@ function renderData(data) {
   document.getElementById("tDisease").textContent = (t.disease_samples || 0).toLocaleString();
   document.getElementById("tAnimal").textContent = (t.animal_samples || 0).toLocaleString();
   document.getElementById("tRepos").textContent = `${t.repos || 0}r · ${t.datasets || 0}d`;
-  document.getElementById("tIss").textContent = `${nrCount} rev · ${gh.open_total || 0}`;
 
   rebuildGalaxy(data);
 
-  const shellEl = document.querySelector(".shell");
-  const isCompactMeta = !!(shellEl && shellEl.id === "fdhApp" && shellEl.classList.contains("layout-center"));
-  document.getElementById("graphMetaTL").textContent = isCompactMeta
-    ? `FIBER DATA HUB · ${t.repos || 0} REPOS · ${t.datasets || 0} SETS`
-    : `FIBER DATA HUB / ${STATE.spiralArms3d.length} SPIRAL ARMS · ${t.repos || 0} REPOS · ${t.datasets || 0} DATASET STARS`;
   document.getElementById("bigSamples").textContent = (t.samples || 0).toLocaleString();
   document.getElementById("bigSub").textContent = `${t.datasets || 0} sets · ${t.repos || 0} repos`;
 
@@ -910,7 +907,7 @@ function renderData(data) {
   document.getElementById("domBar").innerHTML =
     `<div style="width:${ph}%;background:var(--pink)"></div><div style="width:${pd}%;background:var(--disease)"></div><div style="width:${pa}%;background:var(--animal)"></div>`;
 
-  // Band 3: Org hubs
+  // Band 3: Org hubs (real proportional share bars — zero fake sparklines)
   const orgs = data.orgs || {};
   const orgList = [
     { key: "openneuro", label: "OPENNEURO", val: orgs.openneuro || 0 },
@@ -920,12 +917,11 @@ function renderData(data) {
     { key: "dandi_nitrc", label: "DANDI/NITRC", val: orgs.dandi_nitrc || 0 },
     { key: "others", label: "OTHERS", val: orgs.others || 0 },
   ];
-  document.getElementById("orgStages").innerHTML = orgList.map((o, idx) => {
-    const rng = mulberry32(idx * 131 + o.val + 7);
-    let bars = "";
-    for (let b = 0; b < 8; b++) bars += `<i style="height:${Math.max(3, Math.round(3 + rng()*9))}px"></i>`;
+  const maxOrg = Math.max(1, ...orgList.map(o => o.val));
+  document.getElementById("orgStages").innerHTML = orgList.map((o) => {
+    const shareW = o.val > 0 ? Math.max(4, Math.round(100 * o.val / maxOrg)) : 0;
     const active = STATE.orgFilter === o.key;
-    return `<div class="pipe-item ${active ? 'active' : ''}" data-org="${o.key}"><span class="pipe-name">${o.label}</span><span class="spark">${bars}</span><span class="pipe-num">${o.val.toLocaleString()}</span></div>`;
+    return `<div class="pipe-item ${active ? 'active' : ''}" data-org="${o.key}"><span class="pipe-name">${o.label}</span><span class="pipe-share"><i style="width:${shareW}%"></i></span><span class="pipe-num">${o.val.toLocaleString()}</span></div>`;
   }).join("");
   document.querySelectorAll("#orgStages .pipe-item").forEach(el => {
     el.addEventListener("click", () => {
@@ -938,27 +934,26 @@ function renderData(data) {
   // 01 Dataset Explorer
   renderDatasetsPanel();
 
+  const barRowHtml = (attrs, dotHtml, lbl, title, barCls, pct, valTxt, extraStyle = "") =>
+    `<div class="bar-row" ${attrs}${extraStyle}><span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"${title ? ` title="${title}"` : ""}>${dotHtml}${lbl}</span><div class="bar-track"><div class="bar-fill ${barCls}" style="width:${pct}%"></div></div><span style="text-align:right;font-weight:700;white-space:nowrap;">${valTxt}</span></div>`;
+
   // 02 Largest Cohorts
   const dsAll = getFilteredDatasets();
   const maxS = dsAll.length ? dsAll[0].samples : 1;
   document.getElementById("hTopDs").textContent = `top ${Math.min(18, dsAll.length)}`;
-  document.getElementById("pTopDs").innerHTML = dsAll.slice(0, 18).map(d => {
-    const w = Math.max(4, Math.round(100 * d.samples / maxS));
-    return `<div class="bar-row" data-ds="${esc(d.id)}" data-repo="${esc(d.repo_key)}"><span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(d.id)}"><i class="dot-dom dot-${d.domain}"></i>${esc(d.tag)}</span><div class="bar-track"><div class="bar-fill ${d.domain === 'human' ? '' : d.domain}" style="width:${w}%"></div></div><span style="text-align:right;font-weight:700;">${d.samples.toLocaleString()}</span></div>`;
-  }).join("") || '<div class="empty-note">No datasets</div>';
-  bindDatasetClicks("#pTopDs .bar-row");
+  document.getElementById("pTopDs").innerHTML = dsAll.slice(0, 18).map(d =>
+    barRowHtml(`data-ds="${esc(d.id)}" data-repo="${esc(d.repo_key)}"`, `<i class="dot-dom dot-${d.domain}"></i>`, esc(d.tag), esc(d.id), d.domain === "human" ? "" : d.domain, Math.max(4, Math.round(100 * d.samples / maxS)), d.samples.toLocaleString())
+  ).join("") || '<div class="empty-note">No datasets</div>';
+  bindEntityClicks("#pTopDs .bar-row");
 
   // 03 Repo Constellations
   const repos = (data.repos || []).filter(r => (STATE.domainFilter === "all" || STATE.domainFilter === "resources") || r.domain === STATE.domainFilter);
   const maxR = repos.length ? repos[0].samples : 1;
   document.getElementById("hRepos").textContent = `${repos.length} groups`;
-  document.getElementById("pRepos").innerHTML = repos.map(r => {
-    const w = Math.max(4, Math.round(100 * r.samples / maxR));
-    return `<div class="bar-row" data-repo="${esc(r.key)}"><span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(r.key)} (${r.dataset_count} sets)"><i class="dot-dom dot-${r.domain}"></i>${esc(r.key.replace('data-',''))}</span><div class="bar-track"><div class="bar-fill ${r.domain === 'human' ? '' : r.domain}" style="width:${w}%"></div></div><span style="text-align:right;font-weight:700;">${r.samples.toLocaleString()}</span></div>`;
-  }).join("") || '<div class="empty-note">No repos</div>';
-  document.querySelectorAll("#pRepos .bar-row").forEach(el => {
-    el.addEventListener("click", () => selectEntity("repo", el.getAttribute("data-repo"), false));
-  });
+  document.getElementById("pRepos").innerHTML = repos.map(r =>
+    barRowHtml(`data-repo="${esc(r.key)}"`, `<i class="dot-dom dot-${r.domain}"></i>`, esc(r.key.replace("data-", "")), `${esc(r.key)} (${r.dataset_count} sets)`, r.domain === "human" ? "" : r.domain, Math.max(4, Math.round(100 * r.samples / maxR)), r.samples.toLocaleString())
+  ).join("") || '<div class="empty-note">No repos</div>';
+  bindEntityClicks("#pRepos .bar-row", "repo", "data-repo");
 
   // 04 Acquisition Physics
   const phs = data.physics || {};
@@ -973,16 +968,18 @@ function renderData(data) {
     { lbl: "NDC ≥ 0.90", v: phs.ndc_hi || 0, cls: "animal" },
   ];
   document.getElementById("pPhys").innerHTML = physRows.map(r =>
-    `<div class="bar-row" style="cursor:default;"><span style="font-weight:700">${r.lbl}</span><div class="bar-track"><div class="bar-fill ${r.cls}" style="width:${Math.max(2, Math.round(100*r.v/nds))}%"></div></div><span style="text-align:right;font-weight:700">${r.v}</span></div>`
+    barRowHtml("", "", r.lbl, "", r.cls, Math.max(2, Math.round(100 * r.v / nds)), r.v, ' style="cursor:default;"')
   ).join("");
 
   // 05 Benchmarks
+  const benchRow = (d, colVar, metric) =>
+    `<div class="ds-row" style="grid-template-columns:1fr 62px 42px" data-ds="${esc(d.id)}" data-repo="${esc(d.repo_key)}"><span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(d.tag)}</span><span style="color:var(${colVar});font-weight:700;text-align:right;">${metric}</span><span style="color:var(--muted);text-align:right;">n=${d.samples}</span></div>`;
   const hiB = [...(data.datasets || [])].filter(d => d.max_b).sort((a, b) => b.max_b - a.max_b).slice(0, 5);
   const hiRes = [...(data.datasets || [])].filter(d => d.res_mm && d.res_mm > 0).sort((a, b) => a.res_mm - b.res_mm).slice(0, 5);
   document.getElementById("pBench").innerHTML =
-    hiB.map(d => `<div class="ds-row" style="grid-template-columns:1fr 62px 42px" data-ds="${esc(d.id)}" data-repo="${esc(d.repo_key)}"><span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(d.tag)}</span><span style="color:var(--disease);font-weight:700;text-align:right;">b=${d.max_b}</span><span style="color:var(--muted);text-align:right;">n=${d.samples}</span></div>`).join("") +
-    hiRes.map(d => `<div class="ds-row" style="grid-template-columns:1fr 62px 42px" data-ds="${esc(d.id)}" data-repo="${esc(d.repo_key)}"><span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(d.tag)}</span><span style="color:var(--animal);font-weight:700;text-align:right;">${d.res_mm}mm</span><span style="color:var(--muted);text-align:right;">n=${d.samples}</span></div>`).join("");
-  bindDatasetClicks("#pBench .ds-row");
+    hiB.map(d => benchRow(d, "--disease", `b=${d.max_b}`)).join("") +
+    hiRes.map(d => benchRow(d, "--animal", `${d.res_mm}mm`)).join("");
+  bindEntityClicks("#pBench .ds-row");
 
   // 06 FDH RESOURCES (Shown inside FIBER DATA HUB Inspector on click)
   document.getElementById("hRes").textContent = `${STATE.resources3d.length} items`;
@@ -992,22 +989,17 @@ function renderData(data) {
       <div class="bar-track"><div class="bar-fill ${r.barCls}" style="width:${Math.max(4, Math.min(100, r.pct))}%"></div></div>
       <span style="text-align:right;font-weight:700;white-space:nowrap;">${esc(r.shortVal)}</span>
     </div>`).join("");
-  document.querySelectorAll("#pRes .res-row").forEach(el => {
-    el.addEventListener("click", () => selectEntity("resource", el.getAttribute("data-res-id"), false));
-  });
+  bindEntityClicks("#pRes .res-row", "resource", "data-res-id");
 
   // 07 FDH GitHub Pipeline
   document.getElementById("hGh").textContent = `${nrCount} rev · ${gh.open_total || 0} open`;
-  const ghRows = [];
-  for (const i of (gh.need_review || [])) {
-    ghRows.push(`<div class="iss-row"><a href="${esc(i.url)}" target="_blank">#${i.number} ${esc(i.title)}</a><span class="iss-tag">review</span></div>`);
-  }
-  for (const i of (gh.closed_recent || []).slice(0, 7)) {
-    ghRows.push(`<div class="iss-row"><a href="${esc(i.url)}" target="_blank">✓ #${i.number} ${esc(i.title)}</a><span class="iss-tag done">closed</span></div>`);
-  }
-  for (const i of (gh.in_progress || []).slice(0, 4)) {
-    ghRows.push(`<div class="iss-row"><a href="${esc(i.url)}" target="_blank">#${i.number} ${esc(i.title)}</a><span class="iss-tag ip">active</span></div>`);
-  }
+  const ghRows = [
+    [gh.need_review || [], "", "", "review"],
+    [(gh.closed_recent || []).slice(0, 7), "✓ ", " done", "closed"],
+    [(gh.in_progress || []).slice(0, 4), "", " ip", "active"],
+  ].flatMap(([list, pfx, cls, lbl]) =>
+    list.map(i => `<div class="iss-row"><a href="${esc(i.url)}" target="_blank">${pfx}#${i.number} ${esc(i.title)}</a><span class="iss-tag${cls}">${lbl}</span></div>`)
+  );
   document.getElementById("pGh").innerHTML = ghRows.join("") || '<div class="empty-note">No GitHub data</div>';
 
   updateSpotlight();
@@ -1025,13 +1017,13 @@ function renderDatasetsPanel() {
       <span style="text-align:right;color:var(--muted);">${d.res_mm ? d.res_mm+'mm' : '--'}</span>
       <span style="text-align:right;color:var(--pink);font-weight:700;">${d.ndc ? d.ndc.toFixed(2) : '--'}</span>
     </div>`).join("") || '<div class="empty-note">No datasets match filter</div>';
-  bindDatasetClicks("#pDatasets .ds-row");
+  bindEntityClicks("#pDatasets .ds-row");
   syncBottomSelection(false);
 }
 
-function bindDatasetClicks(selector) {
+function bindEntityClicks(selector, kind = "dataset", attr = "data-ds") {
   document.querySelectorAll(selector).forEach(el => {
-    el.addEventListener("click", () => selectEntity("dataset", el.getAttribute("data-ds"), false));
+    el.addEventListener("click", () => selectEntity(kind, el.getAttribute(attr), false));
   });
 }
 
@@ -1042,12 +1034,12 @@ function updateSpotlight() {
   if (kind === "hub") {
     const t = (STATE.data && STATE.data.totals) || {};
     const gh = (STATE.data && STATE.data.github) || {};
-    const st = (STATE.data && STATE.data.storage) || { osn_used_tb: 1.02, osn_limit_tb: 10.0, anvil_used_tb: 1.10, anvil_limit_tb: 5.0 };
+    const st = getStorageMetrics(STATE.data);
     document.getElementById("spotTitle").textContent = "FIBER DATA HUB";
     document.getElementById("spotBadge").textContent = `${(t.samples || 0).toLocaleString()} scans`;
     document.getElementById("spotBadge").style.background = "#5e574e";
     document.getElementById("spotDesc").textContent = `${t.datasets || 0} datasets · ${t.repos || 0} repos · Human ${(t.human_samples || 0).toLocaleString()} · Disease ${(t.disease_samples || 0).toLocaleString()} · Animal ${(t.animal_samples || 0).toLocaleString()}`;
-    document.getElementById("spotCli").textContent = `> OSN ${Number(st.osn_used_tb || 0).toFixed(2)}/${Number(st.osn_limit_tb || 10).toFixed(0)}TB · Anvil ${Number(st.anvil_used_tb || 0).toFixed(1)}/${Number(st.anvil_limit_tb || 5).toFixed(0)}TB · ${gh.open_total || 0} open issues`;
+    document.getElementById("spotCli").textContent = `> OSN ${Number(st.osn_used_tb || 0).toFixed(2)}/${Number(st.osn_limit_tb || 10).toFixed(0)}TB · Archive ${Number(st.archive_used_tb || 0).toFixed(1)}/${Number(st.archive_limit_tb || 5).toFixed(0)}TB · ${gh.open_total || 0} open issues`;
     document.getElementById("spotLinks").innerHTML = `<a href="#" id="btnOpenHubSpot">Inspect Resources ◉</a><a href="https://brain.labsolver.org" target="_blank">brain.labsolver.org ↗</a><a href="https://github.com/frankyeh/FiberDataHub" target="_blank">GitHub ↗</a>`;
     const bHub = document.getElementById("btnOpenHubSpot");
     if (bHub) bHub.addEventListener("click", (ev) => { ev.preventDefault(); openHubCard(null); });
@@ -1075,7 +1067,7 @@ function updateSpotlight() {
     document.getElementById("spotBadge").style.background = dom.hex;
     document.getElementById("spotDesc").textContent = `${d.repo_key} · ${dom.label} · ${d.res_mm ? d.res_mm+'mm' : '--'} · b=${d.max_b || '--'} · NDC=${d.ndc || '--'}`;
     document.getElementById("spotCli").textContent = `> ${d.dwi_vols || '--'} vols · contrast ${d.contrast || '--'} · outliers ${d.outliers || 0}`;
-    document.getElementById("spotLinks").innerHTML = `<a href="${esc(d.gh_url)}" target="_blank">GitHub Release ↗</a><a href="${esc(d.osn_url)}" target="_blank">OSN Mirror ↗</a><a href="#" id="btnOpenSolarSpot">Solar System ◉</a>`;
+    document.getElementById("spotLinks").innerHTML = `<a href="${esc(d.gh_url)}" target="_blank">GitHub ↗</a><a href="${esc(d.osn_url)}" target="_blank">OSN ↗</a><a href="#" id="btnOpenSolarSpot">Solar ◉</a>`;
     const bSol = document.getElementById("btnOpenSolarSpot");
     if (bSol) bSol.addEventListener("click", (ev) => { ev.preventDefault(); openSolarCard(d); });
     return;
@@ -1086,13 +1078,12 @@ function updateSpotlight() {
     if (!item) return;
     const r = item.repo;
     const dom = DOM_COLOR[r.domain] || DOM_COLOR.human;
-    const num = String(item.idx + 1).padStart(2, "0");
-    document.getElementById("spotTitle").textContent = `${num} ${r.key}`;
+    document.getElementById("spotTitle").textContent = r.key;
     document.getElementById("spotBadge").textContent = `${r.samples.toLocaleString()} samples`;
     document.getElementById("spotBadge").style.background = dom.hex;
     document.getElementById("spotDesc").textContent = `${r.dataset_count} datasets · ${dom.label} · med ${r.med_res || '--'}mm · b=${r.med_b || '--'} · NDC ${r.med_ndc || '--'}`;
     document.getElementById("spotCli").textContent = `> top: ${(r.top_tags || []).slice(0, 4).join(", ")}`;
-    document.getElementById("spotLinks").innerHTML = `<a href="${esc(r.gh_url)}" target="_blank">Repository Releases ↗</a><span style="color:var(--muted)">click any star for dataset info</span>`;
+    document.getElementById("spotLinks").innerHTML = `<a href="${esc(r.gh_url)}" target="_blank">Releases ↗</a>`;
   }
 }
 
@@ -1100,27 +1091,6 @@ function updateSpotlight() {
 let _uniLastDrawTs = 0;
 
 const parseFiniteNum = (v) => (v !== null && v !== undefined && typeof v !== "boolean" && !(typeof v === "string" && v.trim() === "") && Number.isFinite(Number(v))) ? Number(v) : null;
-
-function drawHubMiniBar(c, bx, by, bw, bh, segs, trackCol) {
-  c.save();
-  c.beginPath();
-  c.roundRect(bx, by, bw, bh, bh * 0.5);
-  c.fillStyle = trackCol || "rgba(180, 170, 158, 0.42)";
-  c.fill();
-  c.clip();
-  const tot = segs.reduce((s, g) => s + (g.v || 0), 0);
-  if (tot > 0) {
-    let cx = bx;
-    for (const sg of segs) {
-      if (!sg.v || sg.v <= 0) continue;
-      const sw = (sg.v / tot) * bw;
-      c.fillStyle = sg.col;
-      c.fillRect(cx, by, Math.max(1.5, sw), bh);
-      cx += sw;
-    }
-  }
-  c.restore();
-}
 
 // True 3D Rotating Alabaster-Porcelain Sphere + Tilted 3D Saturn Ring Band for FIBER DATA HUB:
 // Clean 5-station globe identity on the sphere + live totals, domain mix & OSN mirror telemetry curved around the Saturn ring!
@@ -1379,24 +1349,26 @@ function drawHubCore(ctx, coreC, cam, ts, tryPlaceLabel) {
   };
 }
 
+let _uniCanvasCache = null, _solarCanvasCache = null, _miniCanvasCache = null, _shellElCache = null;
+
 function drawUniverse(ts) {
   requestAnimationFrame(drawUniverse);
   if (isViewportHidden()) { STATE.lastFrameTs = 0; return; }
   const isActive = STATE.dragging || STATE.panning || !!STATE.hovered
     || (STATE.solar && (STATE.solar.dragging || STATE.solar.panning))
     || (ts - STATE.lastUserInteractTs) < 1200;
-  const minFrameMs = isActive ? 0 : (isAppFocused() ? 40 : 100);
+  const minFrameMs = (isActive || isAppFocused()) ? 0 : 100;
   if (minFrameMs > 0 && (ts - _uniLastDrawTs) < minFrameMs) return;
   _uniLastDrawTs = ts;
 
-  const canvas = document.getElementById("uniCanvas");
+  const canvas = _uniCanvasCache || (_uniCanvasCache = document.getElementById("uniCanvas"));
   const cv = prepCanvas(canvas, 1.5);
   if (!cv) return;
   const { ctx, W, H } = cv;
+  const shellEl = _shellElCache || (_shellElCache = document.querySelector(".shell"));
+  const isCenterLayout = !!(shellEl && shellEl.classList.contains("layout-center") && window.innerWidth > 1020);
   if (!STATE.didInitialFit && W > 80 && H > 80) {
-    const _sh = document.querySelector(".shell");
-    const _isC = !!(_sh && _sh.classList.contains("layout-center") && window.innerWidth > 1020);
-    const fit = computeFdhFitView(W, H, _isC);
+    const fit = computeFdhFitView(W, H, isCenterLayout);
     STATE.zoom = fit.zoom;
     STATE.el = fit.el;
     STATE.didInitialFit = true;
@@ -1412,11 +1384,6 @@ function drawUniverse(ts) {
   const tau = manual ? 0.22 : ((idleMs < IDLE_DELAY_MS || STATE.solar.open) ? 0.90 : 1.80);
   STATE.spinVel += (targetVel - STATE.spinVel) * (1 - Math.exp(-dt / tau));
   STATE.az -= STATE.spinVel * (dt * 60);
-  const spinLbl = manual ? "MANUAL" : (STATE.spinVel < targetCruise * 0.55 ? "DRIFT" : "SPIN");
-
-  const deg = (((STATE.az * 180 / Math.PI) % 360) + 360) % 360;
-  const elDeg = STATE.el * 180 / Math.PI;
-  document.getElementById("graphMetaTR").textContent = `AZ +${deg.toFixed(1)}° · EL ${elDeg >= 0 ? "+" : ""}${elDeg.toFixed(1)}° · Z ${Math.round(900 / STATE.zoom)} (${STATE.zoom.toFixed(2)}x) · ${spinLbl}`;
 
   if (STATE.autoCycle && !STATE.dragging && ts - STATE.lastCycleTs > 6500) {
     STATE.lastCycleTs = ts;
@@ -1428,9 +1395,6 @@ function drawUniverse(ts) {
       syncBottomSelection(false);
     }
   }
-
-  const shellEl = document.querySelector(".shell");
-  const isCenterLayout = !!(shellEl && shellEl.classList.contains("layout-center") && window.innerWidth > 1020);
   const targetCxFrac = isCenterLayout ? 0.50 : (STATE.solar.open ? 0.31 : 0.52);
   const targetCyFrac = (isCenterLayout && STATE.solar.open) ? 0.25 : 0.49;
   STATE.cxFrac += (targetCxFrac - STATE.cxFrac) * 0.14;
@@ -1549,27 +1513,19 @@ function drawUniverse(ts) {
 
     const repoTip = `REPO · ${c.repo.key} (${c.armLabel}) · ${c.repo.dataset_count} datasets · ${c.repo.samples.toLocaleString()} samples (click to inspect)`;
     if (!dim) {
-      const nSeed = strHash(c.repo.key);
-      const lobes = [
-        { ox: 0, oy: 0, rad: nebR * (isRepoSel ? 1.25 : isRepoHov ? 1.15 : 1.0), rgb: dom.rgb, a: isRepoSel ? 0.36 : isRepoHov ? 0.28 : 0.19 },
-        { ox: Math.cos(nSeed * 0.013) * nebR * 0.34, oy: Math.sin(nSeed * 0.013) * nebR * 0.24, rad: nebR * 0.78, rgb: c.armRgb || dom.rgb, a: isRepoSel ? 0.28 : isRepoHov ? 0.22 : 0.14 },
-        { ox: -Math.cos(nSeed * 0.021) * nebR * 0.30, oy: Math.sin(nSeed * 0.021) * nebR * 0.26, rad: nebR * 0.68, rgb: dom.rgb, a: isRepoSel ? 0.24 : isRepoHov ? 0.18 : 0.11 },
-      ];
-      for (const lb of lobes) {
-        const g = ctx.createRadialGradient(p.x + lb.ox, p.y + lb.oy, 1, p.x + lb.ox, p.y + lb.oy, lb.rad);
-        g.addColorStop(0.00, `rgba(${lb.rgb}, ${lb.a.toFixed(3)})`);
-        g.addColorStop(0.48, `rgba(${lb.rgb}, ${(lb.a * 0.45).toFixed(3)})`);
-        g.addColorStop(1.00, `rgba(${lb.rgb}, 0)`);
-        ctx.fillStyle = g;
-        ctx.beginPath(); ctx.arc(p.x + lb.ox, p.y + lb.oy, lb.rad, 0, Math.PI * 2); ctx.fill();
-      }
+      const nSeed = c.nSeed != null ? c.nSeed : (c.nSeed = strHash(c.repo.key));
+      drawGlowSprite(ctx, p.x, p.y, nebR * (isRepoSel ? 1.25 : isRepoHov ? 1.15 : 1.0), dom.rgb, isRepoSel ? 0.36 : isRepoHov ? 0.28 : 0.19);
+      drawGlowSprite(ctx, p.x + Math.cos(nSeed * 0.013) * nebR * 0.34, p.y + Math.sin(nSeed * 0.013) * nebR * 0.24, nebR * 0.78, c.armRgb || dom.rgb, isRepoSel ? 0.28 : isRepoHov ? 0.22 : 0.14);
+      drawGlowSprite(ctx, p.x - Math.cos(nSeed * 0.021) * nebR * 0.30, p.y + Math.sin(nSeed * 0.021) * nebR * 0.26, nebR * 0.68, dom.rgb, isRepoSel ? 0.24 : isRepoHov ? 0.18 : 0.11);
       if (isRepoSel || isRepoHov) {
         ctx.save();
         ctx.strokeStyle = `rgba(${dom.rgb}, ${isRepoSel ? 0.36 : 0.24})`;
         ctx.lineWidth = isRepoSel ? 0.95 : 0.7;
+        ctx.beginPath();
         for (const { q } of projStars) {
-          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+          ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
         }
+        ctx.stroke();
         ctx.strokeStyle = `rgba(${dom.rgb}, ${isRepoSel ? 0.72 : 0.48})`;
         ctx.lineWidth = isRepoSel ? 1.4 : 1.0;
         ctx.setLineDash([3, 3]);
@@ -1803,7 +1759,9 @@ function openSolarDock(mode, cfg) {
   STATE.solar.assets = null;
   resetSolarCamera();
 
-  document.getElementById("solarDock").classList.add("open");
+  const dockEl = document.getElementById("solarDock");
+  dockEl.classList.add("open");
+  requestAnimationFrame(() => { try { dockEl.focus({ preventScroll: true }); } catch (e) {} });
   document.querySelector(".graph-frame").classList.add("solar-open");
   document.getElementById("solarTitle").textContent = cfg.title;
   const repoEl = document.getElementById("solarRepo");
@@ -1826,11 +1784,7 @@ function openHubCard(focusResId = null) {
   const t = data.totals || {};
   const phs = data.physics || {};
   const gh = data.github || {};
-  const st = data.storage || {
-    osn_used_tb: 1.02, osn_limit_tb: 10.0, osn_files: 111800,
-    gh_accounts: 8, gh_releases: 505, gh_assets: 276974,
-    anvil_used_tb: 1.10, anvil_limit_tb: 5.0, anvil_files: 142000,
-  };
+  const st = getStorageMetrics(data);
   const resources = STATE.resources3d || [];
 
   openSolarDock("hub", {
@@ -1849,7 +1803,7 @@ function openHubCard(focusResId = null) {
     introBox.className = "solar-intro has-note";
     introBox.innerHTML = focusRes
       ? `<div class="solar-intro-md"><strong>${esc(focusRes.label)}</strong> (${esc(focusRes.shortVal)}) — ${esc(focusRes.detail)}</div>`
-      : `<div class="solar-intro-md"><strong>Fiber Data Hub</strong> — ${(t.samples || 0).toLocaleString()} harmonized diffusion MRI scans across ${t.datasets || 0} datasets &amp; ${t.repos || 0} repositories. Dual-mirrored on <strong>OSN S3</strong> (${st.osn_used_tb.toFixed(2)}/${st.osn_limit_tb.toFixed(0)} TB), <strong>GitHub Releases</strong> (${(st.gh_assets/1000).toFixed(0)}K files), and <strong>Anvil</strong> (${st.anvil_used_tb.toFixed(1)}/${st.anvil_limit_tb.toFixed(0)} TB).</div>`;
+      : `<div class="solar-intro-md"><strong>Fiber Data Hub</strong> — ${(t.samples || 0).toLocaleString()} harmonized diffusion MRI scans across ${t.datasets || 0} datasets &amp; ${t.repos || 0} repositories. Dual-mirrored on <strong>OSN S3</strong> (${st.osn_used_tb.toFixed(2)}/${st.osn_limit_tb.toFixed(0)} TB), <strong>GitHub Releases</strong> (${(st.gh_assets/1000).toFixed(0)}K files), and <strong>${esc(st.archive_subtitle)}</strong> (${st.archive_used_tb.toFixed(1)}/${st.archive_limit_tb.toFixed(0)} TB).</div>`;
   }
 
   document.getElementById("solarStats").innerHTML = `
@@ -1882,7 +1836,7 @@ function openHubCard(focusResId = null) {
     { k: "Ultra-b ≥ 3000", v: `${phs.b_ultra || 0} datasets` },
     { k: "High NDC ≥ 0.90", v: `${phs.ndc_hi || 0} / ${t.datasets || 0}` },
     { k: "OSN S3 Files", v: `${(st.osn_files || 0).toLocaleString()} mirrored` },
-    { k: "Anvil Archive", v: `${(st.anvil_files || 0).toLocaleString()} canonical` },
+    { k: "HPC Archive", v: `${(st.archive_files || 0).toLocaleString()} canonical` },
   ].map(x => `<div class="sfile-row"><span style="color:var(--ink);font-weight:700">${esc(x.k)}</span><span class="sfile-sz">${esc(x.v)}</span></div>`).join("");
   flBox.innerHTML = armsHtml + physHtml;
   flBox.querySelectorAll("a[data-hub-arm]").forEach(el => {
@@ -2014,7 +1968,11 @@ function renderInlineMd(raw) {
 }
 
 function renderMarkdown(md) {
-  const clean = String(md || "").replace(/\r\n/g, "\n").trim();
+  const clean = String(md || "")
+    .replace(/\r\n/g, "\n")
+    .replace(/<img\b[^>]*>/gi, "")
+    .replace(/<\/?(?:br|p|div|span|center|figure|figcaption|table|tr|td|th|thead|tbody|sup|sub|small)\b[^>]*>/gi, " ")
+    .trim();
   if (!clean) return "";
   const lines = clean.split("\n");
   const out = [];
@@ -2102,7 +2060,7 @@ function renderSolarIntro(a, ds) {
   const isLong = relBody.length > 260 || (relBody.match(/\n/g) || []).length >= 3;
   const mdHtml = relBody ? `<div class="solar-intro-md">${renderMarkdown(relBody)}</div>` : "";
   const barHtml = (showTitle || isLong)
-    ? `<div class="solar-intro-bar"><span class="solar-intro-title">${showTitle ? esc(relName) : "Dataset Notes"}</span>${isLong ? '<button class="solar-intro-toggle" id="btnIntroToggle">MORE ▾</button>' : ""}</div>`
+    ? `<div class="solar-intro-bar"><span class="solar-intro-title">${showTitle ? esc(relName) : "Dataset Notes"}</span>${isLong ? '<button class="solar-intro-toggle" id="btnIntroToggle" title="Expand release notes" aria-label="Expand release notes">▾</button>' : ""}</div>`
     : "";
   box.className = "solar-intro has-note";
   box.innerHTML = barHtml + mdHtml;
@@ -2110,7 +2068,8 @@ function renderSolarIntro(a, ds) {
   if (btn) {
     btn.addEventListener("click", () => {
       const exp = box.classList.toggle("expanded");
-      btn.textContent = exp ? "LESS ▴" : "MORE ▾";
+      btn.textContent = exp ? "▴" : "▾";
+      btn.title = exp ? "Collapse release notes" : "Expand release notes";
     });
   }
 }
@@ -2175,13 +2134,10 @@ function renderSolarSidebar() {
 
   // Render clickable downloadable filenames for selected planet (or all)
   const ak = STATE.solar.activePlanet;
-  let files = [];
-  if (ak === "sz") files = sz.files;
-  else if (ak === "fz") files = fz.files;
-  else if (ak === "nii") files = nii.files;
-  else if (ak === "dz") files = dz.files;
-  else if (ak === "meta") files = meta.files;
-  else files = [...(dz.files || []).slice(0, 6), ...(sz.files || []).slice(0, 25), ...(fz.files || []).slice(0, 25), ...(nii.files || []).slice(0, 25), ...(meta.files || []).slice(0, 12)];
+  const buckets = { sz, fz, nii, dz, meta };
+  const files = Object.prototype.hasOwnProperty.call(buckets, ak)
+    ? buckets[ak].files
+    : [...(dz.files || []).slice(0, 6), ...(sz.files || []).slice(0, 25), ...(fz.files || []).slice(0, 25), ...(nii.files || []).slice(0, 25), ...(meta.files || []).slice(0, 12)];
 
   const fallbackUrl = a.html_url || (STATE.solar.ds && STATE.solar.ds.gh_url) || "#";
   flBox.innerHTML = files.length
@@ -2204,11 +2160,7 @@ function drawSolarCrosshair(ctx, sunP, solarW, H, alpha = 0.24) {
 
 function drawSolarSun(ctx, sunP, dom, title, sub, baseR, haloMul, titleFont) {
   const sunR = Math.max(baseR - 8, baseR * Math.min(1.4, sunP.sc));
-  const grad = ctx.createRadialGradient(sunP.x, sunP.y, 4, sunP.x, sunP.y, sunR * haloMul);
-  grad.addColorStop(0, `rgba(${dom.rgb}, 0.30)`);
-  grad.addColorStop(1, `rgba(${dom.rgb}, 0)`);
-  ctx.fillStyle = grad;
-  ctx.beginPath(); ctx.arc(sunP.x, sunP.y, sunR * haloMul, 0, Math.PI * 2); ctx.fill();
+  drawGlowSprite(ctx, sunP.x, sunP.y, sunR * haloMul, dom.rgb, 0.30);
   ctx.fillStyle = "#ffffff";
   ctx.beginPath(); ctx.arc(sunP.x, sunP.y, sunR, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = dom.hex;
@@ -2392,7 +2344,7 @@ function drawRepoSolar(ctx, W, H, solarW, showRadar, sProj, stroke3DOrbit, trySo
 }
 
 function drawSolarSystem(ts) {
-  const cv = prepCanvas(document.getElementById("solarCanvas"), 1.5);
+  const cv = prepCanvas(_solarCanvasCache || (_solarCanvasCache = document.getElementById("solarCanvas")), 1.5);
   if (!cv) return;
   const { ctx, W, H } = cv;
   if (STATE.solar.mode === "hub") { drawHubSolar(ctx, W, H); return; }
@@ -2518,9 +2470,7 @@ function drawSolarSystem(ts) {
         hits.push({ key: ob.key, x: px, y: py, r: 11 });
         continue;
       }
-      const pg = ctx.createRadialGradient(px, py, 2, px, py, r * 1.65);
-      pg.addColorStop(0, `rgba(${ob.rgb}, 0.28)`); pg.addColorStop(1, `rgba(${ob.rgb}, 0)`);
-      ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(px, py, r * 1.65, 0, Math.PI * 2); ctx.fill();
+      drawGlowSprite(ctx, px, py, r * 1.65, ob.rgb, 0.28);
       ctx.fillStyle = ob.color; ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
       ctx.beginPath(); ctx.arc(px - r * 0.28, py - r * 0.28, Math.max(1.8, r * 0.30), 0, Math.PI * 2); ctx.fill();
@@ -2591,9 +2541,7 @@ function drawSolarSystem(ts) {
 }
 
 document.getElementById("btnCloseSolar").addEventListener("click", closeSolarCard);
-window.addEventListener("keydown", (ev) => {
-  if (ev.key === "Escape" && STATE.solar.open) closeSolarCard();
-});
+bindEscapeDismiss([[() => STATE.solar.open, closeSolarCard]]);
 
 const solarCanvasEl = document.getElementById("solarCanvas");
 bind3DGestures(solarCanvasEl, {
@@ -2623,7 +2571,7 @@ bind3DGestures(solarCanvasEl, {
 });
 
 function drawMiniMap() {
-  const cv = prepCanvas(document.getElementById("miniCanvas"), 1.5);
+  const cv = prepCanvas(_miniCanvasCache || (_miniCanvasCache = document.getElementById("miniCanvas")), 1.5);
   if (!cv) return;
   const { ctx, W, H } = cv;
   const mx0 = W * 0.5, my0 = H * 0.54;
@@ -2767,8 +2715,7 @@ if (btnLayoutEl) {
   syncLayoutBtn = () => {
     const isCenter = document.querySelector(".shell").classList.contains("layout-center");
     btnLayoutEl.classList.toggle("active", isCenter);
-    btnLayoutEl.textContent = isCenter ? "Top 3D" : "Center 3D";
-    btnLayoutEl.title = isCenter ? "Switch to original Top 3D layout" : "Switch to Center 3D sidebar layout";
+    setUXTip(btnLayoutEl, isCenter ? "Switch to original Top 3D layout" : "Switch to Center 3D sidebar layout");
   };
   syncLayoutBtn();
   btnLayoutEl.addEventListener("click", () => {
@@ -2777,15 +2724,13 @@ if (btnLayoutEl) {
     requestAnimationFrame(() => applyFdhFitReset());
   });
 }
-const btnFsEl = document.getElementById("btnFullscreen");
-if (btnFsEl) {
-  let wasCenterBeforeFs = false;
-  let wasInFs = false;
-  const syncFsState = () => {
+let wasCenterBeforeFs = false;
+let wasInFs = false;
+bindFullscreenToggle("btnFullscreen", {
+  target: () => document.querySelector(".shell"),
+  enterTitle: "Toggle full screen (defaults to Top 3D view)",
+  onChange: (isFs) => {
     const sh = document.querySelector(".shell");
-    const isFs = !!document.fullscreenElement;
-    btnFsEl.classList.toggle("active", isFs);
-    btnFsEl.title = isFs ? "Exit full screen" : "Toggle full screen (defaults to Top 3D view)";
     if (isFs && !wasInFs) {
       // Fullscreen always defaults to Top 3D view mode
       wasCenterBeforeFs = sh.classList.contains("layout-center");
@@ -2793,22 +2738,13 @@ if (btnFsEl) {
       syncLayoutBtn();
     } else if (!isFs && wasInFs) {
       // Restore previous layout mode when leaving fullscreen
-      if (wasCenterBeforeFs) sh.classList.add("layout-center");
-      else sh.classList.remove("layout-center");
+      sh.classList.toggle("layout-center", wasCenterBeforeFs);
       syncLayoutBtn();
     }
     wasInFs = isFs;
     requestAnimationFrame(() => requestAnimationFrame(() => applyFdhFitReset()));
-  };
-  btnFsEl.addEventListener("click", async () => {
-    const sh = document.querySelector(".shell");
-    try {
-      if (!document.fullscreenElement) await (sh.requestFullscreen ? sh.requestFullscreen() : document.documentElement.requestFullscreen());
-      else await document.exitFullscreen();
-    } catch (e) {}
-  });
-  document.addEventListener("fullscreenchange", syncFsState);
-}
+  },
+});
 document.getElementById("btnAuto").addEventListener("click", (ev) => {
   STATE.autoCycle = !STATE.autoCycle;
   STATE.lastCycleTs = performance.now();
@@ -2818,9 +2754,11 @@ document.getElementById("btnAuto").addEventListener("click", (ev) => {
 });
 initTopbarMenu();
 document.getElementById("btnReset").addEventListener("click", () => {
-  applyFdhFitReset(); STATE.orgFilter = null; STATE.domainFilter = "all"; STATE.search = "";
+  applyFdhFitReset();
+  STATE.orgFilter = null;
+  STATE.search = "";
   document.getElementById("dsSearch").value = "";
-  document.querySelectorAll(".cat-tab").forEach((t, idx) => t.classList.toggle("active", idx === 0));
+  resetDomainTab();
   if (STATE.data) renderData(STATE.data);
 });
 async function fetchDatasetAssets(ds) {

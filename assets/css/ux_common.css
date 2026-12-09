@@ -1,8 +1,14 @@
-/* Generated from AI-Skill/ux/ux_common.py (v2026-12-05 21:28 · ux_common.py · modified 2026-12-05 21:28:30) — do not hand-edit. */
+/* Generated from AI-Skill/ux/ux_common.py (v2026-12-09 14:31 · ux_common.py · modified 2026-12-09 14:31:15) — do not hand-edit. */
 :root, .ux-app {
   --bg: #ffffff;
     --bg-sub: #f7f9fc;
     --bg-card: #ffffff;
+    --bg-3d: #ffffff;
+    --bg-3d-stage: radial-gradient(ellipse at 50% 45%, #ffffff 0%, #fcfdff 64%, #f1f5fb 100%);
+    --bg-3d-fog: #f8fafd;
+    --bg-3d-grid: #cbd5e1;
+    --bg-3d-glass: rgba(255, 255, 255, 0.90);
+    --bg-3d-glass-line: rgba(148, 163, 184, 0.34);
     --line: #e2e6f0;
     --line-strong: #c8d0e0;
     --ink: #1a2233;
@@ -32,6 +38,10 @@
     --r-modal: 10px;
 }
 
+.ux-app .ux-3d-stage {
+    background: var(--bg-3d-stage);
+    color: var(--ink);
+  }
 .ux-app.shell {
     width: 100%;
     padding: 3px 6px 4px;
@@ -98,26 +108,33 @@
 .ux-app .tb-ibtn {
     width: var(--tb-ctrl-h); height: var(--tb-ctrl-h); border: 1px solid #dce3ee; border-radius: var(--r-btn);
     background: #f8fafc; color: #475569; display: inline-flex; align-items: center; justify-content: center;
-    padding: 0; cursor: pointer; flex-shrink: 0;
+    padding: 0; cursor: pointer; flex-shrink: 0; touch-action: manipulation; -webkit-touch-callout: none; user-select: none;
     transition: border-color 0.12s, background 0.12s, color 0.12s;
   }
 .ux-app .tb-ibtn svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 .ux-app .tb-ibtn:hover { border-color: #cbd5e1; background: #f1f5f9; color: var(--ink); }
 .ux-app .tb-ibtn.active, .ux-app .tb-ibtn.open { border-color: #93c5fd; background: var(--pink-soft); color: var(--pink); }
+.ux-app .tb-ibtn.soft { border-color: #bfdbfe; background: #eff6ff; color: var(--pink); }
+.ux-app .tb-ibtn.soft:hover { background: #dbeafe; }
+.ux-app .tb-ibtn.warn { border-color: #fde68a; background: #fffbeb; color: #b45309; }
+.ux-app .tb-ibtn.warn:hover { background: #fef3c7; }
+.ux-app .tb-ibtn.primary { border-color: var(--pink); background: var(--pink); color: #ffffff; }
+.ux-app .tb-ibtn.primary:hover { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
 .ux-app .tb-ibtn:disabled { opacity: 0.45; cursor: default; }
 .ux-app .tb-meta-chip {
     font-size: 8.5px; font-weight: 700; color: var(--muted); padding: 1px 7px;
     border: 1px solid #e2e8f0; border-radius: var(--r-pill); background: #f8fafc; white-space: nowrap;
   }
 .ux-app .tb-pop {
-    position: absolute; top: calc(100% + 6px); right: 0; z-index: 65; width: 276px;
+    position: fixed; top: 38px; right: 10px; z-index: 950; width: 276px;
+    max-height: calc(100dvh - 52px); overflow-y: auto;
     background: #ffffff; border: 1px solid #cbd5e1; border-radius: var(--r-dock); padding: 10px 11px;
     box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.05);
     display: none; flex-direction: column; gap: 8px;
   }
 .ux-app .tb-pop.open { display: flex; }
 .ux-app .tb-pop-mhdr {
-    display: none; align-items: center; justify-content: space-between; gap: 8px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
     padding-bottom: 6px; margin-bottom: 2px; border-bottom: 1px solid #edf2f7;
     font-family: var(--mono); font-size: 9px; font-weight: 800; letter-spacing: 0.08em; color: var(--ink);
   }
@@ -150,6 +167,8 @@
     padding: 5px 8px; border: 1px solid #e2e8f0; border-radius: var(--r-inp); background: #f8fafc;
     font-size: 9px; color: var(--muted);
   }
+.ux-app .tb-pop-stat .live-dot { margin-right: 5px; vertical-align: middle; }
+.ux-app #statusBadge { display: inline-flex; align-items: center; gap: 5px; }
 .ux-app .tb-pop-sub { font-size: 9px; color: var(--muted); line-height: 1.4; }
 .ux-app .tb-pop-grid { display: flex; flex-wrap: wrap; gap: 4px; }
 .ux-app .tb-pop-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 10px; color: var(--ink-2); }
@@ -183,6 +202,27 @@
 .ux-app .btn.danger { border-color: #e7b8b4; color: var(--err); }
 .ux-app .btn.danger:hover { background: var(--err); border-color: var(--err); color: #ffffff; }
 .ux-app .btn.mini { font-size: 8.5px; padding: 1.5px 5.5px; }
+.ux-app .btn.ibtn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+    min-width: 24px; height: 24px; padding: 0 4px; line-height: 1; flex-shrink: 0;
+    touch-action: manipulation; -webkit-touch-callout: none; user-select: none;
+  }
+.ux-app .btn.ibtn svg { width: 12.5px; height: 12.5px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; pointer-events: none; }
+.ux-app .btn:focus-visible, .ux-app .tb-ibtn:focus-visible, .ux-app .tb-pill:focus-visible, .ux-app .ux-mtab:focus-visible { outline: 2px solid var(--pink); outline-offset: 1px; }
+@media (pointer: coarse) {
+  .ux-app .btn.ibtn { min-width: 27px; height: 27px; padding: 0 5px; }
+  .ux-app .tb-ibtn { min-width: 26px; min-height: 26px; }
+}
+.ux-app .ux-tip {
+    position: fixed; z-index: 9999; pointer-events: none;
+    max-width: min(260px, calc(100vw - 16px)); padding: 4px 8px;
+    border-radius: 6px; background: rgba(15, 23, 42, 0.95); color: #f8fafc;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    font-family: var(--sans); font-size: 10.5px; font-weight: 600; line-height: 1.3;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.28);
+    opacity: 0; transform: translateY(2px); transition: opacity 0.12s ease, transform 0.12s ease;
+  }
+.ux-app .ux-tip.show { opacity: 1; transform: translateY(0); }
 .ux-app .seg {
     display: inline-flex; align-items: center; height: var(--tb-ctrl-h); padding: 1.5px; gap: 1px;
     border: 1px solid #dce3ee; border-radius: var(--r-btn); background: #f1f5f9; overflow: hidden; flex-shrink: 0;
@@ -236,15 +276,6 @@
     background: radial-gradient(circle at 50% 48%, #ffffff 0%, #fcfcfe 70%, #f5f5fa 100%);
     overflow: hidden;
   }
-.ux-app .graph-meta-tl { position: absolute; top: 5px; left: 9px; font-size: 9px; letter-spacing: 0.06em; color: var(--muted); pointer-events: none; }
-.ux-app .graph-meta-tr { position: absolute; top: 5px; right: 9px; font-size: 9px; letter-spacing: 0.06em; color: var(--muted); pointer-events: none; }
-.ux-app .legend-bar {
-    position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
-    background: rgba(255,255,255,0.92); border: 1px solid var(--line); border-radius: var(--r-pill);
-    padding: 2px 11px; font-size: 8.5px; color: var(--muted);
-    display: flex; align-items: center; gap: 9px; pointer-events: none; white-space: nowrap;
-  }
-.ux-app .lg-i { display: inline-flex; align-items: center; gap: 3px; font-weight: 700; color: var(--ink); }
 .ux-app .lg-d { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
 .ux-app .counter-card {
     position: absolute; top: 22px; left: 9px; width: 215px;
@@ -306,6 +337,8 @@
 .ux-app .cat-tab.active { background: #ffffff; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
 .ux-app .cat-tab .lbl { font-size: 8.5px; font-weight: 800; letter-spacing: 0.03em; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; }
 .ux-app .cat-tab.active .lbl { color: var(--pink); }
+.ux-app .cat-tab .lbl svg:not(.st-ico) { width: 11px; height: 11px; flex-shrink: 0; display: block; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ux-app .cat-tab .lbl svg.st-ico { width: 11px; height: 11px; flex-shrink: 0; display: block; }
 .ux-app .cat-tab .sq { width: 5px; height: 5px; border-radius: 50%; display: inline-block; background: var(--muted); flex-shrink: 0; }
 .ux-app .cat-tab.active .sq { background: var(--pink); }
 .ux-app .cat-tab .val { font-size: 9px; font-weight: 800; color: var(--ink); }
