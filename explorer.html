@@ -87,6 +87,7 @@ full_viewport: true
 #fdhApp.shell.layout-center .counter-card .big { font-size: 20px; }
 #fdhApp.shell.layout-center .spotlight-card { width: min(300px, calc(100% - 132px)); }
 #fdhApp.shell.layout-center .graph-frame.solar-open .spotlight-card { opacity: 0; pointer-events: none; }
+#fdhApp.shell.layout-center .view-pill { top: 10px; right: 10px; left: auto; }
 #fdhApp.shell.layout-center .solar-dock {
     top: auto; left: 8px; right: 8px; bottom: 8px;
     width: auto; max-width: none; height: 55%;
@@ -159,19 +160,20 @@ full_viewport: true
 #fdhApp .tree-acct-h:hover { background: var(--pink-soft); }
 #fdhApp .tree-acct-top { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; min-width: 0; }
 #fdhApp .tree-acct-l { display: flex; align-items: baseline; gap: 4px; min-width: 0; overflow: hidden; }
-#fdhApp .tree-chev { display: inline-block; width: 9px; flex: 0 0 9px; font-size: 9px; color: var(--muted); text-align: center; }
+#fdhApp .tree-chev { display: inline-flex; align-items: center; justify-content: center; width: 12px; height: 14px; flex: 0 0 12px; font-size: 9px; color: var(--muted); border-radius: 3px; }
+#fdhApp .tree-chev:hover { background: rgba(68, 116, 157, 0.14); color: var(--pink); }
 #fdhApp .tree-acct-name { font-weight: 800; color: var(--ink); white-space: nowrap; }
 #fdhApp .tree-acct-id { font-family: var(--mono); font-size: 8.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #fdhApp .tree-acct-r { display: inline-flex; align-items: baseline; gap: 5px; flex: 0 0 auto; white-space: nowrap; }
 #fdhApp .tree-cnt { font-family: var(--mono); font-size: 8.5px; color: var(--muted); }
 #fdhApp .tree-num { font-family: var(--mono); font-size: 9px; font-weight: 700; color: var(--ink); }
 #fdhApp .tree-acct-note {
-    font-size: 8.5px; line-height: 1.28; color: var(--muted); padding: 1px 2px 1px 13px;
+    font-size: 8.5px; line-height: 1.28; color: var(--muted); padding: 1px 2px 1px 16px;
     overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
   }
 #fdhApp .tree-repos { margin: 1px 0 0 6px; padding-left: 6px; border-left: 1px solid #e6e7f0; }
 #fdhApp .tree-repo-h {
-    display: grid; grid-template-columns: 9px minmax(0, 1fr) auto 14px;
+    display: grid; grid-template-columns: 12px minmax(0, 1fr) auto;
     align-items: center; gap: 4px; padding: 2px 3px; border-radius: 3px;
     cursor: pointer; user-select: none; min-width: 0;
   }
@@ -181,14 +183,24 @@ full_viewport: true
 #fdhApp .tree-repo-note { font-size: 8.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #fdhApp .tree-repo-stat { font-family: var(--mono); font-size: 8.5px; color: var(--muted); white-space: nowrap; }
 #fdhApp .tree-repo-stat b { color: var(--ink); font-weight: 700; }
-#fdhApp .tree-open {
-    border: none; background: transparent; padding: 0; width: 14px; height: 14px;
-    font-size: 9px; line-height: 1; color: var(--muted); opacity: 0.48; cursor: pointer;
-    display: inline-flex; align-items: center; justify-content: center; border-radius: 3px;
-  }
-#fdhApp .tree-repo-h:hover .tree-open, #fdhApp .tree-repo-h.sel-row .tree-open, #fdhApp .tree-open:hover { opacity: 1; color: var(--pink); }
 #fdhApp .tree-ds-list { margin: 1px 0 3px 7px; padding-left: 6px; border-left: 1px dotted #d8dae6; }
 #fdhApp .tree-ds-list .ds-row:last-child { border-bottom: none; }
+#fdhApp .view-pill {
+    position: absolute; top: 22px; right: 10px; z-index: 25;
+    display: none; align-items: center; gap: 6px;
+    padding: 3px 9px; border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.96); border: 1.5px solid var(--pink);
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+    font-family: var(--mono); font-size: 8.5px; font-weight: 800; color: var(--ink);
+    cursor: pointer; max-width: calc(100% - 210px);
+  }
+#fdhApp .view-pill.show { display: inline-flex; }
+#fdhApp .view-pill:hover { background: var(--pink-soft); }
+#fdhApp .view-pill .vp-dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 7px; background: var(--pink); }
+#fdhApp .view-pill .vp-lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#fdhApp .view-pill .vp-act { color: var(--pink); white-space: nowrap; padding-left: 4px; border-left: 1px solid var(--line-strong); }
+#fdhApp .graph-frame.solar-open .view-pill { left: 234px; right: auto; }
+#fdhApp.shell.layout-center .graph-frame.solar-open .view-pill { top: 10px; right: 10px; left: auto; }
 #fdhApp .bar-row {
     display: grid; grid-template-columns: minmax(84px, 0.95fr) minmax(34px, 1fr) auto;
     gap: 5px; padding: 2px 3px; border-bottom: 1px dotted #efeff5;
@@ -354,7 +366,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
     <div class="top-l">
       <div class="brand">
         <span class="live-dot"></span>
-        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-09 17:34:11">v2026-12-09 17:34</span>
+        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-09 18:00:53">v2026-12-09 18:00</span>
       </div>
     </div>
     <div class="top-c">
@@ -397,6 +409,12 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
         <span style="color:var(--animal)">● animal</span>
       </div>
     </div>
+
+    <button class="view-pill" id="viewPill" type="button" title="Return to full 3D galaxy overview (Esc or click empty space)">
+      <span class="vp-dot" id="viewPillDot"></span>
+      <span class="vp-lbl" id="viewPillLbl"></span>
+      <span class="vp-act">Show All ×</span>
+    </button>
 
     <div class="spotlight-card">
       <div class="spot-head">
@@ -559,7 +577,7 @@ const STATE = {
   domainFilter: "all",
   orgFilter: null,
   search: "",
-  // Unified selection: { kind: 'resource'|'dataset'|'repo', id: string }
+  // Unified selection: { kind: 'hub'|'resource'|'account'|'repo'|'dataset', id: string }
   selected: null,
   hovered: null,
   hoverAnim: { key: "", t0: 0 },
@@ -567,6 +585,7 @@ const STATE = {
   lastCycleTs: performance.now(),
   lastUserInteractTs: -1e9,
   spinVel: BASE_SPIN,
+  focusAz: null,
   cxFrac: 0.52,
   cyFrac: 0.49,
   panX: 0,
@@ -605,9 +624,10 @@ const STATE = {
   allNodes3d: [], // flat clickable list for hit-test & hover
   solar: {
     open: false,
-    mode: "dataset", // "dataset" | "repo"
+    mode: "dataset", // "dataset" | "repo" | "account" | "hub"
     ds: null,
     repo: null,
+    account: null,
     assets: null,
     loading: false,
     activePlanet: "all", // 'all' | 'sz' | 'fz' | 'nii' | 'dz' | 'meta'
@@ -615,6 +635,7 @@ const STATE = {
     cache: {}, // browser RAM cache by ds.id
     pendingAssets: {}, // in-flight asset fetch promises by ds.id
     _repoCache: null,
+    _acctCache: null,
     az: 0.35,
     el: 0.58,
     zoom: 1.0,
@@ -746,6 +767,8 @@ function refreshOpenSolarDock() {
   } else if (STATE.solar.mode === "repo" && STATE.solar.repo) {
     const repo = ((STATE.data && STATE.data.repos) || []).find(x => x.key === STATE.solar.repo.key) || STATE.solar.repo;
     openRepoCard(repo, true);
+  } else if (STATE.solar.mode === "account" && STATE.solar.account) {
+    openAccountCard(STATE.solar.account.id, true);
   } else if (STATE.solar.mode === "hub") {
     openHubCard(STATE.solar.focusResId, true);
   }
@@ -1073,35 +1096,200 @@ function clearArmFilters() {
   return changed;
 }
 
-function showAllArms() {
-  if (clearArmFilters() && STATE.data) renderData(STATE.data);
+function medianNum(arr, digits = null) {
+  const vals = arr.filter(v => v != null && Number.isFinite(v) && v > 0).sort((a, b) => a - b);
+  if (!vals.length) return null;
+  const mid = vals[Math.floor(vals.length / 2)];
+  return digits != null ? Number(mid.toFixed(digits)) : Math.round(mid);
 }
 
-function selectEntity(kind, id, from3D = false) {
+function getAccountSummary(accountId) {
+  if (!accountId || !STATE.data) return null;
+  const cache = STATE.solar._acctCache;
+  if (cache && cache.id === accountId && cache.dataRef === STATE.data && cache.srcSig === STATE.sourcesSig) {
+    return cache.entry;
+  }
+  const repos = (STATE.data.repos || []).filter(r => r.account === accountId).sort((a, b) => (b.samples || 0) - (a.samples || 0));
+  const datasets = (STATE.data.datasets || []).filter(d => d.account === accountId).sort((a, b) => (b.samples || 0) - (a.samples || 0));
+  if (!repos.length && !datasets.length) return null;
+  const am = STATE.accountMeta[accountId] || {};
+  const armKey = classifyArmKey(accountId);
+  const arm = STATE.spiralArms3d.find(a => a.key === armKey) || SPIRAL_ARMS.find(a => a.key === armKey) || SPIRAL_ARMS[0];
+  const domSamples = { human: 0, disease: 0, animal: 0 };
+  let samples = 0;
+  for (const r of repos) {
+    const s = r.samples || 0;
+    samples += s;
+    domSamples[r.domain || "human"] = (domSamples[r.domain || "human"] || 0) + s;
+  }
+  const entry = {
+    id: accountId,
+    label: am.label || accountId.replace(/^data-/, ""),
+    note: am.note || "",
+    armKey,
+    arm,
+    repos,
+    datasets,
+    samples,
+    repoCount: repos.length,
+    datasetCount: datasets.length,
+    domSamples,
+    medRes: medianNum(datasets.map(d => d.res_mm), 2),
+    medB: medianNum(datasets.map(d => d.max_b)),
+    medVols: medianNum(datasets.map(d => d.dwi_vols)),
+    medNdc: medianNum(datasets.map(d => d.ndc), 3),
+  };
+  STATE.solar._acctCache = { id: accountId, dataRef: STATE.data, srcSig: STATE.sourcesSig, entry };
+  return entry;
+}
+
+function focusCameraOnEntity(kind, id) {
+  let px = 0, pz = 0, found = false;
+  if (kind === "repo") {
+    const c = STATE.constellations.find(x => x.repo.key === id);
+    if (c) { px = c.cx; pz = c.cz; found = true; }
+  } else if (kind === "dataset") {
+    for (const c of STATE.constellations) {
+      const st = c.stars.find(s => s.ds.id === id);
+      if (st) { px = c.cx + st.dx; pz = c.cz + st.dz; found = true; break; }
+    }
+  } else if (kind === "account") {
+    let wSum = 0;
+    for (const c of STATE.constellations) {
+      if (c.repo.account !== id) continue;
+      const w = Math.max(1, c.repo.samples || 1);
+      px += c.cx * w; pz += c.cz * w; wSum += w; found = true;
+    }
+    if (wSum > 0) { px /= wSum; pz /= wSum; }
+  }
+  if (!found || Math.hypot(px, pz) < 20) { STATE.focusAz = null; return; }
+  const phi = Math.atan2(pz, px);
+  const sh = _shellElCache || (_shellElCache = document.querySelector(".shell"));
+  const isC = !!(sh && sh.classList.contains("layout-center") && window.innerWidth > 1020);
+  const normDelta = (a, b) => ((a - b + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+  if (isC) {
+    // Keep entity in front hemisphere (rz < 0) and high enough to stay clear of the bottom solar dock
+    const azR = -0.24 - phi, azL = (-Math.PI + 0.24) - phi;
+    STATE.focusAz = Math.abs(normDelta(azR, STATE.az)) <= Math.abs(normDelta(azL, STATE.az)) ? azR : azL;
+  } else {
+    STATE.focusAz = (-Math.PI + 0.36) - phi;
+  }
+}
+
+function updateViewPill() {
+  const pill = document.getElementById("viewPill");
+  if (!pill) return;
+  const parts = [];
+  let col = "#44749d";
+  if (STATE.orgFilter) {
+    const arm = SPIRAL_ARMS.find(a => a.key === STATE.orgFilter);
+    parts.push(arm ? arm.label : STATE.orgFilter.toUpperCase());
+    if (arm) col = arm.color;
+  }
+  if (STATE.domainFilter !== "all") {
+    const dom = DOM_COLOR[STATE.domainFilter];
+    parts.push(dom ? dom.label : STATE.domainFilter.toUpperCase());
+    if (dom && !STATE.orgFilter) col = dom.hex;
+  }
+  const sel = STATE.selected;
+  if (!STATE.autoCycle && sel && sel.kind !== "hub") {
+    if (sel.kind === "account") {
+      const acct = getAccountSummary(sel.id);
+      if (acct) { parts.push(acct.label); col = acct.arm.color; }
+    } else if (sel.kind === "repo") {
+      const c = STATE.constellations.find(x => x.repo.key === sel.id);
+      parts.push(sel.id.replace(/^data-/, ""));
+      if (c) col = (DOM_COLOR[c.repo.domain] || DOM_COLOR.human).hex;
+    } else if (sel.kind === "dataset") {
+      const d = (STATE.data && STATE.data.datasets || []).find(x => x.id === sel.id);
+      parts.push(d ? d.tag : sel.id);
+      if (d) col = (DOM_COLOR[d.domain] || DOM_COLOR.human).hex;
+    } else if (sel.kind === "resource") {
+      const r = STATE.resources3d.find(x => x.id === sel.id);
+      if (r) { parts.push(r.label); col = r.color; }
+    }
+  }
+  const show = parts.length > 0;
+  pill.classList.toggle("show", show);
+  if (!show) return;
+  pill.style.borderColor = col;
+  const dot = document.getElementById("viewPillDot");
+  if (dot) dot.style.background = col;
+  const lbl = document.getElementById("viewPillLbl");
+  if (lbl) lbl.textContent = parts.join(" · ");
+}
+
+function hasActiveViewFocus() {
+  return Boolean(
+    STATE.orgFilter
+    || STATE.domainFilter !== "all"
+    || (!STATE.autoCycle && STATE.selected && STATE.selected.kind !== "hub")
+  );
+}
+
+function returnToOverview(resetCamera = false, forceRender = false) {
   markUserControl();
+  STATE.focusAz = null;
+  closeSolarCard();
+  const filterChanged = clearArmFilters();
+  STATE.selected = { kind: "hub", id: "fdh-hub" };
+  if (resetCamera) applyFdhFitReset();
+  if ((filterChanged || forceRender) && STATE.data) {
+    renderData(STATE.data);
+  } else {
+    updateSpotlight();
+    syncBottomSelection(false);
+    updateViewPill();
+  }
+}
+
+function toggleArmFilter(armKey) {
+  markUserControl();
+  const next = (STATE.orgFilter === armKey) ? null : armKey;
+  STATE.orgFilter = next;
+  if (next && STATE.selected && ["account", "repo", "dataset"].includes(STATE.selected.kind)) {
+    const selAcct = STATE.selected.kind === "account"
+      ? STATE.selected.id
+      : String(STATE.selected.id || "").split("/")[0];
+    if (classifyArmKey(selAcct) !== next) {
+      STATE.selected = { kind: "hub", id: "fdh-hub" };
+      closeSolarCard();
+    }
+  }
+  if (STATE.data) renderData(STATE.data);
+}
+
+function selectEntity(kind, id, from3D = false, focusCam = !from3D) {
+  markUserControl();
+  const obj = kind === "dataset"
+    ? (STATE.data && STATE.data.datasets || []).find(x => x.id === id)
+    : (kind === "repo"
+        ? (STATE.data && STATE.data.repos || []).find(x => x.key === id)
+        : (kind === "account" ? getAccountSummary(id) : null));
+  if ((kind === "dataset" || kind === "repo" || kind === "account") && !obj) return;
+
   STATE.selected = { kind, id };
   STATE.autoCycle = false;
   const autoBtn = document.getElementById("btnAuto");
   if (autoBtn) { autoBtn.classList.remove("active"); autoBtn.title = "Camera locked (click to enable auto-orbit)"; }
 
-  const obj = kind === "dataset"
-    ? (STATE.data && STATE.data.datasets || []).find(x => x.id === id)
-    : (kind === "repo" ? (STATE.data && STATE.data.repos || []).find(x => x.key === id) : null);
-
   let filterChanged = false;
   if (obj) {
-    const armKey = classifyArmKey(obj.account);
+    const armKey = kind === "account" ? obj.armKey : classifyArmKey(obj.account);
     if (STATE.orgFilter && STATE.orgFilter !== armKey) {
       STATE.orgFilter = armKey;
       filterChanged = true;
     }
-    if (kind === "dataset" && STATE.domainFilter === "resources") {
+    if (STATE.domainFilter === "resources") {
       resetDomainTab();
       filterChanged = true;
     }
-  } else if (kind === "resource" && from3D) {
+  } else if ((kind === "resource" || kind === "hub") && from3D) {
     filterChanged = clearArmFilters();
   }
+
+  if (focusCam) focusCameraOnEntity(kind, id);
+  else STATE.focusAz = null;
 
   if (filterChanged && STATE.data) {
     renderData(STATE.data);
@@ -1112,9 +1300,12 @@ function selectEntity(kind, id, from3D = false) {
     openSolarCard(obj);
   } else if (kind === "repo" && obj) {
     openRepoCard(obj);
+  } else if (kind === "account" && obj) {
+    openAccountCard(obj);
   } else if (kind === "hub" || kind === "resource") {
     openHubCard(kind === "resource" ? id : null);
   }
+  updateViewPill();
 }
 
 function syncBottomSelection(scrollIntoView = false) {
@@ -1153,6 +1344,9 @@ function syncBottomSelection(scrollIntoView = false) {
     if (treeRepoEl) { treeRepoEl.classList.add("sel-row"); targetEl = treeRepoEl; }
     const expRepoEl = document.querySelector(`#pExplore [data-repo="${CSS.escape(id)}"]:not([data-ds])`);
     if (expRepoEl) { expRepoEl.classList.add("sel-row"); if (!targetEl) targetEl = expRepoEl; }
+  } else if (kind === "account") {
+    const acctEl = document.querySelector(`#pDatasets .tree-acct-h[data-acct="${CSS.escape(id)}"]`);
+    if (acctEl) { acctEl.classList.add("sel-row"); targetEl = acctEl; }
   }
 
   if (targetEl) {
@@ -1242,11 +1436,7 @@ function renderData(data) {
     return `<div class="pipe-item ${active ? 'active' : ''}" data-org="${o.key}"><span class="pipe-name">${o.label}</span><span class="pipe-share"><i style="width:${shareW}%"></i></span><span class="pipe-num">${o.val.toLocaleString()}</span></div>`;
   }).join("");
   document.querySelectorAll("#orgStages .pipe-item").forEach(el => {
-    el.addEventListener("click", () => {
-      const k = el.getAttribute("data-org");
-      STATE.orgFilter = (STATE.orgFilter === k) ? null : k;
-      renderData(STATE.data);
-    });
+    el.addEventListener("click", () => toggleArmFilter(el.getAttribute("data-org")));
   });
 
   // 01 Dataset Tree, 02 Merged Cohorts/Repos Search, 03 Protocol Search
@@ -1258,6 +1448,7 @@ function renderData(data) {
 
   updateSpotlight();
   syncBottomSelection(false);
+  updateViewPill();
   if (srcChanged) refreshOpenSolarDock();
 }
 
@@ -1553,7 +1744,7 @@ function renderDatasetsPanel(skipSync = false) {
     const noteHtml = a.note ? `<div class="tree-acct-note" title="${esc(a.note)}">${esc(a.note)}</div>` : "";
     const reposHtml = acctOpen ? `<div class="tree-repos">${repos.map(r => {
       const repoOpen = forceExpand || STATE.expandedRepos.has(r.key);
-      const repoTip = `${r.key}${r.note ? ` (${r.note})` : ""} · ${r.datasets.length} datasets · ${r.samples.toLocaleString()} samples (click to ${repoOpen ? "collapse" : "expand"})`;
+      const repoTip = `${r.key}${r.note ? ` (${r.note})` : ""} · ${r.datasets.length} datasets · ${r.samples.toLocaleString()} samples (click to inspect in 3D; chevron to ${repoOpen ? "collapse" : "expand"})`;
       const dsHtml = repoOpen ? `<div class="tree-ds-list">${r.datasets.map(d => `
         <div class="ds-row" data-ds="${esc(d.id)}" data-repo="${esc(d.repo_key)}">
           <span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(d.id)}"><i class="dot-dom dot-${d.domain}"></i>${esc(d.tag)}</span>
@@ -1563,17 +1754,16 @@ function renderDatasetsPanel(skipSync = false) {
         </div>`).join("")}</div>` : "";
       return `<div class="tree-repo">
         <div class="tree-repo-h" data-repo="${esc(r.key)}" title="${esc(repoTip)}">
-          <span class="tree-chev">${repoOpen ? "▾" : "▸"}</span>
+          <span class="tree-chev" title="${repoOpen ? "Collapse" : "Expand"} datasets">${repoOpen ? "▾" : "▸"}</span>
           <span class="tree-repo-lbl"><i class="dot-dom dot-${r.domain}"></i><span class="tree-repo-name">${esc(r.repo)}</span>${r.note ? `<span class="tree-repo-note">${esc(r.note)}</span>` : ""}</span>
           <span class="tree-repo-stat">${r.datasets.length}d · <b>${r.samples.toLocaleString()}</b></span>
-          <button type="button" class="tree-open" data-open-repo="${esc(r.key)}" title="Inspect ${esc(r.key)} constellation" aria-label="Inspect ${esc(r.key)}">◉</button>
         </div>${dsHtml}
       </div>`;
     }).join("")}</div>` : "";
     return `<div class="tree-acct">
-      <div class="tree-acct-h" data-acct="${esc(a.id)}" title="${esc(`${a.id}${a.note ? " — " + a.note : ""} (${repos.length} repos, ${a.dsCount} datasets, ${a.samples.toLocaleString()} samples)`)}">
+      <div class="tree-acct-h" data-acct="${esc(a.id)}" title="${esc(`${a.id}${a.note ? " — " + a.note : ""} (${repos.length} repos, ${a.dsCount} datasets, ${a.samples.toLocaleString()} samples · click to inspect in 3D)`)}">
         <div class="tree-acct-top">
-          <span class="tree-acct-l"><span class="tree-chev">${acctOpen ? "▾" : "▸"}</span><span class="tree-acct-name">${esc(a.label)}</span>${showId ? `<span class="tree-acct-id">${esc(a.id)}</span>` : ""}</span>
+          <span class="tree-acct-l"><span class="tree-chev" title="${acctOpen ? "Collapse" : "Expand"} repos">${acctOpen ? "▾" : "▸"}</span><span class="tree-acct-name">${esc(a.label)}</span>${showId ? `<span class="tree-acct-id">${esc(a.id)}</span>` : ""}</span>
           <span class="tree-acct-r"><span class="tree-cnt">${repos.length}r</span><span class="tree-num">${a.samples.toLocaleString()}</span></span>
         </div>${noteHtml}
       </div>${reposHtml}
@@ -1588,37 +1778,48 @@ function renderDatasetsPanel(skipSync = false) {
   const el = document.getElementById("pDatasets");
   if (!el) return;
   el.addEventListener("click", (ev) => {
-    const openBtn = ev.target.closest(".tree-open[data-open-repo]");
-    if (openBtn) {
-      ev.stopPropagation();
-      selectEntity("repo", openBtn.getAttribute("data-open-repo"), false);
-      return;
-    }
     const dsRow = ev.target.closest(".ds-row[data-ds]");
     if (dsRow) {
       selectEntity("dataset", dsRow.getAttribute("data-ds"), false);
       return;
     }
+    const chev = ev.target.closest(".tree-chev");
     const repoRow = ev.target.closest(".tree-repo-h[data-repo]");
     if (repoRow) {
       const rk = repoRow.getAttribute("data-repo");
-      if (STATE.expandedRepos.has(rk)) STATE.expandedRepos.delete(rk);
-      else STATE.expandedRepos.add(rk);
-      renderDatasetsPanel();
+      if (chev) {
+        if (STATE.expandedRepos.has(rk)) STATE.expandedRepos.delete(rk);
+        else STATE.expandedRepos.add(rk);
+        renderDatasetsPanel();
+        return;
+      }
+      const alreadyOpen = Boolean(STATE.selected && STATE.selected.kind === "repo" && STATE.selected.id === rk && STATE.solar.open);
+      if (alreadyOpen && STATE.expandedRepos.has(rk)) {
+        STATE.expandedRepos.delete(rk);
+        renderDatasetsPanel();
+        return;
+      }
+      if (!STATE.expandedRepos.has(rk)) {
+        STATE.expandedRepos.add(rk);
+        renderDatasetsPanel(true);
+      }
+      selectEntity("repo", rk, false);
       return;
     }
     const acctRow = ev.target.closest(".tree-acct-h[data-acct]");
     if (acctRow) {
       const aid = acctRow.getAttribute("data-acct");
-      if (STATE.collapsedAccounts.has(aid)) STATE.collapsedAccounts.delete(aid);
-      else STATE.collapsedAccounts.add(aid);
-      renderDatasetsPanel();
-    }
-  });
-  el.addEventListener("dblclick", (ev) => {
-    const repoRow = ev.target.closest(".tree-repo-h[data-repo]");
-    if (repoRow && !ev.target.closest(".tree-open")) {
-      selectEntity("repo", repoRow.getAttribute("data-repo"), false);
+      if (chev) {
+        if (STATE.collapsedAccounts.has(aid)) STATE.collapsedAccounts.delete(aid);
+        else STATE.collapsedAccounts.add(aid);
+        renderDatasetsPanel();
+        return;
+      }
+      if (STATE.collapsedAccounts.has(aid)) {
+        STATE.collapsedAccounts.delete(aid);
+        renderDatasetsPanel(true);
+      }
+      selectEntity("account", aid, false);
     }
   });
 })();
@@ -1678,6 +1879,29 @@ function updateSpotlight() {
     return;
   }
 
+  if (kind === "account") {
+    const acct = getAccountSummary(id);
+    if (!acct) return;
+    const domParts = [
+      acct.domSamples.human ? `Human ${acct.domSamples.human.toLocaleString()}` : "",
+      acct.domSamples.disease ? `Disease ${acct.domSamples.disease.toLocaleString()}` : "",
+      acct.domSamples.animal ? `Animal ${acct.domSamples.animal.toLocaleString()}` : "",
+    ].filter(Boolean).join(" · ");
+    document.getElementById("spotTitle").textContent = acct.label !== acct.id ? `${acct.label} (${acct.id})` : acct.id;
+    document.getElementById("spotBadge").textContent = `${acct.samples.toLocaleString()} samples`;
+    document.getElementById("spotBadge").style.background = acct.arm.color;
+    document.getElementById("spotDesc").textContent = `${acct.repoCount} repos · ${acct.datasetCount} datasets${domParts ? " · " + domParts : ""}`;
+    document.getElementById("spotCli").textContent = `> ${acct.note || (acct.arm.label + " · " + acct.repos.slice(0, 4).map(r => r.repo).join(", "))}`;
+    const ghWeb = getSourceWebBase(getSourceByType("github_releases"));
+    const acctLink = ghWeb ? `<a href="${esc(ghWeb + "/" + encodeURIComponent(acct.id))}" target="_blank" rel="noopener">GitHub ↗</a>` : "";
+    document.getElementById("spotLinks").innerHTML = `${acctLink}<a href="#" id="btnOpenAcctSpot">Inspect ◉</a><a href="#" id="btnResetAcctSpot">Show All</a>`;
+    const bAc = document.getElementById("btnOpenAcctSpot");
+    if (bAc) bAc.addEventListener("click", (ev) => { ev.preventDefault(); openAccountCard(acct); });
+    const bRs = document.getElementById("btnResetAcctSpot");
+    if (bRs) bRs.addEventListener("click", (ev) => { ev.preventDefault(); returnToOverview(false); });
+    return;
+  }
+
   if (kind === "repo") {
     const item = STATE.constellations.find(x => x.repo.key === id);
     if (!item) return;
@@ -1688,7 +1912,9 @@ function updateSpotlight() {
     document.getElementById("spotBadge").style.background = dom.hex;
     document.getElementById("spotDesc").textContent = `${r.dataset_count} datasets · ${dom.label} · med ${r.med_res || '--'}mm · b=${r.med_b || '--'} · NDC ${r.med_ndc || '--'}`;
     document.getElementById("spotCli").textContent = `> top: ${(r.top_tags || []).slice(0, 4).join(", ")}`;
-    document.getElementById("spotLinks").innerHTML = renderSourceLinksHtml(s => getSourceUrl(s, r.account, r.repo));
+    document.getElementById("spotLinks").innerHTML = `${renderSourceLinksHtml(s => getSourceUrl(s, r.account, r.repo))}<a href="#" id="btnOpenRepoSpot">Inspect ◉</a>`;
+    const bRp = document.getElementById("btnOpenRepoSpot");
+    if (bRp) bRp.addEventListener("click", (ev) => { ev.preventDefault(); openRepoCard(r); });
   }
 }
 
@@ -2012,10 +2238,22 @@ function drawUniverse(ts) {
   const idleMs = ts - STATE.lastUserInteractTs;
   const targetCruise = BASE_SPIN / Math.pow(Math.max(0.7, STATE.zoom), 1.35);
   const manual = STATE.dragging || STATE.panning;
-  const targetVel = manual ? 0 : ((idleMs < IDLE_DELAY_MS || STATE.solar.open) ? targetCruise * 0.22 : targetCruise);
-  const tau = manual ? 0.22 : ((idleMs < IDLE_DELAY_MS || STATE.solar.open) ? 0.90 : 1.80);
-  STATE.spinVel += (targetVel - STATE.spinVel) * (1 - Math.exp(-dt / tau));
-  STATE.az -= STATE.spinVel * (dt * 60);
+  if (manual) STATE.focusAz = null;
+  if (STATE.focusAz !== null) {
+    const dAz = ((STATE.focusAz - STATE.az + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+    if (Math.abs(dAz) < 0.012) {
+      STATE.az = STATE.focusAz;
+      STATE.focusAz = null;
+    } else {
+      STATE.az += dAz * Math.min(1, dt * 7.5);
+    }
+    STATE.spinVel = 0;
+  } else {
+    const targetVel = manual ? 0 : ((idleMs < IDLE_DELAY_MS || STATE.solar.open) ? targetCruise * 0.22 : targetCruise);
+    const tau = manual ? 0.22 : ((idleMs < IDLE_DELAY_MS || STATE.solar.open) ? 0.90 : 1.80);
+    STATE.spinVel += (targetVel - STATE.spinVel) * (1 - Math.exp(-dt / tau));
+    STATE.az -= STATE.spinVel * (dt * 60);
+  }
 
   if (STATE.autoCycle && !STATE.dragging && ts - STATE.lastCycleTs > 6500) {
     STATE.lastCycleTs = ts;
@@ -2068,39 +2306,42 @@ function drawUniverse(ts) {
   const clickable = [];
   let reticleTarget = null;
   const dimOrbits = (STATE.domainFilter === "resources");
+  const selAcctId = (STATE.selected && STATE.selected.kind === "account") ? STATE.selected.id : null;
+  const selAcctArm = selAcctId ? classifyArmKey(selAcctId) : null;
   const tryPlaceLabel = makeLabelPlacer();
 
   // Draw the 6 sweeping Related-Repo Galactic Spiral Arms
   for (const arm of STATE.spiralArms3d) {
-    const isArmFiltered = STATE.orgFilter && STATE.orgFilter === arm.key;
-    const isArmDimmed = dimOrbits || (STATE.orgFilter && STATE.orgFilter !== arm.key);
+    const isArmFiltered = Boolean(STATE.orgFilter && STATE.orgFilter === arm.key);
+    const isArmFocus = isArmFiltered || Boolean(selAcctArm && selAcctArm === arm.key);
+    const isArmDimmed = dimOrbits || Boolean(STATE.orgFilter && STATE.orgFilter !== arm.key) || Boolean(selAcctArm && selAcctArm !== arm.key);
     const pts2d = arm.curvePts.map(pt => project(pt.x, pt.y, pt.z));
 
     ctx.save();
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
-    ctx.strokeStyle = `rgba(${arm.rgb}, ${isArmDimmed ? 0.015 : (isArmFiltered ? 0.14 : 0.065)})`;
+    ctx.strokeStyle = `rgba(${arm.rgb}, ${isArmDimmed ? 0.015 : (isArmFocus ? 0.14 : 0.065)})`;
     ctx.lineWidth = Math.max(8, 22 * STATE.zoom);
     strokePoly2d(ctx, pts2d);
-    ctx.strokeStyle = `rgba(${arm.rgb}, ${isArmDimmed ? 0.10 : (isArmFiltered ? 0.85 : 0.42)})`;
-    ctx.lineWidth = isArmFiltered ? 2.0 : 1.15;
+    ctx.strokeStyle = `rgba(${arm.rgb}, ${isArmDimmed ? 0.10 : (isArmFocus ? 0.85 : 0.42)})`;
+    ctx.lineWidth = isArmFocus ? 2.0 : 1.15;
     strokePoly2d(ctx, pts2d);
     ctx.restore();
 
     const tp = project(arm.tip.x, arm.tip.y, arm.tip.z);
     arm.tipSx = tp.x; arm.tipSy = tp.y;
     if (isArmDimmed) continue;
-    const txt = `${arm.label} · ${arm.repoCount}r`;
+    const txt = `${isArmFiltered ? "✕ " : ""}${arm.label} · ${arm.repoCount}r`;
     ctx.font = "800 8.5px " + MONO_FONT;
     const tw = ctx.measureText(txt).width;
     const bx = tp.x - tw / 2, by = tp.y;
-    if (tryPlaceLabel(bx - 5, by - 9, bx + tw + 5, by + 4, 5, 3, isArmFiltered)) {
-      ctx.fillStyle = isArmFiltered ? arm.color : "rgba(255,255,255,0.92)";
+    if (tryPlaceLabel(bx - 5, by - 9, bx + tw + 5, by + 4, 5, 3, isArmFocus)) {
+      ctx.fillStyle = isArmFocus ? arm.color : "rgba(255,255,255,0.92)";
       ctx.fillRect(bx - 5, by - 9, tw + 10, 13);
       ctx.strokeStyle = arm.color;
-      ctx.lineWidth = isArmFiltered ? 1.4 : 0.9;
+      ctx.lineWidth = isArmFocus ? 1.4 : 0.9;
       ctx.strokeRect(bx - 5, by - 9, tw + 10, 13);
-      ctx.fillStyle = isArmFiltered ? "#ffffff" : arm.color;
+      ctx.fillStyle = isArmFocus ? "#ffffff" : arm.color;
       ctx.fillText(txt, bx, by + 1);
     }
     clickable.push({
@@ -2122,6 +2363,7 @@ function drawUniverse(ts) {
   const camCtx = { cosA, sinA, cosE, sinE, fov, fitScale, cx0, cy0 };
   let hubDrawn = false;
   let hubOut = null;
+  let acctLead = null;
 
   for (const { c, p } of projConst) {
     if (!hubDrawn && p.rz < 0) {
@@ -2131,9 +2373,11 @@ function drawUniverse(ts) {
       hubDrawn = true;
     }
     const dom = DOM_COLOR[c.repo.domain] || DOM_COLOR.human;
-    const dim = dimOrbits || (STATE.orgFilter && STATE.orgFilter !== c.armKey) || (STATE.domainFilter !== "all" && c.repo.domain !== STATE.domainFilter);
+    const isAcctRepo = Boolean(selAcctId && c.repo.account === selAcctId);
+    const dim = dimOrbits || (STATE.orgFilter && STATE.orgFilter !== c.armKey) || (selAcctId && !isAcctRepo) || (STATE.domainFilter !== "all" && c.repo.domain !== STATE.domainFilter);
     const isRepoSel = STATE.selected && STATE.selected.kind === "repo" && STATE.selected.id === c.repo.key;
     const isRepoHov = STATE.hovered && STATE.hovered.kind === "repo" && STATE.hovered.id === c.repo.key;
+    const isHighlighted = isRepoSel || isAcctRepo;
     const hubR = Math.max(6.5, Math.min(13.0, 4.8 + Math.log10(Math.max(1, c.repo.samples)) * 2.1)) * Math.min(1.3, p.sc);
     const nebR = Math.max(20, Math.min(54, Math.max(c.screenR * 1.15, hubR * 2.9)));
 
@@ -2150,28 +2394,31 @@ function drawUniverse(ts) {
     const repoTip = c._tip;
     if (!dim) {
       const nSeed = c.nSeed != null ? c.nSeed : (c.nSeed = strHash(c.repo.key));
-      drawGlowSprite(ctx, p.x, p.y, nebR * (isRepoSel ? 1.25 : isRepoHov ? 1.15 : 1.0), dom.rgb, isRepoSel ? 0.36 : isRepoHov ? 0.28 : 0.19);
-      drawGlowSprite(ctx, p.x + Math.cos(nSeed * 0.013) * nebR * 0.34, p.y + Math.sin(nSeed * 0.013) * nebR * 0.24, nebR * 0.78, c.armRgb || dom.rgb, isRepoSel ? 0.28 : isRepoHov ? 0.22 : 0.14);
-      drawGlowSprite(ctx, p.x - Math.cos(nSeed * 0.021) * nebR * 0.30, p.y + Math.sin(nSeed * 0.021) * nebR * 0.26, nebR * 0.68, dom.rgb, isRepoSel ? 0.24 : isRepoHov ? 0.18 : 0.11);
-      if (isRepoSel || isRepoHov) {
+      drawGlowSprite(ctx, p.x, p.y, nebR * (isHighlighted ? 1.25 : isRepoHov ? 1.15 : 1.0), dom.rgb, isHighlighted ? 0.36 : isRepoHov ? 0.28 : 0.19);
+      drawGlowSprite(ctx, p.x + Math.cos(nSeed * 0.013) * nebR * 0.34, p.y + Math.sin(nSeed * 0.013) * nebR * 0.24, nebR * 0.78, c.armRgb || dom.rgb, isHighlighted ? 0.28 : isRepoHov ? 0.22 : 0.14);
+      drawGlowSprite(ctx, p.x - Math.cos(nSeed * 0.021) * nebR * 0.30, p.y + Math.sin(nSeed * 0.021) * nebR * 0.26, nebR * 0.68, dom.rgb, isHighlighted ? 0.24 : isRepoHov ? 0.18 : 0.11);
+      if (isHighlighted || isRepoHov) {
         ctx.save();
-        ctx.strokeStyle = `rgba(${dom.rgb}, ${isRepoSel ? 0.36 : 0.24})`;
-        ctx.lineWidth = isRepoSel ? 0.95 : 0.7;
+        ctx.strokeStyle = `rgba(${dom.rgb}, ${isHighlighted ? 0.36 : 0.24})`;
+        ctx.lineWidth = isHighlighted ? 0.95 : 0.7;
         ctx.beginPath();
         for (const st of drawStars) {
           ctx.moveTo(p.x, p.y); ctx.lineTo(st.sx, st.sy);
         }
         ctx.stroke();
-        ctx.strokeStyle = `rgba(${dom.rgb}, ${isRepoSel ? 0.72 : 0.48})`;
-        ctx.lineWidth = isRepoSel ? 1.4 : 1.0;
+        ctx.strokeStyle = `rgba(${dom.rgb}, ${isHighlighted ? 0.72 : 0.48})`;
+        ctx.lineWidth = isHighlighted ? 1.4 : 1.0;
         ctx.setLineDash([3, 3]);
         ctx.beginPath(); ctx.arc(p.x, p.y, nebR * 0.72, 0, Math.PI * 2); ctx.stroke();
         ctx.restore();
       }
-      drawSoftDot(ctx, p.x, p.y, hubR * (isRepoSel ? 1.25 : isRepoHov ? 1.15 : 1.0), dom.rgb, isRepoSel || isRepoHov ? 0.92 : 0.68);
-      drawSoftDot(ctx, p.x, p.y, Math.max(2.2, hubR * 0.42), "255, 255, 255", isRepoSel || isRepoHov ? 0.90 : 0.62);
+      drawSoftDot(ctx, p.x, p.y, hubR * (isHighlighted ? 1.25 : isRepoHov ? 1.15 : 1.0), dom.rgb, isHighlighted || isRepoHov ? 0.92 : 0.68);
+      drawSoftDot(ctx, p.x, p.y, Math.max(2.2, hubR * 0.42), "255, 255, 255", isHighlighted || isRepoHov ? 0.90 : 0.62);
       clickable.push({ kind: "repo", id: c.repo.key, x: p.x, y: p.y, r: Math.max(12, hubR + 5), rz: p.rz, priority: 1.4, tip: repoTip, repo: c.repo, col: dom.hex, armLabel: c.armLabel, sr: Math.max(8, hubR) });
       clickable.push({ kind: "repo", id: c.repo.key, x: p.x, y: p.y, r: Math.max(18, nebR * 0.74), rz: p.rz, priority: 2.2, tip: repoTip, repo: c.repo, col: dom.hex, armLabel: c.armLabel, sr: Math.max(8, hubR) });
+    }
+    if (isAcctRepo && (!acctLead || (c.repo.samples || 0) > (acctLead.c.repo.samples || 0))) {
+      acctLead = { c, p, nebR };
     }
     if (isRepoSel) {
       reticleTarget = { x: p.x, y: p.y, r: Math.max(22, nebR * 0.78), color: dom.hex, label: `${String(c.idx + 1).padStart(2, "0")} ${c.repo.key}`, meta: `${c.armLabel} · ${c.repo.dataset_count} sets · ${c.repo.samples.toLocaleString()} samples` };
@@ -2181,7 +2428,7 @@ function drawUniverse(ts) {
       const isSel = STATE.selected && STATE.selected.kind === "dataset" && STATE.selected.id === st.ds.id;
       const isHov = STATE.hovered && STATE.hovered.kind === "dataset" && STATE.hovered.id === st.ds.id;
       const r = st.sr * (isSel ? 1.35 : isHov ? 1.2 : 1.0);
-      const alpha = dim ? 0.14 : (isSel || isHov || isRepoSel ? 0.96 : 0.80);
+      const alpha = dim ? 0.14 : (isSel || isHov || isHighlighted ? 0.96 : 0.80);
 
       if (!dim && (st.hiRes || st.ultraB)) {
         ctx.strokeStyle = st.ultraB ? "rgba(139, 103, 150, 0.52)" : "rgba(82, 138, 107, 0.52)";
@@ -2211,7 +2458,19 @@ function drawUniverse(ts) {
     }
 
     if (!dim && !isRepoSel) {
-      pendingRepoLabels.push({ c, dom, x: p.x, y: p.y - Math.max(hubR + 9, nebR * 0.56), rz: p.rz, isHov: isRepoHov, repoTip });
+      const yOff = Math.max(hubR + 9, nebR * 0.56);
+      pendingRepoLabels.push({ c, dom, x: p.x, y: p.y - yOff, altY: p.y + yOff + 8, rz: p.rz, isHov: isRepoHov, isAcct: isAcctRepo, repoTip });
+    }
+  }
+
+  if (selAcctId && acctLead && !reticleTarget) {
+    const acct = getAccountSummary(selAcctId);
+    if (acct) {
+      reticleTarget = {
+        x: acctLead.p.x, y: acctLead.p.y, r: Math.max(24, acctLead.nebR * 0.84), color: acct.arm.color,
+        label: acct.label !== acct.id ? `${acct.label.toUpperCase()} (${acct.id})` : acct.id.toUpperCase(),
+        meta: `${acct.repoCount} repos · ${acct.datasetCount} sets · ${acct.samples.toLocaleString()} samples`,
+      };
     }
   }
 
@@ -2230,19 +2489,26 @@ function drawUniverse(ts) {
   }
 
   // Place Repo Nebula labels (zoom-aware LOD + collision avoidance)
-  pendingRepoLabels.sort((a, b) => ((b.isHov ? 1 : 0) - (a.isHov ? 1 : 0)) || (b.c.repo.samples - a.c.repo.samples));
+  pendingRepoLabels.sort((a, b) => (((b.isHov || b.isAcct) ? 1 : 0) - ((a.isHov || a.isAcct) ? 1 : 0)) || (b.c.repo.samples - a.c.repo.samples));
   const armShownCnt = {};
   const maxPerArmZoom = STATE.zoom < 0.68 ? 1 : (STATE.zoom < 0.90 ? 2 : 99);
-  for (const { c, dom, x, y, rz, isHov, repoTip } of pendingRepoLabels) {
+  for (const { c, dom, x, y, altY, rz, isHov, isAcct, repoTip } of pendingRepoLabels) {
+    const styled = isHov || isAcct;
     const armCnt = armShownCnt[c.armKey] || 0;
-    if (!isHov && armCnt >= maxPerArmZoom) continue;
+    if (!styled && armCnt >= maxPerArmZoom) continue;
     const lbl = `${c.repo.key.replace("data-", "")} · ${c.repo.dataset_count}`;
-    ctx.font = (isHov ? "800 9px " : "700 8.5px ") + MONO_FONT;
+    ctx.font = (styled ? "800 9px " : "700 8.5px ") + MONO_FONT;
     const tw = ctx.measureText(lbl).width;
-    const lx = x - tw / 2, ly = y;
-    if (!tryPlaceLabel(lx - 4, ly - 9, lx + tw + 4, ly + 3, 7, 5, isHov)) continue;
+    const lx = x - tw / 2;
+    let ly = y;
+    let placed = tryPlaceLabel(lx - 4, ly - 9, lx + tw + 4, ly + 3, 7, 5, isHov);
+    if (!placed && isAcct && altY != null) {
+      ly = altY;
+      placed = tryPlaceLabel(lx - 4, ly - 9, lx + tw + 4, ly + 3, 7, 5, false);
+    }
+    if (!placed) continue;
     armShownCnt[c.armKey] = armCnt + 1;
-    if (isHov) {
+    if (styled) {
       ctx.fillStyle = "rgba(255,255,255,0.94)";
       ctx.fillRect(lx - 4, ly - 8.5, tw + 8, 12);
       ctx.strokeStyle = dom.hex;
@@ -2270,7 +2536,7 @@ function drawUniverse(ts) {
   STATE.allNodes3d = clickable;
   if (reticleTarget) {
     if (!_solarDockElCache || !_solarDockElCache.isConnected) _solarDockElCache = document.getElementById("solarDock");
-    const tetherDock = (STATE.solar.open && STATE.selected && ["dataset", "repo", "hub", "resource"].includes(STATE.selected.kind))
+    const tetherDock = (STATE.solar.open && STATE.selected && ["dataset", "repo", "account", "hub", "resource"].includes(STATE.selected.kind))
       ? _solarDockElCache : null;
     drawTargetingReticle(ctx, reticleTarget, ts, {
       W, H, minX: isCenterLayout ? 12 : 230, padR: isCenterLayout ? 14 : 125,
@@ -2329,10 +2595,11 @@ function drawUniverse(ts) {
         };
       } else if (liveHit.kind === "arm" && liveHit.arm) {
         const a = liveHit.arm;
+        const isAct = STATE.orgFilter === a.key;
         spec = {
           prefix: "SPIRAL ARM · ",
           title: a.label,
-          sub: `${a.repoCount} repos · ${(a.samples || 0).toLocaleString()} scans · click to filter`,
+          sub: `${a.repoCount} repos · ${(a.samples || 0).toLocaleString()} scans · ${isAct ? "click to show all arms" : "click to filter"}`,
           col: a.color || "#2563eb",
           parentX: coreC.x, parentY: coreC.y,
           r: 12,
@@ -2357,6 +2624,7 @@ function closeSolarCard() {
   STATE.solar.open = false;
   document.getElementById("solarDock").classList.remove("open");
   document.querySelector(".graph-frame").classList.remove("solar-open");
+  updateViewPill();
 }
 
 function fmtDl(n) {
@@ -2392,6 +2660,7 @@ function openSolarDock(mode, cfg, preserveView = false) {
   STATE.solar.mode = mode;
   STATE.solar.repo = cfg.repo || null;
   STATE.solar.ds = cfg.ds || null;
+  STATE.solar.account = cfg.account || null;
   STATE.solar.loading = false;
   STATE.solar.assets = null;
   if (!preserveView) resetSolarCamera();
@@ -2483,10 +2752,73 @@ function openHubCard(focusResId = null, preserveView = false) {
   flBox.querySelectorAll("a[data-hub-arm]").forEach(el => {
     el.addEventListener("click", (ev) => {
       ev.preventDefault();
-      const ak = el.getAttribute("data-hub-arm");
-      STATE.orgFilter = (STATE.orgFilter === ak) ? null : ak;
-      if (STATE.data) renderData(STATE.data);
+      toggleArmFilter(el.getAttribute("data-hub-arm"));
     });
+  });
+}
+
+function openAccountCard(acctOrId, preserveView = false) {
+  const acct = (typeof acctOrId === "string") ? getAccountSummary(acctOrId) : acctOrId;
+  if (!acct) return;
+  const ghWeb = getSourceWebBase(getSourceByType("github_releases"));
+  const acctGhLink = ghWeb ? `<a href="${esc(ghWeb + "/" + encodeURIComponent(acct.id))}" target="_blank" rel="noopener">GitHub ↗</a>` : "";
+  const flatSrc = getSourceByType("flat_http");
+  const acctMirrorLink = flatSrc ? `<a href="${esc(flatSrc.base + "/" + encodeURIComponent(acct.id) + "/")}" target="_blank" rel="noopener">${esc(shortSourceLabel(flatSrc))} ↗</a>` : "";
+  openSolarDock("account", {
+    account: acct,
+    title: acct.label,
+    repoText: `← FIBER DATA HUB · ${acct.id}`,
+    repoTitle: "Back to Fiber Data Hub overview",
+    onRepoClick: () => returnToOverview(false),
+    badge: `${acct.repoCount} repos · ${acct.datasetCount} sets`,
+    badgeColor: acct.arm.color,
+    totalSize: `${acct.samples.toLocaleString()} samples`,
+    linksHtml: `${acctGhLink}${acctMirrorLink}<span style="color:var(--muted)">click any repo or dataset to inspect</span>`,
+    stageLabel: "ACCOUNT CONSTELLATION · CLICK ANY REPO ORB + ACCOUNT VITALS RADAR",
+  }, preserveView);
+
+  const introBox = document.getElementById("solarIntro");
+  if (introBox) {
+    const domParts = [
+      acct.domSamples.human ? `Human ${acct.domSamples.human.toLocaleString()}` : "",
+      acct.domSamples.disease ? `Disease ${acct.domSamples.disease.toLocaleString()}` : "",
+      acct.domSamples.animal ? `Animal ${acct.domSamples.animal.toLocaleString()}` : "",
+    ].filter(Boolean).join(" · ");
+    introBox.className = "solar-intro has-note";
+    introBox.innerHTML = `<div class="solar-intro-md"><strong>${esc(acct.label)}</strong> (<code>${esc(acct.id)}</code>)${acct.note ? ` — ${esc(acct.note)}.` : ""} ${acct.repoCount} repositories · ${acct.datasetCount} datasets · ${acct.samples.toLocaleString()} scans${domParts ? ` (${domParts})` : ""}.</div>`;
+  }
+
+  document.getElementById("solarStats").innerHTML = `
+    <div class="solar-stat"><div class="sk">REPOS</div><div class="sv">${acct.repoCount}</div></div>
+    <div class="solar-stat"><div class="sk">SETS</div><div class="sv">${acct.datasetCount}</div></div>
+    <div class="solar-stat"><div class="sk">MED RES</div><div class="sv">${acct.medRes ? acct.medRes + "mm" : "--"}</div></div>
+    <div class="solar-stat"><div class="sk">MED NDC</div><div class="sv" style="color:${acct.arm.color}">${acct.medNdc != null ? acct.medNdc.toFixed(3) : "--"}</div></div>
+  `;
+
+  const maxS = acct.repos.length ? Math.max(1, acct.repos[0].samples || 1) : 1;
+  const plBox = document.getElementById("solarPlanets");
+  plBox.innerHTML = acct.repos.map(r => {
+    const dom = DOM_COLOR[r.domain] || DOM_COLOR.human;
+    const rm = STATE.repoMeta[r.key];
+    return `<div class="planet-row" data-jump-repo="${esc(r.key)}" title="Inspect ${esc(r.key)}${rm && rm.note ? ` (${esc(rm.note)})` : ""}">
+      <span style="font-weight:800;color:${dom.hex};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">● ${esc(r.repo)}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.max(5, Math.round(100 * (r.samples || 0) / maxS))}%;background:${dom.hex}"></div></div>
+      <span style="text-align:right;font-weight:800">${r.dataset_count}d</span>
+      <span style="text-align:right;color:var(--muted)">${r.samples.toLocaleString()}</span>
+    </div>`;
+  }).join("") || '<div class="empty-note">No repositories</div>';
+  plBox.querySelectorAll(".planet-row[data-jump-repo]").forEach(el => {
+    el.addEventListener("click", () => selectEntity("repo", el.getAttribute("data-jump-repo"), true, true));
+  });
+
+  const flBox = document.getElementById("solarFiles");
+  flBox.innerHTML = acct.datasets.map(d => `
+    <div class="sfile-row">
+      <a class="sfile-nm" href="#" data-jump-ds="${esc(d.id)}" title="Inspect ${esc(d.id)} Solar System">★ ${esc(d.tag)} <span style="color:var(--muted);font-weight:600">(${esc(d.repo)})</span></a>
+      <span class="sfile-sz">n=${d.samples.toLocaleString()} · ${d.res_mm ? d.res_mm + "mm" : "--"} · ${d.ndc != null ? d.ndc.toFixed(2) : "--"}</span>
+    </div>`).join("") || '<div class="empty-note">No datasets in this account</div>';
+  flBox.querySelectorAll("a[data-jump-ds]").forEach(el => {
+    el.addEventListener("click", (ev) => { ev.preventDefault(); selectEntity("dataset", el.getAttribute("data-jump-ds"), true, true); });
   });
 }
 
@@ -2497,8 +2829,7 @@ function getRepoSolarData(repoObj) {
   const allDs = ((dataRef && dataRef.datasets) || [])
     .filter(d => d.repo_key === repoObj.key)
     .sort((a, b) => (b.samples || 0) - (a.samples || 0));
-  const medVolsArr = allDs.map(x => x.dwi_vols).filter(v => v != null && v > 0).sort((a, b) => a - b);
-  const medVols = medVolsArr.length ? medVolsArr[Math.floor(medVolsArr.length / 2)] : null;
+  const medVols = medianNum(allDs.map(x => x.dwi_vols));
   const entry = { repoKey: repoObj.key, dataRef, allDs, shownDs: allDs.slice(0, 36), medVols };
   STATE.solar._repoCache = entry;
   return entry;
@@ -2506,10 +2837,14 @@ function getRepoSolarData(repoObj) {
 
 function openRepoCard(repoObj, preserveView = false) {
   const dom = DOM_COLOR[repoObj.domain] || DOM_COLOR.human;
+  const am = STATE.accountMeta[repoObj.account];
+  const acctLbl = (am && am.label) || repoObj.account.replace(/^data-/, "");
   openSolarDock("repo", {
     repo: repoObj,
     title: repoObj.key.replace(/^data-/, ""),
-    repoText: repoObj.key,
+    repoText: `← ${acctLbl} (${repoObj.account})`,
+    repoTitle: `Back to ${acctLbl} account overview`,
+    onRepoClick: () => selectEntity("account", repoObj.account, true, true),
     badge: `${repoObj.dataset_count} sets · ${dom.label}`,
     badgeColor: dom.hex,
     totalSize: `${repoObj.samples.toLocaleString()} samples`,
@@ -3013,6 +3348,81 @@ function drawRepoSolar(ctx, W, H, solarW, showRadar, sProj, stroke3DOrbit, trySo
   STATE.solar.planetHits = hits;
 }
 
+function drawAccountSolar(ctx, W, H, solarW, showRadar, sProj, stroke3DOrbit, trySolarLbl, sZoom, ts) {
+  const acct = STATE.solar.account;
+  if (!acct) return;
+  const armSpec = { hex: acct.arm.color, rgb: acct.arm.rgb };
+  const repos = acct.repos || [];
+  const orbitMax = Math.min(solarW * 0.44, H * 0.56, 146);
+  const sunP = sProj(0, 0, 0);
+
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0, 0, solarW + 4, H); ctx.clip();
+  drawSolarCrosshair(ctx, sunP, solarW, H, 0.22);
+
+  for (const frac of [0.46, 0.86]) {
+    const rRing = orbitMax * frac;
+    ctx.strokeStyle = `rgba(${armSpec.rgb}, 0.20)`; ctx.lineWidth = 0.85; ctx.setLineDash([3, 4]);
+    stroke3DOrbit(UNIT_RING_56, (c, sn) => sProj(c * rRing, 0, sn * rRing));
+  }
+  ctx.setLineDash([]);
+
+  const hits = [];
+  const maxS = repos.length ? Math.max(1, repos[0].samples || 1) : 1;
+  const bodies = [{ kind: "sun", p: sunP }];
+  repos.forEach((r, i) => {
+    const ring = repos.length <= 3 ? 0.64 : (i < 3 ? 0.48 : 0.86);
+    const slotCount = repos.length <= 3 ? Math.max(1, repos.length) : (i < 3 ? 3 : Math.max(1, repos.length - 3));
+    const slotIdx = repos.length <= 3 ? i : (i < 3 ? i : i - 3);
+    const rad = orbitMax * ring;
+    const ang = (slotIdx / slotCount) * Math.PI * 2 + (ring > 0.6 ? 0.55 : 0.15) + ts * (0.00008 / (0.6 + ring));
+    const q = sProj(Math.cos(ang) * rad, Math.sin(i * 1.7 + ang * 0.5) * 14, Math.sin(ang) * rad);
+    bodies.push({ kind: "repo", r, p: q, sr: (5.8 + 8.2 * Math.sqrt((r.samples || 1) / maxS)) * Math.min(1.45, q.sc) });
+  });
+  bodies.sort((a, b) => b.p.rz - a.p.rz);
+
+  for (const b of bodies) {
+    if (b.kind === "sun") {
+      const lbl = acct.label.length > 13 ? acct.label.slice(0, 12) + "…" : acct.label;
+      const sunR = drawSolarSun(ctx, sunP, armSpec, lbl, `${acct.repoCount} repos`, 23, 2.4, "800 7.5px");
+      trySolarLbl(sunP.x - sunR, sunP.y - sunR, sunP.x + sunR, sunP.y + sunR, 4, 3, true);
+      continue;
+    }
+    const { r, p: q, sr } = b;
+    const dom = DOM_COLOR[r.domain] || DOM_COLOR.human;
+    ctx.strokeStyle = `rgba(${dom.rgb}, 0.28)`; ctx.lineWidth = 0.9;
+    ctx.beginPath(); ctx.moveTo(sunP.x, sunP.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+    drawGlowSprite(ctx, q.x, q.y, sr * 1.65, dom.rgb, 0.26);
+    drawSoftDot(ctx, q.x, q.y, sr, dom.rgb, 0.96);
+    ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
+    ctx.beginPath(); ctx.arc(q.x - sr * 0.28, q.y - sr * 0.28, Math.max(1.6, sr * 0.28), 0, Math.PI * 2); ctx.fill();
+    const t = `${r.repo} · ${r.dataset_count}d`;
+    ctx.font = "800 8px " + MONO_FONT;
+    const tw = ctx.measureText(t).width;
+    const lx = Math.max(6, Math.min(solarW - tw - 6, q.x + sr + 5));
+    const ly = Math.max(18, Math.min(H - 14, q.y + 3));
+    if (trySolarLbl(lx, ly - 8, lx + tw, ly + 2, 4, 2, true)) {
+      ctx.fillStyle = dom.hex; ctx.fillText(t, lx, ly);
+    }
+    hits.push({ kind: "repo", repoKey: r.key, x: q.x, y: q.y, r: Math.max(12, sr + 5) });
+  }
+  ctx.restore();
+
+  if (showRadar) {
+    const clamp01 = (v) => Math.max(0.06, Math.min(1.0, v));
+    const bLbl = acct.medB == null ? "--" : (acct.medB >= 10000 ? `${(acct.medB / 1000).toFixed(0)}k` : `${acct.medB}`);
+    drawVitalsRadar(ctx, solarW, W, H, armSpec, [
+      { k: "SCANS", val: clamp01(Math.log10((acct.samples || 1) + 1) / Math.log10(20000)), txt: `${acct.samples.toLocaleString()}` },
+      { k: "RES",   val: acct.medRes != null ? clamp01((3.2 - acct.medRes) / 2.5) : 0.08, txt: acct.medRes != null ? `${acct.medRes}mm` : "--" },
+      { k: "MAX-B", val: acct.medB != null ? clamp01(Math.log10(Math.max(1.2, acct.medB / 200)) / Math.log10(125)) : 0.08, txt: bLbl },
+      { k: "VOLS",  val: acct.medVols != null ? clamp01(Math.log10(acct.medVols + 1) / Math.log10(500)) : 0.08, txt: acct.medVols != null ? `${acct.medVols}v` : "--" },
+      { k: "NDC",   val: acct.medNdc != null ? clamp01((acct.medNdc - 0.55) / 0.45) : 0.08, txt: acct.medNdc != null ? acct.medNdc.toFixed(2) : "--" },
+      { k: "REPOS", val: clamp01(Math.log10((acct.repoCount || 1) + 1) / Math.log10(8)), txt: `${acct.repoCount}r · ${acct.datasetCount}d` },
+    ]);
+  }
+  STATE.solar.planetHits = hits;
+}
+
 function drawSolarSystem(ts) {
   const cv = prepCanvas(_solarCanvasCache || (_solarCanvasCache = document.getElementById("solarCanvas")), 1.5);
   if (!cv) return;
@@ -3046,6 +3456,10 @@ function drawSolarSystem(ts) {
   };
   const trySolarLbl = makeLabelPlacer();
 
+  if (STATE.solar.mode === "account" && STATE.solar.account) {
+    drawAccountSolar(ctx, W, H, solarW, showRadar, sProj, stroke3DOrbit, trySolarLbl, sZoom, ts);
+    return;
+  }
   if (STATE.solar.mode === "repo" && STATE.solar.repo) {
     drawRepoSolar(ctx, W, H, solarW, showRadar, sProj, stroke3DOrbit, trySolarLbl, sZoom, ts);
     return;
@@ -3218,7 +3632,12 @@ function drawSolarSystem(ts) {
 }
 
 document.getElementById("btnCloseSolar").addEventListener("click", closeSolarCard);
-bindEscapeDismiss([[() => STATE.solar.open, closeSolarCard]]);
+const viewPillEl = document.getElementById("viewPill");
+if (viewPillEl) viewPillEl.addEventListener("click", () => returnToOverview(false));
+bindEscapeDismiss([
+  [() => STATE.solar.open, closeSolarCard],
+  [hasActiveViewFocus, () => returnToOverview(false)],
+]);
 
 const solarCanvasEl = document.getElementById("solarCanvas");
 bind3DGestures(solarCanvasEl, {
@@ -3230,8 +3649,12 @@ bind3DGestures(solarCanvasEl, {
   onTap: (mx, my) => {
     for (const h of STATE.solar.planetHits) {
       if (Math.hypot(h.x - mx, h.y - my) <= h.r) {
+        if (h.kind === "repo" && h.repoKey) {
+          selectEntity("repo", h.repoKey, true, true);
+          return;
+        }
         if (h.kind === "dataset" && h.dsId) {
-          selectEntity("dataset", h.dsId, true);
+          selectEntity("dataset", h.dsId, true, true);
           return;
         }
         if (h.kind === "hub_res" && h.key) {
@@ -3271,9 +3694,10 @@ function drawMiniMap() {
   ctx.stroke();
 
   const scale = 0.044;
+  const selAcctArm = (selObj && selObj.kind === "account") ? classifyArmKey(selObj.id) : null;
   // Draw spiral arms in radar mini-map
   for (const arm of STATE.spiralArms3d) {
-    const isArmAct = STATE.orgFilter && STATE.orgFilter === arm.key;
+    const isArmAct = Boolean((STATE.orgFilter && STATE.orgFilter === arm.key) || (selAcctArm && selAcctArm === arm.key));
     ctx.strokeStyle = `rgba(${arm.rgb}, ${isArmAct ? 0.85 : 0.35})`;
     ctx.lineWidth = isArmAct ? 1.5 : 0.9;
     ctx.beginPath();
@@ -3290,6 +3714,7 @@ function drawMiniMap() {
   for (const c of STATE.constellations) {
     const x = mx0 + c.cx * scale, y = my0 + c.cz * scale;
     const sel = selObj && (
+      (selObj.kind === "account" && selObj.id === c.repo.account) ||
       (selObj.kind === "repo" && selObj.id === c.repo.key) ||
       (selRepos ? selRepos.has(c.repo.key) : false)
     );
@@ -3369,14 +3794,14 @@ bind3DGestures(uniCanvas, {
       if (hit.kind === "hub") {
         selectEntity("hub", "fdh-hub", true);
       } else if (hit.kind === "core") {
-        markUserControl();
-        showAllArms();
+        returnToOverview(false);
       } else if (hit.kind === "arm") {
-        STATE.orgFilter = (STATE.orgFilter === hit.id) ? null : hit.id;
-        if (STATE.data) renderData(STATE.data);
+        toggleArmFilter(hit.id);
       } else {
         selectEntity(hit.kind, hit.id, true);
       }
+    } else if (STATE.solar.open || hasActiveViewFocus()) {
+      returnToOverview(false);
     }
   },
   onDblClick: () => {
@@ -3388,10 +3813,15 @@ uniCanvas.addEventListener("pointerleave", () => { STATE.hovered = null; });
 
 document.querySelectorAll(".cat-tab").forEach(tab => {
   tab.addEventListener("click", () => {
+    const nextDom = tab.getAttribute("data-domain");
     document.querySelectorAll(".cat-tab").forEach(t => t.classList.remove("active"));
     tab.classList.add("active");
-    STATE.domainFilter = tab.getAttribute("data-domain");
-    if (STATE.domainFilter === "resources" && STATE.resources3d.length) {
+    STATE.domainFilter = nextDom;
+    if (nextDom === "all") {
+      returnToOverview(false);
+      return;
+    }
+    if (nextDom === "resources" && STATE.resources3d.length) {
       selectEntity("resource", STATE.resources3d[0].id, false);
     }
     if (STATE.data) renderData(STATE.data);
@@ -3446,8 +3876,7 @@ document.getElementById("btnAuto").addEventListener("click", (ev) => {
 });
 initTopbarMenu();
 document.getElementById("btnReset").addEventListener("click", () => {
-  applyFdhFitReset();
-  STATE.orgFilter = null;
+  const hadSearch = Boolean(STATE.search || STATE.exploreSearch || STATE.protoSearch);
   STATE.search = "";
   STATE.exploreSearch = "";
   STATE.protoSearch = "";
@@ -3456,8 +3885,7 @@ document.getElementById("btnReset").addEventListener("click", () => {
   if (exS) exS.value = "";
   const prS = document.getElementById("protoSearch");
   if (prS) prS.value = "";
-  resetDomainTab();
-  if (STATE.data) renderData(STATE.data);
+  returnToOverview(true, hadSearch);
 });
 const srcSelectEl = document.getElementById("srcSelect");
 if (srcSelectEl) {
