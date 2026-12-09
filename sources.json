@@ -26,6 +26,36 @@
       "auth": "none"
     }
   ],
+  "accounts": {
+    "data-hcp": {
+      "label": "HCP",
+      "note": "Human Connectome Project (Lifespan & Disease cohorts)"
+    },
+    "data-openneuro": {
+      "label": "OpenNeuro",
+      "note": "Public BIDS neuroimaging archive (Stanford)"
+    },
+    "data-nih": {
+      "label": "NIH / TCIA",
+      "note": "NIH & The Cancer Imaging Archive (brain tumor cohorts)"
+    },
+    "data-indi": {
+      "label": "INDI",
+      "note": "International Neuroimaging Data-Sharing Initiative (FCON-1000)"
+    },
+    "data-dandi": {
+      "label": "DANDI",
+      "note": "Distributed Archives for Neurophysiology Data Integration"
+    },
+    "data-nitrc": {
+      "label": "NITRC",
+      "note": "Neuroimaging Tools & Resources Collaboratory"
+    },
+    "data-others": {
+      "label": "Others",
+      "note": "Curated community cohorts, multi-site studies, and atlases"
+    }
+  },
   "repos": [
     {
       "id": "data-hcp/lifespan",
