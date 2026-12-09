@@ -351,7 +351,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
     <div class="top-l">
       <div class="brand">
         <span class="live-dot"></span>
-        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-09 18:25:36">v2026-12-09 18:25</span>
+        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-09 18:35:02">v2026-12-09 18:35</span>
       </div>
     </div>
     <div class="top-c">
@@ -429,7 +429,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
       </div>
       <div class="solar-intro" id="solarIntro"></div>
       <div class="solar-stage">
-        <div class="solar-stage-lbl">SOLAR SYSTEM · .sz / .fz / .nii.gz</div>
+        <div class="solar-stage-lbl">SOLAR SYSTEM · .fz / .sz / .nii.gz</div>
         <canvas id="solarCanvas"></canvas>
       </div>
       <div class="solar-drawer">
@@ -2901,7 +2901,7 @@ async function openSolarCard(ds, preserveView = false) {
     badgeColor: dom.hex,
     totalSize: "syncing...",
     linksHtml: `${renderDsiOpenLink(ds.account, ds.repo, ds.tag)}${renderSourceLinksHtml(s => getSourceUrl(s, ds.account, ds.repo, ds.tag))}`,
-    stageLabel: `SOLAR SYSTEM (${src ? shortSourceLabel(src).toUpperCase() : "SOURCE"}) · .sz / .fz / .nii.gz PLANETS + SCIENTIFIC VITALS RADAR`,
+    stageLabel: `SOLAR SYSTEM (${src ? shortSourceLabel(src).toUpperCase() : "SOURCE"}) · .fz / .sz / .nii.gz PLANETS + SCIENTIFIC VITALS RADAR`,
   }, preserveView);
 
   renderSolarStats(ds, STATE.solar.cache[cacheKey] || null);
@@ -3079,7 +3079,7 @@ function renderSolarSidebar() {
   const srcLabel = (a && a.source_name) || (activeSrc && activeSrc.name) || "selected source";
   if (STATE.solar.loading) {
     document.getElementById("solarTotalSize").textContent = "loading...";
-    plBox.innerHTML = `<div class="empty-note">Fetching live ${esc(srcLabel)} assets (.sz / .fz / .nii.gz)...</div>`;
+    plBox.innerHTML = `<div class="empty-note">Fetching live ${esc(srcLabel)} assets (.fz / .sz / .nii.gz)...</div>`;
     flBox.innerHTML = `<div class="empty-note">Waiting for asset manifest...</div>`;
     return;
   }
@@ -3106,8 +3106,8 @@ function renderSolarSidebar() {
 
   const maxCnt = Math.max(1, sz.count, fz.count, nii.count, dz.count, meta.count);
   const rows = [
-    { key: "sz",   label: "● .sz",       color: "#44749d", count: sz.count,   bytes: sz.bytes,   dl: sz.downloads || 0 },
     { key: "fz",   label: "● .fz",       color: "#8b6796", count: fz.count,   bytes: fz.bytes,   dl: fz.downloads || 0 },
+    { key: "sz",   label: "● .sz",       color: "#44749d", count: sz.count,   bytes: sz.bytes,   dl: sz.downloads || 0 },
     { key: "nii",  label: "● .nii.gz",   color: "#528a6b", count: nii.count,  bytes: nii.bytes,  dl: nii.downloads || 0 },
     { key: "dz",   label: "◐ .dz moon",  color: "#b88b4a", count: dz.count,   bytes: dz.bytes,   dl: dz.downloads || 0 },
     { key: "meta", label: "☄ meta",      color: "#b8705c", count: meta.count, bytes: meta.bytes, dl: meta.downloads || 0 },
@@ -3134,10 +3134,10 @@ function renderSolarSidebar() {
 
   // Render clickable downloadable filenames for selected planet (or all)
   const ak = STATE.solar.activePlanet;
-  const buckets = { sz, fz, nii, dz, meta };
+  const buckets = { fz, sz, nii, dz, meta };
   const files = Object.prototype.hasOwnProperty.call(buckets, ak)
     ? buckets[ak].files
-    : [...(dz.files || []).slice(0, 6), ...(sz.files || []).slice(0, 25), ...(fz.files || []).slice(0, 25), ...(nii.files || []).slice(0, 25), ...(meta.files || []).slice(0, 12)];
+    : [...(fz.files || []).slice(0, 25), ...(sz.files || []).slice(0, 25), ...(nii.files || []).slice(0, 25), ...(dz.files || []).slice(0, 6), ...(meta.files || []).slice(0, 12)];
 
   const curDs = STATE.solar.ds;
   const fallbackUrl = a.html_url || (curDs && getSourceUrl(activeSrc, curDs.account, curDs.repo, curDs.tag)) || "#";
@@ -3612,8 +3612,8 @@ function drawSolarSystem(ts) {
 
   const baseScale = Math.min(solarW * 0.44, H * 0.56, 152);
   const orbits = [
-    { key: "sz",  label: ".sz",     desc: "Source DWI",   color: "#44749d", rgb: "68, 116, 157",  rad: baseScale * 0.46, inc: 0.04,  speed: 0.00018,  phase: 0.4, count: pData.sz.count || 0,  bytes: pData.sz.bytes || 0,  dl: pData.sz.downloads || 0 },
-    { key: "fz",  label: ".fz",     desc: "Fiber / GQI",  color: "#8b6796", rgb: "139, 103, 150", rad: baseScale * 0.72, inc: -0.06, speed: 0.00011,  phase: 2.5, count: pData.fz.count || 0,  bytes: pData.fz.bytes || 0,  dl: pData.fz.downloads || 0 },
+    { key: "fz",  label: ".fz",     desc: "Fiber / GQI",  color: "#8b6796", rgb: "139, 103, 150", rad: baseScale * 0.48, inc: 0.04,  speed: 0.00018,  phase: 0.4, count: pData.fz.count || 0,  bytes: pData.fz.bytes || 0,  dl: pData.fz.downloads || 0 },
+    { key: "sz",  label: ".sz",     desc: "Source DWI",   color: "#44749d", rgb: "68, 116, 157",  rad: baseScale * 0.73, inc: -0.06, speed: 0.00011,  phase: 2.5, count: pData.sz.count || 0,  bytes: pData.sz.bytes || 0,  dl: pData.sz.downloads || 0 },
     { key: "nii", label: ".nii.gz", desc: "NIfTI / Anat", color: "#528a6b", rgb: "82, 138, 107",  rad: baseScale * 0.98, inc: 0.05,  speed: 0.000072, phase: 4.4, count: pData.nii.count || 0, bytes: pData.nii.bytes || 0, dl: pData.nii.downloads || 0 },
   ];
 
