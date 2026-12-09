@@ -41,68 +41,52 @@ full_viewport: true
 #fdhApp .pipe-share { flex: 1 1 38px; min-width: 28px; max-width: 68px; height: 5px; border-radius: 999px; background: #e8ecf5; overflow: hidden; }
 #fdhApp .pipe-share i { display: block; height: 100%; border-radius: 999px; background: var(--pink); }
 #fdhApp .panel-h { height: 22px; min-height: 22px; }
-/* Bands 2–5 Unified Workspace Grid (Supports BOTH Top 3D & Center 3D layouts!) */
+/* Bands 2–5 Unified Workspace Grid (Supports BOTH Sidebar Desktop & Full-Width Top 3D layouts!) */
 #fdhApp .workspace {
     flex: 1 1 0;
     min-height: 0;
     display: grid;
     gap: 5px;
-    grid-template-columns: 1fr;
-    grid-template-rows: minmax(170px, 1fr) auto clamp(98px, 16vh, 148px) clamp(92px, 15vh, 132px);
+    grid-template-columns: 1.25fr 3fr;
+    grid-template-rows: minmax(220px, 1fr) auto clamp(236px, 31vh, 290px);
     grid-template-areas:
-      "graph"
-      "orgs"
-      "left"
-      "right";
+      "graph graph"
+      "orgs  orgs"
+      "left  right";
   }
 #fdhApp .workspace > .graph-frame { grid-area: graph; min-height: 0; }
 #fdhApp .workspace > .pipeline-strip { grid-area: orgs; }
-#fdhApp .grid-3 { grid-area: left; display: grid; grid-template-columns: 1.35fr 1fr; gap: 5px; min-height: 0; }
-#fdhApp .grid-4 { grid-area: right; display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 5px; min-height: 0; }
-/* Center 3D Layout (Matches brain.labsolver.org centered fixed-width 3-column doc/sidebar format!) */
+#fdhApp .grid-3 { grid-area: left; display: grid; grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr); gap: 5px; min-height: 0; min-width: 0; }
+#fdhApp .grid-4 { grid-area: right; display: grid; grid-template-columns: 1.1fr 1.15fr 1fr; grid-template-rows: minmax(0, 1fr); gap: 5px; min-height: 0; min-width: 0; }
+#fdhApp .col-ru { display: grid; grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 5px; min-height: 0; min-width: 0; }
+#fdhApp .col-ru #pRes { flex: 0 0 auto; overflow-y: visible; }
+/* Desktop Default Layout: Full-Height Datasets Left Column + Panoramic 3D + 3 Bottom Columns (Only Resources & Updates Share a Column) */
 #fdhApp.shell:fullscreen { width: 100%; height: 100%; max-width: none !important; padding: 6px 10px 8px; background: var(--bg); }
 #fdhApp.shell.layout-center { max-width: 1240px; margin: 0 auto; }
 #fdhApp.shell.layout-center .workspace {
-    grid-template-columns: 288px minmax(0, 1fr) 264px;
-    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-columns: 292px minmax(0, 1fr);
+    grid-template-rows: minmax(260px, 1fr) clamp(238px, 31vh, 290px) auto;
     grid-template-areas:
-      "left graph right"
-      "orgs orgs  orgs";
+      "left graph"
+      "left right"
+      "orgs orgs";
   }
-#fdhApp.shell.layout-center .grid-3 {
-    grid-template-columns: 1fr;
-    grid-template-rows: 1.85fr 1fr;
-  }
-#fdhApp.shell.layout-center .grid-4 {
-    grid-template-columns: 1fr;
-    grid-template-rows: minmax(0, 1.65fr) auto minmax(0, 1fr);
-  }
-#fdhApp.shell.layout-center #pRes { flex: 0 0 auto; overflow-y: visible; }
 #fdhApp.shell.layout-center #pDatasets .ds-row { grid-template-columns: minmax(0, 1fr) 34px 36px 30px; }
-#fdhApp.shell.layout-center .bar-row { grid-template-columns: minmax(76px, 0.95fr) minmax(28px, 1fr) auto; }
-#fdhApp.shell.layout-center .res-row { grid-template-columns: minmax(72px, 0.85fr) minmax(28px, 1fr) auto; }
 #fdhApp.shell.layout-center .search-input { width: 92px; }
 #fdhApp.shell.layout-center .explore-search { width: auto; }
 #fdhApp.shell.layout-center .counter-card { width: 178px; padding: 5px 8px; }
 #fdhApp.shell.layout-center .counter-card .big { font-size: 20px; }
-#fdhApp.shell.layout-center .spotlight-card { width: min(300px, calc(100% - 132px)); }
-#fdhApp.shell.layout-center .graph-frame.solar-open .spotlight-card { opacity: 0; pointer-events: none; }
-#fdhApp.shell.layout-center .view-pill { top: 10px; right: 10px; left: auto; }
-#fdhApp.shell.layout-center .solar-dock {
-    top: auto; left: 8px; right: 8px; bottom: 8px;
-    width: auto; max-width: none; height: 55%;
-  }
-#fdhApp.shell.layout-center .solar-drawer { flex: 0 0 152px; grid-template-columns: 240px 1fr; }
+#fdhApp.shell.layout-center .spotlight-card { width: min(315px, calc(100% - 132px)); }
+#fdhApp .graph-frame.solar-open .spotlight-card { opacity: 0; pointer-events: none; }
+#fdhApp.shell.layout-center .solar-drawer { flex: 0 0 152px; grid-template-columns: 236px minmax(0, 1fr); }
 @media (max-width: 1020px) {
-  #fdhApp.shell.layout-center .workspace {
+  #fdhApp .workspace, #fdhApp.shell.layout-center .workspace {
         grid-template-columns: 1fr;
-        grid-template-rows: minmax(220px, 1fr) auto 128px 118px;
+        grid-template-rows: minmax(220px, 1fr) auto 148px 180px;
         grid-template-areas: "graph" "orgs" "left" "right";
       }
-  #fdhApp.shell.layout-center .grid-3 { grid-template-columns: 1.35fr 1fr; grid-template-rows: 1fr; }
-  #fdhApp.shell.layout-center .grid-4 { grid-template-columns: 1.35fr 1fr 1fr; grid-template-rows: 1fr; }
-  #fdhApp.shell.layout-center #pRes { flex: 1 1 auto; overflow-y: auto; }
-  #fdhApp.shell.layout-center .solar-dock { top: 22px; left: auto; right: 8px; bottom: 8px; width: 480px; max-width: 52%; height: auto; }
+  #fdhApp .grid-4, #fdhApp.shell.layout-center .grid-4 { grid-template-columns: 1.1fr 1.1fr 1fr; grid-template-rows: minmax(0, 1fr); }
+  #fdhApp .col-ru #pRes { flex: 1 1 auto; overflow-y: auto; }
 }
 #fdhApp .search-input {
     font-family: var(--mono); font-size: 9px; line-height: 1; height: 17px; padding: 0 7px;
@@ -200,7 +184,7 @@ full_viewport: true
 #fdhApp .view-pill .vp-lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #fdhApp .view-pill .vp-act { color: var(--pink); white-space: nowrap; padding-left: 4px; border-left: 1px solid var(--line-strong); }
 #fdhApp .graph-frame.solar-open .view-pill { left: 234px; right: auto; }
-#fdhApp.shell.layout-center .graph-frame.solar-open .view-pill { top: 10px; right: 10px; left: auto; }
+#fdhApp.shell.layout-center .graph-frame.solar-open .view-pill { top: 22px; left: 196px; right: auto; }
 #fdhApp .bar-row {
     display: grid; grid-template-columns: minmax(84px, 0.95fr) minmax(34px, 1fr) auto;
     gap: 5px; padding: 2px 3px; border-bottom: 1px dotted #efeff5;
@@ -232,8 +216,8 @@ full_viewport: true
 /* Embedded In-3D Solar System Asset Inspector (Docked inside .graph-frame, non-modal) */
 #fdhApp .graph-frame.solar-open .minimap-box { opacity: 0; pointer-events: none; }
 #fdhApp .solar-dock {
-    position: absolute; top: 26px; right: 10px; bottom: 8px;
-    width: 560px; max-width: 48%;
+    position: absolute; top: 10px; right: 10px; bottom: 8px;
+    width: 520px; max-width: 50%;
     background: rgba(255, 255, 255, 0.98);
     border: 1.5px solid var(--pink); border-radius: 9px;
     box-shadow: 0 10px 30px rgba(26, 26, 34, 0.13);
@@ -366,7 +350,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
     <div class="top-l">
       <div class="brand">
         <span class="live-dot"></span>
-        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-09 18:00:53">v2026-12-09 18:00</span>
+        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-09 18:09:03">v2026-12-09 18:09</span>
       </div>
     </div>
     <div class="top-c">
@@ -467,7 +451,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
     <div class="pipe-stages" id="orgStages"></div>
   </div>
 
-  <!-- Band 4: Left 2-Panel Stack (Enlarged Datasets Tree + Merged Cohorts/Repos Search & Sort) -->
+  <!-- Full-Height Left Column: Datasets Tree -->
   <div class="grid-3">
     <div class="panel">
       <div class="panel-h">
@@ -476,7 +460,10 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
       </div>
       <div class="panel-b" id="pDatasets"></div>
     </div>
+  </div>
 
+  <!-- Bottom 3-Column Band: Cohorts/Repos | Protocols | Resources + Updates -->
+  <div class="grid-4">
     <div class="panel">
       <div class="panel-h">
         <span class="title">COHORTS / REPOS <span id="hExploreCnt">0</span></span>
@@ -491,10 +478,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
       </div>
       <div class="panel-b" id="pExplore"></div>
     </div>
-  </div>
 
-  <!-- Band 5: Right 3-Panel Stack (Protocols Search/Sort + Resources + Updates) -->
-  <div class="grid-4">
     <div class="panel">
       <div class="panel-h">
         <span class="title">PROTOCOLS <span id="hProtoCnt">0</span></span>
@@ -507,20 +491,22 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
       <div class="panel-b" id="pProto"></div>
     </div>
 
-    <div class="panel">
-      <div class="panel-h">
-        <span class="title">RESOURCES <span>storage</span></span>
-        <span class="right" id="hRes">6 items</span>
+    <div class="col-ru">
+      <div class="panel">
+        <div class="panel-h">
+          <span class="title">RESOURCES <span>storage</span></span>
+          <span class="right" id="hRes">6 items</span>
+        </div>
+        <div class="panel-b" id="pRes"></div>
       </div>
-      <div class="panel-b" id="pRes"></div>
-    </div>
 
-    <div class="panel">
-      <div class="panel-h">
-        <span class="title">UPDATES <span>issues &amp; queue</span></span>
-        <span class="right" id="hGh">--</span>
+      <div class="panel">
+        <div class="panel-h">
+          <span class="title">UPDATES <span>issues &amp; queue</span></span>
+          <span class="right" id="hGh">--</span>
+        </div>
+        <div class="panel-b" id="pGh"></div>
       </div>
-      <div class="panel-b" id="pGh"></div>
     </div>
   </div>
   </div><!-- /.workspace -->
@@ -557,15 +543,15 @@ const BASE_SPIN     = 0.0012;
 const DEFAULT_EL    = 0.72;
 const DEFAULT_ZOOM  = 0.96;
 
-function computeFdhFitView(W, H, isCenterLayout) {
+function computeFdhFitView(W, H) {
   if (!W || !H || W < 80 || H < 80) return { zoom: DEFAULT_ZOOM, el: DEFAULT_EL };
   const fitScale = Math.max(0.54, Math.min(1.0, W / 960));
-  const xStretch = isCenterLayout ? 1.18 : 1.38;
   const aspect = W / Math.max(1, H);
-  // Gently adapt elevation to viewport aspect so the spiral fills both wide Top 3D and taller Center 3D frames
-  const el = isCenterLayout ? 0.80 : (aspect > 2.2 ? 0.56 : 0.70);
+  const xStretch = aspect > 1.7 ? 1.32 : 1.18;
+  // Gently adapt elevation to viewport aspect so the spiral fills both wide panoramic and taller frames
+  const el = aspect > 2.2 ? 0.56 : (aspect > 1.7 ? 0.66 : 0.76);
   const sinE = Math.max(0.45, Math.sin(el));
-  const rWorld = isCenterLayout ? 620 : 665;
+  const rWorld = 655;
   const zX = (W * 0.43) / (rWorld * xStretch * 0.742 * fitScale);
   const zY = (H * 0.44) / (rWorld * sinE * 0.742 * fitScale);
   const zoom = Math.max(0.68, Math.min(1.65, Math.min(zX, zY) * 1.02));
@@ -1164,16 +1150,8 @@ function focusCameraOnEntity(kind, id) {
   }
   if (!found || Math.hypot(px, pz) < 20) { STATE.focusAz = null; return; }
   const phi = Math.atan2(pz, px);
-  const sh = _shellElCache || (_shellElCache = document.querySelector(".shell"));
-  const isC = !!(sh && sh.classList.contains("layout-center") && window.innerWidth > 1020);
-  const normDelta = (a, b) => ((a - b + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
-  if (isC) {
-    // Keep entity in front hemisphere (rz < 0) and high enough to stay clear of the bottom solar dock
-    const azR = -0.24 - phi, azL = (-Math.PI + 0.24) - phi;
-    STATE.focusAz = Math.abs(normDelta(azR, STATE.az)) <= Math.abs(normDelta(azL, STATE.az)) ? azR : azL;
-  } else {
-    STATE.focusAz = (-Math.PI + 0.36) - phi;
-  }
+  // Frame entity cleanly in the front-left hemisphere (rz < 0), clear of the right-docked inspector
+  STATE.focusAz = (-Math.PI + 0.36) - phi;
 }
 
 function updateViewPill() {
@@ -2223,10 +2201,8 @@ function drawUniverse(ts) {
   const cv = prepCanvas(canvas, 1.5);
   if (!cv) return;
   const { ctx, W, H } = cv;
-  const shellEl = _shellElCache || (_shellElCache = document.querySelector(".shell"));
-  const isCenterLayout = !!(shellEl && shellEl.classList.contains("layout-center") && window.innerWidth > 1020);
   if (!STATE.didInitialFit && W > 80 && H > 80) {
-    const fit = computeFdhFitView(W, H, isCenterLayout);
+    const fit = computeFdhFitView(W, H);
     STATE.zoom = fit.zoom;
     STATE.el = fit.el;
     STATE.didInitialFit = true;
@@ -2265,8 +2241,8 @@ function drawUniverse(ts) {
       syncBottomSelection(false);
     }
   }
-  const targetCxFrac = isCenterLayout ? 0.50 : (STATE.solar.open ? 0.31 : 0.52);
-  const targetCyFrac = (isCenterLayout && STATE.solar.open) ? 0.25 : 0.49;
+  const targetCxFrac = STATE.solar.open ? 0.28 : 0.51;
+  const targetCyFrac = 0.49;
   STATE.cxFrac += (targetCxFrac - STATE.cxFrac) * 0.14;
   STATE.cyFrac += (targetCyFrac - STATE.cyFrac) * 0.14;
   const cx0 = W * STATE.cxFrac + STATE.panX * STATE.zoom;
@@ -2275,7 +2251,7 @@ function drawUniverse(ts) {
   const cosE = Math.cos(STATE.el), sinE = Math.sin(STATE.el);
   const fov = 920;
   const fitScale = Math.max(0.54, Math.min(1.0, W / 960));
-  const xStretch = isCenterLayout ? 1.18 : 1.38;
+  const xStretch = (W / Math.max(1, H)) > 1.7 ? 1.32 : 1.18;
 
   const project = (x, y, z) => {
     const rx = x * cosA - z * sinA;
@@ -2480,10 +2456,11 @@ function drawUniverse(ts) {
     if (hubOut.reticle) reticleTarget = hubOut.reticle;
   }
 
+  const dockPadR = STATE.solar.open ? Math.min(530, W * 0.52) : 125;
   if (reticleTarget) {
     ctx.font = "800 10px " + MONO_FONT;
     const rtw = ctx.measureText(reticleTarget.label).width;
-    const rpx = Math.max(isCenterLayout ? 12 : 230, Math.min(W - rtw - (isCenterLayout ? 14 : 125), reticleTarget.x - rtw / 2));
+    const rpx = Math.max(16, Math.min(W - rtw - dockPadR, reticleTarget.x - rtw / 2));
     const rpy = Math.max(26, reticleTarget.y - reticleTarget.r - 20);
     tryPlaceLabel(rpx - 6, rpy - 12, rpx + rtw + 6, rpy + 15, 6, 4, true);
   }
@@ -2539,8 +2516,8 @@ function drawUniverse(ts) {
     const tetherDock = (STATE.solar.open && STATE.selected && ["dataset", "repo", "account", "hub", "resource"].includes(STATE.selected.kind))
       ? _solarDockElCache : null;
     drawTargetingReticle(ctx, reticleTarget, ts, {
-      W, H, minX: isCenterLayout ? 12 : 230, padR: isCenterLayout ? 14 : 125,
-      dockEl: tetherDock, canvasEl: canvas, dockBelow: isCenterLayout,
+      W, H, minX: 16, padR: dockPadR,
+      dockEl: tetherDock, canvasEl: canvas, dockBelow: false,
     });
   }
 
@@ -2550,7 +2527,7 @@ function drawUniverse(ts) {
     const liveHit = clickable.find(n => n.kind === STATE.hovered.kind && n.id === STATE.hovered.id && !n.isLabelHit)
       || clickable.find(n => n.kind === STATE.hovered.kind && n.id === STATE.hovered.id);
     if (liveHit) {
-      const rightLimit = (STATE.solar.open && !isCenterLayout) ? Math.max(240, W - 470) : (W - 14);
+      const rightLimit = STATE.solar.open ? Math.max(240, W - dockPadR) : (W - 14);
       const avoidRects = [
         { x1: 0, y1: 0, x2: 240, y2: 112 },
         { x1: W - 135, y1: H - 108, x2: W, y2: H },
@@ -3754,9 +3731,7 @@ const uniCanvas = document.getElementById("uniCanvas");
 
 function applyFdhFitReset() {
   const r = uniCanvas.getBoundingClientRect();
-  const sh = document.querySelector(".shell");
-  const isC = !!(sh && sh.classList.contains("layout-center") && window.innerWidth > 1020);
-  const fit = computeFdhFitView(r.width, r.height, isC);
+  const fit = computeFdhFitView(r.width, r.height);
   STATE.zoom = fit.zoom;
   STATE.el = fit.el;
   STATE.panX = 0;
