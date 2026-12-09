@@ -351,7 +351,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
     <div class="top-l">
       <div class="brand">
         <span class="live-dot"></span>
-        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-09 18:35:02">v2026-12-09 18:35</span>
+        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-09 18:40:19">v2026-12-09 18:40</span>
       </div>
     </div>
     <div class="top-c">
@@ -4254,44 +4254,61 @@ async function fetchDatasetAssets(ds, srcArg) {
     const r = await fetch(`${baseRepo}/releases/tags/${encodeURIComponent(ds.tag)}`, { headers: hdrs });
     if (r.status === 403) return { ok: false, source_id: src.id, source_name: src.name, error: `${src.name} API rate limit (60 req/hr) reached — click mirror link below.` };
     if (!r.ok) return { ok: false, source_id: src.id, source_name: src.name, error: `${src.name} API returned HTTP ${r.status}` };
-    const rel = await r.json();
-    let allAssets = Array.isArray(rel.assets) ? [...rel.assets] : [];
-
-    const relId = rel.id;
+    const primary = await r.json();
+    const rels = [primary];
     let rem = parseInt(r.headers.get("X-RateLimit-Remaining") || "30", 10);
     let truncated = false;
-    if (relId && allAssets.length >= 30) {
-      if (rem <= 1) {
-        truncated = true;
-      } else {
-        const r1 = await fetch(`${baseRepo}/releases/${relId}/assets?per_page=100&page=1`, { headers: hdrs });
-        if (!r1.ok) {
+    if (!_SPLIT_TAG_RE.test(ds.tag)) {
+      for (let idx = 1; idx < 100; idx++) {
+        if (rem <= 1) { truncated = true; break; }
+        const rs = await fetch(`${baseRepo}/releases/tags/${encodeURIComponent(`${ds.tag}_${idx}`)}`, { headers: hdrs });
+        rem = parseInt(rs.headers.get("X-RateLimit-Remaining") || String(rem - 1), 10);
+        if (rs.status === 404) break;
+        if (!rs.ok) { truncated = true; break; }
+        rels.push(await rs.json());
+      }
+    }
+    const htmlUrl = primary.html_url || getSourceUrl(src, ds.account, ds.repo, ds.tag);
+    let name = (primary.name || "").trim(), body = (primary.body || "").slice(0, 16000);
+    const items = [];
+    for (const rel of rels) {
+      if (!name && rel.name) name = String(rel.name).trim();
+      if (!body && rel.body) body = String(rel.body).slice(0, 16000);
+      const rTag = rel.tag_name || ds.tag;
+      const rUrl = rel.html_url || htmlUrl;
+      let rAssets = Array.isArray(rel.assets) ? [...rel.assets] : [];
+      const relId = rel.id;
+      if (relId && rAssets.length >= 30) {
+        if (rem <= 1) {
           truncated = true;
         } else {
-          const p1 = await r1.json();
-          if (Array.isArray(p1)) allAssets = p1;
-          const m = (r1.headers.get("Link") || "").match(/[?&]page=(\d+)>;\s*rel="last"/);
-          const lastPage = m ? parseInt(m[1], 10) : 1;
-          rem = parseInt(r1.headers.get("X-RateLimit-Remaining") || "10", 10);
-          for (let pg = 2; pg <= lastPage; pg++) {
-            if (rem <= 1) { truncated = true; break; }
-            const rp = await fetch(`${baseRepo}/releases/${relId}/assets?per_page=100&page=${pg}`, { headers: hdrs });
-            if (!rp.ok) { truncated = true; break; }
-            rem = parseInt(rp.headers.get("X-RateLimit-Remaining") || String(rem - 1), 10);
-            const arr = await rp.json();
-            if (Array.isArray(arr)) allAssets.push(...arr);
+          const r1 = await fetch(`${baseRepo}/releases/${relId}/assets?per_page=100&page=1`, { headers: hdrs });
+          if (!r1.ok) {
+            truncated = true;
+          } else {
+            const p1 = await r1.json();
+            if (Array.isArray(p1)) rAssets = p1;
+            const m = (r1.headers.get("Link") || "").match(/[?&]page=(\d+)>;\s*rel="last"/);
+            const lastPage = m ? parseInt(m[1], 10) : 1;
+            rem = parseInt(r1.headers.get("X-RateLimit-Remaining") || "10", 10);
+            for (let pg = 2; pg <= lastPage; pg++) {
+              if (rem <= 1) { truncated = true; break; }
+              const rp = await fetch(`${baseRepo}/releases/${relId}/assets?per_page=100&page=${pg}`, { headers: hdrs });
+              if (!rp.ok) { truncated = true; break; }
+              rem = parseInt(rp.headers.get("X-RateLimit-Remaining") || String(rem - 1), 10);
+              const arr = await rp.json();
+              if (Array.isArray(arr)) rAssets.push(...arr);
+            }
           }
         }
       }
+      for (const a of rAssets) {
+        items.push([a.name || "", Number(a.size || 0), Number(a.download_count || 0), a.browser_download_url || rUrl, rTag]);
+      }
     }
-    const htmlUrl = rel.html_url || getSourceUrl(src, ds.account, ds.repo, ds.tag);
     return _classifyAssets(ds, src, {
-      name: (rel.name || "").trim(),
-      body: (rel.body || "").slice(0, 16000),
-      published_at: _fmtTs(rel.published_at),
-      html_url: htmlUrl,
-      truncated,
-    }, allAssets.map(a => [a.name || "", Number(a.size || 0), Number(a.download_count || 0), a.browser_download_url || htmlUrl, rel.tag_name || ds.tag]));
+      name, body, published_at: _fmtTs(primary.published_at), html_url: htmlUrl, truncated,
+    }, items);
   }
 
   return { ok: false, source_id: src.id, source_name: src.name, error: `Unsupported source type: ${src.type}` };
