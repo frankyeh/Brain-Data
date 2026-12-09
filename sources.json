@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T16:57:39Z",
+  "generated_at": "2026-12-09T19:03:16Z",
   "sources_mirrors": [
     "https://uma1.osn.mghpcc.org/fiber-data-hub-public/sources.json",
     "https://brain.labsolver.org/sources.json"
@@ -11,19 +11,19 @@
   ],
   "sources": [
     {
-      "id": "osn",
-      "name": "Open Storage Network (OSN)",
-      "type": "flat_http",
-      "base": "https://uma1.osn.mghpcc.org/fiber-data-hub-public",
-      "auth": "none"
-    },
-    {
       "id": "github",
       "name": "GitHub Releases",
       "type": "github_releases",
       "base": "https://api.github.com",
       "download_base": "https://github.com",
       "auth": "github_token_restricted"
+    },
+    {
+      "id": "osn",
+      "name": "Open Storage Network (OSN)",
+      "type": "flat_http",
+      "base": "https://uma1.osn.mghpcc.org/fiber-data-hub-public",
+      "auth": "none"
     }
   ],
   "repos": [
