@@ -78,7 +78,7 @@ full_viewport: true
 #fdhApp.shell.layout-center .counter-card .big { font-size: 20px; }
 #fdhApp.shell.layout-center .spotlight-card { width: min(315px, calc(100% - 132px)); }
 #fdhApp .graph-frame.solar-open .spotlight-card { opacity: 0; pointer-events: none; }
-#fdhApp.shell.layout-center .solar-drawer { flex: 0 0 152px; grid-template-columns: 236px minmax(0, 1fr); }
+#fdhApp.shell.layout-center .solar-drawer { flex: 0 0 152px; grid-template-columns: 218px minmax(0, 1fr); }
 @media (max-width: 1020px) {
   #fdhApp .workspace, #fdhApp.shell.layout-center .workspace {
         grid-template-columns: 1fr;
@@ -328,14 +328,22 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
     border: 1px solid var(--line); border-radius: var(--r-btn); background: var(--bg-sub); padding: 3px 5px; font-size: 8.5px;
   }
 #fdhApp .sfile-row {
-    display: flex; justify-content: space-between; gap: 5px; padding: 1.5px 0;
+    display: flex; justify-content: space-between; align-items: center; gap: 5px; padding: 1.5px 0;
     border-bottom: 1px dotted #e7e7f0;
   }
-#fdhApp .sfile-nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); text-decoration: none; cursor: pointer; }
+#fdhApp .sfile-nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); text-decoration: none; cursor: pointer; min-width: 0; }
 #fdhApp a.sfile-nm:hover { color: var(--pink); text-decoration: underline; }
-#fdhApp .sfile-sz { color: var(--muted); white-space: nowrap; }
-#fdhApp .solar-links { display: flex; justify-content: space-between; font-size: 9px; }
-#fdhApp .solar-links a { color: var(--pink); text-decoration: none; font-weight: 800; }
+#fdhApp .sfile-r { display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+#fdhApp .sfile-sz { color: var(--muted); white-space: nowrap; font-size: 8px; }
+#fdhApp .sfile-dsi {
+    display: inline-flex; align-items: center; justify-content: center; height: 14px; line-height: 1;
+    padding: 0 5px; border-radius: var(--r-pill);
+    border: 1px solid var(--pink-mid); background: var(--pink-soft);
+    color: var(--pink); font-size: 7.5px; font-weight: 800; text-decoration: none; white-space: nowrap;
+  }
+#fdhApp .sfile-dsi:hover { background: var(--pink); color: #fff; border-color: var(--pink); }
+#fdhApp .solar-links { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 9px; flex-wrap: nowrap; }
+#fdhApp .solar-links a { color: var(--pink); text-decoration: none; font-weight: 800; white-space: nowrap; }
 #fdhApp .solar-links a:hover { text-decoration: underline; }
 </style>
 <div id="fdhApp" class="ux-app shell layout-center">
@@ -343,7 +351,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
     <div class="top-l">
       <div class="brand">
         <span class="live-dot"></span>
-        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-09 18:20:20">v2026-12-09 18:20</span>
+        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-09 18:25:36">v2026-12-09 18:25</span>
       </div>
     </div>
     <div class="top-c">
@@ -762,6 +770,25 @@ function getSourceUrl(src, acct, repo, tag = "") {
   if (src.type === "github_releases") return `${getSourceWebBase(src)}/${a}/${r}/releases${t ? `/tag/${t}` : ""}`;
   if (src.type === "flat_http") return `${src.base}/${a}/${r}/${t ? `${t}/README.md` : "index.json"}`;
   return "";
+}
+
+const _FDH_URI_EXTS = [".fz", ".fib.gz", ".sz", ".src.gz", ".nii.gz", ".nii", ".dz", ".tsv"];
+function isDsiStudioFile(name) {
+  const nl = String(name || "").toLowerCase();
+  return _FDH_URI_EXTS.some(ext => nl.endsWith(ext));
+}
+
+function getFdhUri(acct, repo, tag = "", file = "") {
+  if (!acct || !repo || String(repo).toLowerCase().includes("restricted")) return "";
+  const segs = [String(acct).toLowerCase(), String(repo)];
+  if (tag) segs.push(String(tag));
+  if (file) segs.push(String(file));
+  return "fdh://" + segs.map(s => encodeURIComponent(s)).join("/");
+}
+
+function renderDsiOpenLink(acct, repo, tag = "", label = "Open in DSI Studio") {
+  const uri = getFdhUri(acct, repo, tag);
+  return uri ? `<a class="dsi-link" href="${esc(uri)}" title="Open in DSI Studio (${esc(uri)})">${esc(label)}</a>` : "";
 }
 
 function renderSourceLinksHtml(urlForSource) {
@@ -1835,7 +1862,7 @@ function updateSpotlight() {
     document.getElementById("spotBadge").style.background = dom.hex;
     document.getElementById("spotDesc").textContent = `${d.repo_key} · ${dom.label} · ${d.res_mm ? d.res_mm+'mm' : '--'} · b=${d.max_b || '--'} · NDC=${d.ndc || '--'}`;
     document.getElementById("spotCli").textContent = `> ${d.dwi_vols || '--'} vols · contrast ${d.contrast || '--'} · outliers ${d.outliers || 0}`;
-    document.getElementById("spotLinks").innerHTML = `${renderSourceLinksHtml(s => getSourceUrl(s, d.account, d.repo, d.tag))}<a href="#" id="btnOpenSolarSpot">Solar ◉</a>`;
+    document.getElementById("spotLinks").innerHTML = `${renderDsiOpenLink(d.account, d.repo, d.tag, "DSI Studio")}${renderSourceLinksHtml(s => getSourceUrl(s, d.account, d.repo, d.tag))}<a href="#" id="btnOpenSolarSpot">Solar ◉</a>`;
     const bSol = document.getElementById("btnOpenSolarSpot");
     if (bSol) bSol.addEventListener("click", (ev) => { ev.preventDefault(); openSolarCard(d); });
     return;
@@ -1874,7 +1901,7 @@ function updateSpotlight() {
     document.getElementById("spotBadge").style.background = dom.hex;
     document.getElementById("spotDesc").textContent = `${r.dataset_count} datasets · ${dom.label} · med ${r.med_res || '--'}mm · b=${r.med_b || '--'} · NDC ${r.med_ndc || '--'}`;
     document.getElementById("spotCli").textContent = `> top: ${(r.top_tags || []).slice(0, 4).join(", ")}`;
-    document.getElementById("spotLinks").innerHTML = `${renderSourceLinksHtml(s => getSourceUrl(s, r.account, r.repo))}<a href="#" id="btnOpenRepoSpot">Inspect ◉</a>`;
+    document.getElementById("spotLinks").innerHTML = `${renderDsiOpenLink(r.account, r.repo, "", "DSI Studio")}${renderSourceLinksHtml(s => getSourceUrl(s, r.account, r.repo))}<a href="#" id="btnOpenRepoSpot">Inspect ◉</a>`;
     const bRp = document.getElementById("btnOpenRepoSpot");
     if (bRp) bRp.addEventListener("click", (ev) => { ev.preventDefault(); openRepoCard(r); });
   }
@@ -2811,7 +2838,7 @@ function openRepoCard(repoObj, preserveView = false) {
     badge: `${repoObj.dataset_count} sets · ${dom.label}`,
     badgeColor: dom.hex,
     totalSize: `${repoObj.samples.toLocaleString()} samples`,
-    linksHtml: `${renderSourceLinksHtml(s => getSourceUrl(s, repoObj.account, repoObj.repo))}<span style="color:var(--muted)">click any dataset star to inspect</span>`,
+    linksHtml: `${renderDsiOpenLink(repoObj.account, repoObj.repo)}${renderSourceLinksHtml(s => getSourceUrl(s, repoObj.account, repoObj.repo))}`,
     stageLabel: "REPOSITORY CONSTELLATION · CLICK ANY DATASET STAR + REPO VITALS RADAR",
   }, preserveView);
 
@@ -2873,7 +2900,7 @@ async function openSolarCard(ds, preserveView = false) {
     badge: `${ds.samples.toLocaleString()} · ${dom.label}`,
     badgeColor: dom.hex,
     totalSize: "syncing...",
-    linksHtml: renderSourceLinksHtml(s => getSourceUrl(s, ds.account, ds.repo, ds.tag)),
+    linksHtml: `${renderDsiOpenLink(ds.account, ds.repo, ds.tag)}${renderSourceLinksHtml(s => getSourceUrl(s, ds.account, ds.repo, ds.tag))}`,
     stageLabel: `SOLAR SYSTEM (${src ? shortSourceLabel(src).toUpperCase() : "SOURCE"}) · .sz / .fz / .nii.gz PLANETS + SCIENTIFIC VITALS RADAR`,
   }, preserveView);
 
@@ -3112,12 +3139,17 @@ function renderSolarSidebar() {
     ? buckets[ak].files
     : [...(dz.files || []).slice(0, 6), ...(sz.files || []).slice(0, 25), ...(fz.files || []).slice(0, 25), ...(nii.files || []).slice(0, 25), ...(meta.files || []).slice(0, 12)];
 
-  const fallbackUrl = a.html_url || (STATE.solar.ds && getSourceUrl(activeSrc, STATE.solar.ds.account, STATE.solar.ds.repo, STATE.solar.ds.tag)) || "#";
+  const curDs = STATE.solar.ds;
+  const fallbackUrl = a.html_url || (curDs && getSourceUrl(activeSrc, curDs.account, curDs.repo, curDs.tag)) || "#";
   flBox.innerHTML = files.length
     ? files.map(f => {
         const dl = f.url || fallbackUrl;
         const dlCnt = (f.downloads != null && f.downloads > 0) ? `↓${fmtDl(f.downloads)} · ` : "";
-        return `<div class="sfile-row"><a class="sfile-nm" href="${esc(dl)}" target="_blank" rel="noopener" download title="Download ${esc(f.name)} (${(f.downloads || 0).toLocaleString()} downloads)">↓ ${esc(f.name)}</a><span class="sfile-sz">${dlCnt}${fmtBytes(f.size)}</span></div>`;
+        const fdhUri = (curDs && isDsiStudioFile(f.name)) ? getFdhUri(curDs.account, curDs.repo, f.tag || curDs.tag, f.name) : "";
+        const dsiBtn = fdhUri
+          ? `<a class="sfile-dsi" href="${esc(fdhUri)}" title="Open ${esc(f.name)} in DSI Studio (${esc(fdhUri)})">DSI Studio</a>`
+          : "";
+        return `<div class="sfile-row"><a class="sfile-nm" href="${esc(dl)}" target="_blank" rel="noopener" download title="Download ${esc(f.name)} (${(f.downloads || 0).toLocaleString()} downloads)">↓ ${esc(f.name)}</a><span class="sfile-r"><span class="sfile-sz">${dlCnt}${fmtBytes(f.size)}</span>${dsiBtn}</span></div>`;
       }).join("")
     : `<div class="empty-note">No ${ak === "all" ? "" : ak + " "}files in this dataset release</div>`;
 }
@@ -4096,7 +4128,8 @@ function _classifyAssets(ds, src, meta, items) {
     },
     dz: mkBkt(), meta: mkBkt(), error: "",
   };
-  for (const [nm, sz, dl, url] of items) {
+  for (const item of items) {
+    const [nm, sz, dl, url, physTag] = item;
     const nl = nm.toLowerCase();
     result.total_files += 1; result.total_bytes += sz; result.total_downloads += dl;
     const b = (nl.endsWith(".sz") || nl.endsWith(".src.gz")) ? result.planets.sz
@@ -4104,7 +4137,7 @@ function _classifyAssets(ds, src, meta, items) {
       : (nl.endsWith(".nii.gz") || nl.endsWith(".nii")) ? result.planets.nii
       : nl.endsWith(".dz") ? result.dz : result.meta;
     b.count += 1; b.bytes += sz; b.downloads += dl;
-    if (b.files.length < 100) b.files.push({ name: nm, size: sz, downloads: dl, url: url || result.html_url });
+    if (b.files.length < 100) b.files.push({ name: nm, size: sz, downloads: dl, url: url || result.html_url, tag: physTag || ds.tag });
   }
   return result;
 }
@@ -4180,7 +4213,7 @@ function _extractCatalogDataset(cat, ds, src) {
       } else {
         continue;
       }
-      items.push([a.name || "", Number(a.size || 0), Number(a.download_count || 0), url]);
+      items.push([a.name || "", Number(a.size || 0), Number(a.download_count || 0), url, rawTag || ds.tag]);
     }
   }
   if (!matchedTag) return { matchedTag: false, result: null };
@@ -4258,7 +4291,7 @@ async function fetchDatasetAssets(ds, srcArg) {
       published_at: _fmtTs(rel.published_at),
       html_url: htmlUrl,
       truncated,
-    }, allAssets.map(a => [a.name || "", Number(a.size || 0), Number(a.download_count || 0), a.browser_download_url || htmlUrl]));
+    }, allAssets.map(a => [a.name || "", Number(a.size || 0), Number(a.download_count || 0), a.browser_download_url || htmlUrl, rel.tag_name || ds.tag]));
   }
 
   return { ok: false, source_id: src.id, source_name: src.name, error: `Unsupported source type: ${src.type}` };
