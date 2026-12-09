@@ -350,7 +350,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
     <div class="top-l">
       <div class="brand">
         <span class="live-dot"></span>
-        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-09 18:09:03">v2026-12-09 18:09</span>
+        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-09 18:17:31">v2026-12-09 18:17</span>
       </div>
     </div>
     <div class="top-c">
@@ -618,6 +618,8 @@ const STATE = {
     loading: false,
     activePlanet: "all", // 'all' | 'sz' | 'fz' | 'nii' | 'dz' | 'meta'
     planetHits: [],
+    hovered: null,
+    hoverAnim: { key: "", t0: 0 },
     cache: {}, // browser RAM cache by ds.id
     pendingAssets: {}, // in-flight asset fetch promises by ds.id
     _repoCache: null,
@@ -2191,7 +2193,7 @@ function drawUniverse(ts) {
   requestAnimationFrame(drawUniverse);
   if (isViewportHidden()) { STATE.lastFrameTs = 0; return; }
   const isActive = STATE.dragging || STATE.panning || !!STATE.hovered
-    || (STATE.solar && (STATE.solar.dragging || STATE.solar.panning))
+    || (STATE.solar && (STATE.solar.dragging || STATE.solar.panning || !!STATE.solar.hovered))
     || (ts - STATE.lastUserInteractTs) < 1200;
   const minFrameMs = (isActive || isAppFocused()) ? 0 : 100;
   if (minFrameMs > 0 && (ts - _uniLastDrawTs) < minFrameMs) return;
@@ -2599,6 +2601,7 @@ function drawUniverse(ts) {
 
 function closeSolarCard() {
   STATE.solar.open = false;
+  STATE.solar.hovered = null;
   document.getElementById("solarDock").classList.remove("open");
   document.querySelector(".graph-frame").classList.remove("solar-open");
   updateViewPill();
@@ -2638,6 +2641,7 @@ function openSolarDock(mode, cfg, preserveView = false) {
   STATE.solar.repo = cfg.repo || null;
   STATE.solar.ds = cfg.ds || null;
   STATE.solar.account = cfg.account || null;
+  STATE.solar.hovered = null;
   STATE.solar.loading = false;
   STATE.solar.assets = null;
   if (!preserveView) resetSolarCamera();
@@ -3215,7 +3219,60 @@ function drawVitalsRadar(ctx, solarW, W, H, dom, axes) {
   ctx.restore();
 }
 
-function drawHubSolar(ctx, W, H) {
+function hitTestSolar(mx, my) {
+  let best = null;
+  for (const h of (STATE.solar.planetHits || [])) {
+    let hit = false, d = 0;
+    if (h.x1 != null && h.x2 != null && h.y1 != null && h.y2 != null) {
+      hit = mx >= h.x1 && mx <= h.x2 && my >= h.y1 && my <= h.y2;
+      d = Math.hypot((h.x1 + h.x2) * 0.5 - mx, (h.y1 + h.y2) * 0.5 - my);
+    } else {
+      const dx = h.x - mx, dy = h.y - my;
+      if (Math.abs(dx) > h.r || Math.abs(dy) > h.r) continue;
+      d = Math.hypot(dx, dy);
+      hit = d <= h.r;
+    }
+    if (!hit) continue;
+    const pr = h.priority != null ? h.priority : 1;
+    if (!best || pr < best.pr || (pr === best.pr && d < best.d)) best = { h, pr, d };
+  }
+  return best ? best.h : null;
+}
+
+function drawSolarHoverOverlay(ctx, W, H, parentP, hits, ts, boundMaxX = null) {
+  const hov = STATE.solar.hovered;
+  if (!hov || !hov.key) return;
+  const live = (hits || []).find(h => h.hitKey === hov.key);
+  if (!live || !live.hover) return;
+  const maxX = (boundMaxX != null && boundMaxX < W) ? Math.max(150, boundMaxX - 6) : (W - 8);
+  const px = parentP ? parentP.x : maxX * 0.5;
+  const py = parentP ? parentP.y : H * 0.52;
+  const hr = Math.max(8, (live.hover.r || live.r || 10) + 4);
+  const avoidRects = [
+    { x1: 0, y1: 0, x2: W, y2: 20 },
+    { x1: live.x - hr, y1: live.y - hr, x2: live.x + hr, y2: live.y + hr },
+  ];
+  const vx = live.x - px;
+  const vy = live.y - py;
+  const dirY = (Math.abs(vy) < 24) ? (live.y > H * 0.52 ? -0.78 : 0.78) : vy;
+  const dirX = Math.abs(vx) < 8 ? (live.x > maxX * 0.5 ? -0.65 : 0.65) : vx;
+  draw3DHoverCallout(ctx, {
+    x: live.x, y: live.y,
+    W, H, minX: 8, maxX, minY: 24, maxY: H - 6,
+    maxW: Math.min(208, Math.max(140, (maxX - 16) * 0.76)),
+    leadLen: 20,
+    parentX: px, parentY: py,
+    dirX, dirY,
+    avoidRects,
+    anim: STATE.solar.hoverAnim,
+    key: `${STATE.solar.mode}:${live.hitKey}`,
+    ts,
+    durMs: 130,
+    ...live.hover,
+  });
+}
+
+function drawHubSolar(ctx, W, H, ts) {
   const t = (STATE.data && STATE.data.totals) || {};
   const resources = STATE.resources3d || [];
   const gx = Math.min(96, W * 0.22), gy = H * 0.53, gr = Math.min(46, H * 0.30);
@@ -3243,17 +3300,29 @@ function drawHubSolar(ctx, W, H) {
   const rx = gx + gr + 26, rw = Math.max(120, W - rx - 16);
   const shownRes = resources.slice(0, 6);
   const rowH = Math.max(18, Math.min(26, (H - 36) / Math.max(1, shownRes.length)));
-  STATE.solar.planetHits = shownRes.map((res, idx) => {
+  const hovKey = STATE.solar.hovered && STATE.solar.hovered.key;
+  const hits = shownRes.map((res, idx) => {
     const y = 26 + idx * rowH;
-    const isFoc = STATE.solar.focusResId === res.id;
+    const hitKey = `hub_res:${res.id}`;
+    const isFoc = STATE.solar.focusResId === res.id || hovKey === hitKey;
     ctx.font = (isFoc ? "800 8px " : "700 7.8px ") + MONO_FONT;
     ctx.fillStyle = isFoc ? res.color : "#334155"; ctx.fillText(res.label, rx, y);
     ctx.textAlign = "right"; ctx.fillStyle = res.color; ctx.fillText(res.shortVal, rx + rw, y);
     ctx.textAlign = "left";
     ctx.fillStyle = "rgba(210, 218, 228, 0.55)"; ctx.fillRect(rx, y + 3.5, rw, 4.5);
     ctx.fillStyle = res.color; ctx.fillRect(rx, y + 3.5, Math.max(4, rw * Math.min(1, (res.pct || 0) / 100)), 4.5);
-    return { kind: "hub_res", key: res.id, x: rx + rw * 0.5, y: y + 4, r: 16 };
+    return {
+      kind: "hub_res", key: res.id, hitKey, priority: 1,
+      x: rx + rw * 0.45, y: y + 3, r: 14,
+      x1: rx - 4, x2: rx + rw + 4, y1: y - 10, y2: y + 10,
+      hover: {
+        prefix: "RESOURCE · ", title: res.label, col: res.color, r: 8,
+        lines: [res.shortVal + ` (${res.pct}%)`, res.detail],
+      },
+    };
   });
+  STATE.solar.planetHits = hits;
+  drawSolarHoverOverlay(ctx, W, H, { x: gx, y: gy }, hits, ts);
 }
 
 function drawRepoSolar(ctx, W, H, solarW, showRadar, sProj, stroke3DOrbit, trySolarLbl, sZoom, ts) {
@@ -3262,6 +3331,7 @@ function drawRepoSolar(ctx, W, H, solarW, showRadar, sProj, stroke3DOrbit, trySo
   const { shownDs, medVols } = getRepoSolarData(repo);
   const orbitMax = Math.min(solarW * 0.44, H * 0.56, 150);
   const sunP = sProj(0, 0, 0);
+  const hovKey = STATE.solar.hovered && STATE.solar.hovered.key;
 
   ctx.save();
   ctx.beginPath(); ctx.rect(0, 0, solarW + 4, H); ctx.clip();
@@ -3292,13 +3362,31 @@ function drawRepoSolar(ctx, W, H, solarW, showRadar, sProj, stroke3DOrbit, trySo
       const shortRepo = repo.key.replace(/^data-/, "");
       const sunR = drawSolarSun(ctx, sunP, dom, shortRepo.length > 14 ? shortRepo.slice(0, 13) + "…" : shortRepo, `${repo.dataset_count} sets`, 22, 2.4, "800 7.5px");
       trySolarLbl(sunP.x - sunR, sunP.y - sunR, sunP.x + sunR, sunP.y + sunR, 4, 3, true);
+      hits.push({
+        kind: "sun", hitKey: "sun", priority: 3, x: sunP.x, y: sunP.y, r: sunR,
+        hover: {
+          prefix: "REPO · ", title: shortRepo, col: dom.hex, r: sunR,
+          lines: [
+            `${repo.dataset_count} datasets · ${repo.samples.toLocaleString()} scans · ${dom.label}`,
+            `med ${repo.med_res ? repo.med_res + "mm" : "--"} · ${repo.med_b ? "b=" + repo.med_b : "--"} · NDC ${repo.med_ndc != null ? repo.med_ndc.toFixed(2) : "--"}`,
+          ],
+        },
+      });
       continue;
     }
     const { d, i, p: q, sr } = b;
-    ctx.strokeStyle = `rgba(${dom.rgb}, 0.22)`; ctx.lineWidth = 0.75;
+    const hitKey = `ds:${d.id}`;
+    const isHov = hovKey === hitKey;
+    const rDraw = sr * (isHov ? 1.25 : 1.0);
+    ctx.strokeStyle = `rgba(${dom.rgb}, ${isHov ? 0.55 : 0.22})`; ctx.lineWidth = isHov ? 1.15 : 0.75;
     ctx.beginPath(); ctx.moveTo(sunP.x, sunP.y); ctx.lineTo(q.x, q.y); ctx.stroke();
-    drawSoftDot(ctx, q.x, q.y, sr, dom.rgb, 0.95);
-    if (i < maxLabels && shownLblCount < maxLabels) {
+    if (isHov) drawGlowSprite(ctx, q.x, q.y, rDraw * 2.1, dom.rgb, 0.36);
+    drawSoftDot(ctx, q.x, q.y, rDraw, dom.rgb, isHov ? 1.0 : 0.95);
+    if (isHov) {
+      ctx.strokeStyle = dom.hex; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(q.x, q.y, rDraw + 3.2, 0, Math.PI * 2); ctx.stroke();
+    }
+    if (!isHov && i < maxLabels && shownLblCount < maxLabels) {
       const t = d.tag.length > 14 ? d.tag.slice(0, 13) + "…" : d.tag;
       ctx.font = "700 7.5px " + MONO_FONT;
       const tw = ctx.measureText(t).width, lx = q.x + sr + 4, ly = q.y + 3;
@@ -3306,7 +3394,20 @@ function drawRepoSolar(ctx, W, H, solarW, showRadar, sProj, stroke3DOrbit, trySo
         ctx.fillStyle = "#2d2d3d"; ctx.fillText(t, lx, ly); shownLblCount++;
       }
     }
-    hits.push({ kind: "dataset", dsId: d.id, x: q.x, y: q.y, r: Math.max(10, sr + 4) });
+    const ndc = Number(d.ndc);
+    hits.push({
+      kind: "dataset", dsId: d.id, hitKey, priority: 1, x: q.x, y: q.y, r: Math.max(10, sr + 4),
+      hover: {
+        prefix: `${repo.repo} / `, title: d.tag, col: dom.hex, r: rDraw + 2,
+        lines: [
+          `${(d.samples || 0).toLocaleString()} scans · ${d.res_mm ? d.res_mm + "mm" : "--"} · ${d.max_b ? "b=" + d.max_b : "--"}`,
+          `${d.dwi_vols ? d.dwi_vols + " vols · " : ""}NDC ${Number.isFinite(ndc) && ndc > 0 ? ndc.toFixed(2) : "--"} · click to inspect`,
+        ],
+        segs: Number.isFinite(ndc) && ndc > 0
+          ? [{ v: Math.min(1, ndc), col: dom.hex }, { v: Math.max(0, 1 - ndc), col: "rgba(148,163,184,0.28)" }]
+          : [],
+      },
+    });
   }
   ctx.restore();
 
@@ -3323,6 +3424,7 @@ function drawRepoSolar(ctx, W, H, solarW, showRadar, sProj, stroke3DOrbit, trySo
     ]);
   }
   STATE.solar.planetHits = hits;
+  drawSolarHoverOverlay(ctx, W, H, sunP, hits, ts, showRadar ? solarW : W);
 }
 
 function drawAccountSolar(ctx, W, H, solarW, showRadar, sProj, stroke3DOrbit, trySolarLbl, sZoom, ts) {
@@ -3332,6 +3434,7 @@ function drawAccountSolar(ctx, W, H, solarW, showRadar, sProj, stroke3DOrbit, tr
   const repos = acct.repos || [];
   const orbitMax = Math.min(solarW * 0.44, H * 0.56, 146);
   const sunP = sProj(0, 0, 0);
+  const hovKey = STATE.solar.hovered && STATE.solar.hovered.key;
 
   ctx.save();
   ctx.beginPath(); ctx.rect(0, 0, solarW + 4, H); ctx.clip();
@@ -3363,25 +3466,56 @@ function drawAccountSolar(ctx, W, H, solarW, showRadar, sProj, stroke3DOrbit, tr
       const lbl = acct.label.length > 13 ? acct.label.slice(0, 12) + "…" : acct.label;
       const sunR = drawSolarSun(ctx, sunP, armSpec, lbl, `${acct.repoCount} repos`, 23, 2.4, "800 7.5px");
       trySolarLbl(sunP.x - sunR, sunP.y - sunR, sunP.x + sunR, sunP.y + sunR, 4, 3, true);
+      hits.push({
+        kind: "sun", hitKey: "sun", priority: 3, x: sunP.x, y: sunP.y, r: sunR,
+        hover: {
+          prefix: "ACCOUNT · ", title: acct.label, col: armSpec.hex, r: sunR,
+          lines: [
+            `${acct.repoCount} repos · ${acct.datasetCount} sets · ${acct.samples.toLocaleString()} scans`,
+            acct.note || acct.id,
+          ],
+        },
+      });
       continue;
     }
     const { r, p: q, sr } = b;
     const dom = DOM_COLOR[r.domain] || DOM_COLOR.human;
-    ctx.strokeStyle = `rgba(${dom.rgb}, 0.28)`; ctx.lineWidth = 0.9;
+    const hitKey = `repo:${r.key}`;
+    const isHov = hovKey === hitKey;
+    const rDraw = sr * (isHov ? 1.18 : 1.0);
+    ctx.strokeStyle = `rgba(${dom.rgb}, ${isHov ? 0.62 : 0.28})`; ctx.lineWidth = isHov ? 1.25 : 0.9;
     ctx.beginPath(); ctx.moveTo(sunP.x, sunP.y); ctx.lineTo(q.x, q.y); ctx.stroke();
-    drawGlowSprite(ctx, q.x, q.y, sr * 1.65, dom.rgb, 0.26);
-    drawSoftDot(ctx, q.x, q.y, sr, dom.rgb, 0.96);
+    drawGlowSprite(ctx, q.x, q.y, rDraw * (isHov ? 2.0 : 1.65), dom.rgb, isHov ? 0.36 : 0.26);
+    drawSoftDot(ctx, q.x, q.y, rDraw, dom.rgb, isHov ? 1.0 : 0.96);
     ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
-    ctx.beginPath(); ctx.arc(q.x - sr * 0.28, q.y - sr * 0.28, Math.max(1.6, sr * 0.28), 0, Math.PI * 2); ctx.fill();
-    const t = `${r.repo} · ${r.dataset_count}d`;
-    ctx.font = "800 8px " + MONO_FONT;
-    const tw = ctx.measureText(t).width;
-    const lx = Math.max(6, Math.min(solarW - tw - 6, q.x + sr + 5));
-    const ly = Math.max(18, Math.min(H - 14, q.y + 3));
-    if (trySolarLbl(lx, ly - 8, lx + tw, ly + 2, 4, 2, true)) {
-      ctx.fillStyle = dom.hex; ctx.fillText(t, lx, ly);
+    ctx.beginPath(); ctx.arc(q.x - rDraw * 0.28, q.y - rDraw * 0.28, Math.max(1.6, rDraw * 0.28), 0, Math.PI * 2); ctx.fill();
+    if (isHov) {
+      ctx.strokeStyle = dom.hex; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(q.x, q.y, rDraw + 3.5, 0, Math.PI * 2); ctx.stroke();
     }
-    hits.push({ kind: "repo", repoKey: r.key, x: q.x, y: q.y, r: Math.max(12, sr + 5) });
+    if (!isHov) {
+      const t = `${r.repo} · ${r.dataset_count}d`;
+      ctx.font = "800 8px " + MONO_FONT;
+      const tw = ctx.measureText(t).width;
+      const lx = Math.max(6, Math.min(solarW - tw - 6, q.x + sr + 5));
+      const ly = Math.max(18, Math.min(H - 14, q.y + 3));
+      if (trySolarLbl(lx, ly - 8, lx + tw, ly + 2, 4, 2, true)) {
+        ctx.fillStyle = dom.hex; ctx.fillText(t, lx, ly);
+      }
+    }
+    const rm = STATE.repoMeta[r.key];
+    const share = Math.max(0.04, Math.min(1, (r.samples || 0) / Math.max(1, acct.samples)));
+    hits.push({
+      kind: "repo", repoKey: r.key, hitKey, priority: 1, x: q.x, y: q.y, r: Math.max(12, sr + 5),
+      hover: {
+        prefix: `${acct.label} / `, title: r.repo, col: dom.hex, r: rDraw + 2,
+        lines: [
+          `${r.dataset_count} sets · ${r.samples.toLocaleString()} scans · ${dom.label}`,
+          `${rm && rm.note ? rm.note + " · " : ""}med ${r.med_res ? r.med_res + "mm" : "--"} · ${r.med_b ? "b=" + r.med_b : "--"} · NDC ${r.med_ndc != null ? r.med_ndc.toFixed(2) : "--"}`,
+        ],
+        segs: [{ v: share, col: dom.hex }, { v: Math.max(0, 1 - share), col: "rgba(148,163,184,0.28)" }],
+      },
+    });
   }
   ctx.restore();
 
@@ -3398,13 +3532,14 @@ function drawAccountSolar(ctx, W, H, solarW, showRadar, sProj, stroke3DOrbit, tr
     ]);
   }
   STATE.solar.planetHits = hits;
+  drawSolarHoverOverlay(ctx, W, H, sunP, hits, ts, showRadar ? solarW : W);
 }
 
 function drawSolarSystem(ts) {
   const cv = prepCanvas(_solarCanvasCache || (_solarCanvasCache = document.getElementById("solarCanvas")), 1.5);
   if (!cv) return;
   const { ctx, W, H } = cv;
-  if (STATE.solar.mode === "hub") { drawHubSolar(ctx, W, H); return; }
+  if (STATE.solar.mode === "hub") { drawHubSolar(ctx, W, H, ts); return; }
 
   const showRadar = W >= 340;
   const solarW = showRadar ? W * 0.63 : W;
@@ -3452,21 +3587,24 @@ function drawSolarSystem(ts) {
   ctx.beginPath(); ctx.rect(0, 0, solarW + 4, H); ctx.clip();
   drawSolarCrosshair(ctx, sunP, solarW, H, 0.25);
 
-  const pData = (a && a.ok && a.planets) ? a.planets : { sz: { count: 0, bytes: 0 }, fz: { count: 0, bytes: 0 }, nii: { count: 0, bytes: 0 } };
-  const dzCount = (a && a.ok && a.dz) ? a.dz.count : 0;
-  const metaObj = (a && a.ok && a.meta) ? a.meta : { count: 0, files: [] };
+  const pData = (a && a.ok && a.planets) ? a.planets : { sz: { count: 0, bytes: 0, downloads: 0 }, fz: { count: 0, bytes: 0, downloads: 0 }, nii: { count: 0, bytes: 0, downloads: 0 } };
+  const dzObj = (a && a.ok && a.dz) ? a.dz : { count: 0, bytes: 0, downloads: 0 };
+  const dzCount = dzObj.count || 0;
+  const metaObj = (a && a.ok && a.meta) ? a.meta : { count: 0, bytes: 0, downloads: 0, files: [] };
+  const totFiles = Math.max(1, (a && a.ok && a.total_files) || 1);
   const maxCount = Math.max(1, pData.sz.count || 0, pData.fz.count || 0, pData.nii.count || 0);
   const planetRadius = (cnt) => (!cnt || cnt <= 0) ? 0 : 6.5 + 14.5 * Math.sqrt(cnt / maxCount);
+  const hovKey = STATE.solar.hovered && STATE.solar.hovered.key;
 
   const baseScale = Math.min(solarW * 0.44, H * 0.56, 152);
   const orbits = [
-    { key: "sz",  label: ".sz",     color: "#44749d", rgb: "68, 116, 157",  rad: baseScale * 0.46, inc: 0.04, speed: 0.00018,  phase: 0.4, count: pData.sz.count || 0,  bytes: pData.sz.bytes || 0 },
-    { key: "fz",  label: ".fz",     color: "#8b6796", rgb: "139, 103, 150", rad: baseScale * 0.72, inc: -0.06, speed: 0.00011, phase: 2.5, count: pData.fz.count || 0,  bytes: pData.fz.bytes || 0 },
-    { key: "nii", label: ".nii.gz", color: "#528a6b", rgb: "82, 138, 107",  rad: baseScale * 0.98, inc: 0.05, speed: 0.000072, phase: 4.4, count: pData.nii.count || 0, bytes: pData.nii.bytes || 0 },
+    { key: "sz",  label: ".sz",     desc: "Source DWI",   color: "#44749d", rgb: "68, 116, 157",  rad: baseScale * 0.46, inc: 0.04,  speed: 0.00018,  phase: 0.4, count: pData.sz.count || 0,  bytes: pData.sz.bytes || 0,  dl: pData.sz.downloads || 0 },
+    { key: "fz",  label: ".fz",     desc: "Fiber / GQI",  color: "#8b6796", rgb: "139, 103, 150", rad: baseScale * 0.72, inc: -0.06, speed: 0.00011,  phase: 2.5, count: pData.fz.count || 0,  bytes: pData.fz.bytes || 0,  dl: pData.fz.downloads || 0 },
+    { key: "nii", label: ".nii.gz", desc: "NIfTI / Anat", color: "#528a6b", rgb: "82, 138, 107",  rad: baseScale * 0.98, inc: 0.05,  speed: 0.000072, phase: 4.4, count: pData.nii.count || 0, bytes: pData.nii.bytes || 0, dl: pData.nii.downloads || 0 },
   ];
 
   for (const ob of orbits) {
-    const isSel = STATE.solar.activePlanet === ob.key;
+    const isSel = STATE.solar.activePlanet === ob.key || hovKey === `planet:${ob.key}`;
     ctx.save();
     ctx.strokeStyle = ob.count > 0 ? `rgba(${ob.rgb}, ${isSel ? 0.65 : 0.30})` : "rgba(180, 180, 200, 0.25)";
     ctx.lineWidth = isSel ? 1.6 : 1.0;
@@ -3483,11 +3621,11 @@ function drawSolarSystem(ts) {
   ];
   const metaFiles = metaObj.files || [];
   const cometCount = Math.min(4, metaFiles.length || (metaObj.count > 0 ? 1 : 0));
-  const isMetaSel = STATE.solar.activePlanet === "meta";
+  const isMetaSel = STATE.solar.activePlanet === "meta" || (hovKey && hovKey.startsWith("comet:"));
   const cometBodies = [];
   if (!STATE.solar.loading && cometCount > 0) {
     for (let ci = 0; ci < cometCount; ci++) {
-      const f = metaFiles[ci] || { name: `meta (${metaObj.count})` };
+      const f = metaFiles[ci] || { name: `meta (${metaObj.count})`, size: metaObj.bytes || 0, downloads: metaObj.downloads || 0 };
       const cp = COMET_PRESETS[ci % COMET_PRESETS.length];
       const semiA = baseScale * cp.frac, ecc = cp.ecc;
       const semiB = semiA * Math.sqrt(1 - ecc * ecc) * cp.bScale, focalShift = semiA * ecc;
@@ -3503,7 +3641,7 @@ function drawSolarSystem(ts) {
       ctx.restore();
 
       const kE = solveKepler(cp.phase + cp.dir * ts * cp.speed, ecc);
-      cometBodies.push({ kind: "comet", name: f.name, p: cometProj(Math.cos(kE), Math.sin(kE)), idx: ci });
+      cometBodies.push({ kind: "comet", name: f.name, file: f, p: cometProj(Math.cos(kE), Math.sin(kE)), idx: ci });
     }
   }
 
@@ -3520,69 +3658,132 @@ function drawSolarSystem(ts) {
     if (b.kind === "sun") {
       const sunTag = String(ds.tag || "--");
       const sunLbl = sunTag.length > 15 ? sunTag.slice(0, 14) + "…" : sunTag;
-      drawSolarSun(ctx, sunP, dom, sunLbl, `n=${(ds.samples || 0).toLocaleString()}`, 23, 2.1, sunLbl.length > 9 ? "800 7.5px" : "800 8.5px");
+      const sunR = drawSolarSun(ctx, sunP, dom, sunLbl, `n=${(ds.samples || 0).toLocaleString()}`, 23, 2.1, sunLbl.length > 9 ? "800 7.5px" : "800 8.5px");
+      hits.push({
+        kind: "sun", hitKey: "sun", priority: 3, x: sunP.x, y: sunP.y, r: sunR,
+        hover: {
+          prefix: `${String(ds.repo_key || "").replace(/^data-/, "")} / `, title: sunTag, col: dom.hex, r: sunR,
+          lines: [
+            `${(ds.samples || 0).toLocaleString()} scans · ${ds.res_mm ? ds.res_mm + "mm" : "--"} · ${ds.max_b ? "b=" + ds.max_b : "--"} · NDC ${ds.ndc != null ? ds.ndc.toFixed(2) : "--"}`,
+            a && a.ok ? `${a.total_files.toLocaleString()} files · ${fmtBytes(a.total_bytes)}${a.total_downloads ? " · ↓ " + fmtDl(a.total_downloads) : ""}` : "Loading release manifest...",
+          ],
+        },
+      });
       continue;
     }
     if (b.kind === "planet") {
       const { ob, p: q, x3, y3, z3 } = b;
-      const px = q.x, py = q.y, isSel = STATE.solar.activePlanet === ob.key;
+      const px = q.x, py = q.y;
+      const hitKey = `planet:${ob.key}`;
+      const isSel = STATE.solar.activePlanet === ob.key;
+      const isHov = hovKey === hitKey;
       if (STATE.solar.loading) {
         ctx.fillStyle = `rgba(${ob.rgb}, 0.35)`; ctx.beginPath(); ctx.arc(px, py, 5 * Math.min(1.4, q.sc), 0, Math.PI * 2); ctx.fill();
         continue;
       }
+      const share = ob.count > 0 ? Math.max(0.03, Math.min(1, ob.count / totFiles)) : 0;
+      const pct = ob.count > 0 ? Math.round(100 * ob.count / totFiles) : 0;
+      const planetHover = {
+        prefix: `${ob.desc.toUpperCase()} · `, title: ob.label, col: ob.color, r: Math.max(8, planetRadius(ob.count) * Math.min(1.45, q.sc) + 2),
+        lines: ob.count > 0
+          ? [
+              `${ob.count.toLocaleString()} files · ${fmtBytes(ob.bytes)}${ob.dl > 0 ? " · ↓ " + fmtDl(ob.dl) : ""}`,
+              `${pct}% of dataset files · click to ${isSel ? "show all" : "filter " + ob.label}`,
+            ]
+          : ["0 files on active source", "Switch source above to check other mirrors"],
+        segs: ob.count > 0 ? [{ v: share, col: ob.color }, { v: Math.max(0, 1 - share), col: "rgba(148,163,184,0.28)" }] : [],
+      };
       const r = planetRadius(ob.count) * Math.min(1.45, q.sc);
       if (r <= 0) {
-        ctx.strokeStyle = `rgba(${ob.rgb}, 0.5)`; ctx.lineWidth = 1.2; ctx.setLineDash([2, 2]);
-        ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
-        ctx.font = "700 8px " + MONO_FONT; ctx.fillStyle = "#8a8a9e"; ctx.fillText(`${ob.label} · 0`, px + 7, py + 3);
-        hits.push({ key: ob.key, x: px, y: py, r: 11 });
+        ctx.strokeStyle = `rgba(${ob.rgb}, ${isHov ? 0.9 : 0.5})`; ctx.lineWidth = isHov ? 1.6 : 1.2; ctx.setLineDash([2, 2]);
+        ctx.beginPath(); ctx.arc(px, py, isHov ? 5.5 : 4.5, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+        if (!isHov) {
+          ctx.font = "700 8px " + MONO_FONT; ctx.fillStyle = "#8a8a9e"; ctx.fillText(`${ob.label} · 0`, px + 7, py + 3);
+        }
+        hits.push({ key: ob.key, hitKey, priority: 1, x: px, y: py, r: 11, hover: planetHover });
         continue;
       }
-      drawGlowSprite(ctx, px, py, r * 1.65, ob.rgb, 0.28);
-      ctx.fillStyle = ob.color; ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
+      const rDraw = r * (isHov ? 1.14 : 1.0);
+      drawGlowSprite(ctx, px, py, rDraw * (isHov ? 2.0 : 1.65), ob.rgb, isHov ? 0.40 : 0.28);
+      ctx.fillStyle = ob.color; ctx.beginPath(); ctx.arc(px, py, rDraw, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
-      ctx.beginPath(); ctx.arc(px - r * 0.28, py - r * 0.28, Math.max(1.8, r * 0.30), 0, Math.PI * 2); ctx.fill();
-      if (isSel) {
-        ctx.strokeStyle = "#1a1a22"; ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]);
-        ctx.beginPath(); ctx.arc(px, py, r + 4.5, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(px - rDraw * 0.28, py - rDraw * 0.28, Math.max(1.8, rDraw * 0.30), 0, Math.PI * 2); ctx.fill();
+      if (isSel || isHov) {
+        ctx.strokeStyle = isHov ? ob.color : "#1a1a22"; ctx.lineWidth = 1.6;
+        if (isSel && !isHov) ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.arc(px, py, rDraw + 4.2, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
       }
       if (ob.key === "fz" && dzCount > 0) {
         const mAng = ts * 0.00075, mR3 = 18;
-        ctx.strokeStyle = "rgba(217, 119, 6, 0.38)"; ctx.lineWidth = 0.8;
+        const isMoonHov = hovKey === "moon:dz";
+        ctx.strokeStyle = isMoonHov ? "rgba(217, 119, 6, 0.78)" : "rgba(217, 119, 6, 0.38)"; ctx.lineWidth = isMoonHov ? 1.2 : 0.8;
         stroke3DOrbit(UNIT_RING_28, (c, sn) => sProj(x3 + c * mR3, y3 + sn * mR3 * 0.25, z3 + sn * mR3));
         const mp = sProj(x3 + Math.cos(mAng) * mR3, y3 + Math.sin(mAng) * mR3 * 0.25, z3 + Math.sin(mAng) * mR3);
-        ctx.fillStyle = "#d97706"; ctx.beginPath(); ctx.arc(mp.x, mp.y, Math.max(2.6, 3.2 * mp.sc), 0, Math.PI * 2); ctx.fill();
+        const mr = Math.max(2.6, 3.2 * mp.sc) * (isMoonHov ? 1.35 : 1.0);
+        ctx.fillStyle = "#d97706"; ctx.beginPath(); ctx.arc(mp.x, mp.y, mr, 0, Math.PI * 2); ctx.fill();
+        if (isMoonHov) {
+          ctx.strokeStyle = "#b88b4a"; ctx.lineWidth = 1.3;
+          ctx.beginPath(); ctx.arc(mp.x, mp.y, mr + 3.0, 0, Math.PI * 2); ctx.stroke();
+        }
+        hits.push({
+          key: "dz", hitKey: "moon:dz", priority: 0, x: mp.x, y: mp.y, r: Math.max(9, mr + 5),
+          hover: {
+            prefix: "MOON · ", title: ".dz (Diffusion)", col: "#b88b4a", r: mr + 2,
+            lines: [
+              `${dzCount.toLocaleString()} files · ${fmtBytes(dzObj.bytes || 0)}${dzObj.downloads ? " · ↓ " + fmtDl(dzObj.downloads) : ""}`,
+              `Orbits .fz · click to ${STATE.solar.activePlanet === "dz" ? "show all" : "filter .dz"}`,
+            ],
+          },
+        });
       }
-      const lbl = `${ob.label} · ${ob.count.toLocaleString()}`;
-      ctx.font = (isSel ? "800 9.5px " : "800 8.5px ") + MONO_FONT;
-      const tw = ctx.measureText(lbl).width;
-      ctx.fillStyle = ob.color;
-      ctx.fillText(lbl, Math.max(6, Math.min(solarW - tw - 6, px + r + 5)), Math.max(18, Math.min(H - 16, py + 3)));
-      hits.push({ key: ob.key, x: px, y: py, r: Math.max(13, r + 5) });
+      if (!isHov) {
+        const lbl = `${ob.label} · ${ob.count.toLocaleString()}`;
+        ctx.font = (isSel ? "800 9.5px " : "800 8.5px ") + MONO_FONT;
+        const tw = ctx.measureText(lbl).width;
+        ctx.fillStyle = ob.color;
+        ctx.fillText(lbl, Math.max(6, Math.min(solarW - tw - 6, px + r + 5)), Math.max(18, Math.min(H - 16, py + 3)));
+      }
+      hits.push({ key: ob.key, hitKey, priority: 1, x: px, y: py, r: Math.max(13, r + 5), hover: planetHover });
       continue;
     }
     const cm = b.p, dx = cm.x - sunP.x, dy = cm.y - sunP.y, dist = Math.max(22, Math.hypot(dx, dy));
     const ux = dx / dist, uy = dy / dist, px = -uy, py = ux;
+    const hitKey = `comet:${b.idx}`;
+    const isHov = hovKey === hitKey;
     const tailLen = Math.min(54, 18 + (1800 / dist)) * Math.min(1.4, cm.sc);
     const tx = cm.x + ux * tailLen, ty = cm.y + uy * tailLen;
     const grad = ctx.createLinearGradient(cm.x, cm.y, tx, ty);
-    grad.addColorStop(0, isMetaSel ? "rgba(2, 132, 199, 0.85)" : "rgba(14, 165, 233, 0.65)");
+    grad.addColorStop(0, (isMetaSel || isHov) ? "rgba(2, 132, 199, 0.85)" : "rgba(14, 165, 233, 0.65)");
     grad.addColorStop(0.5, "rgba(99, 102, 241, 0.28)"); grad.addColorStop(1, "rgba(99, 102, 241, 0.0)");
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.moveTo(cm.x + px * 2.2, cm.y + py * 2.2); ctx.lineTo(tx + px * 6.5, ty + py * 6.5);
     ctx.lineTo(tx - px * 6.5, ty - py * 6.5); ctx.lineTo(cm.x - px * 2.2, cm.y - py * 2.2);
     ctx.closePath(); ctx.fill();
-    ctx.fillStyle = "rgba(14, 165, 233, 0.28)"; ctx.beginPath(); ctx.arc(cm.x, cm.y, 6.5 * Math.min(1.3, cm.sc), 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#0284c7"; ctx.beginPath(); ctx.arc(cm.x, cm.y, 3.3 * Math.min(1.3, cm.sc), 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(14, 165, 233, 0.28)"; ctx.beginPath(); ctx.arc(cm.x, cm.y, (isHov ? 8.5 : 6.5) * Math.min(1.3, cm.sc), 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#0284c7"; ctx.beginPath(); ctx.arc(cm.x, cm.y, (isHov ? 4.2 : 3.3) * Math.min(1.3, cm.sc), 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(cm.x - 0.8, cm.y - 0.8, 1.3, 0, Math.PI * 2); ctx.fill();
-
-    const clbl = `☄ ${b.name.length > 18 ? b.name.slice(0, 16) + "…" : b.name}`;
-    ctx.font = (isMetaSel ? "800 8.5px " : "700 7.5px ") + MONO_FONT;
-    const tw = ctx.measureText(clbl).width;
-    ctx.fillStyle = isMetaSel ? "#0284c7" : "#0369a1";
-    ctx.fillText(clbl, Math.max(6, Math.min(solarW - tw - 6, cm.x + 6)), Math.max(16, Math.min(H - 14, cm.y - 5)));
-    hits.push({ key: "meta", x: cm.x, y: cm.y, r: 12 });
+    if (isHov) {
+      ctx.strokeStyle = "#0284c7"; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.arc(cm.x, cm.y, 7.5, 0, Math.PI * 2); ctx.stroke();
+    } else {
+      const clbl = `☄ ${b.name.length > 18 ? b.name.slice(0, 16) + "…" : b.name}`;
+      ctx.font = (isMetaSel ? "800 8.5px " : "700 7.5px ") + MONO_FONT;
+      const tw = ctx.measureText(clbl).width;
+      ctx.fillStyle = isMetaSel ? "#0284c7" : "#0369a1";
+      ctx.fillText(clbl, Math.max(6, Math.min(solarW - tw - 6, cm.x + 6)), Math.max(16, Math.min(H - 14, cm.y - 5)));
+    }
+    const cf = b.file || {};
+    hits.push({
+      key: "meta", hitKey, priority: 1, x: cm.x, y: cm.y, r: 12,
+      hover: {
+        prefix: "META COMET · ", title: b.name, col: "#0284c7", r: 7,
+        lines: [
+          `${fmtBytes(cf.size || 0)}${cf.downloads ? " · ↓ " + fmtDl(cf.downloads) : ""} · ${metaObj.count} meta files`,
+          `Click to ${STATE.solar.activePlanet === "meta" ? "show all" : "filter meta files"}`,
+        ],
+      },
+    });
   }
   ctx.restore();
 
@@ -3606,6 +3807,7 @@ function drawSolarSystem(ts) {
     ]);
   }
   STATE.solar.planetHits = hits;
+  drawSolarHoverOverlay(ctx, W, H, sunP, hits, ts, showRadar ? solarW : W);
 }
 
 document.getElementById("btnCloseSolar").addEventListener("click", closeSolarCard);
@@ -3623,28 +3825,41 @@ bind3DGestures(solarCanvasEl, {
   minEl: -1.35, maxEl: 1.35,
   minZoom: 0.55, maxZoom: 3.4, panMinZoom: 0.3,
   wheelScale: 0.0015, stopWheelPropagation: true,
-  onTap: (mx, my) => {
-    for (const h of STATE.solar.planetHits) {
-      if (Math.hypot(h.x - mx, h.y - my) <= h.r) {
-        if (h.kind === "repo" && h.repoKey) {
-          selectEntity("repo", h.repoKey, true, true);
-          return;
-        }
-        if (h.kind === "dataset" && h.dsId) {
-          selectEntity("dataset", h.dsId, true, true);
-          return;
-        }
-        if (h.kind === "hub_res" && h.key) {
-          openHubCard(h.key);
-          return;
-        }
-        STATE.solar.activePlanet = (STATE.solar.activePlanet === h.key) ? "all" : h.key;
-        renderSolarSidebar();
-        return;
+  onHideHover: () => { STATE.solar.hovered = null; },
+  onHover: (ev) => {
+    if (ev.target === solarCanvasEl && STATE.solar.open) {
+      const rect = solarCanvasEl.getBoundingClientRect();
+      const hit = hitTestSolar(ev.clientX - rect.left, ev.clientY - rect.top);
+      if (hit) {
+        STATE.solar.hovered = { key: hit.hitKey };
+        solarCanvasEl.style.cursor = hit.kind === "sun" ? "default" : "pointer";
+      } else {
+        STATE.solar.hovered = null;
+        solarCanvasEl.style.cursor = "grab";
       }
+    } else {
+      STATE.solar.hovered = null;
+    }
+  },
+  onTap: (mx, my) => {
+    const h = hitTestSolar(mx, my);
+    if (!h || h.kind === "sun") return;
+    if (h.kind === "repo" && h.repoKey) {
+      selectEntity("repo", h.repoKey, true, true);
+    } else if (h.kind === "dataset" && h.dsId) {
+      selectEntity("dataset", h.dsId, true, true);
+    } else if (h.kind === "hub_res" && h.key) {
+      openHubCard(h.key);
+    } else if (h.key) {
+      STATE.solar.activePlanet = (STATE.solar.activePlanet === h.key) ? "all" : h.key;
+      renderSolarSidebar();
     }
   },
   onDblClick: () => resetSolarCamera(),
+});
+solarCanvasEl.addEventListener("pointerleave", () => {
+  STATE.solar.hovered = null;
+  solarCanvasEl.style.cursor = "grab";
 });
 
 function drawMiniMap() {
