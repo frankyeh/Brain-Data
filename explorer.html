@@ -75,8 +75,9 @@ full_viewport: true
   }
 #fdhApp.shell.layout-center .grid-4 {
     grid-template-columns: 1fr;
-    grid-template-rows: 1.75fr 1fr 1fr;
+    grid-template-rows: minmax(0, 1.65fr) auto minmax(0, 1fr);
   }
+#fdhApp.shell.layout-center #pRes { flex: 0 0 auto; overflow-y: visible; }
 #fdhApp.shell.layout-center #pDatasets .ds-row { grid-template-columns: minmax(0, 1fr) 34px 36px 30px; }
 #fdhApp.shell.layout-center .bar-row { grid-template-columns: minmax(76px, 0.95fr) minmax(28px, 1fr) auto; }
 #fdhApp.shell.layout-center .res-row { grid-template-columns: minmax(72px, 0.85fr) minmax(28px, 1fr) auto; }
@@ -99,6 +100,7 @@ full_viewport: true
       }
   #fdhApp.shell.layout-center .grid-3 { grid-template-columns: 1.35fr 1fr; grid-template-rows: 1fr; }
   #fdhApp.shell.layout-center .grid-4 { grid-template-columns: 1.35fr 1fr 1fr; grid-template-rows: 1fr; }
+  #fdhApp.shell.layout-center #pRes { flex: 1 1 auto; overflow-y: auto; }
   #fdhApp.shell.layout-center .solar-dock { top: 22px; left: auto; right: 8px; bottom: 8px; width: 480px; max-width: 52%; height: auto; }
 }
 #fdhApp .search-input {
@@ -199,6 +201,7 @@ full_viewport: true
     align-items: center; cursor: pointer; min-width: 0;
   }
 #fdhApp .res-row:hover { background: var(--pink-soft); }
+#fdhApp .res-row:last-child { border-bottom: none; }
 #fdhApp .bar-fill.disease { background: var(--disease); }
 #fdhApp .bar-fill.animal { background: var(--animal); }
 #fdhApp .bar-fill.indigo { background: var(--indigo); }
@@ -351,7 +354,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
     <div class="top-l">
       <div class="brand">
         <span class="live-dot"></span>
-        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-09 17:11:46">v2026-12-09 17:11</span>
+        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-09 17:34:11">v2026-12-09 17:34</span>
       </div>
     </div>
     <div class="top-c">
