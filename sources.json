@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-09T16:57:39Z",
+  "sources_mirrors": [
+    "https://uma1.osn.mghpcc.org/fiber-data-hub-public/sources.json",
+    "https://brain.labsolver.org/sources.json"
+  ],
+  "catalog_mirrors": [
+    "https://uma1.osn.mghpcc.org/fiber-data-hub-public/{repo}/index.json",
+    "https://brain.labsolver.org/index/{repo_slug}.json"
+  ],
+  "sources": [
+    {
+      "id": "osn",
+      "name": "Open Storage Network (OSN)",
+      "type": "flat_http",
+      "base": "https://uma1.osn.mghpcc.org/fiber-data-hub-public",
+      "auth": "none"
+    },
+    {
+      "id": "github",
+      "name": "GitHub Releases",
+      "type": "github_releases",
+      "base": "https://api.github.com",
+      "download_base": "https://github.com",
+      "auth": "github_token_restricted"
+    }
+  ],
+  "repos": [
+    {
+      "id": "data-hcp/lifespan",
+      "label": "data-hcp/lifespan"
+    },
+    {
+      "id": "data-hcp/disease",
+      "label": "data-hcp/disease"
+    },
+    {
+      "id": "data-nih/tcia",
+      "label": "data-nih/tcia (brain tumors)"
+    },
+    {
+      "id": "data-openneuro/brain",
+      "label": "data-openneuro/brain (<ds005000)"
+    },
+    {
+      "id": "data-openneuro/brain2",
+      "label": "data-openneuro/brain2 (>ds005000)"
+    },
+    {
+      "id": "data-openneuro/disease",
+      "label": "data-openneuro/disease (<ds005000)"
+    },
+    {
+      "id": "data-openneuro/disease2",
+      "label": "data-openneuro/disease2 (>ds005000)"
+    },
+    {
+      "id": "data-openneuro/animal",
+      "label": "data-openneuro/animal"
+    },
+    {
+      "id": "data-openneuro/others",
+      "label": "data-openneuro/others (ex-vivo, phantom)"
+    },
+    {
+      "id": "data-indi/brain",
+      "label": "data-indi/brain"
+    },
+    {
+      "id": "data-indi/disease",
+      "label": "data-indi/disease"
+    },
+    {
+      "id": "data-indi/animal",
+      "label": "data-indi/animal"
+    },
+    {
+      "id": "data-dandi/brain",
+      "label": "data-dandi/brain"
+    },
+    {
+      "id": "data-dandi/animal",
+      "label": "data-dandi/animal"
+    },
+    {
+      "id": "data-nitrc/brain",
+      "label": "data-nitrc/brain"
+    },
+    {
+      "id": "data-nitrc/disease",
+      "label": "data-nitrc/disease"
+    },
+    {
+      "id": "data-others/brain",
+      "label": "data-others/brain (before 2020)"
+    },
+    {
+      "id": "data-others/brain2",
+      "label": "data-others/brain2 (after 2020)"
+    },
+    {
+      "id": "data-others/disease",
+      "label": "data-others/disease"
+    },
+    {
+      "id": "data-others/animal",
+      "label": "data-others/animal"
+    },
+    {
+      "id": "data-others/atlas",
+      "label": "data-others/atlas"
+    }
+  ]
+}
