@@ -58,7 +58,7 @@ full_viewport: true
 #fdhApp .workspace > .graph-frame { grid-area: graph; min-height: 0; }
 #fdhApp .workspace > .pipeline-strip { grid-area: orgs; }
 #fdhApp .grid-3 { grid-area: left; display: grid; grid-template-columns: 1.35fr 1fr; gap: 5px; min-height: 0; }
-#fdhApp .grid-4 { grid-area: right; display: grid; grid-template-columns: 0.95fr 0.95fr 1.15fr 1.05fr; gap: 5px; min-height: 0; }
+#fdhApp .grid-4 { grid-area: right; display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 5px; min-height: 0; }
 /* Center 3D Layout (Matches brain.labsolver.org centered fixed-width 3-column doc/sidebar format!) */
 #fdhApp.shell:fullscreen { width: 100%; height: 100%; max-width: none !important; padding: 6px 10px 8px; background: var(--bg); }
 #fdhApp.shell.layout-center { max-width: 1240px; margin: 0 auto; }
@@ -75,7 +75,7 @@ full_viewport: true
   }
 #fdhApp.shell.layout-center .grid-4 {
     grid-template-columns: 1fr;
-    grid-template-rows: 1fr 1fr 1.1fr 1.1fr;
+    grid-template-rows: 1.75fr 1fr 1fr;
   }
 #fdhApp.shell.layout-center #pDatasets .ds-row { grid-template-columns: minmax(0, 1fr) 34px 36px 30px; }
 #fdhApp.shell.layout-center .bar-row { grid-template-columns: minmax(76px, 0.95fr) minmax(28px, 1fr) auto; }
@@ -98,7 +98,7 @@ full_viewport: true
         grid-template-areas: "graph" "orgs" "left" "right";
       }
   #fdhApp.shell.layout-center .grid-3 { grid-template-columns: 1.35fr 1fr; grid-template-rows: 1fr; }
-  #fdhApp.shell.layout-center .grid-4 { grid-template-columns: 1fr 1fr 1fr 1fr; grid-template-rows: 1fr; }
+  #fdhApp.shell.layout-center .grid-4 { grid-template-columns: 1.35fr 1fr 1fr; grid-template-rows: 1fr; }
   #fdhApp.shell.layout-center .solar-dock { top: 22px; left: auto; right: 8px; bottom: 8px; width: 480px; max-width: 52%; height: auto; }
 }
 #fdhApp .search-input {
@@ -136,6 +136,15 @@ full_viewport: true
     border-radius: var(--r-btn); outline: none; cursor: pointer; max-width: 112px;
   }
 #fdhApp .mini-sel:focus, #fdhApp .mini-sel:hover { border-color: var(--pink); }
+#fdhApp .proto-row {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 5px; padding: 2px 3px; border-bottom: 1px dotted #efeff5;
+    align-items: center; cursor: pointer; min-width: 0;
+  }
+#fdhApp .proto-row:hover { background: var(--pink-soft); }
+#fdhApp .proto-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#fdhApp .proto-pri { font-family: var(--mono); font-size: 9px; font-weight: 800; text-align: right; white-space: nowrap; }
+#fdhApp .proto-sec { font-family: var(--mono); font-size: 8.5px; color: var(--muted); text-align: right; white-space: nowrap; }
 #fdhApp .ds-row {
     display: grid; grid-template-columns: minmax(0, 1fr) 40px 40px 34px;
     gap: 4px; padding: 2px 3px; border-bottom: 1px dotted #efeff5;
@@ -342,7 +351,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
     <div class="top-l">
       <div class="brand">
         <span class="live-dot"></span>
-        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-09 17:10:18">v2026-12-09 17:10</span>
+        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-09 17:11:46">v2026-12-09 17:11</span>
       </div>
     </div>
     <div class="top-c">
@@ -463,22 +472,18 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
     </div>
   </div>
 
-  <!-- Band 5: Bottom 4-Column Grid -->
+  <!-- Band 5: Right 3-Panel Stack (Protocols Search/Sort + Resources + Updates) -->
   <div class="grid-4">
     <div class="panel">
       <div class="panel-h">
-        <span class="title">PHYSICS <span>acquisition</span></span>
-        <span class="right" id="hPhys">--</span>
+        <span class="title">PROTOCOLS <span id="hProtoCnt">0</span></span>
+        <span class="right" id="hProtoMeta">--</span>
       </div>
-      <div class="panel-b" id="pPhys"></div>
-    </div>
-
-    <div class="panel">
-      <div class="panel-h">
-        <span class="title">BENCHMARKS <span>hi-b / hi-res</span></span>
-        <span class="right">b / mm</span>
+      <div class="panel-bar">
+        <input class="search-input explore-search" id="protoSearch" type="text" placeholder="b>=3000, <=1.5mm..." title="Filter by dataset, repo, or protocol specs (e.g. b>=3000, <=1.5mm, v>=60, ndc>=0.9)" />
+        <select class="mini-sel" id="protoSort" title="Sort by acquisition protocol parameter" aria-label="Sort protocols"></select>
       </div>
-      <div class="panel-b" id="pBench"></div>
+      <div class="panel-b" id="pProto"></div>
     </div>
 
     <div class="panel">
@@ -491,7 +496,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
 
     <div class="panel">
       <div class="panel-h">
-        <span class="title">GITHUB <span>pipeline</span></span>
+        <span class="title">UPDATES <span>issues &amp; queue</span></span>
         <span class="right" id="hGh">--</span>
       </div>
       <div class="panel-b" id="pGh"></div>
@@ -587,6 +592,8 @@ const STATE = {
   exploreMode: "cohorts",
   exploreSort: "samples",
   exploreSearch: "",
+  protoSort: "max_b",
+  protoSearch: "",
   _etag: "",
   _galReposRef: null,
   _galDatasetsRef: null,
@@ -1131,8 +1138,8 @@ function syncBottomSelection(scrollIntoView = false) {
     if (dsEl) { dsEl.classList.add("sel-row"); targetEl = dsEl; }
     const expDsEl = document.querySelector(`#pExplore [data-ds="${CSS.escape(id)}"]`);
     if (expDsEl) expDsEl.classList.add("sel-row");
-    const benchEl = document.querySelector(`#pBench [data-ds="${CSS.escape(id)}"]`);
-    if (benchEl) benchEl.classList.add("sel-row");
+    const protoEl = document.querySelector(`#pProto [data-ds="${CSS.escape(id)}"]`);
+    if (protoEl) protoEl.classList.add("sel-row");
   } else if (kind === "repo") {
     const repoObj = (STATE.data && STATE.data.repos || []).find(x => x.key === id);
     if (repoObj && STATE.collapsedAccounts.has(repoObj.account)) {
@@ -1166,7 +1173,7 @@ function renderGitHubAndResources(data, refreshOverlay = false) {
     </div>`).join("");
   bindEntityClicks("#pRes .res-row", "resource", "data-res-id");
 
-  // 07 FDH GitHub Pipeline
+  // 05 Updates & Issues Queue
   document.getElementById("hGh").textContent = `${nrCount} rev · ${gh.open_total || 0} open`;
   const ghRows = [
     [gh.need_review || [], "", "", "review"],
@@ -1175,7 +1182,7 @@ function renderGitHubAndResources(data, refreshOverlay = false) {
   ].flatMap(([list, pfx, cls, lbl]) =>
     list.map(i => `<div class="iss-row"><a href="${esc(i.url)}" target="_blank">${pfx}#${i.number} ${esc(i.title)}</a><span class="iss-tag${cls}">${lbl}</span></div>`)
   );
-  document.getElementById("pGh").innerHTML = ghRows.join("") || '<div class="empty-note">No GitHub data</div>';
+  document.getElementById("pGh").innerHTML = ghRows.join("") || '<div class="empty-note">No recent updates</div>';
 
   if (refreshOverlay) {
     updateSpotlight();
@@ -1239,35 +1246,10 @@ function renderData(data) {
     });
   });
 
-  // 01 Dataset Tree & 02 Merged Cohorts/Repos Search Panel
+  // 01 Dataset Tree, 02 Merged Cohorts/Repos Search, 03 Protocol Search
   renderDatasetsPanel();
   renderExplorePanel(true);
-
-  // 03 Acquisition Physics
-  const phs = data.physics || {};
-  const nds = Math.max(1, t.datasets || 1);
-  document.getElementById("hPhys").textContent = `${t.datasets || 0} sets`;
-  const physRows = [
-    { lbl: "Hi-Res ≤1.5mm", v: phs.res_hi || 0, cls: "animal" },
-    { lbl: "Std 1.6–2.2mm", v: phs.res_mid || 0, cls: "" },
-    { lbl: "Coarse >2.2mm", v: phs.res_lo || 0, cls: "" },
-    { lbl: "Ultra-b ≥3000", v: phs.b_ultra || 0, cls: "disease" },
-    { lbl: "Multi 1500–2999", v: phs.b_multi || 0, cls: "" },
-    { lbl: "NDC ≥ 0.90", v: phs.ndc_hi || 0, cls: "animal" },
-  ];
-  document.getElementById("pPhys").innerHTML = physRows.map(r =>
-    barRowHtml("", "", r.lbl, "", r.cls, Math.max(2, Math.round(100 * r.v / nds)), r.v, ' style="cursor:default;"')
-  ).join("");
-
-  // 05 Benchmarks
-  const benchRow = (d, colVar, metric) =>
-    `<div class="ds-row" style="grid-template-columns:1fr 62px 42px" data-ds="${esc(d.id)}" data-repo="${esc(d.repo_key)}"><span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(d.tag)}</span><span style="color:var(${colVar});font-weight:700;text-align:right;">${metric}</span><span style="color:var(--muted);text-align:right;">n=${d.samples}</span></div>`;
-  const hiB = [...(data.datasets || [])].filter(d => d.max_b).sort((a, b) => b.max_b - a.max_b).slice(0, 5);
-  const hiRes = [...(data.datasets || [])].filter(d => d.res_mm && d.res_mm > 0).sort((a, b) => a.res_mm - b.res_mm).slice(0, 5);
-  document.getElementById("pBench").innerHTML =
-    hiB.map(d => benchRow(d, "--disease", `b=${d.max_b}`)).join("") +
-    hiRes.map(d => benchRow(d, "--animal", `${d.res_mm}mm`)).join("");
-  bindEntityClicks("#pBench .ds-row");
+  renderProtoPanel(true);
 
   renderGitHubAndResources(data, false);
 
@@ -1315,6 +1297,119 @@ function syncExploreSortSelect() {
   sel.value = STATE.exploreSort;
 }
 
+function compareBySortSpec(a, b, spec) {
+  if (spec.alpha) return spec.alpha(a).localeCompare(spec.alpha(b));
+  const va = spec.val(a), vb = spec.val(b);
+  const aOk = va != null && va > 0, bOk = vb != null && vb > 0;
+  if (aOk !== bOk) return aOk ? -1 : 1;
+  if (aOk && va !== vb) return spec.dir * (va - vb);
+  return (b.samples || 0) - (a.samples || 0);
+}
+
+const PROTO_SORTS = [
+  { key: "max_b",    label: "Max b-val ↓",    dir: -1, val: d => d.max_b,    fmt: v => `b=${v}`,       col: "--disease", sec: d => [d.res_mm ? `${d.res_mm}mm` : "", d.dwi_vols ? `${d.dwi_vols}v` : ""].filter(Boolean).join(" · ") },
+  { key: "res_mm",   label: "Resolution ↑",   dir: 1,  val: d => d.res_mm,   fmt: v => `${v}mm`,       col: "--animal",  sec: d => [d.max_b ? `b=${d.max_b}` : "", d.dwi_vols ? `${d.dwi_vols}v` : ""].filter(Boolean).join(" · ") },
+  { key: "dwi_vols", label: "DWI Vols ↓",     dir: -1, val: d => d.dwi_vols, fmt: v => `${v}v`,        col: "--indigo",  sec: d => [d.res_mm ? `${d.res_mm}mm` : "", d.max_b ? `b=${d.max_b}` : ""].filter(Boolean).join(" · ") },
+  { key: "ndc",      label: "Quality (NDC) ↓",dir: -1, val: d => d.ndc,      fmt: v => v.toFixed(2),   col: "--pink",    sec: d => [d.res_mm ? `${d.res_mm}mm` : "", d.max_b ? `b=${d.max_b}` : ""].filter(Boolean).join(" · ") },
+  { key: "contrast", label: "Contrast ↓",     dir: -1, val: d => d.contrast, fmt: v => `c=${v.toFixed(2)}`, col: "--amber", sec: d => [d.res_mm ? `${d.res_mm}mm` : "", d.max_b ? `b=${d.max_b}` : ""].filter(Boolean).join(" · ") },
+  { key: "samples",  label: "Samples ↓",      dir: -1, val: d => d.samples,  fmt: v => `n=${v.toLocaleString()}`, col: "--ink", sec: d => [d.res_mm ? `${d.res_mm}mm` : "", d.max_b ? `b=${d.max_b}` : ""].filter(Boolean).join(" · ") },
+];
+
+function _cmpNum(v, op, target) {
+  if (v == null || v <= 0) return false;
+  if (op === ">=") return v >= target;
+  if (op === "<=") return v <= target;
+  if (op === ">") return v > target;
+  if (op === "<") return v < target;
+  return v === target;
+}
+
+function matchesProtocolQuery(d, rawQ) {
+  const q = String(rawQ || "").trim().toLowerCase();
+  if (!q) return true;
+  const specStr = `${d.res_mm ? d.res_mm + "mm" : ""} ${d.max_b ? "b=" + d.max_b + " b" + d.max_b : ""} ${d.dwi_vols ? d.dwi_vols + "v" : ""} ${d.ndc != null ? "ndc=" + d.ndc.toFixed(2) : ""}`;
+  for (const tok of q.split(/\s+/)) {
+    if (!tok) continue;
+    let m = tok.match(/^(b|bval|res|mm|v|vols|dwi|ndc|n|samples|c|contrast)(>=|<=|>|<|=)(\d+(?:\.\d+)?)$/);
+    if (m) {
+      const k = m[1], op = m[2], num = parseFloat(m[3]);
+      const val = (k === "b" || k === "bval") ? d.max_b
+        : (k === "res" || k === "mm") ? d.res_mm
+        : (k === "v" || k === "vols" || k === "dwi") ? d.dwi_vols
+        : k === "ndc" ? d.ndc
+        : (k === "n" || k === "samples") ? d.samples : d.contrast;
+      if (!_cmpNum(val, op, num)) return false;
+      continue;
+    }
+    m = tok.match(/^(>=|<=|>|<)(\d+(?:\.\d+)?)(mm|v)?$/);
+    if (m) {
+      const op = m[1], num = parseFloat(m[2]), unit = m[3] || "";
+      const val = unit === "mm" ? d.res_mm : (unit === "v" ? d.dwi_vols : (num >= 100 ? d.max_b : d.res_mm));
+      if (!_cmpNum(val, op, num)) return false;
+      continue;
+    }
+    if (!matchesEntityQuery(d.account, d.repo_key, [d.id, d.tag, specStr], tok)) return false;
+  }
+  return true;
+}
+
+function renderProtoPanel(skipSync = false) {
+  const sel = document.getElementById("protoSort");
+  if (sel && !sel.options.length) {
+    sel.innerHTML = PROTO_SORTS.map(o => `<option value="${o.key}">${esc(o.label)}</option>`).join("");
+  }
+  if (sel) sel.value = STATE.protoSort;
+  const spec = PROTO_SORTS.find(o => o.key === STATE.protoSort) || PROTO_SORTS[0];
+  const base = (STATE.data && STATE.data.datasets || []).filter(d => {
+    if (STATE.domainFilter !== "all" && STATE.domainFilter !== "resources" && d.domain !== STATE.domainFilter) return false;
+    if (STATE.orgFilter && classifyArmKey(d.account) !== STATE.orgFilter) return false;
+    return matchesProtocolQuery(d, STATE.protoSearch);
+  });
+  const sorted = [...base].sort((a, b) => compareBySortSpec(a, b, spec));
+
+  const hiRes = sorted.filter(d => d.res_mm != null && d.res_mm <= 1.55).length;
+  const ultraB = sorted.filter(d => d.max_b != null && d.max_b >= 3000).length;
+  document.getElementById("hProtoCnt").textContent = String(sorted.length);
+  document.getElementById("hProtoMeta").textContent = `≤1.5mm:${hiRes} · b≥3k:${ultraB}`;
+  document.getElementById("pProto").innerHTML = sorted.map(d => {
+    const v = spec.val(d);
+    const hasV = v != null && v > 0;
+    const priTxt = hasV ? spec.fmt(v) : "--";
+    const secTxt = spec.sec(d) || `n=${d.samples}`;
+    const tip = `${d.id} · n=${d.samples.toLocaleString()} · ${d.res_mm ? d.res_mm + "mm" : "--"} · ${d.max_b ? "b=" + d.max_b : "--"} · ${d.dwi_vols ? d.dwi_vols + " vols" : "--"} · NDC ${d.ndc != null ? d.ndc.toFixed(2) : "--"}${d.contrast != null ? " · contrast " + d.contrast.toFixed(2) : ""}`;
+    return `<div class="proto-row" data-ds="${esc(d.id)}" data-repo="${esc(d.repo_key)}" title="${esc(tip)}">
+      <span class="proto-name"><i class="dot-dom dot-${d.domain}"></i>${esc(d.tag)}</span>
+      <span class="proto-pri" style="color:var(${hasV ? spec.col : "--muted"})">${esc(priTxt)}</span>
+      <span class="proto-sec">${esc(secTxt)}</span>
+    </div>`;
+  }).join("") || '<div class="empty-note">No protocols match filter</div>';
+  if (!skipSync) syncBottomSelection(false);
+}
+
+(function bindProtoControls() {
+  const sortEl = document.getElementById("protoSort");
+  if (sortEl) {
+    sortEl.addEventListener("change", () => {
+      STATE.protoSort = sortEl.value;
+      renderProtoPanel();
+    });
+  }
+  const searchEl = document.getElementById("protoSearch");
+  if (searchEl) {
+    searchEl.addEventListener("input", () => {
+      STATE.protoSearch = searchEl.value;
+      renderProtoPanel();
+    });
+  }
+  const listEl = document.getElementById("pProto");
+  if (listEl) {
+    listEl.addEventListener("click", (ev) => {
+      const row = ev.target.closest(".proto-row[data-ds]");
+      if (row) selectEntity("dataset", row.getAttribute("data-ds"), false);
+    });
+  }
+})();
+
 function renderExplorePanel(skipSync = false) {
   syncExploreSortSelect();
   const isRepos = STATE.exploreMode === "repos";
@@ -1330,14 +1425,7 @@ function renderExplorePanel(skipSync = false) {
       })
     : getFilteredDatasets(STATE.exploreSearch);
 
-  items = [...items].sort((a, b) => {
-    if (spec.alpha) return spec.alpha(a).localeCompare(spec.alpha(b));
-    const va = spec.val(a), vb = spec.val(b);
-    const aOk = va != null && va > 0, bOk = vb != null && vb > 0;
-    if (aOk !== bOk) return aOk ? -1 : 1;
-    if (aOk && va !== vb) return spec.dir * (va - vb);
-    return (b.samples || 0) - (a.samples || 0);
-  });
+  items = [...items].sort((a, b) => compareBySortSpec(a, b, spec));
 
   const validVals = items.map(spec.val).filter(v => v != null && v > 0);
   const maxVal = spec.fixedMax || (validVals.length ? Math.max(...validVals) : 1);
@@ -3359,9 +3447,12 @@ document.getElementById("btnReset").addEventListener("click", () => {
   STATE.orgFilter = null;
   STATE.search = "";
   STATE.exploreSearch = "";
+  STATE.protoSearch = "";
   document.getElementById("dsSearch").value = "";
   const exS = document.getElementById("exploreSearch");
   if (exS) exS.value = "";
+  const prS = document.getElementById("protoSearch");
+  if (prS) prS.value = "";
   resetDomainTab();
   if (STATE.data) renderData(STATE.data);
 });
@@ -3585,7 +3676,7 @@ async function fetchGitHubPipeline() {
   const fallback = () => {
     const el = document.getElementById("pGh");
     if (el && !el.querySelector(".iss-row") && ghWeb) {
-      el.innerHTML = `<div class="iss-row"><a href="${esc(ghWeb + "/" + FDH_REPO + "/issues")}" target="_blank">Browse FiberDataHub Issues ↗</a><span class="iss-tag ip">issues</span></div>`;
+      el.innerHTML = `<div class="iss-row"><a href="${esc(ghWeb + "/" + FDH_REPO + "/issues")}" target="_blank">Browse FiberDataHub Updates ↗</a><span class="iss-tag ip">issues</span></div>`;
     }
   };
   if (!ghSrc) { fallback(); return; }
@@ -3644,12 +3735,11 @@ const MOBILE_UX = initResponsiveUX({
   stageEl: "#fdhApp .graph-frame",
   hideSelector: "#fdhApp .cat-bar, #fdhApp .pipeline-strip, #fdhApp .grid-3, #fdhApp .grid-4",
   panels: [
-    { id: "datasets", label: "01 DATASETS", el: document.getElementById("pDatasets").closest(".panel") },
-    { id: "explore",  label: "02 COHORTS",  el: document.getElementById("pExplore").closest(".panel") },
-    { id: "phys",     label: "03 PHYSICS",  el: document.getElementById("pPhys").closest(".panel") },
-    { id: "bench",    label: "04 BENCH",    el: document.getElementById("pBench").closest(".panel") },
-    { id: "res",      label: "05 RES",      el: document.getElementById("pRes").closest(".panel") },
-    { id: "gh",       label: "06 GITHUB",   el: document.getElementById("pGh").closest(".panel") },
+    { id: "datasets", label: "01 DATASETS",  el: document.getElementById("pDatasets").closest(".panel") },
+    { id: "explore",  label: "02 COHORTS",   el: document.getElementById("pExplore").closest(".panel") },
+    { id: "proto",    label: "03 PROTOCOLS", el: document.getElementById("pProto").closest(".panel") },
+    { id: "res",      label: "04 RES",       el: document.getElementById("pRes").closest(".panel") },
+    { id: "updates",  label: "05 UPDATES",   el: document.getElementById("pGh").closest(".panel") },
   ],
   onLayoutChange: () => {
     const r = uniCanvas.getBoundingClientRect();
