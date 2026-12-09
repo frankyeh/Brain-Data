@@ -27,17 +27,9 @@
     }
   ],
   "accounts": {
-    "data-hcp": {
-      "label": "HCP",
-      "note": "Human Connectome Project (Lifespan & Disease cohorts)"
-    },
     "data-openneuro": {
       "label": "OpenNeuro",
       "note": "Public BIDS neuroimaging archive (Stanford)"
-    },
-    "data-nih": {
-      "label": "NIH / TCIA",
-      "note": "NIH & The Cancer Imaging Archive (brain tumor cohorts)"
     },
     "data-indi": {
       "label": "INDI",
@@ -51,24 +43,20 @@
       "label": "NITRC",
       "note": "Neuroimaging Tools & Resources Collaboratory"
     },
+    "data-hcp": {
+      "label": "HCP",
+      "note": "Human Connectome Project (Lifespan & Disease cohorts)"
+    },
+    "data-nih": {
+      "label": "NIH / TCIA",
+      "note": "NIH & The Cancer Imaging Archive (brain tumor cohorts)"
+    },
     "data-others": {
       "label": "Others",
       "note": "Curated community cohorts, multi-site studies, and atlases"
     }
   },
   "repos": [
-    {
-      "id": "data-hcp/lifespan",
-      "label": "data-hcp/lifespan"
-    },
-    {
-      "id": "data-hcp/disease",
-      "label": "data-hcp/disease"
-    },
-    {
-      "id": "data-nih/tcia",
-      "label": "data-nih/tcia (brain tumors)"
-    },
     {
       "id": "data-openneuro/brain",
       "label": "data-openneuro/brain (<ds005000)"
@@ -120,6 +108,18 @@
     {
       "id": "data-nitrc/disease",
       "label": "data-nitrc/disease"
+    },
+    {
+      "id": "data-hcp/lifespan",
+      "label": "data-hcp/lifespan"
+    },
+    {
+      "id": "data-hcp/disease",
+      "label": "data-hcp/disease"
+    },
+    {
+      "id": "data-nih/tcia",
+      "label": "data-nih/tcia (brain tumors)"
     },
     {
       "id": "data-others/brain",
