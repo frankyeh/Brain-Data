@@ -57,13 +57,13 @@ full_viewport: true
   }
 #fdhApp .workspace > .graph-frame { grid-area: graph; min-height: 0; }
 #fdhApp .workspace > .pipeline-strip { grid-area: orgs; }
-#fdhApp .grid-3 { grid-area: left; display: grid; grid-template-columns: 1.25fr 1.0fr 1.0fr; gap: 5px; min-height: 0; }
+#fdhApp .grid-3 { grid-area: left; display: grid; grid-template-columns: 1.35fr 1fr; gap: 5px; min-height: 0; }
 #fdhApp .grid-4 { grid-area: right; display: grid; grid-template-columns: 0.95fr 0.95fr 1.15fr 1.05fr; gap: 5px; min-height: 0; }
 /* Center 3D Layout (Matches brain.labsolver.org centered fixed-width 3-column doc/sidebar format!) */
 #fdhApp.shell:fullscreen { width: 100%; height: 100%; max-width: none !important; padding: 6px 10px 8px; background: var(--bg); }
 #fdhApp.shell.layout-center { max-width: 1240px; margin: 0 auto; }
 #fdhApp.shell.layout-center .workspace {
-    grid-template-columns: 274px minmax(0, 1fr) 264px;
+    grid-template-columns: 288px minmax(0, 1fr) 264px;
     grid-template-rows: minmax(0, 1fr) auto;
     grid-template-areas:
       "left graph right"
@@ -71,17 +71,17 @@ full_viewport: true
   }
 #fdhApp.shell.layout-center .grid-3 {
     grid-template-columns: 1fr;
-    grid-template-rows: 1.55fr 1fr 1fr;
+    grid-template-rows: 1.85fr 1fr;
   }
 #fdhApp.shell.layout-center .grid-4 {
     grid-template-columns: 1fr;
     grid-template-rows: 1fr 1fr 1.1fr 1.1fr;
   }
-#fdhApp.shell.layout-center #pDatasets .ds-row { grid-template-columns: minmax(0, 1fr) 34px 36px 32px; }
-#fdhApp.shell.layout-center #pDatasets .ds-row > span:nth-child(2) { display: none; }
-#fdhApp.shell.layout-center .bar-row { grid-template-columns: minmax(76px, 0.9fr) minmax(30px, 1fr) auto; }
+#fdhApp.shell.layout-center #pDatasets .ds-row { grid-template-columns: minmax(0, 1fr) 34px 36px 30px; }
+#fdhApp.shell.layout-center .bar-row { grid-template-columns: minmax(76px, 0.95fr) minmax(28px, 1fr) auto; }
 #fdhApp.shell.layout-center .res-row { grid-template-columns: minmax(72px, 0.85fr) minmax(28px, 1fr) auto; }
-#fdhApp.shell.layout-center .search-input { width: 88px; }
+#fdhApp.shell.layout-center .search-input { width: 92px; }
+#fdhApp.shell.layout-center .explore-search { width: auto; }
 #fdhApp.shell.layout-center .counter-card { width: 178px; padding: 5px 8px; }
 #fdhApp.shell.layout-center .counter-card .big { font-size: 20px; }
 #fdhApp.shell.layout-center .spotlight-card { width: min(300px, calc(100% - 132px)); }
@@ -97,7 +97,7 @@ full_viewport: true
         grid-template-rows: minmax(220px, 1fr) auto 128px 118px;
         grid-template-areas: "graph" "orgs" "left" "right";
       }
-  #fdhApp.shell.layout-center .grid-3 { grid-template-columns: 1.25fr 1fr 1fr; grid-template-rows: 1fr; }
+  #fdhApp.shell.layout-center .grid-3 { grid-template-columns: 1.35fr 1fr; grid-template-rows: 1fr; }
   #fdhApp.shell.layout-center .grid-4 { grid-template-columns: 1fr 1fr 1fr 1fr; grid-template-rows: 1fr; }
   #fdhApp.shell.layout-center .solar-dock { top: 22px; left: auto; right: 8px; bottom: 8px; width: 480px; max-width: 52%; height: auto; }
 }
@@ -106,12 +106,78 @@ full_viewport: true
     border: 1px solid var(--line-strong); border-radius: var(--r-btn); outline: none; width: 118px; background: #fff;
   }
 #fdhApp .search-input:focus { border-color: var(--pink); }
+#fdhApp .tb-sel {
+    font-family: var(--mono); font-size: 9px; font-weight: 700; color: var(--ink);
+    height: 22px; max-width: 162px; padding: 0 6px; background: #fff;
+    border: 1px solid var(--line-strong); border-radius: var(--r-btn); outline: none; cursor: pointer;
+  }
+#fdhApp .tb-sel:focus, #fdhApp .tb-sel:hover { border-color: var(--pink); }
+#fdhApp .src-link.active { text-decoration: underline; }
+#fdhApp .seg-tabs {
+    display: inline-flex; align-items: center; border: 1px solid var(--line-strong);
+    border-radius: var(--r-btn); overflow: hidden; background: #fff; flex: 0 0 auto;
+  }
+#fdhApp .seg-btn {
+    border: none; background: transparent; color: var(--muted); font-family: var(--mono);
+    font-size: 8px; font-weight: 800; letter-spacing: 0.03em; padding: 2px 6px;
+    height: 16px; line-height: 1; cursor: pointer;
+  }
+#fdhApp .seg-btn + .seg-btn { border-left: 1px solid var(--line-strong); }
+#fdhApp .seg-btn.active { background: var(--pink); color: #fff; }
+#fdhApp .seg-btn:not(.active):hover { background: var(--pink-soft); color: var(--ink); }
+#fdhApp .panel-bar {
+    display: flex; align-items: center; gap: 4px; padding: 3px 6px;
+    border-bottom: 1px solid #efeff5; background: #fafafe; flex: 0 0 auto;
+  }
+#fdhApp .explore-search { flex: 1 1 auto; min-width: 0; width: auto; height: 18px; }
+#fdhApp .mini-sel {
+    flex: 0 0 auto; font-family: var(--mono); font-size: 8.5px; font-weight: 700; color: var(--ink);
+    height: 18px; padding: 0 4px; background: #fff; border: 1px solid var(--line-strong);
+    border-radius: var(--r-btn); outline: none; cursor: pointer; max-width: 112px;
+  }
+#fdhApp .mini-sel:focus, #fdhApp .mini-sel:hover { border-color: var(--pink); }
 #fdhApp .ds-row {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(50px, 74px) 42px 40px 36px;
+    display: grid; grid-template-columns: minmax(0, 1fr) 40px 40px 34px;
     gap: 4px; padding: 2px 3px; border-bottom: 1px dotted #efeff5;
     align-items: center; cursor: pointer; min-width: 0;
   }
 #fdhApp .ds-row:hover { background: var(--pink-soft); }
+#fdhApp .tree-acct { border-bottom: 1px solid #efeff5; padding-bottom: 3px; margin-bottom: 3px; }
+#fdhApp .tree-acct:last-child { border-bottom: none; margin-bottom: 0; }
+#fdhApp .tree-acct-h { padding: 3px 3px 2px; border-radius: 4px; cursor: pointer; user-select: none; }
+#fdhApp .tree-acct-h:hover { background: var(--pink-soft); }
+#fdhApp .tree-acct-top { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; min-width: 0; }
+#fdhApp .tree-acct-l { display: flex; align-items: baseline; gap: 4px; min-width: 0; overflow: hidden; }
+#fdhApp .tree-chev { display: inline-block; width: 9px; flex: 0 0 9px; font-size: 9px; color: var(--muted); text-align: center; }
+#fdhApp .tree-acct-name { font-weight: 800; color: var(--ink); white-space: nowrap; }
+#fdhApp .tree-acct-id { font-family: var(--mono); font-size: 8.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#fdhApp .tree-acct-r { display: inline-flex; align-items: baseline; gap: 5px; flex: 0 0 auto; white-space: nowrap; }
+#fdhApp .tree-cnt { font-family: var(--mono); font-size: 8.5px; color: var(--muted); }
+#fdhApp .tree-num { font-family: var(--mono); font-size: 9px; font-weight: 700; color: var(--ink); }
+#fdhApp .tree-acct-note {
+    font-size: 8.5px; line-height: 1.28; color: var(--muted); padding: 1px 2px 1px 13px;
+    overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  }
+#fdhApp .tree-repos { margin: 1px 0 0 6px; padding-left: 6px; border-left: 1px solid #e6e7f0; }
+#fdhApp .tree-repo-h {
+    display: grid; grid-template-columns: 9px minmax(0, 1fr) auto 14px;
+    align-items: center; gap: 4px; padding: 2px 3px; border-radius: 3px;
+    cursor: pointer; user-select: none; min-width: 0;
+  }
+#fdhApp .tree-repo-h:hover { background: var(--pink-soft); }
+#fdhApp .tree-repo-lbl { display: flex; align-items: center; gap: 3px; min-width: 0; overflow: hidden; }
+#fdhApp .tree-repo-name { font-weight: 700; color: var(--ink); white-space: nowrap; }
+#fdhApp .tree-repo-note { font-size: 8.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#fdhApp .tree-repo-stat { font-family: var(--mono); font-size: 8.5px; color: var(--muted); white-space: nowrap; }
+#fdhApp .tree-repo-stat b { color: var(--ink); font-weight: 700; }
+#fdhApp .tree-open {
+    border: none; background: transparent; padding: 0; width: 14px; height: 14px;
+    font-size: 9px; line-height: 1; color: var(--muted); opacity: 0.48; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; border-radius: 3px;
+  }
+#fdhApp .tree-repo-h:hover .tree-open, #fdhApp .tree-repo-h.sel-row .tree-open, #fdhApp .tree-open:hover { opacity: 1; color: var(--pink); }
+#fdhApp .tree-ds-list { margin: 1px 0 3px 7px; padding-left: 6px; border-left: 1px dotted #d8dae6; }
+#fdhApp .tree-ds-list .ds-row:last-child { border-bottom: none; }
 #fdhApp .bar-row {
     display: grid; grid-template-columns: minmax(84px, 0.95fr) minmax(34px, 1fr) auto;
     gap: 5px; padding: 2px 3px; border-bottom: 1px dotted #efeff5;
@@ -276,7 +342,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
     <div class="top-l">
       <div class="brand">
         <span class="live-dot"></span>
-        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-09 14:37:04">v2026-12-09 14:37</span>
+        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-09 17:10:18">v2026-12-09 17:10</span>
       </div>
     </div>
     <div class="top-c">
@@ -289,6 +355,8 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
       </div>
     </div>
     <div class="top-r">
+      <select class="tb-sel" id="srcSelect" title="Data source (loaded from sources.json)" aria-label="Data source"></select>
+      <span class="tb-div"></span>
       <span id="statusBadge"><span class="live-dot"></span>LIVE</span>
       <button class="tb-ibtn active" id="btnLayout" type="button" title="Switch to Center 3D sidebar layout" aria-label="Toggle Center 3D and Top 3D layout"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg></button>
       <span class="tb-div"></span>
@@ -369,30 +437,29 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
     <div class="pipe-stages" id="orgStages"></div>
   </div>
 
-  <!-- Band 4: Middle 3-Column Grid -->
+  <!-- Band 4: Left 2-Panel Stack (Enlarged Datasets Tree + Merged Cohorts/Repos Search & Sort) -->
   <div class="grid-3">
     <div class="panel">
       <div class="panel-h">
         <span class="title">DATASETS <span id="hDsCount">0</span></span>
-        <input class="search-input" id="dsSearch" type="text" placeholder="filter tag / repo..." />
+        <input class="search-input" id="dsSearch" type="text" placeholder="filter..." title="Filter by account, note, repo, or dataset tag" />
       </div>
       <div class="panel-b" id="pDatasets"></div>
     </div>
 
     <div class="panel">
       <div class="panel-h">
-        <span class="title">LARGEST COHORTS <span>by samples</span></span>
-        <span class="right" id="hTopDs">--</span>
+        <span class="title">COHORTS / REPOS <span id="hExploreCnt">0</span></span>
+        <span class="seg-tabs" id="exploreModeTabs" role="tablist" aria-label="Cohorts or repos view">
+          <button type="button" class="seg-btn active" data-emode="cohorts">COHORTS</button>
+          <button type="button" class="seg-btn" data-emode="repos">REPOS</button>
+        </span>
       </div>
-      <div class="panel-b" id="pTopDs"></div>
-    </div>
-
-    <div class="panel">
-      <div class="panel-h">
-        <span class="title">REPOS <span>constellations</span></span>
-        <span class="right" id="hRepos">--</span>
+      <div class="panel-bar">
+        <input class="search-input explore-search" id="exploreSearch" type="text" placeholder="filter..." title="Filter cohorts or repos by name, account, or note" />
+        <select class="mini-sel" id="exploreSort" title="Sort factor" aria-label="Sort cohorts or repos"></select>
       </div>
-      <div class="panel-b" id="pRepos"></div>
+      <div class="panel-b" id="pExplore"></div>
     </div>
   </div>
 
@@ -508,6 +575,23 @@ const STATE = {
   resources3d: [],
   spiralArms3d: [],
   constellations: [],
+  dsToRepos: new Map(),
+  sourcesConfig: null,
+  sources: [],
+  sourcesSig: "",
+  activeSourceId: "",
+  accountMeta: {},
+  repoMeta: {},
+  collapsedAccounts: new Set(),
+  expandedRepos: new Set(),
+  exploreMode: "cohorts",
+  exploreSort: "samples",
+  exploreSearch: "",
+  _etag: "",
+  _galReposRef: null,
+  _galDatasetsRef: null,
+  _galRev: 0,
+  _miniKey: "",
   allNodes3d: [], // flat clickable list for hit-test & hover
   solar: {
     open: false,
@@ -519,6 +603,8 @@ const STATE = {
     activePlanet: "all", // 'all' | 'sz' | 'fz' | 'nii' | 'dz' | 'meta'
     planetHits: [],
     cache: {}, // browser RAM cache by ds.id
+    pendingAssets: {}, // in-flight asset fetch promises by ds.id
+    _repoCache: null,
     az: 0.35,
     el: 0.58,
     zoom: 1.0,
@@ -554,6 +640,137 @@ function getStorageMetrics(data) {
   };
 }
 
+const SOURCES_JSON_URL = "https://brain.labsolver.org/sources.json";
+const PORTAL_URL = new URL(SOURCES_JSON_URL).origin;
+const FDH_REPO = "frankyeh/FiberDataHub";
+
+function shortSourceLabel(src) {
+  if (!src) return "";
+  const nm = String(src.name || src.id || "").trim();
+  const m = nm.match(/\(([^)]+)\)/);
+  return m ? m[1] : nm;
+}
+
+function parseRepoLabelNote(id, label) {
+  const lbl = String(label || "").trim();
+  if (!lbl || lbl === id) return "";
+  const m = lbl.match(/\(([^()]+)\)\s*$/);
+  return m ? m[1].trim() : "";
+}
+
+function applySourcesConfig(cfg) {
+  if (!cfg || !Array.isArray(cfg.sources) || !cfg.sources.length) return false;
+  const sources = cfg.sources.map(s => ({
+    id: String(s.id || "").trim(),
+    name: String(s.name || s.id || "").trim(),
+    type: String(s.type || "").trim(),
+    base: String(s.base || "").trim().replace(/\/+$/, ""),
+    download_base: String(s.download_base || "").trim().replace(/\/+$/, ""),
+    auth: String(s.auth || "").trim(),
+  })).filter(s => s.id && s.base);
+  if (!sources.length) return false;
+  const prevSig = STATE.sourcesSig, prevSrcId = STATE.activeSourceId;
+  const catMirrors = (cfg.catalog_mirrors || []).map(u => String(u || "").trim()).filter(Boolean);
+  const srcMirrors = (cfg.sources_mirrors || []).map(u => String(u || "").trim()).filter(Boolean);
+  const rawAccounts = cfg.accounts;
+  const accountMeta = {};
+  const acctPairs = Array.isArray(rawAccounts)
+    ? rawAccounts.filter(a => a && typeof a === "object").map(a => [a.id, a])
+    : (rawAccounts && typeof rawAccounts === "object" ? Object.entries(rawAccounts) : []);
+  acctPairs.forEach(([k, v], idx) => {
+    const aid = String(k || "").trim();
+    if (!aid) return;
+    const isObj = v && typeof v === "object";
+    accountMeta[aid] = {
+      label: isObj ? String(v.label || "").trim() : "",
+      note: isObj ? String(v.note || "").trim() : String(v || "").trim(),
+      order: idx,
+    };
+  });
+  const repoMeta = {};
+  const reposList = [];
+  (Array.isArray(cfg.repos) ? cfg.repos : []).forEach((r, idx) => {
+    if (!r || typeof r !== "object") return;
+    const rid = String(r.id || "").trim();
+    if (!rid) return;
+    const lbl = String(r.label || rid).trim();
+    reposList.push({ id: rid, label: lbl });
+    repoMeta[rid] = { label: lbl, note: parseRepoLabelNote(rid, lbl), order: idx };
+  });
+  const effectiveAccounts = acctPairs.length ? accountMeta : STATE.accountMeta;
+  const effectiveRepos = reposList.length ? reposList : ((STATE.sourcesConfig && STATE.sourcesConfig.repos) || []);
+  const effectiveRepoMeta = reposList.length ? repoMeta : STATE.repoMeta;
+  const genAt = String(cfg.generated_at || "").trim();
+  const nextSig = [
+    ...sources.map(s => `${s.id}|${s.type}|${s.base}|${s.download_base}`),
+    "M:" + catMirrors.join(","),
+    "A:" + Object.entries(effectiveAccounts).map(([k, v]) => `${k}=${v.label}:${v.note}`).join("|"),
+    "R:" + effectiveRepos.map(r => `${r.id}=${r.label}`).join("|"),
+    "G:" + genAt,
+  ].join(";");
+  STATE.sourcesConfig = { sources, catalog_mirrors: catMirrors, sources_mirrors: srcMirrors, accounts: effectiveAccounts, repos: effectiveRepos, generated_at: genAt };
+  STATE.accountMeta = effectiveAccounts;
+  STATE.repoMeta = effectiveRepoMeta;
+  STATE.sourcesSig = nextSig;
+  STATE.sources = sources;
+  if (!STATE.activeSourceId || !sources.some(s => s.id === STATE.activeSourceId)) {
+    STATE.activeSourceId = sources[0].id;
+  }
+  const sel = document.getElementById("srcSelect");
+  if (sel) {
+    const sig = sources.map(s => `${s.id}:${s.name}`).join("|");
+    if (sel.dataset.sig !== sig) {
+      sel.innerHTML = sources.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");
+      sel.dataset.sig = sig;
+    }
+    sel.value = STATE.activeSourceId;
+  }
+  return prevSig !== nextSig || prevSrcId !== STATE.activeSourceId;
+}
+
+function refreshOpenSolarDock() {
+  if (!STATE.solar.open) return;
+  if (STATE.solar.mode === "dataset" && STATE.solar.ds) {
+    const ds = ((STATE.data && STATE.data.datasets) || []).find(x => x.id === STATE.solar.ds.id) || STATE.solar.ds;
+    openSolarCard(ds, true);
+  } else if (STATE.solar.mode === "repo" && STATE.solar.repo) {
+    const repo = ((STATE.data && STATE.data.repos) || []).find(x => x.key === STATE.solar.repo.key) || STATE.solar.repo;
+    openRepoCard(repo, true);
+  } else if (STATE.solar.mode === "hub") {
+    openHubCard(STATE.solar.focusResId, true);
+  }
+}
+
+function getActiveSource() {
+  return STATE.sources.find(s => s.id === STATE.activeSourceId) || STATE.sources[0] || null;
+}
+
+function getSourceByType(type) {
+  return STATE.sources.find(s => s.type === type) || null;
+}
+
+function getSourceWebBase(src) {
+  return src ? (src.download_base || src.base || "") : "";
+}
+
+function getSourceUrl(src, acct, repo, tag = "") {
+  if (!src || !acct || !repo) return "";
+  const a = encodeURIComponent(acct), r = encodeURIComponent(repo), t = tag ? encodeURIComponent(tag) : "";
+  if (src.type === "github_releases") return `${getSourceWebBase(src)}/${a}/${r}/releases${t ? `/tag/${t}` : ""}`;
+  if (src.type === "flat_http") return `${src.base}/${a}/${r}/${t ? `${t}/README.md` : "index.json"}`;
+  return "";
+}
+
+function renderSourceLinksHtml(urlForSource) {
+  const activeId = STATE.activeSourceId;
+  return STATE.sources.map(s => {
+    const u = urlForSource(s);
+    if (!u) return "";
+    const cls = s.id === activeId ? "src-link active" : "src-link";
+    return `<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener">${esc(shortSourceLabel(s))} ↗</a>`;
+  }).filter(Boolean).join("");
+}
+
 function buildFdhResources(data) {
   const t = data.totals || {};
   const phs = data.physics || {};
@@ -566,6 +783,36 @@ function buildFdhResources(data) {
   const openCnt = gh.open_total || 0;
   const ipCnt = (gh.in_progress || []).length;
   const waitCnt = gh.waiting_count || 0;
+  const ghSrc = getSourceByType("github_releases");
+  const ghWeb = getSourceWebBase(ghSrc);
+  const fdhProjUrl = ghWeb ? `${ghWeb}/${FDH_REPO}` : PORTAL_URL;
+  const qcUrl = ghWeb ? `${ghWeb}/${FDH_REPO}/releases/tag/qc-data` : SOURCES_JSON_URL;
+  const issuesUrl = ghWeb ? `${ghWeb}/${FDH_REPO}/issues` : PORTAL_URL;
+
+  const sourceCards = STATE.sources.map((src, idx) => {
+    const hostLabel = src.base.replace(/^https?:\/\//, "");
+    const shortLbl = shortSourceLabel(src);
+    const rootUrl = src.type === "github_releases" ? fdhProjUrl : `${src.base}/`;
+    const osnLim = Math.max(0.1, st.osn_limit_tb);
+    const spec = (src.type === "flat_http" && src.id === "osn") ? {
+      shortVal: `${st.osn_used_tb.toFixed(2)} / ${st.osn_limit_tb.toFixed(0)} TB`,
+      pct: Math.round(100 * st.osn_used_tb / osnLim),
+      color: "#458585", barCls: "animal", size: 10.0,
+      detail: `${src.name}: ${st.osn_used_tb.toFixed(2)} TB / ${st.osn_limit_tb.toFixed(0)} TB (${(100 * st.osn_used_tb / osnLim).toFixed(1)}%) · ${(st.osn_files / 1000).toFixed(1)}K files`,
+      links: `<a href="${esc(rootUrl)}" target="_blank">${esc(shortLbl)} ↗</a><span style="color:var(--muted)">${(st.osn_files / 1000).toFixed(1)}K mirrored files</span>`,
+    } : (src.type === "github_releases") ? {
+      shortVal: `${(st.gh_assets / 1000).toFixed(0)}K files`,
+      pct: 100, color: "#b88b4a", barCls: "amber", size: 9.5,
+      detail: `${src.name}: ${st.gh_assets.toLocaleString()} release assets across ${st.gh_releases} releases in ${st.gh_accounts} accounts`,
+      links: `<a href="${esc(rootUrl)}" target="_blank">${esc(FDH_REPO)} ↗</a><span style="color:var(--muted)">${st.gh_releases} releases</span>`,
+    } : {
+      shortVal: src.type || src.id,
+      pct: 100, color: idx % 2 ? "#458585" : "#b88b4a", barCls: idx % 2 ? "animal" : "amber", size: 9.4,
+      detail: `${src.name} (${src.type || "mirror"}) · ${hostLabel}`,
+      links: `<a href="${esc(rootUrl)}" target="_blank">${esc(shortLbl)} ↗</a><span style="color:var(--muted)">sources.json</span>`,
+    };
+    return { id: `fdh:src:${src.id}`, label: shortLbl.toUpperCase(), cli: `> ${hostLabel} (${src.type || "mirror"})`, ...spec };
+  });
 
   return [
     {
@@ -578,7 +825,7 @@ function buildFdhResources(data) {
       size: 10.6,
       detail: `Human ${(t.human_samples||0).toLocaleString()} · Disease ${(t.disease_samples||0).toLocaleString()} · Animal ${(t.animal_samples||0).toLocaleString()}`,
       cli: `> ${samples.toLocaleString()} harmonized fiber scans across ${dsCnt} datasets`,
-      links: `<a href="https://brain.labsolver.org" target="_blank">brain.labsolver.org ↗</a><span style="color:var(--muted)">milestone: ${Math.round(100*samples/50000)}% of 50K</span>`,
+      links: `<a href="${esc(PORTAL_URL)}" target="_blank">${esc(PORTAL_URL.replace(/^https?:\/\//, ""))} ↗</a><span style="color:var(--muted)">milestone: ${Math.round(100*samples/50000)}% of 50K</span>`,
     },
     {
       id: "fdh:datasets",
@@ -590,32 +837,9 @@ function buildFdhResources(data) {
       size: 9.8,
       detail: `${dsCnt} datasets in ${repoCnt} repo constellations · Hi-Res ≤1.5mm: ${phs.res_hi||0} · Ultra-b ≥3000: ${phs.b_ultra||0}`,
       cli: `> NDC ≥ 0.90: ${phs.ndc_hi||0}/${dsCnt} datasets (${Math.round(100*(phs.ndc_hi||0)/Math.max(1,dsCnt))}%)`,
-      links: `<a href="https://github.com/frankyeh/FiberDataHub/releases/tag/qc-data" target="_blank">qc-data release ↗</a><span style="color:var(--muted)">${repoCnt} GitHub repos</span>`,
+      links: `<a href="${esc(qcUrl)}" target="_blank">qc-data release ↗</a><span style="color:var(--muted)">${repoCnt} repos</span>`,
     },
-    {
-      id: "fdh:osn",
-      label: "OSN S3 MIRROR",
-      shortVal: `${st.osn_used_tb.toFixed(2)} / ${st.osn_limit_tb.toFixed(0)} TB`,
-      pct: Math.round(100 * st.osn_used_tb / st.osn_limit_tb),
-      color: "#458585",
-      barCls: "animal",
-      size: 10.0,
-      detail: `Public S3 mirror: ${st.osn_used_tb.toFixed(2)} TB / ${st.osn_limit_tb.toFixed(0)} TB (${(100*st.osn_used_tb/st.osn_limit_tb).toFixed(1)}%) · ${(st.osn_files/1000).toFixed(1)}K files`,
-      cli: `> uma1.osn.mghpcc.org/fiber-data-hub-public (Phase 1 public)`,
-      links: `<a href="https://uma1.osn.mghpcc.org/fiber-data-hub-public/" target="_blank">OSN Bucket ↗</a><span style="color:var(--muted)">${(st.osn_files/1000).toFixed(1)}K mirrored files</span>`,
-    },
-    {
-      id: "fdh:github",
-      label: "GITHUB ASSETS",
-      shortVal: `${(st.gh_assets/1000).toFixed(0)}K files`,
-      pct: 100,
-      color: "#b88b4a",
-      barCls: "amber",
-      size: 9.5,
-      detail: `${st.gh_assets.toLocaleString()} release assets across ${st.gh_releases} releases in ${st.gh_accounts} GitHub accounts`,
-      cli: `> data-openneuro · data-hcp · data-nih · data-indi · data-dandi · data-others`,
-      links: `<a href="https://github.com/frankyeh/FiberDataHub" target="_blank">FiberDataHub ↗</a><span style="color:var(--muted)">${st.gh_releases} releases</span>`,
-    },
+    ...sourceCards,
     {
       id: "fdh:archive",
       label: st.archive_label,
@@ -637,8 +861,8 @@ function buildFdhResources(data) {
       barCls: "disease",
       size: 9.0,
       detail: `${openCnt} open issues · ${nrCnt} need review · ${ipCnt} in progress · ${waitCnt} waiting for data`,
-      cli: `> frankyeh/FiberDataHub/issues (live GitHub ingestion tracker)`,
-      links: `<a href="https://github.com/frankyeh/FiberDataHub/issues" target="_blank">Open Issues ↗</a><span style="color:var(--muted)">${(gh.closed_recent||[]).length} recent closed</span>`,
+      cli: `> ${FDH_REPO}/issues (live ingestion tracker)`,
+      links: `<a href="${esc(issuesUrl)}" target="_blank">Open Issues ↗</a><span style="color:var(--muted)">${(gh.closed_recent||[]).length} recent closed</span>`,
     },
   ];
 }
@@ -651,7 +875,7 @@ function spiralPoint(baseAngle, armIdx, t, rMax, sweep = 1.18) {
   return { x: Math.cos(theta) * r, y, z: Math.sin(theta) * r, r, theta };
 }
 
-function rebuildGalaxy(data) {
+function rebuildResources(data) {
   const resources = buildFdhResources(data);
   const rn = Math.max(1, resources.length);
   STATE.resources3d = resources.map((r, i) => {
@@ -666,13 +890,23 @@ function rebuildGalaxy(data) {
       sx: 0, sy: 0, sr: r.size,
     };
   });
+}
+
+function rebuildGalaxy(data) {
+  rebuildResources(data);
+  const reposRef = data.repos || null;
+  const datasetsRef = data.datasets || null;
+  if (STATE._galRev > 0 && reposRef === STATE._galReposRef && datasetsRef === STATE._galDatasetsRef) {
+    if (!STATE.selected) STATE.selected = { kind: "hub", id: "fdh-hub" };
+    return;
+  }
 
   // Index datasets once for O(1) lookup (supports both full dataset objects and compact static string IDs)
   const dsById = {};
-  for (const x of (data.datasets || [])) dsById[x.id] = x;
+  for (const x of (datasetsRef || [])) dsById[x.id] = x;
 
   // Group repos into their related Spiral Arm family
-  const repos = data.repos || [];
+  const repos = reposRef || [];
   const armBuckets = {};
   for (const a of SPIRAL_ARMS) armBuckets[a.key] = [];
   repos.forEach((r, globalIdx) => {
@@ -682,6 +916,7 @@ function rebuildGalaxy(data) {
 
   STATE.spiralArms3d = [];
   const constellations = [];
+  const dsToRepos = new Map();
 
   SPIRAL_ARMS.forEach((arm, armIdx) => {
     const items = armBuckets[arm.key] || [];
@@ -708,6 +943,7 @@ function rebuildGalaxy(data) {
     const armSamples = items.reduce((acc, it) => acc + (it.r.samples || 0), 0);
     STATE.spiralArms3d.push({
       ...arm, armIdx, repoCount: cnt, samples: armSamples, rMax, sweep, curvePts, tip, tipSx: 0, tipSy: 0,
+      _tip: `${arm.label} · ${cnt} related repos · ${armSamples.toLocaleString()} samples (click to filter arm)`,
     });
 
     let cumW = 0;
@@ -725,6 +961,7 @@ function rebuildGalaxy(data) {
       const spread = Math.max(22, crossHalf * 1.18);
       const pad = (tSpanEnd - tSpanStart) * 0.19;
       const tA = tSpanStart + pad, tB = tSpanEnd - pad;
+      const shortRepo = r.key.replace("data-", "");
 
       const stars = (r.datasets || []).map((ds, di) => {
         const dsId = (typeof ds === "string") ? ds : ds.id;
@@ -743,11 +980,15 @@ function rebuildGalaxy(data) {
           dy = (spt.y - cy) + (srng() - 0.5) * Math.min(26, 10 + Math.sqrt(r.datasets.length) * 2.2);
           dz = (spt.z - cz) + Math.sin(spt.theta) * lane;
         }
+        let repoSet = dsToRepos.get(fullDs.id);
+        if (!repoSet) { repoSet = new Set(); dsToRepos.set(fullDs.id, repoSet); }
+        repoSet.add(r.key);
         return {
-          ds: fullDs, dx, dy, dz, size: starSz,
+          ds: fullDs, dx, dy, dz, size: starSz, _ord: di,
           hiRes: fullDs.res_mm != null && fullDs.res_mm <= 1.55,
           ultraB: fullDs.max_b != null && fullDs.max_b >= 3000,
-          sx: 0, sy: 0, sr: 3,
+          _tip: `${fullDs.tag} (${shortRepo}) · n=${fullDs.samples.toLocaleString()} · ${fullDs.res_mm ? fullDs.res_mm + "mm" : "--"} · b=${fullDs.max_b || "--"} · NDC=${fullDs.ndc || "--"}`,
+          sx: 0, sy: 0, rz: 0, sr: 3,
         };
       });
 
@@ -761,6 +1002,8 @@ function rebuildGalaxy(data) {
         cx, cy, cz,
         spread,
         stars,
+        _drawStars: stars.slice(),
+        _tip: `REPO · ${r.key} (${arm.label}) · ${r.dataset_count} datasets · ${r.samples.toLocaleString()} samples (click to inspect)`,
         screenX: 0, screenY: 0, screenR: 26,
       });
     });
@@ -768,20 +1011,37 @@ function rebuildGalaxy(data) {
 
   constellations.sort((a, b) => a.idx - b.idx);
   STATE.constellations = constellations;
+  STATE.dsToRepos = dsToRepos;
+  STATE._galReposRef = reposRef;
+  STATE._galDatasetsRef = datasetsRef;
+  STATE._galRev += 1;
 
   if (!STATE.selected) {
     STATE.selected = { kind: "hub", id: "fdh-hub" };
   }
 }
 
-function getFilteredDatasets() {
+function matchesEntityQuery(account, repoKey, extraFields, q) {
+  if (!q) return true;
+  if (repoKey && repoKey.toLowerCase().includes(q)) return true;
+  if (account && account.toLowerCase().includes(q)) return true;
+  for (const s of extraFields) {
+    if (s && s.toLowerCase().includes(q)) return true;
+  }
+  const am = STATE.accountMeta[account];
+  if (am && (am.label.toLowerCase().includes(q) || am.note.toLowerCase().includes(q))) return true;
+  const rm = STATE.repoMeta[repoKey];
+  if (rm && (rm.label.toLowerCase().includes(q) || rm.note.toLowerCase().includes(q))) return true;
+  return false;
+}
+
+function getFilteredDatasets(searchText = STATE.search) {
   if (!STATE.data) return [];
-  const q = STATE.search.trim().toLowerCase();
+  const q = String(searchText || "").trim().toLowerCase();
   return (STATE.data.datasets || []).filter(d => {
     if (STATE.domainFilter !== "all" && STATE.domainFilter !== "resources" && d.domain !== STATE.domainFilter) return false;
     if (STATE.orgFilter && classifyArmKey(d.account) !== STATE.orgFilter) return false;
-    if (q && !(d.id.toLowerCase().includes(q) || d.tag.toLowerCase().includes(q) || d.repo_key.toLowerCase().includes(q))) return false;
-    return true;
+    return matchesEntityQuery(d.account, d.repo_key, [d.id, d.tag], q);
   });
 }
 
@@ -856,19 +1116,33 @@ function syncBottomSelection(scrollIntoView = false) {
   if (kind === "resource") {
     targetEl = document.querySelector(`#pRes [data-res-id="${CSS.escape(id)}"]`);
   } else if (kind === "dataset") {
-    const dsEl = document.querySelector(`#pDatasets [data-ds="${CSS.escape(id)}"]`);
-    if (dsEl) { dsEl.classList.add("sel-row"); targetEl = dsEl; }
-    const topEl = document.querySelector(`#pTopDs [data-ds="${CSS.escape(id)}"]`);
-    if (topEl) topEl.classList.add("sel-row");
-    const benchEl = document.querySelector(`#pBench [data-ds="${CSS.escape(id)}"]`);
-    if (benchEl) benchEl.classList.add("sel-row");
     const dsObj = (STATE.data && STATE.data.datasets || []).find(x => x.id === id);
     if (dsObj) {
-      const rEl = document.querySelector(`#pRepos [data-repo="${CSS.escape(dsObj.repo_key)}"]`);
-      if (rEl) rEl.classList.add("sel-row");
+      const needExpand = STATE.collapsedAccounts.has(dsObj.account) || !STATE.expandedRepos.has(dsObj.repo_key);
+      if (needExpand) {
+        STATE.collapsedAccounts.delete(dsObj.account);
+        STATE.expandedRepos.add(dsObj.repo_key);
+        renderDatasetsPanel(true);
+      }
+      const expRepoEl = document.querySelector(`#pExplore [data-repo="${CSS.escape(dsObj.repo_key)}"]:not([data-ds])`);
+      if (expRepoEl) expRepoEl.classList.add("sel-row");
     }
+    const dsEl = document.querySelector(`#pDatasets [data-ds="${CSS.escape(id)}"]`);
+    if (dsEl) { dsEl.classList.add("sel-row"); targetEl = dsEl; }
+    const expDsEl = document.querySelector(`#pExplore [data-ds="${CSS.escape(id)}"]`);
+    if (expDsEl) expDsEl.classList.add("sel-row");
+    const benchEl = document.querySelector(`#pBench [data-ds="${CSS.escape(id)}"]`);
+    if (benchEl) benchEl.classList.add("sel-row");
   } else if (kind === "repo") {
-    targetEl = document.querySelector(`#pRepos [data-repo="${CSS.escape(id)}"]`);
+    const repoObj = (STATE.data && STATE.data.repos || []).find(x => x.key === id);
+    if (repoObj && STATE.collapsedAccounts.has(repoObj.account)) {
+      STATE.collapsedAccounts.delete(repoObj.account);
+      renderDatasetsPanel(true);
+    }
+    const treeRepoEl = document.querySelector(`#pDatasets .tree-repo-h[data-repo="${CSS.escape(id)}"]`);
+    if (treeRepoEl) { treeRepoEl.classList.add("sel-row"); targetEl = treeRepoEl; }
+    const expRepoEl = document.querySelector(`#pExplore [data-repo="${CSS.escape(id)}"]:not([data-ds])`);
+    if (expRepoEl) { expRepoEl.classList.add("sel-row"); if (!targetEl) targetEl = expRepoEl; }
   }
 
   if (targetEl) {
@@ -877,11 +1151,45 @@ function syncBottomSelection(scrollIntoView = false) {
   }
 }
 
+function renderGitHubAndResources(data, refreshOverlay = false) {
+  if (refreshOverlay) rebuildResources(data);
+  const gh = (data && data.github) || {};
+  const nrCount = (gh.need_review || []).length;
+
+  // 06 FDH RESOURCES (Shown inside FIBER DATA HUB Inspector on click)
+  document.getElementById("hRes").textContent = `${STATE.resources3d.length} items`;
+  document.getElementById("pRes").innerHTML = STATE.resources3d.map(r => `
+    <div class="res-row" data-res-id="${esc(r.id)}">
+      <span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><i class="dot-dom" style="background:${r.color}"></i>${esc(r.label)}</span>
+      <div class="bar-track"><div class="bar-fill ${r.barCls}" style="width:${Math.max(4, Math.min(100, r.pct))}%"></div></div>
+      <span style="text-align:right;font-weight:700;white-space:nowrap;">${esc(r.shortVal)}</span>
+    </div>`).join("");
+  bindEntityClicks("#pRes .res-row", "resource", "data-res-id");
+
+  // 07 FDH GitHub Pipeline
+  document.getElementById("hGh").textContent = `${nrCount} rev · ${gh.open_total || 0} open`;
+  const ghRows = [
+    [gh.need_review || [], "", "", "review"],
+    [(gh.closed_recent || []).slice(0, 7), "✓ ", " done", "closed"],
+    [(gh.in_progress || []).slice(0, 4), "", " ip", "active"],
+  ].flatMap(([list, pfx, cls, lbl]) =>
+    list.map(i => `<div class="iss-row"><a href="${esc(i.url)}" target="_blank">${pfx}#${i.number} ${esc(i.title)}</a><span class="iss-tag${cls}">${lbl}</span></div>`)
+  );
+  document.getElementById("pGh").innerHTML = ghRows.join("") || '<div class="empty-note">No GitHub data</div>';
+
+  if (refreshOverlay) {
+    updateSpotlight();
+    syncBottomSelection(false);
+    if (STATE.solar.open && STATE.solar.mode === "hub") {
+      openHubCard(STATE.solar.focusResId, true);
+    }
+  }
+}
+
 function renderData(data) {
   STATE.data = data;
+  const srcChanged = data.sources_config ? applySourcesConfig(data.sources_config) : false;
   const t = data.totals || {};
-  const gh = data.github || {};
-  const nrCount = (gh.need_review || []).length;
 
   const subEl = document.getElementById("subHeader");
   if (subEl) subEl.textContent = `brain.labsolver.org · qc-data ${data.qc_release_updated || ""} · ${data.fetch_seconds || 0}s sync`;
@@ -931,31 +1239,11 @@ function renderData(data) {
     });
   });
 
-  // 01 Dataset Explorer
+  // 01 Dataset Tree & 02 Merged Cohorts/Repos Search Panel
   renderDatasetsPanel();
+  renderExplorePanel(true);
 
-  const barRowHtml = (attrs, dotHtml, lbl, title, barCls, pct, valTxt, extraStyle = "") =>
-    `<div class="bar-row" ${attrs}${extraStyle}><span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"${title ? ` title="${title}"` : ""}>${dotHtml}${lbl}</span><div class="bar-track"><div class="bar-fill ${barCls}" style="width:${pct}%"></div></div><span style="text-align:right;font-weight:700;white-space:nowrap;">${valTxt}</span></div>`;
-
-  // 02 Largest Cohorts
-  const dsAll = getFilteredDatasets();
-  const maxS = dsAll.length ? dsAll[0].samples : 1;
-  document.getElementById("hTopDs").textContent = `top ${Math.min(18, dsAll.length)}`;
-  document.getElementById("pTopDs").innerHTML = dsAll.slice(0, 18).map(d =>
-    barRowHtml(`data-ds="${esc(d.id)}" data-repo="${esc(d.repo_key)}"`, `<i class="dot-dom dot-${d.domain}"></i>`, esc(d.tag), esc(d.id), d.domain === "human" ? "" : d.domain, Math.max(4, Math.round(100 * d.samples / maxS)), d.samples.toLocaleString())
-  ).join("") || '<div class="empty-note">No datasets</div>';
-  bindEntityClicks("#pTopDs .bar-row");
-
-  // 03 Repo Constellations
-  const repos = (data.repos || []).filter(r => (STATE.domainFilter === "all" || STATE.domainFilter === "resources") || r.domain === STATE.domainFilter);
-  const maxR = repos.length ? repos[0].samples : 1;
-  document.getElementById("hRepos").textContent = `${repos.length} groups`;
-  document.getElementById("pRepos").innerHTML = repos.map(r =>
-    barRowHtml(`data-repo="${esc(r.key)}"`, `<i class="dot-dom dot-${r.domain}"></i>`, esc(r.key.replace("data-", "")), `${esc(r.key)} (${r.dataset_count} sets)`, r.domain === "human" ? "" : r.domain, Math.max(4, Math.round(100 * r.samples / maxR)), r.samples.toLocaleString())
-  ).join("") || '<div class="empty-note">No repos</div>';
-  bindEntityClicks("#pRepos .bar-row", "repo", "data-repo");
-
-  // 04 Acquisition Physics
+  // 03 Acquisition Physics
   const phs = data.physics || {};
   const nds = Math.max(1, t.datasets || 1);
   document.getElementById("hPhys").textContent = `${t.datasets || 0} sets`;
@@ -981,45 +1269,268 @@ function renderData(data) {
     hiRes.map(d => benchRow(d, "--animal", `${d.res_mm}mm`)).join("");
   bindEntityClicks("#pBench .ds-row");
 
-  // 06 FDH RESOURCES (Shown inside FIBER DATA HUB Inspector on click)
-  document.getElementById("hRes").textContent = `${STATE.resources3d.length} items`;
-  document.getElementById("pRes").innerHTML = STATE.resources3d.map(r => `
-    <div class="res-row" data-res-id="${esc(r.id)}">
-      <span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><i class="dot-dom" style="background:${r.color}"></i>${esc(r.label)}</span>
-      <div class="bar-track"><div class="bar-fill ${r.barCls}" style="width:${Math.max(4, Math.min(100, r.pct))}%"></div></div>
-      <span style="text-align:right;font-weight:700;white-space:nowrap;">${esc(r.shortVal)}</span>
-    </div>`).join("");
-  bindEntityClicks("#pRes .res-row", "resource", "data-res-id");
-
-  // 07 FDH GitHub Pipeline
-  document.getElementById("hGh").textContent = `${nrCount} rev · ${gh.open_total || 0} open`;
-  const ghRows = [
-    [gh.need_review || [], "", "", "review"],
-    [(gh.closed_recent || []).slice(0, 7), "✓ ", " done", "closed"],
-    [(gh.in_progress || []).slice(0, 4), "", " ip", "active"],
-  ].flatMap(([list, pfx, cls, lbl]) =>
-    list.map(i => `<div class="iss-row"><a href="${esc(i.url)}" target="_blank">${pfx}#${i.number} ${esc(i.title)}</a><span class="iss-tag${cls}">${lbl}</span></div>`)
-  );
-  document.getElementById("pGh").innerHTML = ghRows.join("") || '<div class="empty-note">No GitHub data</div>';
+  renderGitHubAndResources(data, false);
 
   updateSpotlight();
   syncBottomSelection(false);
+  if (srcChanged) refreshOpenSolarDock();
 }
 
-function renderDatasetsPanel() {
-  const list = getFilteredDatasets();
-  document.getElementById("hDsCount").textContent = `${list.length} shown`;
-  document.getElementById("pDatasets").innerHTML = list.map(d => `
-    <div class="ds-row" data-ds="${esc(d.id)}" data-repo="${esc(d.repo_key)}">
-      <span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(d.id)}"><i class="dot-dom dot-${d.domain}"></i>${esc(d.tag)}</span>
-      <span style="color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(d.repo_key.replace('data-',''))}</span>
-      <span style="text-align:right;font-weight:700;">${d.samples}</span>
-      <span style="text-align:right;color:var(--muted);">${d.res_mm ? d.res_mm+'mm' : '--'}</span>
-      <span style="text-align:right;color:var(--pink);font-weight:700;">${d.ndc ? d.ndc.toFixed(2) : '--'}</span>
-    </div>`).join("") || '<div class="empty-note">No datasets match filter</div>';
-  bindEntityClicks("#pDatasets .ds-row");
-  syncBottomSelection(false);
+function barRowHtml(attrs, dotHtml, lbl, title, barCls, pct, valTxt, extraStyle = "") {
+  return `<div class="bar-row" ${attrs}${extraStyle}><span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"${title ? ` title="${title}"` : ""}>${dotHtml}${lbl}</span><div class="bar-track"><div class="bar-fill ${barCls}" style="width:${pct}%"></div></div><span style="text-align:right;font-weight:700;white-space:nowrap;">${valTxt}</span></div>`;
 }
+
+const EXPLORE_SORTS = {
+  cohorts: [
+    { key: "samples",  label: "Samples ↓",      dir: -1, val: d => d.samples,  fmt: v => v.toLocaleString(), cls: d => d.domain === "human" ? "" : d.domain },
+    { key: "res_mm",   label: "Resolution ↑",   dir: 1,  val: d => d.res_mm,   fmt: v => `${v}mm`,            cls: () => "animal", invertBar: true },
+    { key: "max_b",    label: "Max b-val ↓",    dir: -1, val: d => d.max_b,    fmt: v => `b=${v}`,            cls: () => "disease" },
+    { key: "ndc",      label: "Quality (NDC) ↓",dir: -1, val: d => d.ndc,      fmt: v => v.toFixed(2),        cls: () => "", fixedMax: 1.0 },
+    { key: "dwi_vols", label: "DWI Vols ↓",     dir: -1, val: d => d.dwi_vols, fmt: v => `${v}v`,             cls: () => "indigo" },
+    { key: "name",     label: "Name A–Z",       dir: 1,  val: d => d.samples,  fmt: v => v.toLocaleString(), cls: d => d.domain === "human" ? "" : d.domain, alpha: d => d.tag },
+  ],
+  repos: [
+    { key: "samples",       label: "Samples ↓",     dir: -1, val: r => r.samples,       fmt: v => v.toLocaleString(), cls: r => r.domain === "human" ? "" : r.domain },
+    { key: "dataset_count", label: "Datasets ↓",    dir: -1, val: r => r.dataset_count, fmt: v => `${v}d`,            cls: () => "indigo" },
+    { key: "med_res",       label: "Med Res ↑",     dir: 1,  val: r => r.med_res,       fmt: v => `${v}mm`,           cls: () => "animal", invertBar: true },
+    { key: "med_b",         label: "Med b-val ↓",   dir: -1, val: r => r.med_b,         fmt: v => `b=${v}`,           cls: () => "disease" },
+    { key: "med_ndc",       label: "Med NDC ↓",     dir: -1, val: r => r.med_ndc,       fmt: v => v.toFixed(2),       cls: () => "", fixedMax: 1.0 },
+    { key: "name",          label: "Name A–Z",      dir: 1,  val: r => r.samples,       fmt: v => v.toLocaleString(), cls: r => r.domain === "human" ? "" : r.domain, alpha: r => r.key },
+  ],
+};
+const _SORT_MODE_MAP = { res_mm: "med_res", med_res: "res_mm", max_b: "med_b", med_b: "max_b", ndc: "med_ndc", med_ndc: "ndc" };
+
+function syncExploreSortSelect() {
+  const sel = document.getElementById("exploreSort");
+  if (!sel) return;
+  const opts = EXPLORE_SORTS[STATE.exploreMode] || EXPLORE_SORTS.cohorts;
+  if (!opts.some(o => o.key === STATE.exploreSort)) {
+    const mapped = _SORT_MODE_MAP[STATE.exploreSort];
+    STATE.exploreSort = (mapped && opts.some(o => o.key === mapped)) ? mapped : "samples";
+  }
+  if (sel.dataset.mode !== STATE.exploreMode) {
+    sel.innerHTML = opts.map(o => `<option value="${o.key}">${esc(o.label)}</option>`).join("");
+    sel.dataset.mode = STATE.exploreMode;
+  }
+  sel.value = STATE.exploreSort;
+}
+
+function renderExplorePanel(skipSync = false) {
+  syncExploreSortSelect();
+  const isRepos = STATE.exploreMode === "repos";
+  const opts = EXPLORE_SORTS[STATE.exploreMode] || EXPLORE_SORTS.cohorts;
+  const spec = opts.find(o => o.key === STATE.exploreSort) || opts[0];
+  const q = STATE.exploreSearch.trim().toLowerCase();
+
+  let items = isRepos
+    ? (STATE.data && STATE.data.repos || []).filter(r => {
+        if (STATE.domainFilter !== "all" && STATE.domainFilter !== "resources" && r.domain !== STATE.domainFilter) return false;
+        if (STATE.orgFilter && classifyArmKey(r.account) !== STATE.orgFilter) return false;
+        return matchesEntityQuery(r.account, r.key, [r.repo], q);
+      })
+    : getFilteredDatasets(STATE.exploreSearch);
+
+  items = [...items].sort((a, b) => {
+    if (spec.alpha) return spec.alpha(a).localeCompare(spec.alpha(b));
+    const va = spec.val(a), vb = spec.val(b);
+    const aOk = va != null && va > 0, bOk = vb != null && vb > 0;
+    if (aOk !== bOk) return aOk ? -1 : 1;
+    if (aOk && va !== vb) return spec.dir * (va - vb);
+    return (b.samples || 0) - (a.samples || 0);
+  });
+
+  const validVals = items.map(spec.val).filter(v => v != null && v > 0);
+  const maxVal = spec.fixedMax || (validVals.length ? Math.max(...validVals) : 1);
+  const minVal = validVals.length ? Math.min(...validVals) : 1;
+
+  document.getElementById("hExploreCnt").textContent = String(items.length);
+  document.getElementById("pExplore").innerHTML = items.map(it => {
+    const v = spec.val(it);
+    const hasV = v != null && v > 0;
+    const pct = !hasV ? 2 : (spec.invertBar ? Math.max(6, Math.min(100, Math.round(100 * minVal / v))) : Math.max(4, Math.min(100, Math.round(100 * v / maxVal))));
+    const valTxt = hasV ? spec.fmt(v) : "--";
+    if (isRepos) {
+      const rm = STATE.repoMeta[it.key];
+      const tip = `${it.key}${rm && rm.note ? ` (${rm.note})` : ""} · ${it.dataset_count} sets · ${it.samples.toLocaleString()} samples · med ${it.med_res ? it.med_res + "mm" : "--"} · ${it.med_b ? "b=" + it.med_b : "--"} · NDC ${it.med_ndc != null ? it.med_ndc.toFixed(2) : "--"}`;
+      return barRowHtml(`data-repo="${esc(it.key)}"`, `<i class="dot-dom dot-${it.domain}"></i>`, esc(it.key.replace(/^data-/, "")), esc(tip), spec.cls(it), pct, valTxt);
+    }
+    const tip = `${it.id} · n=${it.samples.toLocaleString()} · ${it.res_mm ? it.res_mm + "mm" : "--"} · ${it.max_b ? "b=" + it.max_b : "--"} · ${it.dwi_vols ? it.dwi_vols + " vols" : "--"} · NDC ${it.ndc != null ? it.ndc.toFixed(2) : "--"}`;
+    return barRowHtml(`data-ds="${esc(it.id)}" data-repo="${esc(it.repo_key)}"`, `<i class="dot-dom dot-${it.domain}"></i>`, esc(it.tag), esc(tip), spec.cls(it), pct, valTxt);
+  }).join("") || `<div class="empty-note">No ${isRepos ? "repos" : "cohorts"} match filter</div>`;
+
+  if (!skipSync) syncBottomSelection(false);
+}
+
+(function bindExploreControls() {
+  const tabs = document.getElementById("exploreModeTabs");
+  if (tabs) {
+    tabs.addEventListener("click", (ev) => {
+      const btn = ev.target.closest(".seg-btn[data-emode]");
+      if (!btn) return;
+      const mode = btn.getAttribute("data-emode");
+      if (mode === STATE.exploreMode) return;
+      STATE.exploreMode = mode;
+      tabs.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+      renderExplorePanel();
+    });
+  }
+  const sortEl = document.getElementById("exploreSort");
+  if (sortEl) {
+    sortEl.addEventListener("change", () => {
+      STATE.exploreSort = sortEl.value;
+      renderExplorePanel();
+    });
+  }
+  const searchEl = document.getElementById("exploreSearch");
+  if (searchEl) {
+    searchEl.addEventListener("input", () => {
+      STATE.exploreSearch = searchEl.value;
+      renderExplorePanel();
+    });
+  }
+  const listEl = document.getElementById("pExplore");
+  if (listEl) {
+    listEl.addEventListener("click", (ev) => {
+      const row = ev.target.closest(".bar-row");
+      if (!row) return;
+      const dsId = row.getAttribute("data-ds");
+      if (dsId) selectEntity("dataset", dsId, false);
+      else {
+        const rk = row.getAttribute("data-repo");
+        if (rk) selectEntity("repo", rk, false);
+      }
+    });
+  }
+})();
+
+function _compareTreeOrder(aOrd, bOrd, aSamples, bSamples, aKey, bKey) {
+  if (aOrd !== bOrd) return aOrd - bOrd;
+  if (bSamples !== aSamples) return bSamples - aSamples;
+  return aKey.localeCompare(bKey);
+}
+
+function renderDatasetsPanel(skipSync = false) {
+  const list = getFilteredDatasets();
+  const forceExpand = STATE.search.trim().length > 0;
+  const acctMap = new Map();
+  for (const d of list) {
+    let a = acctMap.get(d.account);
+    if (!a) {
+      const am = STATE.accountMeta[d.account] || {};
+      a = {
+        id: d.account,
+        label: am.label || d.account.replace(/^data-/, ""),
+        note: am.note || "",
+        order: am.order != null ? am.order : 9999,
+        samples: 0,
+        dsCount: 0,
+        repoMap: new Map(),
+      };
+      acctMap.set(d.account, a);
+    }
+    a.samples += d.samples;
+    a.dsCount += 1;
+    let r = a.repoMap.get(d.repo_key);
+    if (!r) {
+      const rm = STATE.repoMeta[d.repo_key] || {};
+      r = {
+        key: d.repo_key,
+        repo: d.repo,
+        domain: d.domain,
+        note: rm.note || "",
+        order: rm.order != null ? rm.order : 9999,
+        samples: 0,
+        datasets: [],
+      };
+      a.repoMap.set(d.repo_key, r);
+    }
+    r.samples += d.samples;
+    r.datasets.push(d);
+  }
+
+  const accounts = Array.from(acctMap.values()).sort((a, b) =>
+    _compareTreeOrder(a.order, b.order, a.samples, b.samples, a.id, b.id)
+  );
+  document.getElementById("hDsCount").textContent = `${list.length}d · ${accounts.length}a`;
+
+  const html = accounts.map(a => {
+    const acctOpen = forceExpand || !STATE.collapsedAccounts.has(a.id);
+    const repos = Array.from(a.repoMap.values()).sort((x, y) =>
+      _compareTreeOrder(x.order, y.order, x.samples, y.samples, x.key, y.key)
+    );
+    const showId = a.label.toLowerCase() !== a.id.toLowerCase();
+    const noteHtml = a.note ? `<div class="tree-acct-note" title="${esc(a.note)}">${esc(a.note)}</div>` : "";
+    const reposHtml = acctOpen ? `<div class="tree-repos">${repos.map(r => {
+      const repoOpen = forceExpand || STATE.expandedRepos.has(r.key);
+      const repoTip = `${r.key}${r.note ? ` (${r.note})` : ""} · ${r.datasets.length} datasets · ${r.samples.toLocaleString()} samples (click to ${repoOpen ? "collapse" : "expand"})`;
+      const dsHtml = repoOpen ? `<div class="tree-ds-list">${r.datasets.map(d => `
+        <div class="ds-row" data-ds="${esc(d.id)}" data-repo="${esc(d.repo_key)}">
+          <span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(d.id)}"><i class="dot-dom dot-${d.domain}"></i>${esc(d.tag)}</span>
+          <span style="text-align:right;font-weight:700;">${d.samples}</span>
+          <span style="text-align:right;color:var(--muted);">${d.res_mm ? d.res_mm + "mm" : "--"}</span>
+          <span style="text-align:right;color:var(--pink);font-weight:700;">${d.ndc ? d.ndc.toFixed(2) : "--"}</span>
+        </div>`).join("")}</div>` : "";
+      return `<div class="tree-repo">
+        <div class="tree-repo-h" data-repo="${esc(r.key)}" title="${esc(repoTip)}">
+          <span class="tree-chev">${repoOpen ? "▾" : "▸"}</span>
+          <span class="tree-repo-lbl"><i class="dot-dom dot-${r.domain}"></i><span class="tree-repo-name">${esc(r.repo)}</span>${r.note ? `<span class="tree-repo-note">${esc(r.note)}</span>` : ""}</span>
+          <span class="tree-repo-stat">${r.datasets.length}d · <b>${r.samples.toLocaleString()}</b></span>
+          <button type="button" class="tree-open" data-open-repo="${esc(r.key)}" title="Inspect ${esc(r.key)} constellation" aria-label="Inspect ${esc(r.key)}">◉</button>
+        </div>${dsHtml}
+      </div>`;
+    }).join("")}</div>` : "";
+    return `<div class="tree-acct">
+      <div class="tree-acct-h" data-acct="${esc(a.id)}" title="${esc(`${a.id}${a.note ? " — " + a.note : ""} (${repos.length} repos, ${a.dsCount} datasets, ${a.samples.toLocaleString()} samples)`)}">
+        <div class="tree-acct-top">
+          <span class="tree-acct-l"><span class="tree-chev">${acctOpen ? "▾" : "▸"}</span><span class="tree-acct-name">${esc(a.label)}</span>${showId ? `<span class="tree-acct-id">${esc(a.id)}</span>` : ""}</span>
+          <span class="tree-acct-r"><span class="tree-cnt">${repos.length}r</span><span class="tree-num">${a.samples.toLocaleString()}</span></span>
+        </div>${noteHtml}
+      </div>${reposHtml}
+    </div>`;
+  }).join("");
+
+  document.getElementById("pDatasets").innerHTML = html || '<div class="empty-note">No datasets match filter</div>';
+  if (!skipSync) syncBottomSelection(false);
+}
+
+(function bindDatasetsTree() {
+  const el = document.getElementById("pDatasets");
+  if (!el) return;
+  el.addEventListener("click", (ev) => {
+    const openBtn = ev.target.closest(".tree-open[data-open-repo]");
+    if (openBtn) {
+      ev.stopPropagation();
+      selectEntity("repo", openBtn.getAttribute("data-open-repo"), false);
+      return;
+    }
+    const dsRow = ev.target.closest(".ds-row[data-ds]");
+    if (dsRow) {
+      selectEntity("dataset", dsRow.getAttribute("data-ds"), false);
+      return;
+    }
+    const repoRow = ev.target.closest(".tree-repo-h[data-repo]");
+    if (repoRow) {
+      const rk = repoRow.getAttribute("data-repo");
+      if (STATE.expandedRepos.has(rk)) STATE.expandedRepos.delete(rk);
+      else STATE.expandedRepos.add(rk);
+      renderDatasetsPanel();
+      return;
+    }
+    const acctRow = ev.target.closest(".tree-acct-h[data-acct]");
+    if (acctRow) {
+      const aid = acctRow.getAttribute("data-acct");
+      if (STATE.collapsedAccounts.has(aid)) STATE.collapsedAccounts.delete(aid);
+      else STATE.collapsedAccounts.add(aid);
+      renderDatasetsPanel();
+    }
+  });
+  el.addEventListener("dblclick", (ev) => {
+    const repoRow = ev.target.closest(".tree-repo-h[data-repo]");
+    if (repoRow && !ev.target.closest(".tree-open")) {
+      selectEntity("repo", repoRow.getAttribute("data-repo"), false);
+    }
+  });
+})();
 
 function bindEntityClicks(selector, kind = "dataset", attr = "data-ds") {
   document.querySelectorAll(selector).forEach(el => {
@@ -1039,8 +1550,11 @@ function updateSpotlight() {
     document.getElementById("spotBadge").textContent = `${(t.samples || 0).toLocaleString()} scans`;
     document.getElementById("spotBadge").style.background = "#5e574e";
     document.getElementById("spotDesc").textContent = `${t.datasets || 0} datasets · ${t.repos || 0} repos · Human ${(t.human_samples || 0).toLocaleString()} · Disease ${(t.disease_samples || 0).toLocaleString()} · Animal ${(t.animal_samples || 0).toLocaleString()}`;
-    document.getElementById("spotCli").textContent = `> OSN ${Number(st.osn_used_tb || 0).toFixed(2)}/${Number(st.osn_limit_tb || 10).toFixed(0)}TB · Archive ${Number(st.archive_used_tb || 0).toFixed(1)}/${Number(st.archive_limit_tb || 5).toFixed(0)}TB · ${gh.open_total || 0} open issues`;
-    document.getElementById("spotLinks").innerHTML = `<a href="#" id="btnOpenHubSpot">Inspect Resources ◉</a><a href="https://brain.labsolver.org" target="_blank">brain.labsolver.org ↗</a><a href="https://github.com/frankyeh/FiberDataHub" target="_blank">GitHub ↗</a>`;
+    const activeSrc = getActiveSource();
+    const ghWeb = getSourceWebBase(getSourceByType("github_releases"));
+    const projLink = ghWeb ? `<a href="${esc(ghWeb + "/" + FDH_REPO)}" target="_blank">Pipeline ↗</a>` : "";
+    document.getElementById("spotCli").textContent = `> source: ${activeSrc ? activeSrc.name : "--"} · ${STATE.sources.length} sources · ${gh.open_total || 0} open issues`;
+    document.getElementById("spotLinks").innerHTML = `<a href="#" id="btnOpenHubSpot">Inspect Resources ◉</a><a href="${esc(SOURCES_JSON_URL)}" target="_blank">sources.json ↗</a>${projLink}`;
     const bHub = document.getElementById("btnOpenHubSpot");
     if (bHub) bHub.addEventListener("click", (ev) => { ev.preventDefault(); openHubCard(null); });
     return;
@@ -1067,7 +1581,7 @@ function updateSpotlight() {
     document.getElementById("spotBadge").style.background = dom.hex;
     document.getElementById("spotDesc").textContent = `${d.repo_key} · ${dom.label} · ${d.res_mm ? d.res_mm+'mm' : '--'} · b=${d.max_b || '--'} · NDC=${d.ndc || '--'}`;
     document.getElementById("spotCli").textContent = `> ${d.dwi_vols || '--'} vols · contrast ${d.contrast || '--'} · outliers ${d.outliers || 0}`;
-    document.getElementById("spotLinks").innerHTML = `<a href="${esc(d.gh_url)}" target="_blank">GitHub ↗</a><a href="${esc(d.osn_url)}" target="_blank">OSN ↗</a><a href="#" id="btnOpenSolarSpot">Solar ◉</a>`;
+    document.getElementById("spotLinks").innerHTML = `${renderSourceLinksHtml(s => getSourceUrl(s, d.account, d.repo, d.tag))}<a href="#" id="btnOpenSolarSpot">Solar ◉</a>`;
     const bSol = document.getElementById("btnOpenSolarSpot");
     if (bSol) bSol.addEventListener("click", (ev) => { ev.preventDefault(); openSolarCard(d); });
     return;
@@ -1083,7 +1597,7 @@ function updateSpotlight() {
     document.getElementById("spotBadge").style.background = dom.hex;
     document.getElementById("spotDesc").textContent = `${r.dataset_count} datasets · ${dom.label} · med ${r.med_res || '--'}mm · b=${r.med_b || '--'} · NDC ${r.med_ndc || '--'}`;
     document.getElementById("spotCli").textContent = `> top: ${(r.top_tags || []).slice(0, 4).join(", ")}`;
-    document.getElementById("spotLinks").innerHTML = `<a href="${esc(r.gh_url)}" target="_blank">Releases ↗</a>`;
+    document.getElementById("spotLinks").innerHTML = renderSourceLinksHtml(s => getSourceUrl(s, r.account, r.repo));
   }
 }
 
@@ -1094,6 +1608,24 @@ const parseFiniteNum = (v) => (v !== null && v !== undefined && typeof v !== "bo
 
 // True 3D Rotating Alabaster-Porcelain Sphere + Tilted 3D Saturn Ring Band for FIBER DATA HUB:
 // Clean 5-station globe identity on the sphere + live totals, domain mix & OSN mirror telemetry curved around the Saturn ring!
+function makeUnitCircle(steps, inclusive = false) {
+  const out = [];
+  for (let s = 0, end = inclusive ? steps + 1 : steps; s < end; s++) {
+    const a = (s / steps) * Math.PI * 2;
+    out.push([Math.cos(a), Math.sin(a)]);
+  }
+  return out;
+}
+const UNIT_RING_72 = makeUnitCircle(72, true);
+const UNIT_RING_64 = makeUnitCircle(64, false);
+const UNIT_RING_56 = makeUnitCircle(56, false);
+const UNIT_RING_28 = makeUnitCircle(28, false);
+const MERIDIAN_LAT_20 = Array.from({ length: 21 }, (_, j) => {
+  const lat = -Math.PI * 0.48 + (j / 20) * Math.PI * 0.96;
+  return [Math.cos(lat), Math.sin(lat)];
+});
+let _hubGaugeCacheKey = null, _hubGaugeStepCols = null;
+
 function drawHubCore(ctx, coreC, cam, ts, tryPlaceLabel) {
   const { cosA, sinA, cosE, sinE, fov, fitScale, cx0, cy0 } = cam;
   const sr = Math.max(40, Math.min(90, 74 * coreC.sc));
@@ -1235,8 +1767,8 @@ function drawHubCore(ctx, coreC, cam, ts, tryPlaceLabel) {
     let drawing = false;
     ctx.beginPath();
     for (let j = 0; j <= mSegs; j++) {
-      const lat = -Math.PI * 0.48 + (j / mSegs) * Math.PI * 0.96;
-      const nx = Math.cos(lat) * sL, ny = Math.sin(lat), nz = Math.cos(lat) * cL;
+      const [cLat, sLat] = MERIDIAN_LAT_20[j];
+      const nx = cLat * sL, ny = sLat, nz = cLat * cL;
       const pCam = toCamSphere(surfR * nx, surfR * ny, surfR * nz);
       const nCam = camDir(nx, ny, nz);
       if ((nCam[0] * pCam.rx + nCam[1] * pCam.ry + nCam[2] * (pCam.rz + fov + 320)) < 0) {
@@ -1254,19 +1786,26 @@ function drawHubCore(ctx, coreC, cam, ts, tryPlaceLabel) {
     const latRad = 0.52;
     const cosL = Math.cos(latRad), sinL = Math.sin(latRad);
     const steps = 64;
-    const segList = osnPct != null ? [{ v: osnPct, col: osnCol }, { v: Math.max(0, 100 - osnPct), col: "rgba(156, 144, 130, 0.30)" }] : [];
-    const tot = segList.reduce((s, g) => s + (g.v || 0), 0);
-    const stepCols = new Array(steps).fill("rgba(156, 144, 130, 0.34)");
-    if (tot > 0) {
-      let cur = 0;
-      for (const sg of segList) {
-        if (!sg.v || sg.v <= 0) continue;
-        const cnt = Math.max(1, Math.round((sg.v / tot) * steps));
-        for (let j = 0; j < cnt && cur < steps; j++, cur++) stepCols[cur] = sg.col;
+    const gaugeKey = `${hasOsn ? 1 : 0}|${osnPct == null ? "null" : osnPct}|${osnCol}`;
+    if (gaugeKey !== _hubGaugeCacheKey) {
+      const segList = osnPct != null ? [{ v: osnPct, col: osnCol }, { v: Math.max(0, 100 - osnPct), col: "rgba(156, 144, 130, 0.30)" }] : [];
+      const tot = segList.reduce((s, g) => s + (g.v || 0), 0);
+      const cols = new Array(steps).fill("rgba(156, 144, 130, 0.34)");
+      if (tot > 0) {
+        let cur = 0;
+        for (const sg of segList) {
+          if (!sg.v || sg.v <= 0) continue;
+          const cnt = Math.max(1, Math.round((sg.v / tot) * steps));
+          for (let j = 0; j < cnt && cur < steps; j++, cur++) cols[cur] = sg.col;
+        }
       }
+      _hubGaugeCacheKey = gaugeKey;
+      _hubGaugeStepCols = cols;
     }
+    const stepCols = _hubGaugeStepCols;
     ctx.lineWidth = Math.max(2.0, 3.0 * scBand);
     ctx.lineCap = "butt";
+    let prevDrawnIdx = -2, prevP1 = null;
     for (let i = 0; i < steps; i++) {
       if (!hasOsn && (i % 2 === 1)) continue;
       const l0 = spin + (i / steps) * Math.PI * 2;
@@ -1278,8 +1817,10 @@ function drawHubCore(ctx, coreC, cam, ts, tryPlaceLabel) {
       const vLen = Math.hypot(mCam.rx, mCam.ry, mCam.rz + fov + 320) || 1;
       const fDot = -(nCam[0] * mCam.rx + nCam[1] * mCam.ry + nCam[2] * (mCam.rz + fov + 320)) / vLen;
       if (fDot <= 0.02) continue;
-      const p0 = projectSphere(surfR * cosL * Math.sin(l0), surfR * sinL, surfR * cosL * Math.cos(l0));
+      const p0 = (prevDrawnIdx === i - 1 && prevP1) ? prevP1 : projectSphere(surfR * cosL * Math.sin(l0), surfR * sinL, surfR * cosL * Math.cos(l0));
       const p1 = projectSphere(surfR * cosL * Math.sin(l1), surfR * sinL, surfR * cosL * Math.cos(l1));
+      prevDrawnIdx = i;
+      prevP1 = p1;
       ctx.strokeStyle = stepCols[i];
       ctx.globalAlpha = Math.min(0.95, Math.max(0.18, fDot * 1.35));
       ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
@@ -1349,7 +1890,7 @@ function drawHubCore(ctx, coreC, cam, ts, tryPlaceLabel) {
   };
 }
 
-let _uniCanvasCache = null, _solarCanvasCache = null, _miniCanvasCache = null, _shellElCache = null;
+let _uniCanvasCache = null, _solarCanvasCache = null, _miniCanvasCache = null, _shellElCache = null, _solarDockElCache = null;
 
 function drawUniverse(ts) {
   requestAnimationFrame(drawUniverse);
@@ -1424,9 +1965,9 @@ function drawUniverse(ts) {
   for (const [ringR, col] of [[118, "rgba(100,130,160,0.20)"], [295, "rgba(180,190,206,0.22)"], [505, "rgba(180,190,206,0.16)"], [725, "rgba(180,190,206,0.12)"]]) {
     ctx.strokeStyle = col;
     ctx.beginPath();
-    for (let s = 0; s <= 72; s++) {
-      const a = (s / 72) * Math.PI * 2;
-      const p = project(Math.cos(a) * ringR, 0, Math.sin(a) * ringR);
+    for (let s = 0; s < UNIT_RING_72.length; s++) {
+      const [c, sn] = UNIT_RING_72[s];
+      const p = project(c * ringR, 0, sn * ringR);
       if (s === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
     }
     ctx.stroke();
@@ -1474,7 +2015,7 @@ function drawUniverse(ts) {
     clickable.push({
       kind: "arm", id: arm.key, x: tp.x, y: tp.y - 2, r: Math.max(18, tw * 0.48), rz: tp.rz, priority: 2,
       arm,
-      tip: `${arm.label} · ${arm.repoCount} related repos · ${arm.samples.toLocaleString()} samples (click to filter arm)`
+      tip: arm._tip
     });
   }
 
@@ -1505,13 +2046,17 @@ function drawUniverse(ts) {
     const hubR = Math.max(6.5, Math.min(13.0, 4.8 + Math.log10(Math.max(1, c.repo.samples)) * 2.1)) * Math.min(1.3, p.sc);
     const nebR = Math.max(20, Math.min(54, Math.max(c.screenR * 1.15, hubR * 2.9)));
 
-    const projStars = c.stars.map(st => {
+    const drawStars = c._drawStars || (c._drawStars = c.stars.slice());
+    drawStars.length = c.stars.length;
+    for (let si = 0; si < c.stars.length; si++) {
+      const st = c.stars[si];
       const q = project(c.cx + st.dx, c.cy + st.dy, c.cz + st.dz);
-      st.sx = q.x; st.sy = q.y; st.sr = Math.max(1.8, st.size * Math.min(1.65, q.sc));
-      return { st, q };
-    }).sort((a, b) => b.q.rz - a.q.rz);
+      st.sx = q.x; st.sy = q.y; st.rz = q.rz; st.sr = Math.max(1.8, st.size * Math.min(1.65, q.sc));
+      drawStars[si] = st;
+    }
+    drawStars.sort((a, b) => (b.rz - a.rz) || (a._ord - b._ord));
 
-    const repoTip = `REPO · ${c.repo.key} (${c.armLabel}) · ${c.repo.dataset_count} datasets · ${c.repo.samples.toLocaleString()} samples (click to inspect)`;
+    const repoTip = c._tip;
     if (!dim) {
       const nSeed = c.nSeed != null ? c.nSeed : (c.nSeed = strHash(c.repo.key));
       drawGlowSprite(ctx, p.x, p.y, nebR * (isRepoSel ? 1.25 : isRepoHov ? 1.15 : 1.0), dom.rgb, isRepoSel ? 0.36 : isRepoHov ? 0.28 : 0.19);
@@ -1522,8 +2067,8 @@ function drawUniverse(ts) {
         ctx.strokeStyle = `rgba(${dom.rgb}, ${isRepoSel ? 0.36 : 0.24})`;
         ctx.lineWidth = isRepoSel ? 0.95 : 0.7;
         ctx.beginPath();
-        for (const { q } of projStars) {
-          ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+        for (const st of drawStars) {
+          ctx.moveTo(p.x, p.y); ctx.lineTo(st.sx, st.sy);
         }
         ctx.stroke();
         ctx.strokeStyle = `rgba(${dom.rgb}, ${isRepoSel ? 0.72 : 0.48})`;
@@ -1541,7 +2086,7 @@ function drawUniverse(ts) {
       reticleTarget = { x: p.x, y: p.y, r: Math.max(22, nebR * 0.78), color: dom.hex, label: `${String(c.idx + 1).padStart(2, "0")} ${c.repo.key}`, meta: `${c.armLabel} · ${c.repo.dataset_count} sets · ${c.repo.samples.toLocaleString()} samples` };
     }
 
-    for (const { st, q } of projStars) {
+    for (const st of drawStars) {
       const isSel = STATE.selected && STATE.selected.kind === "dataset" && STATE.selected.id === st.ds.id;
       const isHov = STATE.hovered && STATE.hovered.kind === "dataset" && STATE.hovered.id === st.ds.id;
       const r = st.sr * (isSel ? 1.35 : isHov ? 1.2 : 1.0);
@@ -1550,27 +2095,27 @@ function drawUniverse(ts) {
       if (!dim && (st.hiRes || st.ultraB)) {
         ctx.strokeStyle = st.ultraB ? "rgba(139, 103, 150, 0.52)" : "rgba(82, 138, 107, 0.52)";
         ctx.lineWidth = 0.95;
-        ctx.beginPath(); ctx.arc(q.x, q.y, r + 2.6, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(st.sx, st.sy, r + 2.6, 0, Math.PI * 2); ctx.stroke();
       }
-      drawSoftDot(ctx, q.x, q.y, r, isSel ? "26, 26, 34" : dom.rgb, alpha);
+      drawSoftDot(ctx, st.sx, st.sy, r, isSel ? "26, 26, 34" : dom.rgb, alpha);
       if (isSel || isHov) {
         ctx.strokeStyle = dom.hex;
         ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.arc(q.x, q.y, r + 3.0, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(st.sx, st.sy, r + 3.0, 0, Math.PI * 2); ctx.stroke();
       }
       if (isSel) {
         reticleTarget = {
-          x: q.x, y: q.y, r: Math.max(18, r + 10), color: dom.hex, label: st.ds.tag,
+          x: st.sx, y: st.sy, r: Math.max(18, r + 10), color: dom.hex, label: st.ds.tag,
           meta: `${st.ds.samples.toLocaleString()} samples · ${st.ds.res_mm ? st.ds.res_mm + "mm" : "--"} · b=${st.ds.max_b || "--"} · NDC=${st.ds.ndc || "--"}`
         };
       }
       if (!dim && (isSel || (STATE.zoom >= 1.65 && st.ds.samples >= 30))) {
-        pendingStarLabels.push({ tag: st.ds.tag, x: q.x + r + 4, y: q.y + 3, color: isSel ? dom.hex : "#2a2a38", force: isSel, samples: st.ds.samples || 0 });
+        pendingStarLabels.push({ tag: st.ds.tag, x: st.sx + r + 4, y: st.sy + 3, color: isSel ? dom.hex : "#2a2a38", force: isSel, samples: st.ds.samples || 0 });
       }
       clickable.push({
-        kind: "dataset", id: st.ds.id, x: q.x, y: q.y, r: Math.max(5.8, r + 2.2), rz: q.rz, priority: 1.8,
+        kind: "dataset", id: st.ds.id, x: st.sx, y: st.sy, r: Math.max(5.8, r + 2.2), rz: st.rz, priority: 1.8,
         ds: st.ds, repoKey: c.repo.key, col: dom.hex, parentX: p.x, parentY: p.y, sr: r,
-        tip: `${st.ds.tag} (${c.repo.key.replace("data-", "")}) · n=${st.ds.samples.toLocaleString()} · ${st.ds.res_mm ? st.ds.res_mm + "mm" : "--"} · b=${st.ds.max_b || "--"} · NDC=${st.ds.ndc || "--"}`
+        tip: st._tip
       });
     }
 
@@ -1633,8 +2178,9 @@ function drawUniverse(ts) {
 
   STATE.allNodes3d = clickable;
   if (reticleTarget) {
+    if (!_solarDockElCache || !_solarDockElCache.isConnected) _solarDockElCache = document.getElementById("solarDock");
     const tetherDock = (STATE.solar.open && STATE.selected && ["dataset", "repo", "hub", "resource"].includes(STATE.selected.kind))
-      ? document.getElementById("solarDock") : null;
+      ? _solarDockElCache : null;
     drawTargetingReticle(ctx, reticleTarget, ts, {
       W, H, minX: isCenterLayout ? 12 : 230, padR: isCenterLayout ? 14 : 125,
       dockEl: tetherDock, canvasEl: canvas, dockBelow: isCenterLayout,
@@ -1750,18 +2296,18 @@ function resetSolarCamera() {
   STATE.solar.panY = 0;
 }
 
-function openSolarDock(mode, cfg) {
+function openSolarDock(mode, cfg, preserveView = false) {
   STATE.solar.open = true;
   STATE.solar.mode = mode;
   STATE.solar.repo = cfg.repo || null;
   STATE.solar.ds = cfg.ds || null;
   STATE.solar.loading = false;
   STATE.solar.assets = null;
-  resetSolarCamera();
+  if (!preserveView) resetSolarCamera();
 
   const dockEl = document.getElementById("solarDock");
   dockEl.classList.add("open");
-  requestAnimationFrame(() => { try { dockEl.focus({ preventScroll: true }); } catch (e) {} });
+  if (!preserveView) requestAnimationFrame(() => { try { dockEl.focus({ preventScroll: true }); } catch (e) {} });
   document.querySelector(".graph-frame").classList.add("solar-open");
   document.getElementById("solarTitle").textContent = cfg.title;
   const repoEl = document.getElementById("solarRepo");
@@ -1778,7 +2324,7 @@ function openSolarDock(mode, cfg) {
   if (lblEl) lblEl.textContent = cfg.stageLabel;
 }
 
-function openHubCard(focusResId = null) {
+function openHubCard(focusResId = null, preserveView = false) {
   STATE.solar.focusResId = focusResId || null;
   const data = STATE.data || {};
   const t = data.totals || {};
@@ -1787,15 +2333,18 @@ function openHubCard(focusResId = null) {
   const st = getStorageMetrics(data);
   const resources = STATE.resources3d || [];
 
+  const ghWeb = getSourceWebBase(getSourceByType("github_releases"));
+  const hubSrcLinks = renderSourceLinksHtml(s => s.type === "github_releases" ? `${getSourceWebBase(s)}/${FDH_REPO}` : `${s.base}/`);
+  const srcNames = STATE.sources.map(s => `<strong>${esc(s.name)}</strong>`).join(", ") || "configured sources";
   openSolarDock("hub", {
     title: "FIBER DATA HUB",
-    repoText: "brain.labsolver.org · storage & resources",
+    repoText: `${PORTAL_URL.replace(/^https?:\/\//, "")} · ${STATE.sources.length} sources & resources`,
     badge: `${(t.samples || 0).toLocaleString()} scans`,
     badgeColor: "#5e574e",
     totalSize: `${t.datasets || 0} sets · ${t.repos || 0} repos`,
-    linksHtml: `<a href="https://brain.labsolver.org" target="_blank">brain.labsolver.org ↗</a><a href="https://uma1.osn.mghpcc.org/fiber-data-hub-public/" target="_blank">OSN S3 Mirror ↗</a><a href="https://github.com/frankyeh/FiberDataHub/issues" target="_blank">GitHub Pipeline ↗</a>`,
+    linksHtml: `<a href="${esc(SOURCES_JSON_URL)}" target="_blank">sources.json ↗</a>${hubSrcLinks}${ghWeb ? `<a href="${esc(ghWeb + "/" + FDH_REPO + "/issues")}" target="_blank">Issues ↗</a>` : ""}`,
     stageLabel: "FIBER DATA HUB / RESOURCES · STORAGE MIRRORS · DOMAIN BREAKDOWN",
-  });
+  }, preserveView);
 
   const focusRes = focusResId ? resources.find(r => r.id === focusResId) : null;
   const introBox = document.getElementById("solarIntro");
@@ -1803,7 +2352,7 @@ function openHubCard(focusResId = null) {
     introBox.className = "solar-intro has-note";
     introBox.innerHTML = focusRes
       ? `<div class="solar-intro-md"><strong>${esc(focusRes.label)}</strong> (${esc(focusRes.shortVal)}) — ${esc(focusRes.detail)}</div>`
-      : `<div class="solar-intro-md"><strong>Fiber Data Hub</strong> — ${(t.samples || 0).toLocaleString()} harmonized diffusion MRI scans across ${t.datasets || 0} datasets &amp; ${t.repos || 0} repositories. Dual-mirrored on <strong>OSN S3</strong> (${st.osn_used_tb.toFixed(2)}/${st.osn_limit_tb.toFixed(0)} TB), <strong>GitHub Releases</strong> (${(st.gh_assets/1000).toFixed(0)}K files), and <strong>${esc(st.archive_subtitle)}</strong> (${st.archive_used_tb.toFixed(1)}/${st.archive_limit_tb.toFixed(0)} TB).</div>`;
+      : `<div class="solar-intro-md"><strong>Fiber Data Hub</strong> — ${(t.samples || 0).toLocaleString()} harmonized diffusion MRI scans across ${t.datasets || 0} datasets &amp; ${t.repos || 0} repositories. Sources discovered from <code>sources.json</code>: ${srcNames}, backed by <strong>${esc(st.archive_subtitle)}</strong> (${st.archive_used_tb.toFixed(1)}/${st.archive_limit_tb.toFixed(0)} TB).</div>`;
   }
 
   document.getElementById("solarStats").innerHTML = `
@@ -1831,11 +2380,12 @@ function openHubCard(focusResId = null) {
       <a class="sfile-nm" href="#" data-hub-arm="${esc(a.key)}" style="color:${a.color}">◉ ${esc(a.label)} (${a.repoCount} repos)</a>
       <span class="sfile-sz">${(a.samples || 0).toLocaleString()} scans</span>
     </div>`).join("");
+  const flatSrc = getSourceByType("flat_http");
   const physHtml = [
     { k: "Hi-Res ≤ 1.5mm", v: `${phs.res_hi || 0} datasets` },
     { k: "Ultra-b ≥ 3000", v: `${phs.b_ultra || 0} datasets` },
     { k: "High NDC ≥ 0.90", v: `${phs.ndc_hi || 0} / ${t.datasets || 0}` },
-    { k: "OSN S3 Files", v: `${(st.osn_files || 0).toLocaleString()} mirrored` },
+    { k: `${flatSrc ? shortSourceLabel(flatSrc) : "Mirror"} Files`, v: `${(st.osn_files || 0).toLocaleString()} mirrored` },
     { k: "HPC Archive", v: `${(st.archive_files || 0).toLocaleString()} canonical` },
   ].map(x => `<div class="sfile-row"><span style="color:var(--ink);font-weight:700">${esc(x.k)}</span><span class="sfile-sz">${esc(x.v)}</span></div>`).join("");
   flBox.innerHTML = armsHtml + physHtml;
@@ -1849,7 +2399,21 @@ function openHubCard(focusResId = null) {
   });
 }
 
-function openRepoCard(repoObj) {
+function getRepoSolarData(repoObj) {
+  const dataRef = STATE.data;
+  const c = STATE.solar._repoCache;
+  if (c && c.repoKey === repoObj.key && c.dataRef === dataRef) return c;
+  const allDs = ((dataRef && dataRef.datasets) || [])
+    .filter(d => d.repo_key === repoObj.key)
+    .sort((a, b) => (b.samples || 0) - (a.samples || 0));
+  const medVolsArr = allDs.map(x => x.dwi_vols).filter(v => v != null && v > 0).sort((a, b) => a - b);
+  const medVols = medVolsArr.length ? medVolsArr[Math.floor(medVolsArr.length / 2)] : null;
+  const entry = { repoKey: repoObj.key, dataRef, allDs, shownDs: allDs.slice(0, 36), medVols };
+  STATE.solar._repoCache = entry;
+  return entry;
+}
+
+function openRepoCard(repoObj, preserveView = false) {
   const dom = DOM_COLOR[repoObj.domain] || DOM_COLOR.human;
   openSolarDock("repo", {
     repo: repoObj,
@@ -1858,18 +2422,20 @@ function openRepoCard(repoObj) {
     badge: `${repoObj.dataset_count} sets · ${dom.label}`,
     badgeColor: dom.hex,
     totalSize: `${repoObj.samples.toLocaleString()} samples`,
-    linksHtml: `<a href="${esc(repoObj.gh_url)}" target="_blank">GitHub Releases ↗</a><span style="color:var(--muted)">click any dataset star to inspect</span>`,
+    linksHtml: `${renderSourceLinksHtml(s => getSourceUrl(s, repoObj.account, repoObj.repo))}<span style="color:var(--muted)">click any dataset star to inspect</span>`,
     stageLabel: "REPOSITORY CONSTELLATION · CLICK ANY DATASET STAR + REPO VITALS RADAR",
-  });
+  }, preserveView);
 
   const introBox = document.getElementById("solarIntro");
   if (introBox) {
+    const am = STATE.accountMeta[repoObj.account];
+    const rm = STATE.repoMeta[repoObj.key];
+    const extraNotes = [am && am.note, rm && rm.note].filter(Boolean).join(" · ");
     introBox.className = "solar-intro has-note";
-    introBox.innerHTML = `<div class="solar-intro-md"><strong>${esc(repoObj.key)}</strong> — ${repoObj.dataset_count} harmonized diffusion MRI datasets (${repoObj.samples.toLocaleString()} total scans). Median specs: ${repoObj.med_res ? repoObj.med_res + " mm" : "--"} · ${repoObj.med_b ? "b=" + repoObj.med_b : "--"} · NDC ${repoObj.med_ndc != null ? repoObj.med_ndc.toFixed(3) : "--"}.</div>`;
+    introBox.innerHTML = `<div class="solar-intro-md"><strong>${esc(repoObj.key)}</strong> — ${repoObj.dataset_count} harmonized diffusion MRI datasets (${repoObj.samples.toLocaleString()} total scans).${extraNotes ? ` ${esc(extraNotes)}.` : ""} Median specs: ${repoObj.med_res ? repoObj.med_res + " mm" : "--"} · ${repoObj.med_b ? "b=" + repoObj.med_b : "--"} · NDC ${repoObj.med_ndc != null ? repoObj.med_ndc.toFixed(3) : "--"}.</div>`;
   }
 
-  const allDs = (STATE.data && STATE.data.datasets || []).filter(d => d.repo_key === repoObj.key)
-    .sort((a, b) => (b.samples || 0) - (a.samples || 0));
+  const { allDs } = getRepoSolarData(repoObj);
 
   document.getElementById("solarStats").innerHTML = `
     <div class="solar-stat"><div class="sk">SETS</div><div class="sv">${repoObj.dataset_count}</div></div>
@@ -1902,9 +2468,13 @@ function openRepoCard(repoObj) {
   });
 }
 
-async function openSolarCard(ds) {
+async function openSolarCard(ds, preserveView = false) {
   const dom = DOM_COLOR[ds.domain] || DOM_COLOR.human;
-  STATE.solar.activePlanet = "all";
+  const src = getActiveSource();
+  const srcId = src ? src.id : "";
+  const srcSig = STATE.sourcesSig;
+  const cacheKey = `${srcSig}::${srcId}:${ds.id}`;
+  if (!preserveView) STATE.solar.activePlanet = "all";
   openSolarDock("dataset", {
     ds,
     title: ds.tag,
@@ -1914,13 +2484,13 @@ async function openSolarCard(ds) {
     badge: `${ds.samples.toLocaleString()} · ${dom.label}`,
     badgeColor: dom.hex,
     totalSize: "syncing...",
-    linksHtml: `<a href="${esc(ds.gh_url)}" target="_blank">GitHub Release ↗</a><a href="${esc(ds.osn_url)}" target="_blank">OSN S3 Mirror ↗</a>`,
-    stageLabel: "SOLAR SYSTEM · .sz / .fz / .nii.gz PLANETS + SCIENTIFIC VITALS RADAR",
-  });
+    linksHtml: renderSourceLinksHtml(s => getSourceUrl(s, ds.account, ds.repo, ds.tag)),
+    stageLabel: `SOLAR SYSTEM (${src ? shortSourceLabel(src).toUpperCase() : "SOURCE"}) · .sz / .fz / .nii.gz PLANETS + SCIENTIFIC VITALS RADAR`,
+  }, preserveView);
 
-  renderSolarStats(ds, STATE.solar.cache[ds.id] || null);
-  if (STATE.solar.cache[ds.id]) {
-    STATE.solar.assets = STATE.solar.cache[ds.id];
+  renderSolarStats(ds, STATE.solar.cache[cacheKey] || null);
+  if (STATE.solar.cache[cacheKey]) {
+    STATE.solar.assets = STATE.solar.cache[cacheKey];
     renderSolarSidebar();
     return;
   }
@@ -1928,15 +2498,24 @@ async function openSolarCard(ds) {
   STATE.solar.loading = true;
   renderSolarSidebar();
   try {
-    const data = await fetchDatasetAssets(ds);
-    if (data && data.ok) STATE.solar.cache[ds.id] = data;
-    if (STATE.solar.ds && STATE.solar.ds.id === ds.id) {
+    let req = STATE.solar.pendingAssets[cacheKey];
+    if (!req) {
+      req = Promise.resolve().then(() => fetchDatasetAssets(ds, src)).finally(() => {
+        delete STATE.solar.pendingAssets[cacheKey];
+      });
+      STATE.solar.pendingAssets[cacheKey] = req;
+    }
+    const data = await req;
+    if (data && data.ok) STATE.solar.cache[cacheKey] = data;
+    const curSrc = getActiveSource();
+    if (STATE.solar.ds && STATE.solar.ds.id === ds.id && (curSrc ? curSrc.id : "") === srcId && STATE.sourcesSig === srcSig) {
       STATE.solar.assets = data;
       STATE.solar.loading = false;
       renderSolarSidebar();
     }
   } catch (e) {
-    if (STATE.solar.ds && STATE.solar.ds.id === ds.id) {
+    const curSrc = getActiveSource();
+    if (STATE.solar.ds && STATE.solar.ds.id === ds.id && (curSrc ? curSrc.id : "") === srcId && STATE.sourcesSig === srcSig) {
       STATE.solar.loading = false;
       STATE.solar.assets = { ok: false, error: (e && e.message) ? e.message : "fetch failed" };
       renderSolarSidebar();
@@ -2080,9 +2659,11 @@ function renderSolarSidebar() {
   const flBox = document.getElementById("solarFiles");
   renderSolarIntro(a, STATE.solar.ds);
 
+  const activeSrc = getActiveSource();
+  const srcLabel = (a && a.source_name) || (activeSrc && activeSrc.name) || "selected source";
   if (STATE.solar.loading) {
     document.getElementById("solarTotalSize").textContent = "loading...";
-    plBox.innerHTML = `<div class="empty-note">Fetching live GitHub release assets (.sz / .fz / .nii.gz)...</div>`;
+    plBox.innerHTML = `<div class="empty-note">Fetching live ${esc(srcLabel)} assets (.sz / .fz / .nii.gz)...</div>`;
     flBox.innerHTML = `<div class="empty-note">Waiting for asset manifest...</div>`;
     return;
   }
@@ -2096,7 +2677,10 @@ function renderSolarSidebar() {
   if (STATE.solar.ds) renderSolarStats(STATE.solar.ds, a);
 
   const dlHeader = (a.total_downloads != null) ? ` · ↓ ${fmtDl(a.total_downloads)}` : "";
-  document.getElementById("solarTotalSize").textContent = `${a.total_files.toLocaleString()} files · ${fmtBytes(a.total_bytes)}${dlHeader}`;
+  const partNote = a.truncated ? " · partial (rate-limited)" : "";
+  const szEl = document.getElementById("solarTotalSize");
+  szEl.textContent = `${a.total_files.toLocaleString()} files · ${fmtBytes(a.total_bytes)}${dlHeader}${partNote}`;
+  szEl.title = a.published_at ? `Manifest: ${a.published_at}` : "";
   const p = a.planets || {};
   const sz = p.sz || { count: 0, bytes: 0, downloads: 0, files: [] };
   const fz = p.fz || { count: 0, bytes: 0, downloads: 0, files: [] };
@@ -2139,14 +2723,14 @@ function renderSolarSidebar() {
     ? buckets[ak].files
     : [...(dz.files || []).slice(0, 6), ...(sz.files || []).slice(0, 25), ...(fz.files || []).slice(0, 25), ...(nii.files || []).slice(0, 25), ...(meta.files || []).slice(0, 12)];
 
-  const fallbackUrl = a.html_url || (STATE.solar.ds && STATE.solar.ds.gh_url) || "#";
+  const fallbackUrl = a.html_url || (STATE.solar.ds && getSourceUrl(activeSrc, STATE.solar.ds.account, STATE.solar.ds.repo, STATE.solar.ds.tag)) || "#";
   flBox.innerHTML = files.length
     ? files.map(f => {
         const dl = f.url || fallbackUrl;
         const dlCnt = (f.downloads != null && f.downloads > 0) ? `↓${fmtDl(f.downloads)} · ` : "";
         return `<div class="sfile-row"><a class="sfile-nm" href="${esc(dl)}" target="_blank" rel="noopener" download title="Download ${esc(f.name)} (${(f.downloads || 0).toLocaleString()} downloads)">↓ ${esc(f.name)}</a><span class="sfile-sz">${dlCnt}${fmtBytes(f.size)}</span></div>`;
       }).join("")
-    : `<div class="empty-note">No ${ak === "all" ? "" : ak} files in this release</div>`;
+    : `<div class="empty-note">No ${ak === "all" ? "" : ak + " "}files on ${esc(srcLabel)}${a.total_files === 0 ? " — switch source above to inspect other mirrors" : ""}</div>`;
 }
 
 function drawSolarCrosshair(ctx, sunP, solarW, H, alpha = 0.24) {
@@ -2272,9 +2856,7 @@ function drawHubSolar(ctx, W, H) {
 function drawRepoSolar(ctx, W, H, solarW, showRadar, sProj, stroke3DOrbit, trySolarLbl, sZoom, ts) {
   const repo = STATE.solar.repo;
   const dom = DOM_COLOR[repo.domain] || DOM_COLOR.human;
-  const allDs = (STATE.data && STATE.data.datasets || []).filter(d => d.repo_key === repo.key)
-    .sort((a, b) => (b.samples || 0) - (a.samples || 0));
-  const shownDs = allDs.slice(0, 36);
+  const { shownDs, medVols } = getRepoSolarData(repo);
   const orbitMax = Math.min(solarW * 0.44, H * 0.56, 150);
   const sunP = sProj(0, 0, 0);
 
@@ -2283,10 +2865,9 @@ function drawRepoSolar(ctx, W, H, solarW, showRadar, sProj, stroke3DOrbit, trySo
   drawSolarCrosshair(ctx, sunP, solarW, H, 0.22);
 
   for (const frac of [0.36, 0.66, 0.96]) {
-    const rRing = orbitMax * frac, pts = [];
-    for (let s = 0; s < 56; s++) { const a = (s / 56) * Math.PI * 2; pts.push([Math.cos(a) * rRing, 0, Math.sin(a) * rRing]); }
+    const rRing = orbitMax * frac;
     ctx.strokeStyle = `rgba(${dom.rgb}, 0.17)`; ctx.lineWidth = 0.85; ctx.setLineDash([3, 4]);
-    stroke3DOrbit(pts);
+    stroke3DOrbit(UNIT_RING_56, (c, sn) => sProj(c * rRing, 0, sn * rRing));
   }
   ctx.setLineDash([]);
 
@@ -2328,8 +2909,6 @@ function drawRepoSolar(ctx, W, H, solarW, showRadar, sProj, stroke3DOrbit, trySo
 
   if (showRadar) {
     const clamp01 = (v) => Math.max(0.06, Math.min(1.0, v));
-    const medVolsArr = allDs.map(x => x.dwi_vols).filter(v => v != null && v > 0).sort((a, b) => a - b);
-    const medVols = medVolsArr.length ? medVolsArr[Math.floor(medVolsArr.length / 2)] : null;
     const bLbl = repo.med_b == null ? "--" : (repo.med_b >= 10000 ? `${(repo.med_b / 1000).toFixed(0)}k` : `${repo.med_b}`);
     drawVitalsRadar(ctx, solarW, W, H, dom, [
       { k: "SCANS", val: clamp01(Math.log10((repo.samples || 1) + 1) / Math.log10(8000)), txt: `${repo.samples.toLocaleString()}` },
@@ -2363,7 +2942,17 @@ function drawSolarSystem(ts) {
     const sc = (sFov * sZoom) / Math.max(70, sFov + rz + 120);
     return { x: scx + rx * sc, y: scy + ry * sc, sc, rz };
   };
-  const stroke3DOrbit = (pts3d) => strokePoly2d(ctx, pts3d.map(pt => sProj(pt[0], pt[1], pt[2])), true);
+  const stroke3DOrbit = (unitPts, toProj) => {
+    if (!unitPts.length) return;
+    ctx.beginPath();
+    for (let s = 0; s < unitPts.length; s++) {
+      const [c, sn] = unitPts[s];
+      const p = toProj(c, sn);
+      if (s === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+    }
+    ctx.closePath();
+    ctx.stroke();
+  };
   const trySolarLbl = makeLabelPlacer();
 
   if (STATE.solar.mode === "repo" && STATE.solar.repo) {
@@ -2395,13 +2984,12 @@ function drawSolarSystem(ts) {
   ];
 
   for (const ob of orbits) {
-    const isSel = STATE.solar.activePlanet === ob.key, pts = [];
-    for (let s = 0; s < 64; s++) { const a0 = (s / 64) * Math.PI * 2; pts.push([Math.cos(a0) * ob.rad, Math.sin(a0) * ob.rad * ob.inc, Math.sin(a0) * ob.rad]); }
+    const isSel = STATE.solar.activePlanet === ob.key;
     ctx.save();
     ctx.strokeStyle = ob.count > 0 ? `rgba(${ob.rgb}, ${isSel ? 0.65 : 0.30})` : "rgba(180, 180, 200, 0.25)";
     ctx.lineWidth = isSel ? 1.6 : 1.0;
     if (ob.count === 0) ctx.setLineDash([4, 4]);
-    stroke3DOrbit(pts);
+    stroke3DOrbit(UNIT_RING_64, (c, sn) => sProj(c * ob.rad, sn * ob.rad * ob.inc, sn * ob.rad));
     ctx.restore();
   }
 
@@ -2422,20 +3010,18 @@ function drawSolarSystem(ts) {
       const semiA = baseScale * cp.frac, ecc = cp.ecc;
       const semiB = semiA * Math.sqrt(1 - ecc * ecc) * cp.bScale, focalShift = semiA * ecc;
       const cosT = Math.cos(cp.tilt), sinT = Math.sin(cp.tilt);
-      const cometPt = (E) => {
-        const lx = semiA * Math.cos(E) - focalShift, lz = semiB * Math.sin(E);
-        return [lx * cosT - lz * sinT, lz * cp.inc, lx * sinT + lz * cosT];
+      const cometProj = (cE, sE) => {
+        const lx = semiA * cE - focalShift, lz = semiB * sE;
+        return sProj(lx * cosT - lz * sinT, lz * cp.inc, lx * sinT + lz * cosT);
       };
-      const cPts = [];
-      for (let s = 0; s < 64; s++) cPts.push(cometPt((s / 64) * Math.PI * 2));
       ctx.save();
       ctx.strokeStyle = isMetaSel ? "rgba(2, 132, 199, 0.65)" : "rgba(2, 132, 199, 0.26)";
       ctx.lineWidth = isMetaSel ? 1.3 : 0.85; ctx.setLineDash([3, 4]);
-      stroke3DOrbit(cPts);
+      stroke3DOrbit(UNIT_RING_64, cometProj);
       ctx.restore();
 
-      const p3 = cometPt(solveKepler(cp.phase + cp.dir * ts * cp.speed, ecc));
-      cometBodies.push({ kind: "comet", name: f.name, p: sProj(p3[0], p3[1], p3[2]), idx: ci });
+      const kE = solveKepler(cp.phase + cp.dir * ts * cp.speed, ecc);
+      cometBodies.push({ kind: "comet", name: f.name, p: cometProj(Math.cos(kE), Math.sin(kE)), idx: ci });
     }
   }
 
@@ -2479,9 +3065,9 @@ function drawSolarSystem(ts) {
         ctx.beginPath(); ctx.arc(px, py, r + 4.5, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
       }
       if (ob.key === "fz" && dzCount > 0) {
-        const mAng = ts * 0.00075, mR3 = 18, mPts = [];
-        for (let s = 0; s < 28; s++) { const a0 = (s / 28) * Math.PI * 2; mPts.push([x3 + Math.cos(a0) * mR3, y3 + Math.sin(a0) * mR3 * 0.25, z3 + Math.sin(a0) * mR3]); }
-        ctx.strokeStyle = "rgba(217, 119, 6, 0.38)"; ctx.lineWidth = 0.8; stroke3DOrbit(mPts);
+        const mAng = ts * 0.00075, mR3 = 18;
+        ctx.strokeStyle = "rgba(217, 119, 6, 0.38)"; ctx.lineWidth = 0.8;
+        stroke3DOrbit(UNIT_RING_28, (c, sn) => sProj(x3 + c * mR3, y3 + sn * mR3 * 0.25, z3 + sn * mR3));
         const mp = sProj(x3 + Math.cos(mAng) * mR3, y3 + Math.sin(mAng) * mR3 * 0.25, z3 + Math.sin(mAng) * mR3);
         ctx.fillStyle = "#d97706"; ctx.beginPath(); ctx.arc(mp.x, mp.y, Math.max(2.6, 3.2 * mp.sc), 0, Math.PI * 2); ctx.fill();
       }
@@ -2571,7 +3157,18 @@ bind3DGestures(solarCanvasEl, {
 });
 
 function drawMiniMap() {
-  const cv = prepCanvas(_miniCanvasCache || (_miniCanvasCache = document.getElementById("miniCanvas")), 1.5);
+  const canvas = _miniCanvasCache || (_miniCanvasCache = document.getElementById("miniCanvas"));
+  if (!canvas) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  const entry = (typeof _CANVAS_CACHE !== "undefined") ? _CANVAS_CACHE.get(canvas) : null;
+  const selObj = STATE.selected;
+  const stateKey = `${STATE._galRev}|${STATE.orgFilter || ""}|${selObj ? selObj.kind : ""}|${selObj ? selObj.id : ""}`;
+  if (entry && entry.W >= 10 && entry.H >= 10 && canvas.width > 0 && canvas.height > 0) {
+    const expectedPw = Math.round(entry.W * dpr), expectedPh = Math.round(entry.H * dpr);
+    if (canvas.width === expectedPw && canvas.height === expectedPh
+        && STATE._miniKey === `${stateKey}|${entry.W}x${entry.H}@${dpr}|${expectedPw}x${expectedPh}`) return;
+  }
+  const cv = prepCanvas(canvas, 1.5);
   if (!cv) return;
   const { ctx, W, H } = cv;
   const mx0 = W * 0.5, my0 = H * 0.54;
@@ -2598,16 +3195,18 @@ function drawMiniMap() {
   // Single clean central FIBER DATA HUB marker on minimap
   ctx.fillStyle = "#5e574e";
   ctx.beginPath(); ctx.arc(mx0, my0, 3.6, 0, Math.PI * 2); ctx.fill();
+  const selRepos = (selObj && selObj.kind === "dataset") ? STATE.dsToRepos.get(selObj.id) : null;
   for (const c of STATE.constellations) {
     const x = mx0 + c.cx * scale, y = my0 + c.cz * scale;
-    const sel = STATE.selected && (
-      (STATE.selected.kind === "repo" && STATE.selected.id === c.repo.key) ||
-      (STATE.selected.kind === "dataset" && c.stars.some(s => s.ds.id === STATE.selected.id))
+    const sel = selObj && (
+      (selObj.kind === "repo" && selObj.id === c.repo.key) ||
+      (selRepos ? selRepos.has(c.repo.key) : false)
     );
     const dom = DOM_COLOR[c.repo.domain] || DOM_COLOR.human;
     ctx.fillStyle = sel ? dom.hex : "rgba(70,70,88,0.5)";
     ctx.beginPath(); ctx.arc(x, y, sel ? 3.2 : 1.6, 0, Math.PI * 2); ctx.fill();
   }
+  STATE._miniKey = `${stateKey}|${W}x${H}@${cv.dpr}|${canvas.width}x${canvas.height}`;
 }
 
 function hitTest(mx, my) {
@@ -2615,7 +3214,9 @@ function hitTest(mx, my) {
   // front stars/repos (rz < 0) visually drawn over the sphere win clicks; occluded back nodes (rz >= 0) behind the opaque sphere do not.
   const hits = [];
   for (const node of STATE.allNodes3d) {
-    const d = Math.hypot(node.x - mx, node.y - my);
+    const dx = node.x - mx, dy = node.y - my;
+    if (Math.abs(dx) > node.r || Math.abs(dy) > node.r) continue;
+    const d = Math.hypot(dx, dy);
     if (d <= node.r) hits.push({ ...node, d });
   }
   if (!hits.length) return null;
@@ -2757,16 +3358,50 @@ document.getElementById("btnReset").addEventListener("click", () => {
   applyFdhFitReset();
   STATE.orgFilter = null;
   STATE.search = "";
+  STATE.exploreSearch = "";
   document.getElementById("dsSearch").value = "";
+  const exS = document.getElementById("exploreSearch");
+  if (exS) exS.value = "";
   resetDomainTab();
   if (STATE.data) renderData(STATE.data);
 });
-async function fetchDatasetAssets(ds) {
+const srcSelectEl = document.getElementById("srcSelect");
+if (srcSelectEl) {
+  srcSelectEl.addEventListener("change", () => {
+    STATE.activeSourceId = srcSelectEl.value;
+    updateSpotlight();
+    refreshOpenSolarDock();
+  });
+}
+// Twin mirror of ux/fdh_universe.py (_SPLIT_TAG_RE / _accumulate_assets / UniverseState.get_dataset_assets)
+const _catalogCache = {};
+const _catalogPending = {};
+const _CATALOG_TTL_MS = 1800000;
+const _CATALOG_MAX = 24;
+const _SPLIT_TAG_RE = /_[1-9][0-9]?$/;
+
+function _encodePath(p) {
+  return String(p || "").replace(/^\/+/, "").split("/").map(encodeURIComponent).join("/");
+}
+
+function _fmtTs(raw) {
+  const s = String(raw || "").trim();
+  if (!s || s.endsWith(" UTC")) return s;
+  const out = s.slice(0, 19).replace("T", " ");
+  return s.endsWith("Z") ? out + " UTC" : out;
+}
+
+function _classifyAssets(ds, src, meta, items) {
   const mkBkt = (extra = {}) => ({ ...extra, count: 0, bytes: 0, downloads: 0, files: [] });
   const result = {
-    ok: false, account: ds.account, repo: ds.repo, tag: ds.tag,
-    name: "", body: "", published_at: "",
-    html_url: ds.gh_url || `https://github.com/${ds.account}/${ds.repo}/releases/tag/${ds.tag}`,
+    ok: true,
+    source_id: src ? src.id : "",
+    source_name: src ? src.name : "",
+    source_type: src ? src.type : "",
+    account: ds.account, repo: ds.repo, tag: ds.tag,
+    name: meta.name || "", body: meta.body || "", published_at: meta.published_at || "",
+    html_url: meta.html_url || getSourceUrl(src, ds.account, ds.repo, ds.tag),
+    truncated: Boolean(meta.truncated),
     total_files: 0, total_bytes: 0, total_downloads: 0,
     planets: {
       sz:  mkBkt({ label: ".sz", desc: "Source DWI" }),
@@ -2775,65 +3410,190 @@ async function fetchDatasetAssets(ds) {
     },
     dz: mkBkt(), meta: mkBkt(), error: "",
   };
-  const hdrs = { Accept: "application/vnd.github+json" };
-  const baseRepo = `https://api.github.com/repos/${encodeURIComponent(ds.account)}/${encodeURIComponent(ds.repo)}`;
-  const r = await fetch(`${baseRepo}/releases/tags/${encodeURIComponent(ds.tag)}`, { headers: hdrs });
-  if (r.status === 403) { result.error = "GitHub API rate limit (60 req/hr) reached — click GitHub Release ↗ below."; return result; }
-  if (!r.ok) { result.error = `GitHub API returned HTTP ${r.status}`; return result; }
-  const rel = await r.json();
-  result.name = (rel.name || "").trim();
-  result.body = (rel.body || "").slice(0, 16000);
-  result.published_at = (rel.published_at || "").slice(0, 19).replace("T", " ") + " UTC";
-  result.html_url = rel.html_url || result.html_url;
-  let allAssets = Array.isArray(rel.assets) ? [...rel.assets] : [];
-
-  const relId = rel.id;
-  let rem = parseInt(r.headers.get("X-RateLimit-Remaining") || "30", 10);
-  if (relId && allAssets.length >= 30 && rem > 2) {
-    const r1 = await fetch(`${baseRepo}/releases/${relId}/assets?per_page=100&page=1`, { headers: hdrs });
-    if (r1.ok) {
-      const p1 = await r1.json();
-      if (Array.isArray(p1)) allAssets = p1;
-      const m = (r1.headers.get("Link") || "").match(/[?&]page=(\d+)>;\s*rel="last"/);
-      const lastPage = m ? Math.min(7, parseInt(m[1], 10)) : 1;
-      rem = parseInt(r1.headers.get("X-RateLimit-Remaining") || "10", 10);
-      const maxPages = Math.min(lastPage, 1 + Math.max(0, rem - 2));
-      for (let pg = 2; pg <= maxPages; pg++) {
-        const rp = await fetch(`${baseRepo}/releases/${relId}/assets?per_page=100&page=${pg}`, { headers: hdrs });
-        if (!rp.ok) break;
-        const arr = await rp.json();
-        if (Array.isArray(arr)) allAssets.push(...arr);
-      }
-    }
-  }
-
-  for (const a of allAssets) {
-    const nm = a.name || "", sz = Number(a.size || 0), dl = Number(a.download_count || 0), nl = nm.toLowerCase();
+  for (const [nm, sz, dl, url] of items) {
+    const nl = nm.toLowerCase();
     result.total_files += 1; result.total_bytes += sz; result.total_downloads += dl;
     const b = (nl.endsWith(".sz") || nl.endsWith(".src.gz")) ? result.planets.sz
       : (nl.endsWith(".fz") || nl.endsWith(".fib.gz")) ? result.planets.fz
       : (nl.endsWith(".nii.gz") || nl.endsWith(".nii")) ? result.planets.nii
       : nl.endsWith(".dz") ? result.dz : result.meta;
     b.count += 1; b.bytes += sz; b.downloads += dl;
-    if (b.files.length < 100) b.files.push({ name: nm, size: sz, downloads: dl, url: a.browser_download_url || result.html_url });
+    if (b.files.length < 100) b.files.push({ name: nm, size: sz, downloads: dl, url: url || result.html_url });
   }
-  result.ok = true;
   return result;
+}
+
+async function _fetchRepoCatalog(src, ds) {
+  const rk = ds.repo_key || `${ds.account}/${ds.repo}`;
+  const slug = `${ds.account}_${ds.repo}`;
+  const ckey = `${STATE.sourcesSig}::${src.id}:${rk}`;
+  const now = Date.now();
+  const hit = _catalogCache[ckey];
+  if (hit && (now - hit.ts < _CATALOG_TTL_MS)) return hit.data;
+  if (_catalogPending[ckey]) return _catalogPending[ckey];
+  const rawMirrors = ((STATE.sourcesConfig && STATE.sourcesConfig.catalog_mirrors) || [])
+    .map(t => t.replace("{repo}", rk).replace("{repo_slug}", slug));
+  if (src.type === "flat_http" && src.base) {
+    const direct = `${src.base}/${rk}/index.json`;
+    if (!rawMirrors.includes(direct)) rawMirrors.push(direct);
+  }
+  // Prefer same-origin catalog mirror first in browsers to avoid cross-origin CORS failures
+  const sameOriginPrefix = location.origin + "/";
+  const ordered = [
+    ...rawMirrors.filter(u => u.startsWith(sameOriginPrefix)),
+    ...rawMirrors.filter(u => !u.startsWith(sameOriginPrefix)),
+  ];
+  const p = (async () => {
+    let lastErr = "catalog unavailable";
+    for (const u of ordered) {
+      try {
+        const r = await fetch(u);
+        if (!r.ok) { lastErr = `HTTP ${r.status}`; continue; }
+        const cat = await r.json();
+        if (cat && Array.isArray(cat.tags)) {
+          const keys = Object.keys(_catalogCache);
+          if (keys.length >= _CATALOG_MAX) {
+            const oldest = keys.reduce((a, b) => _catalogCache[a].ts <= _catalogCache[b].ts ? a : b);
+            delete _catalogCache[oldest];
+          }
+          _catalogCache[ckey] = { ts: Date.now(), data: cat };
+          return cat;
+        }
+      } catch (e) {
+        lastErr = (e && e.message) ? e.message : "network error";
+      }
+    }
+    throw new Error(`${src.name} catalog not available for ${rk} (${lastErr})`);
+  })().finally(() => { delete _catalogPending[ckey]; });
+  _catalogPending[ckey] = p;
+  return p;
+}
+
+function _extractCatalogDataset(cat, ds, src) {
+  let name = "", body = "", matchedTag = false;
+  const items = [];
+  for (const entry of (cat.tags || [])) {
+    const rawTag = String(entry.tag_name || "");
+    if (rawTag.replace(_SPLIT_TAG_RE, "") !== ds.tag) continue;
+    matchedTag = true;
+    if (!name && entry.name) name = String(entry.name).trim();
+    if (!body && entry.body) body = String(entry.body).slice(0, 16000);
+    for (const a of (entry.assets || [])) {
+      const mirrors = Array.isArray(a.mirrors) ? a.mirrors : [];
+      const urls = a.urls || {};
+      let url = "";
+      if (src.type === "flat_http") {
+        if (a.path && mirrors.includes(src.id)) url = `${src.base}/${_encodePath(a.path)}`;
+        else if (urls[src.id]) url = String(urls[src.id]);
+        else continue;
+      } else if (src.type === "github_releases") {
+        if (urls[src.id]) url = String(urls[src.id]);
+        else if (mirrors.includes(src.id) && src.download_base && a.name) {
+          url = `${src.download_base}/${encodeURIComponent(ds.account)}/${encodeURIComponent(ds.repo)}/releases/download/${encodeURIComponent(rawTag)}/${encodeURIComponent(a.name)}`;
+        } else continue;
+      } else {
+        continue;
+      }
+      items.push([a.name || "", Number(a.size || 0), Number(a.download_count || 0), url]);
+    }
+  }
+  if (!matchedTag) return { matchedTag: false, result: null };
+  return {
+    matchedTag: true,
+    result: _classifyAssets(ds, src, {
+      name, body,
+      published_at: _fmtTs(cat.generated_at || cat.date),
+      html_url: getSourceUrl(src, ds.account, ds.repo, ds.tag),
+    }, items),
+  };
+}
+
+async function fetchDatasetAssets(ds, srcArg) {
+  const src = srcArg || getActiveSource();
+  if (!src) return { ok: false, error: "No data source loaded from sources.json" };
+
+  if (src.type === "flat_http") {
+    try {
+      const cat = await _fetchRepoCatalog(src, ds);
+      const { matchedTag, result } = _extractCatalogDataset(cat, ds, src);
+      if (!matchedTag) return { ok: false, source_id: src.id, source_name: src.name, error: `Tag '${ds.tag}' not found in ${src.name} catalog` };
+      return result;
+    } catch (e) {
+      return { ok: false, source_id: src.id, source_name: src.name, error: (e && e.message) ? e.message : "catalog fetch failed" };
+    }
+  }
+
+  if (src.type === "github_releases") {
+    try {
+      const cat = await _fetchRepoCatalog(src, ds);
+      const { matchedTag, result } = _extractCatalogDataset(cat, ds, src);
+      if (matchedTag && result.total_files > 0) return result;
+    } catch (e) {}
+
+    const hdrs = { Accept: "application/vnd.github+json" };
+    const baseRepo = `${src.base}/repos/${encodeURIComponent(ds.account)}/${encodeURIComponent(ds.repo)}`;
+    const r = await fetch(`${baseRepo}/releases/tags/${encodeURIComponent(ds.tag)}`, { headers: hdrs });
+    if (r.status === 403) return { ok: false, source_id: src.id, source_name: src.name, error: `${src.name} API rate limit (60 req/hr) reached — switch source above or click link below.` };
+    if (!r.ok) return { ok: false, source_id: src.id, source_name: src.name, error: `${src.name} API returned HTTP ${r.status}` };
+    const rel = await r.json();
+    let allAssets = Array.isArray(rel.assets) ? [...rel.assets] : [];
+
+    const relId = rel.id;
+    let rem = parseInt(r.headers.get("X-RateLimit-Remaining") || "30", 10);
+    let truncated = false;
+    if (relId && allAssets.length >= 30) {
+      if (rem <= 1) {
+        truncated = true;
+      } else {
+        const r1 = await fetch(`${baseRepo}/releases/${relId}/assets?per_page=100&page=1`, { headers: hdrs });
+        if (!r1.ok) {
+          truncated = true;
+        } else {
+          const p1 = await r1.json();
+          if (Array.isArray(p1)) allAssets = p1;
+          const m = (r1.headers.get("Link") || "").match(/[?&]page=(\d+)>;\s*rel="last"/);
+          const lastPage = m ? parseInt(m[1], 10) : 1;
+          rem = parseInt(r1.headers.get("X-RateLimit-Remaining") || "10", 10);
+          for (let pg = 2; pg <= lastPage; pg++) {
+            if (rem <= 1) { truncated = true; break; }
+            const rp = await fetch(`${baseRepo}/releases/${relId}/assets?per_page=100&page=${pg}`, { headers: hdrs });
+            if (!rp.ok) { truncated = true; break; }
+            rem = parseInt(rp.headers.get("X-RateLimit-Remaining") || String(rem - 1), 10);
+            const arr = await rp.json();
+            if (Array.isArray(arr)) allAssets.push(...arr);
+          }
+        }
+      }
+    }
+    const htmlUrl = rel.html_url || getSourceUrl(src, ds.account, ds.repo, ds.tag);
+    return _classifyAssets(ds, src, {
+      name: (rel.name || "").trim(),
+      body: (rel.body || "").slice(0, 16000),
+      published_at: _fmtTs(rel.published_at),
+      html_url: htmlUrl,
+      truncated,
+    }, allAssets.map(a => [a.name || "", Number(a.size || 0), Number(a.download_count || 0), a.browser_download_url || htmlUrl]));
+  }
+
+  return { ok: false, source_id: src.id, source_name: src.name, error: `Unsupported source type: ${src.type}` };
 }
 
 async function fetchGitHubPipeline() {
   if (!STATE.data) return;
+  const ghSrc = getSourceByType("github_releases");
+  const ghWeb = getSourceWebBase(ghSrc);
   const fallback = () => {
     const el = document.getElementById("pGh");
-    if (el && !el.querySelector(".iss-row")) {
-      el.innerHTML = '<div class="iss-row"><a href="https://github.com/frankyeh/FiberDataHub/issues" target="_blank">Browse FiberDataHub Issues ↗</a><span class="iss-tag ip">github</span></div>';
+    if (el && !el.querySelector(".iss-row") && ghWeb) {
+      el.innerHTML = `<div class="iss-row"><a href="${esc(ghWeb + "/" + FDH_REPO + "/issues")}" target="_blank">Browse FiberDataHub Issues ↗</a><span class="iss-tag ip">issues</span></div>`;
     }
   };
+  if (!ghSrc) { fallback(); return; }
   try {
     const hdrs = { Accept: "application/vnd.github+json" };
     const [rOpen, rClosed] = await Promise.all([
-      fetch("https://api.github.com/repos/frankyeh/FiberDataHub/issues?state=open&per_page=100", { headers: hdrs }),
-      fetch("https://api.github.com/repos/frankyeh/FiberDataHub/issues?state=closed&per_page=8", { headers: hdrs }),
+      fetch(`${ghSrc.base}/repos/${FDH_REPO}/issues?state=open&per_page=100`, { headers: hdrs }),
+      fetch(`${ghSrc.base}/repos/${FDH_REPO}/issues?state=closed&per_page=8`, { headers: hdrs }),
     ]);
     if (!rOpen.ok) { fallback(); return; }
     const openRaw = (await rOpen.json()).filter(i => !i.pull_request);
@@ -2851,7 +3611,7 @@ async function fetchGitHubPipeline() {
       open_total: openRaw.length, need_review, in_progress, waiting_count,
       closed_recent: closedRaw.slice(0, 8).map(i => ({ number: i.number, title: i.title, url: i.html_url })),
     };
-    renderData(STATE.data);
+    renderGitHubAndResources(STATE.data, true);
   } catch (e) {
     fallback();
   }
@@ -2859,9 +3619,21 @@ async function fetchGitHubPipeline() {
 
 async function fetchUniverse() {
   try {
-    const r = await fetch("/assets/fdh_universe.json");
-    if (!r.ok) return;
-    const d = await r.json();
+    const [rData, rSrc] = await Promise.all([
+      fetch("/assets/fdh_universe.json"),
+      fetch(SOURCES_JSON_URL).catch(() => null),
+    ]);
+    let liveSrc = null;
+    if (rSrc && rSrc.ok) {
+      try {
+        liveSrc = await rSrc.json();
+        applySourcesConfig(liveSrc);
+      } catch (e) {}
+    }
+    if (!rData.ok) return;
+    const d = await rData.json();
+    if (liveSrc && Array.isArray(liveSrc.sources) && liveSrc.sources.length) d.sources_config = liveSrc;
+    else if (!STATE.sources.length && d.sources_config) applySourcesConfig(d.sources_config);
     if (!d.github) d.github = { open_total: 0, need_review: [], in_progress: [], waiting_count: 0, closed_recent: [] };
     renderData(d);
     fetchGitHubPipeline();
@@ -2873,12 +3645,11 @@ const MOBILE_UX = initResponsiveUX({
   hideSelector: "#fdhApp .cat-bar, #fdhApp .pipeline-strip, #fdhApp .grid-3, #fdhApp .grid-4",
   panels: [
     { id: "datasets", label: "01 DATASETS", el: document.getElementById("pDatasets").closest(".panel") },
-    { id: "top",      label: "02 TOP",      el: document.getElementById("pTopDs").closest(".panel") },
-    { id: "repos",    label: "03 REPOS",    el: document.getElementById("pRepos").closest(".panel") },
-    { id: "phys",     label: "04 PHYSICS",  el: document.getElementById("pPhys").closest(".panel") },
-    { id: "bench",    label: "05 BENCH",    el: document.getElementById("pBench").closest(".panel") },
-    { id: "res",      label: "06 RES",      el: document.getElementById("pRes").closest(".panel") },
-    { id: "gh",       label: "07 GITHUB",   el: document.getElementById("pGh").closest(".panel") },
+    { id: "explore",  label: "02 COHORTS",  el: document.getElementById("pExplore").closest(".panel") },
+    { id: "phys",     label: "03 PHYSICS",  el: document.getElementById("pPhys").closest(".panel") },
+    { id: "bench",    label: "04 BENCH",    el: document.getElementById("pBench").closest(".panel") },
+    { id: "res",      label: "05 RES",      el: document.getElementById("pRes").closest(".panel") },
+    { id: "gh",       label: "06 GITHUB",   el: document.getElementById("pGh").closest(".panel") },
   ],
   onLayoutChange: () => {
     const r = uniCanvas.getBoundingClientRect();
