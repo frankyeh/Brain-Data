@@ -364,7 +364,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
     <div class="top-l">
       <div class="brand">
         <span class="live-dot"></span>
-        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-09 19:04:38">v2026-12-09 19:04</span>
+        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-09 19:12:01">v2026-12-09 19:12</span>
       </div>
     </div>
     <div class="top-c">
@@ -764,10 +764,52 @@ function applySourcesConfig(cfg) {
   return prevSig !== nextSig || prevSrcId !== STATE.activeSourceId;
 }
 
+const TIB_BYTES = 1024 ** 4;
+const SRC_STAT_KEYS = ["src_files", "src_bytes", "src_fz", "src_sz", "src_nii", "src_dz"];
+
+function zeroSrcStats() {
+  return { src_files: 0, src_bytes: 0, src_fz: 0, src_sz: 0, src_nii: 0, src_dz: 0 };
+}
+
+function addSrcStats(dst, src) {
+  for (const k of SRC_STAT_KEYS) dst[k] += src[k] || 0;
+}
+
+function fmtFormatCounts(fz, sz, nii) {
+  return `${fmtDl(fz)} .fz · ${fmtDl(sz)} .sz · ${fmtDl(nii)} .nii`;
+}
+
+function fmtStorageLine(bytes, fz, sz, nii, parens = false) {
+  const fmts = fmtFormatCounts(fz, sz, nii);
+  return parens ? `${fmtBytes(bytes)} (${fmts})` : `${fmtBytes(bytes)} · ${fmts}`;
+}
+
+function srcStorageLine(o, parens = false) {
+  return (o && o.src_files != null) ? fmtStorageLine(o.src_bytes, o.src_fz, o.src_sz, o.src_nii, parens) : "";
+}
+
+function domDotHtml(domain, noFz = false) {
+  return `<i class="dot-dom dot-${domain}${noFz ? " no-fz" : ""}"></i>`;
+}
+
+function drawDatasetStar(ctx, x, y, r, dom, alpha, hasFz, selected = false) {
+  if (!hasFz) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = selected ? "rgba(26, 26, 34, 0.85)" : "rgba(255, 255, 255, 0.94)";
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = selected ? "#1a1a22" : dom.hex;
+    ctx.lineWidth = Math.max(1.3, r * 0.42);
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+    return;
+  }
+  drawSoftDot(ctx, x, y, r, selected ? "26, 26, 34" : dom.rgb, alpha);
+}
+
 function buildSourceSnapshot(raw, sid) {
   if (!raw || !Array.isArray(raw.datasets)) return raw;
-  const hasSrcMap = Boolean(sid) && raw.datasets.some(d => d && d.src && typeof d.src === "object");
-  if (!hasSrcMap) return raw;
+  if (!sid || !raw.datasets.some(d => d && d.src && typeof d.src === "object")) return raw;
 
   const datasets = [];
   const repoMap = new Map();
@@ -775,33 +817,24 @@ function buildSourceSnapshot(raw, sid) {
   const domSamples = { human: 0, disease: 0, animal: 0 };
   const domDatasets = { human: 0, disease: 0, animal: 0 };
   const phys = { res_hi: 0, res_mid: 0, res_lo: 0, b_ultra: 0, b_multi: 0, b_std: 0, ndc_hi: 0, ndc_mid: 0, ndc_lo: 0 };
-  let totFiles = 0, totBytes = 0, totFz = 0, totSz = 0, totNii = 0, totDz = 0, fzDatasets = 0;
+  const totSt = zeroSrcStats();
+  let fzDatasets = 0;
 
   for (const d of raw.datasets) {
     const sm = d.src && d.src[sid];
     if (!sm || ((sm.fz || 0) + (sm.sz || 0) + (sm.nii || 0) + (sm.dz || 0)) <= 0) continue;
     const item = {
       ...d,
-      src_files: sm.f || 0,
-      src_bytes: sm.b || 0,
-      src_fz: sm.fz || 0,
-      src_sz: sm.sz || 0,
-      src_nii: sm.nii || 0,
-      src_dz: sm.dz || 0,
+      src_files: sm.f || 0, src_bytes: sm.b || 0,
+      src_fz: sm.fz || 0, src_sz: sm.sz || 0, src_nii: sm.nii || 0, src_dz: sm.dz || 0,
     };
     datasets.push(item);
 
     const dom = item.domain || "human";
     domSamples[dom] = (domSamples[dom] || 0) + (item.samples || 0);
     domDatasets[dom] = (domDatasets[dom] || 0) + 1;
-    const ak = classifyArmKey(item.account);
-    orgs[ak] = (orgs[ak] || 0) + (item.samples || 0);
-    totFiles += item.src_files;
-    totBytes += item.src_bytes;
-    totFz += item.src_fz;
-    totSz += item.src_sz;
-    totNii += item.src_nii;
-    totDz += item.src_dz;
+    orgs[classifyArmKey(item.account)] += item.samples || 0;
+    addSrcStats(totSt, item);
     if (item.src_fz > 0) fzDatasets += 1;
 
     if (item.res_mm != null) phys[item.res_mm <= 1.55 ? "res_hi" : (item.res_mm <= 2.25 ? "res_mid" : "res_lo")] += 1;
@@ -812,8 +845,7 @@ function buildSourceSnapshot(raw, sid) {
     if (!rm) {
       rm = {
         key: item.repo_key, account: item.account, repo: item.repo, domain: dom,
-        samples: 0, dataset_count: 0, fz_datasets: 0,
-        src_files: 0, src_bytes: 0, src_fz: 0, src_sz: 0, src_nii: 0, src_dz: 0,
+        samples: 0, dataset_count: 0, fz_datasets: 0, ...zeroSrcStats(),
         ndcVals: [], resVals: [], bVals: [], datasets: [],
       };
       repoMap.set(item.repo_key, rm);
@@ -821,12 +853,7 @@ function buildSourceSnapshot(raw, sid) {
     rm.samples += item.samples || 0;
     rm.dataset_count += 1;
     if (item.src_fz > 0) rm.fz_datasets += 1;
-    rm.src_files += item.src_files;
-    rm.src_bytes += item.src_bytes;
-    rm.src_fz += item.src_fz;
-    rm.src_sz += item.src_sz;
-    rm.src_nii += item.src_nii;
-    rm.src_dz += item.src_dz;
+    addSrcStats(rm, item);
     if (item.ndc != null) rm.ndcVals.push(item.ndc);
     if (item.res_mm != null) rm.resVals.push(item.res_mm);
     if (item.max_b != null) rm.bVals.push(item.max_b);
@@ -836,16 +863,13 @@ function buildSourceSnapshot(raw, sid) {
   datasets.sort((a, b) => ((b.samples || 0) - (a.samples || 0)) || a.id.localeCompare(b.id));
   const repos = Array.from(repoMap.values()).map(rm => {
     rm.datasets.sort((a, b) => (b.samples || 0) - (a.samples || 0));
+    const { ndcVals, resVals, bVals, ...base } = rm;
     return {
-      key: rm.key, account: rm.account, repo: rm.repo, domain: rm.domain,
-      samples: rm.samples, dataset_count: rm.dataset_count, fz_datasets: rm.fz_datasets,
-      src_files: rm.src_files, src_bytes: rm.src_bytes,
-      src_fz: rm.src_fz, src_sz: rm.src_sz, src_nii: rm.src_nii, src_dz: rm.src_dz,
-      med_ndc: medianNum(rm.ndcVals, 3),
-      med_res: medianNum(rm.resVals, 2),
-      med_b: medianNum(rm.bVals),
+      ...base,
+      med_ndc: medianNum(ndcVals, 3),
+      med_res: medianNum(resVals, 2),
+      med_b: medianNum(bVals),
       top_tags: rm.datasets.slice(0, 6).map(x => x.tag),
-      datasets: rm.datasets,
     };
   }).sort((a, b) => ((b.samples || 0) - (a.samples || 0)) || a.key.localeCompare(b.key));
 
@@ -855,36 +879,27 @@ function buildSourceSnapshot(raw, sid) {
     _sourceId: sid,
     totals: {
       samples: domSamples.human + domSamples.disease + domSamples.animal,
-      datasets: datasets.length,
-      repos: repos.length,
+      datasets: datasets.length, repos: repos.length,
       human_samples: domSamples.human, disease_samples: domSamples.disease, animal_samples: domSamples.animal,
       human_datasets: domDatasets.human, disease_datasets: domDatasets.disease, animal_datasets: domDatasets.animal,
-      files: totFiles, bytes: totBytes, fz: totFz, sz: totSz, nii: totNii, dz: totDz, fz_datasets: fzDatasets,
+      files: totSt.src_files, bytes: totSt.src_bytes, fz: totSt.src_fz, sz: totSt.src_sz, nii: totSt.src_nii, dz: totSt.src_dz,
+      fz_datasets: fzDatasets,
     },
-    orgs,
-    physics: phys,
-    repos,
-    datasets,
+    orgs, physics: phys, repos, datasets,
   };
 }
 
 function refreshOpenSolarDock() {
   if (!STATE.solar.open) return;
-  if (STATE.solar.mode === "dataset" && STATE.solar.ds) {
-    const ds = ((STATE.data && STATE.data.datasets) || []).find(x => x.id === STATE.solar.ds.id);
-    if (ds) openSolarCard(ds, true);
-    else closeSolarCard();
-  } else if (STATE.solar.mode === "repo" && STATE.solar.repo) {
-    const repo = ((STATE.data && STATE.data.repos) || []).find(x => x.key === STATE.solar.repo.key);
-    if (repo) openRepoCard(repo, true);
-    else closeSolarCard();
-  } else if (STATE.solar.mode === "account" && STATE.solar.account) {
-    const acct = getAccountSummary(STATE.solar.account.id);
-    if (acct) openAccountCard(acct, true);
-    else closeSolarCard();
-  } else if (STATE.solar.mode === "hub") {
-    openHubCard(STATE.solar.focusResId, true);
-  }
+  const { mode, ds, repo, account, focusResId } = STATE.solar;
+  if (mode === "hub") { openHubCard(focusResId, true); return; }
+  const target = (mode === "dataset" && ds) ? (STATE.data && STATE.data.datasets || []).find(x => x.id === ds.id)
+    : (mode === "repo" && repo) ? (STATE.data && STATE.data.repos || []).find(x => x.key === repo.key)
+    : (mode === "account" && account) ? getAccountSummary(account.id) : null;
+  if (!target) { closeSolarCard(); return; }
+  if (mode === "dataset") openSolarCard(target, true);
+  else if (mode === "repo") openRepoCard(target, true);
+  else openAccountCard(target, true);
 }
 
 function getActiveSource() {
@@ -956,52 +971,45 @@ function buildFdhResources(data) {
 
   const srcTotals = (data && data.source_totals) || {};
   const rawDsTotal = Math.max(1, ((STATE.rawData && STATE.rawData.datasets) || (data && data.datasets) || []).length);
+  const osnLim = Math.max(0.1, st.osn_limit_tb);
   const sourceCards = STATE.sources.map((src, idx) => {
+    const isOsn = src.type === "flat_http" && src.id === "osn";
+    const isGh = src.type === "github_releases";
     const hostLabel = src.base.replace(/^https?:\/\//, "");
     const shortLbl = shortSourceLabel(src);
-    const rootUrl = src.type === "github_releases" ? fdhProjUrl : `${src.base}/`;
+    const rootUrl = isGh ? fdhProjUrl : `${src.base}/`;
     const stt = srcTotals[src.id] || null;
-    const osnLim = Math.max(0.1, st.osn_limit_tb);
-    const fmtSummary = stt ? `${fmtDl(stt.fz)} .fz · ${fmtDl(stt.sz)} .sz · ${fmtDl(stt.nii)} .nii` : "";
-    let spec;
-    if (src.type === "flat_http" && src.id === "osn") {
-      const usedTb = stt && stt.bytes > 0 ? stt.bytes / (1024 ** 4) : st.osn_used_tb;
+    const fmts = stt ? fmtFormatCounts(stt.fz, stt.sz, stt.nii) : "";
+    const base = { id: `fdh:src:${src.id}`, label: shortLbl.toUpperCase(), cli: `> ${hostLabel} (${src.type || "mirror"})` };
+    if (isOsn) {
+      const usedTb = stt && stt.bytes > 0 ? stt.bytes / TIB_BYTES : st.osn_used_tb;
       const files = stt ? stt.files : st.osn_files;
-      const dsCntSrc = stt ? stt.datasets : 0;
-      spec = {
-        shortVal: `${usedTb.toFixed(2)} / ${st.osn_limit_tb.toFixed(0)} TB`,
-        pct: Math.round(100 * usedTb / osnLim),
-        color: "#458585", barCls: "animal", size: 10.0,
-        detail: `${src.name}: ${usedTb.toFixed(2)} / ${st.osn_limit_tb.toFixed(0)} TB (${(100 * usedTb / osnLim).toFixed(1)}%) · ${files.toLocaleString()} files${fmtSummary ? ` (${fmtSummary})` : ""}${dsCntSrc ? ` · ${dsCntSrc} sets` : ""}`,
+      return {
+        ...base, shortVal: `${usedTb.toFixed(2)} / ${st.osn_limit_tb.toFixed(0)} TB`,
+        pct: Math.round(100 * usedTb / osnLim), color: "#458585", barCls: "animal", size: 10.0,
+        detail: `${src.name}: ${usedTb.toFixed(2)} / ${st.osn_limit_tb.toFixed(0)} TB (${(100 * usedTb / osnLim).toFixed(1)}%) · ${files.toLocaleString()} files${fmts ? ` (${fmts})` : ""}${stt ? ` · ${stt.datasets} sets` : ""}`,
         links: `<a href="${esc(rootUrl)}" target="_blank">${esc(shortLbl)} ↗</a><span style="color:var(--muted)">${fmtDl(files)} files${stt ? ` · ${fmtDl(stt.fz)} .fz` : ""}</span>`,
       };
-    } else if (src.type === "github_releases") {
-      const files = stt && stt.files > 0 ? stt.files : st.gh_assets;
-      const bytes = stt && stt.bytes > 0 ? stt.bytes : (st.gh_used_tb || 0) * (1024 ** 4);
-      const dsCntSrc = stt ? stt.datasets : 0;
-      spec = {
-        shortVal: bytes > 0 ? `${fmtBytes(bytes)} · ${fmtDl(files)}` : `${fmtDl(files)} files`,
-        pct: 100, color: "#b88b4a", barCls: "amber", size: 9.5,
-        detail: `${src.name}: ${files.toLocaleString()} assets${bytes > 0 ? ` (${fmtBytes(bytes)})` : ""}${fmtSummary ? ` · ${fmtSummary}` : ""}${dsCntSrc ? ` across ${dsCntSrc} datasets` : ` across ${st.gh_releases} releases`}`,
-        links: `<a href="${esc(rootUrl)}" target="_blank">${esc(FDH_REPO)} ↗</a><span style="color:var(--muted)">${stt ? `${fmtDl(stt.fz)} .fz · ${st.gh_releases} rels` : `${st.gh_releases} releases`}</span>`,
-      };
-    } else if (stt) {
-      spec = {
-        shortVal: stt.bytes > 0 ? `${fmtBytes(stt.bytes)} · ${fmtDl(stt.files)}` : `${fmtDl(stt.files)} files`,
-        pct: stt.datasets > 0 ? Math.min(100, Math.max(4, Math.round(100 * stt.datasets / rawDsTotal))) : 0,
-        color: idx % 2 ? "#458585" : "#b88b4a", barCls: idx % 2 ? "animal" : "amber", size: 9.4,
-        detail: `${src.name}: ${stt.files.toLocaleString()} files (${fmtBytes(stt.bytes)}) · ${fmtSummary} across ${stt.datasets} datasets`,
-        links: `<a href="${esc(rootUrl)}" target="_blank">${esc(shortLbl)} ↗</a><span style="color:var(--muted)">${stt.datasets} sets · ${fmtDl(stt.fz)} .fz</span>`,
-      };
-    } else {
-      spec = {
-        shortVal: src.type || src.id,
-        pct: 100, color: idx % 2 ? "#458585" : "#b88b4a", barCls: idx % 2 ? "animal" : "amber", size: 9.4,
-        detail: `${src.name} (${src.type || "mirror"}) · ${hostLabel}`,
-        links: `<a href="${esc(rootUrl)}" target="_blank">${esc(shortLbl)} ↗</a><span style="color:var(--muted)">sources.json</span>`,
-      };
     }
-    return { id: `fdh:src:${src.id}`, label: shortLbl.toUpperCase(), cli: `> ${hostLabel} (${src.type || "mirror"})`, ...spec };
+    const files = stt && stt.files > 0 ? stt.files : (isGh ? st.gh_assets : 0);
+    const bytes = stt && stt.bytes > 0 ? stt.bytes : (isGh ? (st.gh_used_tb || 0) * TIB_BYTES : 0);
+    const hasStats = Boolean(stt || isGh);
+    const linkLbl = isGh ? FDH_REPO : shortLbl;
+    const linkNote = !hasStats ? "sources.json"
+      : isGh ? (stt ? `${fmtDl(stt.fz)} .fz · ${st.gh_releases} rels` : `${st.gh_releases} releases`)
+      : `${stt.datasets} sets · ${fmtDl(stt.fz)} .fz`;
+    return {
+      ...base,
+      shortVal: !hasStats ? (src.type || src.id) : (bytes > 0 ? `${fmtBytes(bytes)} · ${fmtDl(files)}` : `${fmtDl(files)} files`),
+      pct: isGh || !stt ? 100 : (stt.datasets > 0 ? Math.min(100, Math.max(4, Math.round(100 * stt.datasets / rawDsTotal))) : 0),
+      color: isGh ? "#b88b4a" : (idx % 2 ? "#458585" : "#b88b4a"),
+      barCls: isGh ? "amber" : (idx % 2 ? "animal" : "amber"),
+      size: isGh ? 9.5 : 9.4,
+      detail: hasStats
+        ? `${src.name}: ${files.toLocaleString()} files${bytes > 0 ? ` (${fmtBytes(bytes)})` : ""}${fmts ? ` · ${fmts}` : ""}${stt ? ` across ${stt.datasets} datasets` : ` across ${st.gh_releases} releases`}`
+        : `${src.name} (${src.type || "mirror"}) · ${hostLabel}`,
+      links: `<a href="${esc(rootUrl)}" target="_blank">${esc(linkLbl)} ↗</a><span style="color:var(--muted)">${linkNote}</span>`,
+    };
   });
 
   return [
@@ -1130,14 +1138,12 @@ function rebuildGalaxy(data) {
       curvePts.push(spiralPoint(arm.baseAngle, armIdx, s / 48, rMax, sweep));
     }
     const tip = spiralPoint(arm.baseAngle, armIdx, 1.05, rMax, sweep);
-    const armSamples = items.reduce((acc, it) => acc + (it.r.samples || 0), 0);
-    const armDs = items.reduce((acc, it) => acc + (it.r.dataset_count || 0), 0);
-    const armFiles = items.reduce((acc, it) => acc + (it.r.src_files || 0), 0);
-    const armBytes = items.reduce((acc, it) => acc + (it.r.src_bytes || 0), 0);
-    const armFz = items.reduce((acc, it) => acc + (it.r.src_fz || 0), 0);
-    const armSz = items.reduce((acc, it) => acc + (it.r.src_sz || 0), 0);
-    const armNii = items.reduce((acc, it) => acc + (it.r.src_nii || 0), 0);
-    const armFzDs = items.reduce((acc, it) => acc + (it.r.fz_datasets || 0), 0);
+    let armSamples = 0, armDs = 0, armFiles = 0, armBytes = 0, armFz = 0, armSz = 0, armNii = 0, armFzDs = 0;
+    for (const { r } of items) {
+      armSamples += r.samples || 0; armDs += r.dataset_count || 0; armFzDs += r.fz_datasets || 0;
+      armFiles += r.src_files || 0; armBytes += r.src_bytes || 0;
+      armFz += r.src_fz || 0; armSz += r.src_sz || 0; armNii += r.src_nii || 0;
+    }
     const armStoreStr = armFiles > 0 ? ` · ${fmtBytes(armBytes)} · ${fmtDl(armFz)} .fz` : "";
     STATE.spiralArms3d.push({
       ...arm, armIdx, repoCount: cnt, datasetCount: armDs, samples: armSamples,
@@ -1184,17 +1190,17 @@ function rebuildGalaxy(data) {
         if (!repoSet) { repoSet = new Set(); dsToRepos.set(fullDs.id, repoSet); }
         repoSet.add(r.key);
         const hasFz = fullDs.src_fz == null ? true : fullDs.src_fz > 0;
-        const dsStoreStr = fullDs.src_files != null ? ` · ${fmtBytes(fullDs.src_bytes)} (${fullDs.src_fz} .fz · ${fullDs.src_sz} .sz · ${fullDs.src_nii} .nii)` : "";
+        const dsStoreStr = srcStorageLine(fullDs, true);
         return {
           ds: fullDs, dx, dy, dz, size: starSz, _ord: di, hasFz,
           hiRes: fullDs.res_mm != null && fullDs.res_mm <= 1.55,
           ultraB: fullDs.max_b != null && fullDs.max_b >= 3000,
-          _tip: `${fullDs.tag} (${shortRepo}) · n=${fullDs.samples.toLocaleString()} · ${fullDs.res_mm ? fullDs.res_mm + "mm" : "--"} · b=${fullDs.max_b || "--"} · NDC=${fullDs.ndc || "--"}${dsStoreStr}`,
+          _tip: `${fullDs.tag} (${shortRepo}) · n=${fullDs.samples.toLocaleString()} · ${fullDs.res_mm ? fullDs.res_mm + "mm" : "--"} · b=${fullDs.max_b || "--"} · NDC=${fullDs.ndc || "--"}${dsStoreStr ? " · " + dsStoreStr : ""}`,
           sx: 0, sy: 0, rz: 0, sr: 3,
         };
       });
 
-      const repoStoreStr = r.src_files != null ? ` · ${fmtBytes(r.src_bytes)} (${fmtDl(r.src_fz)} .fz · ${fmtDl(r.src_sz)} .sz · ${fmtDl(r.src_nii)} .nii)` : "";
+      const repoStoreStr = srcStorageLine(r, true);
       constellations.push({
         idx: globalIdx,
         armKey: arm.key,
@@ -1206,7 +1212,7 @@ function rebuildGalaxy(data) {
         spread,
         stars,
         _drawStars: stars.slice(),
-        _tip: `REPO · ${r.key} (${arm.label}) · ${r.dataset_count} datasets · ${r.samples.toLocaleString()} samples${repoStoreStr} (click to inspect)`,
+        _tip: `REPO · ${r.key} (${arm.label}) · ${r.dataset_count} datasets · ${r.samples.toLocaleString()} samples${repoStoreStr ? " · " + repoStoreStr : ""} (click to inspect)`,
         screenX: 0, screenY: 0, screenR: 26,
       });
     });
@@ -1662,28 +1668,29 @@ function barRowHtml(attrs, dotHtml, lbl, title, barCls, pct, valTxt, extraStyle 
   return `<div class="bar-row" ${attrs}${extraStyle}><span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"${title ? ` title="${title}"` : ""}>${dotHtml}${lbl}</span><div class="bar-track"><div class="bar-fill ${barCls}" style="width:${pct}%"></div></div><span style="text-align:right;font-weight:700;white-space:nowrap;">${valTxt}</span></div>`;
 }
 
+const _SRC_SORTS = [
+  { key: "src_bytes", label: "Size ↓",      dir: -1, val: x => x.src_bytes, fmt: v => fmtBytes(v), cls: () => "amber" },
+  { key: "src_files", label: "Files ↓",     dir: -1, val: x => x.src_files, fmt: v => fmtDl(v),    cls: () => "indigo" },
+  { key: "src_fz",    label: ".fz Files ↓", dir: -1, val: x => x.src_fz,    fmt: v => fmtDl(v),    cls: () => "indigo" },
+];
 const EXPLORE_SORTS = {
   cohorts: [
-    { key: "samples",   label: "Samples ↓",      dir: -1, val: d => d.samples,   fmt: v => v.toLocaleString(), cls: d => d.domain === "human" ? "" : d.domain },
-    { key: "src_bytes", label: "Size ↓",         dir: -1, val: d => d.src_bytes, fmt: v => fmtBytes(v),        cls: () => "amber" },
-    { key: "src_files", label: "Files ↓",        dir: -1, val: d => d.src_files, fmt: v => fmtDl(v),           cls: () => "indigo" },
-    { key: "src_fz",    label: ".fz Files ↓",    dir: -1, val: d => d.src_fz,    fmt: v => fmtDl(v),           cls: () => "indigo" },
-    { key: "res_mm",    label: "Resolution ↑",   dir: 1,  val: d => d.res_mm,    fmt: v => `${v}mm`,           cls: () => "animal", invertBar: true },
-    { key: "max_b",     label: "Max b-val ↓",    dir: -1, val: d => d.max_b,     fmt: v => `b=${v}`,           cls: () => "disease" },
-    { key: "ndc",       label: "Quality (NDC) ↓",dir: -1, val: d => d.ndc,       fmt: v => v.toFixed(2),       cls: () => "", fixedMax: 1.0 },
-    { key: "dwi_vols",  label: "DWI Vols ↓",     dir: -1, val: d => d.dwi_vols,  fmt: v => `${v}v`,            cls: () => "indigo" },
-    { key: "name",      label: "Name A–Z",       dir: 1,  val: d => d.samples,   fmt: v => v.toLocaleString(), cls: d => d.domain === "human" ? "" : d.domain, alpha: d => d.tag },
+    { key: "samples",   label: "Samples ↓",      dir: -1, val: d => d.samples,  fmt: v => v.toLocaleString(), cls: d => d.domain === "human" ? "" : d.domain },
+    ..._SRC_SORTS,
+    { key: "res_mm",    label: "Resolution ↑",   dir: 1,  val: d => d.res_mm,   fmt: v => `${v}mm`,           cls: () => "animal", invertBar: true },
+    { key: "max_b",     label: "Max b-val ↓",    dir: -1, val: d => d.max_b,    fmt: v => `b=${v}`,           cls: () => "disease" },
+    { key: "ndc",       label: "Quality (NDC) ↓",dir: -1, val: d => d.ndc,      fmt: v => v.toFixed(2),       cls: () => "", fixedMax: 1.0 },
+    { key: "dwi_vols",  label: "DWI Vols ↓",     dir: -1, val: d => d.dwi_vols, fmt: v => `${v}v`,            cls: () => "indigo" },
+    { key: "name",      label: "Name A–Z",       dir: 1,  val: d => d.samples,  fmt: v => v.toLocaleString(), cls: d => d.domain === "human" ? "" : d.domain, alpha: d => d.tag },
   ],
   repos: [
-    { key: "samples",       label: "Samples ↓",     dir: -1, val: r => r.samples,       fmt: v => v.toLocaleString(), cls: r => r.domain === "human" ? "" : r.domain },
-    { key: "src_bytes",     label: "Size ↓",        dir: -1, val: r => r.src_bytes,     fmt: v => fmtBytes(v),        cls: () => "amber" },
-    { key: "src_files",     label: "Files ↓",       dir: -1, val: r => r.src_files,     fmt: v => fmtDl(v),           cls: () => "indigo" },
-    { key: "src_fz",        label: ".fz Files ↓",   dir: -1, val: r => r.src_fz,        fmt: v => fmtDl(v),           cls: () => "indigo" },
-    { key: "dataset_count", label: "Datasets ↓",    dir: -1, val: r => r.dataset_count, fmt: v => `${v}d`,            cls: () => "indigo" },
-    { key: "med_res",       label: "Med Res ↑",     dir: 1,  val: r => r.med_res,       fmt: v => `${v}mm`,           cls: () => "animal", invertBar: true },
-    { key: "med_b",         label: "Med b-val ↓",   dir: -1, val: r => r.med_b,         fmt: v => `b=${v}`,           cls: () => "disease" },
-    { key: "med_ndc",       label: "Med NDC ↓",     dir: -1, val: r => r.med_ndc,       fmt: v => v.toFixed(2),       cls: () => "", fixedMax: 1.0 },
-    { key: "name",          label: "Name A–Z",      dir: 1,  val: r => r.samples,       fmt: v => v.toLocaleString(), cls: r => r.domain === "human" ? "" : r.domain, alpha: r => r.key },
+    { key: "samples",       label: "Samples ↓",   dir: -1, val: r => r.samples,       fmt: v => v.toLocaleString(), cls: r => r.domain === "human" ? "" : r.domain },
+    ..._SRC_SORTS,
+    { key: "dataset_count", label: "Datasets ↓",  dir: -1, val: r => r.dataset_count, fmt: v => `${v}d`,            cls: () => "indigo" },
+    { key: "med_res",       label: "Med Res ↑",   dir: 1,  val: r => r.med_res,       fmt: v => `${v}mm`,           cls: () => "animal", invertBar: true },
+    { key: "med_b",         label: "Med b-val ↓", dir: -1, val: r => r.med_b,         fmt: v => `b=${v}`,           cls: () => "disease" },
+    { key: "med_ndc",       label: "Med NDC ↓",   dir: -1, val: r => r.med_ndc,       fmt: v => v.toFixed(2),       cls: () => "", fixedMax: 1.0 },
+    { key: "name",          label: "Name A–Z",    dir: 1,  val: r => r.samples,       fmt: v => v.toLocaleString(), cls: r => r.domain === "human" ? "" : r.domain, alpha: r => r.key },
   ],
 };
 const _SORT_MODE_MAP = { res_mm: "med_res", med_res: "res_mm", max_b: "med_b", med_b: "max_b", ndc: "med_ndc", med_ndc: "ndc" };
@@ -1784,7 +1791,7 @@ function renderProtoPanel(skipSync = false) {
     const secTxt = spec.sec(d) || `n=${d.samples}`;
     const tip = `${d.id} · n=${d.samples.toLocaleString()} · ${d.res_mm ? d.res_mm + "mm" : "--"} · ${d.max_b ? "b=" + d.max_b : "--"} · ${d.dwi_vols ? d.dwi_vols + " vols" : "--"} · NDC ${d.ndc != null ? d.ndc.toFixed(2) : "--"}${d.contrast != null ? " · contrast " + d.contrast.toFixed(2) : ""}`;
     return `<div class="proto-row" data-ds="${esc(d.id)}" data-repo="${esc(d.repo_key)}" title="${esc(tip)}">
-      <span class="proto-name"><i class="dot-dom dot-${d.domain}${d.src_fz === 0 ? " no-fz" : ""}"></i>${esc(d.tag)}</span>
+      <span class="proto-name">${domDotHtml(d.domain, d.src_fz === 0)}${esc(d.tag)}</span>
       <span class="proto-pri" style="color:var(${hasV ? spec.col : "--muted"})">${esc(priTxt)}</span>
       <span class="proto-sec">${esc(secTxt)}</span>
     </div>`;
@@ -1843,15 +1850,16 @@ function renderExplorePanel(skipSync = false) {
     const hasV = v != null && v > 0;
     const pct = !hasV ? 2 : (spec.invertBar ? Math.max(6, Math.min(100, Math.round(100 * minVal / v))) : Math.max(4, Math.min(100, Math.round(100 * v / maxVal))));
     const valTxt = hasV ? spec.fmt(v) : "--";
-    const noFzCls = it.src_fz === 0 ? " no-fz" : "";
-    const stInfo = it.src_files != null ? ` · ${fmtBytes(it.src_bytes)} (${it.src_fz} .fz · ${it.src_sz} .sz · ${it.src_nii} .nii)` : "";
+    const dot = domDotHtml(it.domain, it.src_fz === 0);
+    const st = srcStorageLine(it, true);
+    const stInfo = st ? ` · ${st}` : "";
     if (isRepos) {
       const rm = STATE.repoMeta[it.key];
       const tip = `${it.key}${rm && rm.note ? ` (${rm.note})` : ""} · ${it.dataset_count} sets · ${it.samples.toLocaleString()} samples${stInfo} · med ${it.med_res ? it.med_res + "mm" : "--"} · ${it.med_b ? "b=" + it.med_b : "--"} · NDC ${it.med_ndc != null ? it.med_ndc.toFixed(2) : "--"}`;
-      return barRowHtml(`data-repo="${esc(it.key)}"`, `<i class="dot-dom dot-${it.domain}${noFzCls}"></i>`, esc(it.key.replace(/^data-/, "")), esc(tip), spec.cls(it), pct, valTxt);
+      return barRowHtml(`data-repo="${esc(it.key)}"`, dot, esc(it.key.replace(/^data-/, "")), esc(tip), spec.cls(it), pct, valTxt);
     }
     const tip = `${it.id} · n=${it.samples.toLocaleString()}${stInfo} · ${it.res_mm ? it.res_mm + "mm" : "--"} · ${it.max_b ? "b=" + it.max_b : "--"} · ${it.dwi_vols ? it.dwi_vols + " vols" : "--"} · NDC ${it.ndc != null ? it.ndc.toFixed(2) : "--"}`;
-    return barRowHtml(`data-ds="${esc(it.id)}" data-repo="${esc(it.repo_key)}"`, `<i class="dot-dom dot-${it.domain}${noFzCls}"></i>`, esc(it.tag), esc(tip), spec.cls(it), pct, valTxt);
+    return barRowHtml(`data-ds="${esc(it.id)}" data-repo="${esc(it.repo_key)}"`, dot, esc(it.tag), esc(tip), spec.cls(it), pct, valTxt);
   }).join("") || `<div class="empty-note">No ${isRepos ? "repos" : "cohorts"} match filter</div>`;
 
   if (!skipSync) syncBottomSelection(false);
@@ -1930,26 +1938,13 @@ function renderDatasetsPanel(skipSync = false) {
     if (!r) {
       const rm = STATE.repoMeta[d.repo_key] || {};
       r = {
-        key: d.repo_key,
-        repo: d.repo,
-        domain: d.domain,
-        note: rm.note || "",
-        order: rm.order != null ? rm.order : 9999,
-        samples: 0,
-        src_files: 0, src_bytes: 0, src_fz: 0, src_sz: 0, src_nii: 0, hasSrc: false,
-        datasets: [],
+        key: d.repo_key, repo: d.repo, domain: d.domain, note: rm.note || "",
+        order: rm.order != null ? rm.order : 9999, samples: 0, ...zeroSrcStats(), hasSrc: false, datasets: [],
       };
       a.repoMap.set(d.repo_key, r);
     }
     r.samples += d.samples;
-    if (d.src_files != null) {
-      r.hasSrc = true;
-      r.src_files += d.src_files || 0;
-      r.src_bytes += d.src_bytes || 0;
-      r.src_fz += d.src_fz || 0;
-      r.src_sz += d.src_sz || 0;
-      r.src_nii += d.src_nii || 0;
-    }
+    if (d.src_files != null) { r.hasSrc = true; addSrcStats(r, d); }
     r.datasets.push(d);
   }
 
@@ -1967,17 +1962,14 @@ function renderDatasetsPanel(skipSync = false) {
     const noteHtml = a.note ? `<div class="tree-acct-note" title="${esc(a.note)}">${esc(a.note)}</div>` : "";
     const reposHtml = acctOpen ? `<div class="tree-repos">${repos.map(r => {
       const repoOpen = forceExpand || STATE.expandedRepos.has(r.key);
-      const repoNoFz = (r.hasSrc && r.src_fz === 0) ? " no-fz" : "";
-      const repoSrcInfo = r.hasSrc ? ` · ${fmtBytes(r.src_bytes)} (${r.src_fz} .fz · ${r.src_sz} .sz · ${r.src_nii} .nii)` : "";
-      const repoTip = `${r.key}${r.note ? ` (${r.note})` : ""} · ${r.datasets.length} datasets · ${r.samples.toLocaleString()} samples${repoSrcInfo} (click to inspect in 3D; chevron to ${repoOpen ? "collapse" : "expand"})`;
+      const repoSrc = r.hasSrc ? ` · ${srcStorageLine(r, true)}` : "";
+      const repoTip = `${r.key}${r.note ? ` (${r.note})` : ""} · ${r.datasets.length} datasets · ${r.samples.toLocaleString()} samples${repoSrc} (click to inspect in 3D; chevron to ${repoOpen ? "collapse" : "expand"})`;
       const dsHtml = repoOpen ? `<div class="tree-ds-list">${r.datasets.map(d => {
-        const dsNoFz = d.src_fz === 0 ? " no-fz" : "";
-        const dsTip = d.src_files != null
-          ? `${d.id} · ${fmtBytes(d.src_bytes)} (${d.src_fz} .fz · ${d.src_sz} .sz · ${d.src_nii} .nii)${d.src_fz === 0 ? " · no .fz on selected source" : ""}`
-          : d.id;
+        const dsSrc = srcStorageLine(d, true);
+        const dsTip = dsSrc ? `${d.id} · ${dsSrc}${d.src_fz === 0 ? " · no .fz on selected source" : ""}` : d.id;
         return `
         <div class="ds-row" data-ds="${esc(d.id)}" data-repo="${esc(d.repo_key)}">
-          <span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(dsTip)}"><i class="dot-dom dot-${d.domain}${dsNoFz}"></i>${esc(d.tag)}</span>
+          <span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(dsTip)}">${domDotHtml(d.domain, d.src_fz === 0)}${esc(d.tag)}</span>
           <span style="text-align:right;font-weight:700;">${d.samples}</span>
           <span style="text-align:right;color:var(--muted);">${d.res_mm ? d.res_mm + "mm" : "--"}</span>
           <span style="text-align:right;color:var(--pink);font-weight:700;">${d.ndc ? d.ndc.toFixed(2) : "--"}</span>
@@ -1986,7 +1978,7 @@ function renderDatasetsPanel(skipSync = false) {
       return `<div class="tree-repo">
         <div class="tree-repo-h" data-repo="${esc(r.key)}" title="${esc(repoTip)}">
           <span class="tree-chev" title="${repoOpen ? "Collapse" : "Expand"} datasets">${repoOpen ? "▾" : "▸"}</span>
-          <span class="tree-repo-lbl"><i class="dot-dom dot-${r.domain}${repoNoFz}"></i><span class="tree-repo-name">${esc(r.repo)}</span>${r.note ? `<span class="tree-repo-note">${esc(r.note)}</span>` : ""}</span>
+          <span class="tree-repo-lbl">${domDotHtml(r.domain, r.hasSrc && r.src_fz === 0)}<span class="tree-repo-name">${esc(r.repo)}</span>${r.note ? `<span class="tree-repo-note">${esc(r.note)}</span>` : ""}</span>
           <span class="tree-repo-stat">${r.datasets.length}d · <b>${r.samples.toLocaleString()}</b></span>
         </div>${dsHtml}
       </div>`;
@@ -2076,7 +2068,7 @@ function updateSpotlight() {
     const activeSrc = getActiveSource();
     const ghWeb = getSourceWebBase(getSourceByType("github_releases"));
     const projLink = ghWeb ? `<a href="${esc(ghWeb + "/" + FDH_REPO)}" target="_blank">Pipeline ↗</a>` : "";
-    const hubStore = t.files != null ? ` · ${fmtBytes(t.bytes)} (${fmtDl(t.fz)} .fz · ${fmtDl(t.sz)} .sz · ${fmtDl(t.nii)} .nii)` : "";
+    const hubStore = t.files != null ? ` · ${fmtStorageLine(t.bytes, t.fz, t.sz, t.nii, true)}` : "";
     document.getElementById("spotCli").textContent = `> source: ${activeSrc ? shortSourceLabel(activeSrc) : "--"}${hubStore} · ${gh.open_total || 0} open issues`;
     document.getElementById("spotLinks").innerHTML = `<a href="#" id="btnOpenHubSpot">Inspect Resources ◉</a><a href="${esc(SOURCES_JSON_URL)}" target="_blank">sources.json ↗</a>${projLink}`;
     const bHub = document.getElementById("btnOpenHubSpot");
@@ -2104,10 +2096,7 @@ function updateSpotlight() {
     document.getElementById("spotBadge").textContent = `${d.samples.toLocaleString()} samples`;
     document.getElementById("spotBadge").style.background = dom.hex;
     document.getElementById("spotDesc").textContent = `${d.repo_key} · ${dom.label} · ${d.res_mm ? d.res_mm+'mm' : '--'} · b=${d.max_b || '--'} · NDC=${d.ndc || '--'}`;
-    const dsStoreCli = d.src_files != null
-      ? `${fmtBytes(d.src_bytes)} · ${d.src_fz} .fz · ${d.src_sz} .sz · ${d.src_nii} .nii`
-      : `${d.dwi_vols || '--'} vols · contrast ${d.contrast || '--'} · outliers ${d.outliers || 0}`;
-    document.getElementById("spotCli").textContent = `> ${dsStoreCli}`;
+    document.getElementById("spotCli").textContent = `> ${srcStorageLine(d) || `${d.dwi_vols || "--"} vols · contrast ${d.contrast || "--"} · outliers ${d.outliers || 0}`}`;
     document.getElementById("spotLinks").innerHTML = `${renderDsiOpenLink(d.account, d.repo, d.tag, "DSI Studio")}${renderSourceLinksHtml(s => getSourceUrl(s, d.account, d.repo, d.tag))}<a href="#" id="btnOpenSolarSpot">Solar ◉</a>`;
     const bSol = document.getElementById("btnOpenSolarSpot");
     if (bSol) bSol.addEventListener("click", (ev) => { ev.preventDefault(); openSolarCard(d); });
@@ -2146,10 +2135,7 @@ function updateSpotlight() {
     document.getElementById("spotBadge").textContent = `${r.samples.toLocaleString()} samples`;
     document.getElementById("spotBadge").style.background = dom.hex;
     document.getElementById("spotDesc").textContent = `${r.dataset_count} datasets · ${dom.label} · med ${r.med_res || '--'}mm · b=${r.med_b || '--'} · NDC ${r.med_ndc || '--'}`;
-    const repoCli = r.src_files != null
-      ? `${fmtBytes(r.src_bytes)} · ${fmtDl(r.src_fz)} .fz · ${fmtDl(r.src_sz)} .sz · ${fmtDl(r.src_nii)} .nii`
-      : `top: ${(r.top_tags || []).slice(0, 4).join(", ")}`;
-    document.getElementById("spotCli").textContent = `> ${repoCli}`;
+    document.getElementById("spotCli").textContent = `> ${srcStorageLine(r) || `top: ${(r.top_tags || []).slice(0, 4).join(", ")}`}`;
     document.getElementById("spotLinks").innerHTML = `${renderDsiOpenLink(r.account, r.repo, "", "DSI Studio")}${renderSourceLinksHtml(s => getSourceUrl(s, r.account, r.repo))}<a href="#" id="btnOpenRepoSpot">Inspect ◉</a>`;
     const bRp = document.getElementById("btnOpenRepoSpot");
     if (bRp) bRp.addEventListener("click", (ev) => { ev.preventDefault(); openRepoCard(r); });
@@ -2230,22 +2216,19 @@ function drawHubCore(ctx, coreC, cam, ts, tryPlaceLabel) {
   const domTot = domSegs.reduce((acc, sg) => acc + sg.v, 0);
 
   const activeSrc = getActiveSource();
-  const activeSrcId = activeSrc ? activeSrc.id : "";
-  const activeSrcLbl = activeSrc ? shortSourceLabel(activeSrc).toUpperCase() : "STORAGE";
-  const isOsnActive = activeSrcId === "osn";
+  const isOsnActive = Boolean(activeSrc && activeSrc.id === "osn");
   const osnUsed = stObj ? parseFiniteNum(stObj.osn_used_tb) : null;
   const osnLim = stObj ? parseFiniteNum(stObj.osn_limit_tb) : null;
   const hasOsn = Boolean(osnUsed != null && osnUsed >= 0 && osnLim != null && osnLim > 0);
   const srcBytes = hasData ? parseFiniteNum(totObj.bytes) : null;
   const srcFz = hasData ? parseFiniteNum(totObj.fz) : null;
   const srcFzDs = hasData ? parseFiniteNum(totObj.fz_datasets) : null;
-  const hasGauge = isOsnActive ? hasOsn : Boolean(totDs != null && totDs > 0 && srcFzDs != null);
   const gaugePct = isOsnActive
     ? (hasOsn ? Math.max(0, Math.min(100, (osnUsed / osnLim) * 100)) : null)
-    : (hasGauge ? Math.max(0, Math.min(100, (srcFzDs / Math.max(1, totDs)) * 100)) : null);
-  const gaugeCol = isOsnActive
-    ? (gaugePct == null ? "#9c9082" : (gaugePct >= 85 ? "#b0656c" : (gaugePct >= 65 ? "#b88b4a" : "#458585")))
-    : (gaugePct == null ? "#9c9082" : "#8b6796");
+    : (totDs > 0 && srcFzDs != null ? Math.max(0, Math.min(100, (srcFzDs / totDs) * 100)) : null);
+  const hasGauge = gaugePct != null;
+  const gaugeCol = !hasGauge ? "#9c9082"
+    : (!isOsnActive ? "#8b6796" : (gaugePct >= 85 ? "#b0656c" : (gaugePct >= 65 ? "#b88b4a" : "#458585")));
 
   const innerR3 = R3 * 1.22;
   const outerR3 = R3 * 1.56;
@@ -2290,16 +2273,13 @@ function drawHubCore(ctx, coreC, cam, ts, tryPlaceLabel) {
     { txt: " ", col: "#9c9082" },
     { txt: `${aDs != null ? aDs : "--"}A`, col: DOM_COLOR.animal.hex },
   ];
-  if (isOsnActive && hasOsn) {
-    fdhRingSegs.push({ txt: " · ", col: "#9c9082" });
-    fdhRingSegs.push({ txt: `OSN ${osnUsed.toFixed(1)}/${osnLim.toFixed(0)}T${srcFz != null ? " · " + fmtDl(srcFz) + " .fz" : ""}`, col: gaugeCol });
-  } else if (srcBytes != null && srcBytes > 0) {
-    fdhRingSegs.push({ txt: " · ", col: "#9c9082" });
-    fdhRingSegs.push({ txt: `${activeSrcLbl} ${fmtBytes(srcBytes)}${srcFz != null ? " · " + fmtDl(srcFz) + " .fz" : ""}`, col: gaugeCol });
-  } else if (hasOsn) {
-    fdhRingSegs.push({ txt: " · ", col: "#9c9082" });
-    fdhRingSegs.push({ txt: `OSN ${osnUsed.toFixed(1)}/${osnLim.toFixed(0)}T`, col: "#458585" });
-  }
+  const fzTail = srcFz != null ? ` · ${fmtDl(srcFz)} .fz` : "";
+  const ringTail = (isOsnActive && hasOsn)
+    ? { txt: `OSN ${osnUsed.toFixed(1)}/${osnLim.toFixed(0)}T${fzTail}`, col: gaugeCol }
+    : (srcBytes > 0)
+    ? { txt: `${(activeSrc ? shortSourceLabel(activeSrc) : "STORAGE").toUpperCase()} ${fmtBytes(srcBytes)}${fzTail}`, col: gaugeCol }
+    : (hasOsn ? { txt: `OSN ${osnUsed.toFixed(1)}/${osnLim.toFixed(0)}T`, col: "#458585" } : null);
+  if (ringTail) fdhRingSegs.push({ txt: " · ", col: "#9c9082" }, ringTail);
   const ringText = {
     segs: fdhRingSegs,
     fontWorldPx: R3 * 0.132,
@@ -2690,18 +2670,7 @@ function drawUniverse(ts) {
         ctx.lineWidth = 0.95;
         ctx.beginPath(); ctx.arc(st.sx, st.sy, r + 2.6, 0, Math.PI * 2); ctx.stroke();
       }
-      if (st.hasFz === false) {
-        ctx.save();
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = isSel ? "rgba(26, 26, 34, 0.85)" : "rgba(255, 255, 255, 0.92)";
-        ctx.beginPath(); ctx.arc(st.sx, st.sy, r, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = isSel ? "#1a1a22" : dom.hex;
-        ctx.lineWidth = Math.max(1.3, r * 0.44);
-        ctx.beginPath(); ctx.arc(st.sx, st.sy, r, 0, Math.PI * 2); ctx.stroke();
-        ctx.restore();
-      } else {
-        drawSoftDot(ctx, st.sx, st.sy, r, isSel ? "26, 26, 34" : dom.rgb, alpha);
-      }
+      drawDatasetStar(ctx, st.sx, st.sy, r, dom, alpha, st.hasFz !== false, isSel);
       if (isSel || isHov) {
         ctx.strokeStyle = dom.hex;
         ctx.lineWidth = 1.5;
@@ -2826,7 +2795,7 @@ function drawUniverse(ts) {
       if (liveHit.kind === "dataset" && liveHit.ds) {
         const ds = liveHit.ds;
         const ndc = Number(ds.ndc);
-        const dsStore = ds.src_files != null ? `${fmtBytes(ds.src_bytes)} · ${ds.src_fz} .fz · ${ds.src_sz} .sz · ${ds.src_nii} .nii` : null;
+        const dsStore = srcStorageLine(ds);
         spec = {
           prefix: `${String(liveHit.repoKey || "").replace(/^data-/i, "")} / `,
           title: ds.tag || liveHit.id,
@@ -2845,14 +2814,11 @@ function drawUniverse(ts) {
         const rp = liveHit.repo;
         const totS = Math.max(1, (STATE.data && STATE.data.totals && STATE.data.totals.samples) || rp.samples || 1);
         const share = Math.min(1, Math.max(0.06, (rp.samples || 0) / totS * 6));
-        const rpStore = rp.src_files != null ? `${fmtBytes(rp.src_bytes)} · ${fmtDl(rp.src_fz)} .fz · ${fmtDl(rp.src_sz)} .sz · ${fmtDl(rp.src_nii)} .nii` : null;
+        const rpStore = srcStorageLine(rp);
         spec = {
           prefix: `${liveHit.armLabel || "REPO"} / `,
           title: String(rp.key || "").replace(/^data-/i, ""),
-          lines: [
-            `${rp.dataset_count || 0} sets · ${(rp.samples || 0).toLocaleString()} scans`,
-            ...(rpStore ? [rpStore] : []),
-          ],
+          lines: [`${rp.dataset_count || 0} sets · ${(rp.samples || 0).toLocaleString()} scans`, ...(rpStore ? [rpStore] : [])],
           col: liveHit.col || "#2563eb",
           parentX: coreC.x, parentY: coreC.y,
           r: liveHit.sr || 10,
@@ -2861,7 +2827,7 @@ function drawUniverse(ts) {
       } else if (liveHit.kind === "hub") {
         const tH = (STATE.data && STATE.data.totals) || {};
         const aSrc = getActiveSource();
-        const hubStore = tH.files != null ? `${aSrc ? shortSourceLabel(aSrc) : "Source"}: ${fmtBytes(tH.bytes)} · ${fmtDl(tH.fz)} .fz · ${fmtDl(tH.sz)} .sz · ${fmtDl(tH.nii)} .nii` : null;
+        const hubStore = tH.files != null ? `${aSrc ? shortSourceLabel(aSrc) : "Source"}: ${fmtStorageLine(tH.bytes, tH.fz, tH.sz, tH.nii)}` : null;
         spec = {
           prefix: "FDH HUB · ",
           title: "FIBER DATA HUB",
@@ -2876,15 +2842,12 @@ function drawUniverse(ts) {
         };
       } else if (liveHit.kind === "arm" && liveHit.arm) {
         const a = liveHit.arm;
-        const isAct = STATE.orgFilter === a.key;
-        const armStore = a.files > 0 ? `${fmtBytes(a.bytes)} · ${fmtDl(a.fz)} .fz · ${fmtDl(a.sz)} .sz · ${fmtDl(a.nii)} .nii` : null;
+        const actHint = STATE.orgFilter === a.key ? "click to show all" : "click to filter";
+        const armStore = a.files > 0 ? `${fmtStorageLine(a.bytes, a.fz, a.sz, a.nii)} · ${actHint}` : actHint;
         spec = {
           prefix: "SPIRAL ARM · ",
           title: a.label,
-          lines: [
-            `${a.repoCount} repos · ${a.datasetCount || 0} sets · ${(a.samples || 0).toLocaleString()} scans`,
-            ...(armStore ? [`${armStore} · ${isAct ? "click to show all" : "click to filter"}`] : [isAct ? "click to show all arms" : "click to filter"]),
-          ],
+          lines: [`${a.repoCount} repos · ${a.datasetCount || 0} sets · ${(a.samples || 0).toLocaleString()} scans`, armStore],
           col: a.color || "#2563eb",
           parentX: coreC.x, parentY: coreC.y,
           r: 12,
@@ -3693,14 +3656,7 @@ function drawRepoSolar(ctx, W, H, solarW, showRadar, sProj, stroke3DOrbit, trySo
     ctx.strokeStyle = `rgba(${dom.rgb}, ${isHov ? 0.55 : 0.22})`; ctx.lineWidth = isHov ? 1.15 : 0.75;
     ctx.beginPath(); ctx.moveTo(sunP.x, sunP.y); ctx.lineTo(q.x, q.y); ctx.stroke();
     if (isHov) drawGlowSprite(ctx, q.x, q.y, rDraw * 2.1, dom.rgb, 0.36);
-    if (d.src_fz === 0) {
-      ctx.fillStyle = "rgba(255, 255, 255, 0.94)";
-      ctx.beginPath(); ctx.arc(q.x, q.y, rDraw, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = dom.hex; ctx.lineWidth = Math.max(1.5, rDraw * 0.38);
-      ctx.beginPath(); ctx.arc(q.x, q.y, rDraw, 0, Math.PI * 2); ctx.stroke();
-    } else {
-      drawSoftDot(ctx, q.x, q.y, rDraw, dom.rgb, isHov ? 1.0 : 0.95);
-    }
+    drawDatasetStar(ctx, q.x, q.y, rDraw, dom, isHov ? 1.0 : 0.95, d.src_fz !== 0);
     if (isHov) {
       ctx.strokeStyle = dom.hex; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.arc(q.x, q.y, rDraw + 3.2, 0, Math.PI * 2); ctx.stroke();
@@ -4004,28 +3960,16 @@ function drawSolarSystem(ts) {
         ctx.fillStyle = `rgba(${ob.rgb}, 0.35)`; ctx.beginPath(); ctx.arc(px, py, 5 * Math.min(1.4, q.sc), 0, Math.PI * 2); ctx.fill();
         continue;
       }
-      const share = ob.count > 0 ? Math.max(0.03, Math.min(1, ob.count / totFiles)) : 0;
-      const pct = ob.count > 0 ? Math.round(100 * ob.count / totFiles) : 0;
-      const planetHover = {
-        prefix: `${ob.desc.toUpperCase()} · `, title: ob.label, col: ob.color, r: Math.max(8, planetRadius(ob.count) * Math.min(1.45, q.sc) + 2),
-        lines: ob.count > 0
-          ? [
-              `${ob.count.toLocaleString()} files · ${fmtBytes(ob.bytes)}${ob.dl > 0 ? " · ↓ " + fmtDl(ob.dl) : ""}`,
-              `${pct}% of dataset files · click to ${isSel ? "show all" : "filter " + ob.label}`,
-            ]
-          : ["0 files in this release", "Click mirror links below for full archive"],
-        segs: ob.count > 0 ? [{ v: share, col: ob.color }, { v: Math.max(0, 1 - share), col: "rgba(148,163,184,0.28)" }] : [],
-      };
       const r = planetRadius(ob.count) * Math.min(1.45, q.sc);
-      if (r <= 0) {
-        ctx.strokeStyle = `rgba(${ob.rgb}, ${isHov ? 0.9 : 0.5})`; ctx.lineWidth = isHov ? 1.6 : 1.2; ctx.setLineDash([2, 2]);
-        ctx.beginPath(); ctx.arc(px, py, isHov ? 5.5 : 4.5, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
-        if (!isHov) {
-          ctx.font = "700 8px " + MONO_FONT; ctx.fillStyle = "#8a8a9e"; ctx.fillText(`${ob.label} · 0`, px + 7, py + 3);
-        }
-        hits.push({ key: ob.key, hitKey, priority: 1, x: px, y: py, r: 11, hover: planetHover });
-        continue;
-      }
+      const share = Math.max(0.03, Math.min(1, ob.count / totFiles));
+      const planetHover = {
+        prefix: `${ob.desc.toUpperCase()} · `, title: ob.label, col: ob.color, r: Math.max(8, r + 2),
+        lines: [
+          `${ob.count.toLocaleString()} files · ${fmtBytes(ob.bytes)}${ob.dl > 0 ? " · ↓ " + fmtDl(ob.dl) : ""}`,
+          `${Math.round(100 * ob.count / totFiles)}% of dataset files · click to ${isSel ? "show all" : "filter " + ob.label}`,
+        ],
+        segs: [{ v: share, col: ob.color }, { v: Math.max(0, 1 - share), col: "rgba(148,163,184,0.28)" }],
+      };
       const rDraw = r * (isHov ? 1.14 : 1.0);
       drawGlowSprite(ctx, px, py, rDraw * (isHov ? 2.0 : 1.65), ob.rgb, isHov ? 0.40 : 0.28);
       ctx.fillStyle = ob.color; ctx.beginPath(); ctx.arc(px, py, rDraw, 0, Math.PI * 2); ctx.fill();
@@ -4520,19 +4464,13 @@ function _extractCatalogDataset(cat, ds, src) {
     for (const a of (entry.assets || [])) {
       const mirrors = Array.isArray(a.mirrors) ? a.mirrors : [];
       const urls = a.urls || {};
-      let url = "";
-      if (src.type === "flat_http") {
-        if (a.path && mirrors.includes(src.id)) url = `${src.base}/${_encodePath(a.path)}`;
-        else if (urls[src.id]) url = String(urls[src.id]);
-        else continue;
-      } else if (src.type === "github_releases") {
-        if (urls[src.id]) url = String(urls[src.id]);
-        else if (mirrors.includes(src.id) && src.download_base && a.name) {
-          url = `${src.download_base}/${encodeURIComponent(ds.account)}/${encodeURIComponent(ds.repo)}/releases/download/${encodeURIComponent(rawTag)}/${encodeURIComponent(a.name)}`;
-        } else continue;
-      } else {
-        continue;
-      }
+      const hasM = mirrors.includes(src.id);
+      const url = (src.type === "flat_http")
+        ? ((hasM && a.path) ? `${src.base}/${_encodePath(a.path)}` : (urls[src.id] ? String(urls[src.id]) : ""))
+        : (src.type === "github_releases")
+        ? (urls[src.id] ? String(urls[src.id]) : ((hasM && src.download_base && a.name) ? `${src.download_base}/${encodeURIComponent(ds.account)}/${encodeURIComponent(ds.repo)}/releases/download/${encodeURIComponent(rawTag)}/${encodeURIComponent(a.name)}` : ""))
+        : "";
+      if (!url) continue;
       items.push([a.name || "", Number(a.size || 0), Number(a.download_count || 0), url, rawTag || ds.tag]);
     }
   }
@@ -4590,39 +4528,34 @@ async function fetchDatasetAssets(ds, srcArg) {
     }
     const htmlUrl = primary.html_url || getSourceUrl(src, ds.account, ds.repo, ds.tag);
     let name = (primary.name || "").trim(), body = (primary.body || "").slice(0, 16000);
+    async function loadRelAssets(rel) {
+      let rAssets = Array.isArray(rel.assets) ? [...rel.assets] : [];
+      if (!rel.id || rAssets.length < 30) return rAssets;
+      if (rem <= 1) { truncated = true; return rAssets; }
+      const r1 = await fetch(`${baseRepo}/releases/${rel.id}/assets?per_page=100&page=1`, { headers: hdrs });
+      if (!r1.ok) { truncated = true; return rAssets; }
+      const p1 = await r1.json();
+      if (Array.isArray(p1)) rAssets = p1;
+      const m = (r1.headers.get("Link") || "").match(/[?&]page=(\d+)>;\s*rel="last"/);
+      const lastPage = m ? parseInt(m[1], 10) : 1;
+      rem = parseInt(r1.headers.get("X-RateLimit-Remaining") || "10", 10);
+      for (let pg = 2; pg <= lastPage; pg++) {
+        if (rem <= 1) { truncated = true; break; }
+        const rp = await fetch(`${baseRepo}/releases/${rel.id}/assets?per_page=100&page=${pg}`, { headers: hdrs });
+        if (!rp.ok) { truncated = true; break; }
+        rem = parseInt(rp.headers.get("X-RateLimit-Remaining") || String(rem - 1), 10);
+        const arr = await rp.json();
+        if (Array.isArray(arr)) rAssets.push(...arr);
+      }
+      return rAssets;
+    }
     const items = [];
     for (const rel of rels) {
       if (!name && rel.name) name = String(rel.name).trim();
       if (!body && rel.body) body = String(rel.body).slice(0, 16000);
       const rTag = rel.tag_name || ds.tag;
       const rUrl = rel.html_url || htmlUrl;
-      let rAssets = Array.isArray(rel.assets) ? [...rel.assets] : [];
-      const relId = rel.id;
-      if (relId && rAssets.length >= 30) {
-        if (rem <= 1) {
-          truncated = true;
-        } else {
-          const r1 = await fetch(`${baseRepo}/releases/${relId}/assets?per_page=100&page=1`, { headers: hdrs });
-          if (!r1.ok) {
-            truncated = true;
-          } else {
-            const p1 = await r1.json();
-            if (Array.isArray(p1)) rAssets = p1;
-            const m = (r1.headers.get("Link") || "").match(/[?&]page=(\d+)>;\s*rel="last"/);
-            const lastPage = m ? parseInt(m[1], 10) : 1;
-            rem = parseInt(r1.headers.get("X-RateLimit-Remaining") || "10", 10);
-            for (let pg = 2; pg <= lastPage; pg++) {
-              if (rem <= 1) { truncated = true; break; }
-              const rp = await fetch(`${baseRepo}/releases/${relId}/assets?per_page=100&page=${pg}`, { headers: hdrs });
-              if (!rp.ok) { truncated = true; break; }
-              rem = parseInt(rp.headers.get("X-RateLimit-Remaining") || String(rem - 1), 10);
-              const arr = await rp.json();
-              if (Array.isArray(arr)) rAssets.push(...arr);
-            }
-          }
-        }
-      }
-      for (const a of rAssets) {
+      for (const a of await loadRelAssets(rel)) {
         items.push([a.name || "", Number(a.size || 0), Number(a.download_count || 0), a.browser_download_url || rUrl, rTag]);
       }
     }
