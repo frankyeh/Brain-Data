@@ -364,7 +364,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
     <div class="top-l">
       <div class="brand">
         <span class="live-dot"></span>
-        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-09 19:12:01">v2026-12-09 19:12</span>
+        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-09 19:47:55">v2026-12-09 19:47</span>
       </div>
     </div>
     <div class="top-c">
@@ -526,7 +526,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
   </div>
   </div><!-- /.workspace -->
 </div>
-<script src="/assets/js/ux_common.js?v=202612091431"></script>
+<script src="/assets/js/ux_common.js?v=202612091919"></script>
 <script>
 const DOM_COLOR = {
   human:   { hex: "#44749d", rgb: "68, 116, 157",  label: "HUMAN" },
@@ -3523,14 +3523,19 @@ function drawSolarHoverOverlay(ctx, W, H, parentP, hits, ts, boundMaxX = null) {
   const px = parentP ? parentP.x : maxX * 0.5;
   const py = parentP ? parentP.y : H * 0.52;
   const hr = Math.max(8, (live.hover.r || live.r || 10) + 4);
+  const isCenter = live.hitKey === "sun" || live.hitKey === "hub:core";
   const avoidRects = [
     { x1: 0, y1: 0, x2: W, y2: 20 },
     { x1: live.x - hr, y1: live.y - hr, x2: live.x + hr, y2: live.y + hr },
   ];
+  if (!isCenter && STATE.solar.mode !== "hub") {
+    avoidRects.push({ x1: px - 24, y1: py - 24, x2: px + 24, y2: py + 24 });
+  }
   const vx = live.x - px;
   const vy = live.y - py;
-  const dirY = (Math.abs(vy) < 24) ? (live.y > H * 0.52 ? -0.78 : 0.78) : vy;
-  const dirX = Math.abs(vx) < 8 ? (live.x > maxX * 0.5 ? -0.65 : 0.65) : vx;
+  const sideOut = live.x >= px ? 1.0 : -1.0;
+  const dirX = isCenter ? 1.0 : (Math.abs(vx) < 48 ? sideOut : vx);
+  const dirY = isCenter ? -0.35 : (Math.abs(vx) < 48 ? (vy >= 0 ? 0.22 : -0.22) : (Math.abs(vy) < 20 ? (live.y > H * 0.52 ? -0.50 : 0.50) : vy * 0.6));
   draw3DHoverCallout(ctx, {
     x: live.x, y: live.y,
     W, H, minX: 8, maxX, minY: 24, maxY: H - 6,
@@ -3542,7 +3547,7 @@ function drawSolarHoverOverlay(ctx, W, H, parentP, hits, ts, boundMaxX = null) {
     anim: STATE.solar.hoverAnim,
     key: `${STATE.solar.mode}:${live.hitKey}`,
     ts,
-    durMs: 130,
+    durMs: 80,
     ...live.hover,
   });
 }
@@ -3595,6 +3600,19 @@ function drawHubSolar(ctx, W, H, ts) {
         lines: [res.shortVal + ` (${res.pct}%)`, res.detail],
       },
     };
+  });
+  const aSrc = getActiveSource();
+  const hubStore = t.files != null ? `${aSrc ? shortSourceLabel(aSrc) : "Source"}: ${fmtStorageLine(t.bytes, t.fz, t.sz, t.nii)}` : `${t.datasets || 0} sets · ${t.repos || 0} repos`;
+  hits.push({
+    kind: "sun", hitKey: "hub:core", priority: 2, x: gx, y: gy, r: gr + 6,
+    hover: {
+      prefix: "FDH HUB · ", title: `${(t.samples || 0).toLocaleString()} scans`, col: "#44749d", r: gr + 2,
+      lines: [
+        `Human ${(t.human_samples || 0).toLocaleString()} · Disease ${(t.disease_samples || 0).toLocaleString()} · Animal ${(t.animal_samples || 0).toLocaleString()}`,
+        hubStore,
+      ],
+      segs: segs.map(s => ({ v: s.n, col: s.col })),
+    },
   });
   STATE.solar.planetHits = hits;
   drawSolarHoverOverlay(ctx, W, H, { x: gx, y: gy }, hits, ts);
