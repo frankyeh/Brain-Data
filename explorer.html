@@ -364,7 +364,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
     <div class="top-l">
       <div class="brand">
         <span class="live-dot"></span>
-        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-09 19:47:55">v2026-12-09 19:47</span>
+        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-09 20:02:09">v2026-12-09 20:02</span>
       </div>
     </div>
     <div class="top-c">
@@ -526,7 +526,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
   </div>
   </div><!-- /.workspace -->
 </div>
-<script src="/assets/js/ux_common.js?v=202612091919"></script>
+<script src="/assets/js/ux_common.js?v=202612091958"></script>
 <script>
 const DOM_COLOR = {
   human:   { hex: "#44749d", rgb: "68, 116, 157",  label: "HUMAN" },
@@ -2806,9 +2806,7 @@ function drawUniverse(ts) {
           col: liveHit.col || "#2563eb",
           parentX: liveHit.parentX, parentY: liveHit.parentY,
           r: liveHit.sr || 6,
-          segs: Number.isFinite(ndc) && ndc > 0
-            ? [{ v: Math.min(1, ndc), col: liveHit.col || "#2563eb" }, { v: Math.max(0, 1 - ndc), col: "rgba(148,163,184,0.28)" }]
-            : [],
+          segs: Number.isFinite(ndc) && ndc > 0 ? ratioSegs(ndc, liveHit.col || "#2563eb") : [],
         };
       } else if (liveHit.kind === "repo" && liveHit.repo) {
         const rp = liveHit.repo;
@@ -2822,7 +2820,7 @@ function drawUniverse(ts) {
           col: liveHit.col || "#2563eb",
           parentX: coreC.x, parentY: coreC.y,
           r: liveHit.sr || 10,
-          segs: [{ v: share, col: liveHit.col || "#2563eb" }, { v: Math.max(0, 1 - share), col: "rgba(148,163,184,0.28)" }],
+          segs: ratioSegs(share, liveHit.col || "#2563eb"),
         };
       } else if (liveHit.kind === "hub") {
         const tH = (STATE.data && STATE.data.totals) || {};
@@ -3494,61 +3492,12 @@ function drawVitalsRadar(ctx, solarW, W, H, dom, axes) {
   ctx.restore();
 }
 
-function hitTestSolar(mx, my) {
-  let best = null;
-  for (const h of (STATE.solar.planetHits || [])) {
-    let hit = false, d = 0;
-    if (h.x1 != null && h.x2 != null && h.y1 != null && h.y2 != null) {
-      hit = mx >= h.x1 && mx <= h.x2 && my >= h.y1 && my <= h.y2;
-      d = Math.hypot((h.x1 + h.x2) * 0.5 - mx, (h.y1 + h.y2) * 0.5 - my);
-    } else {
-      const dx = h.x - mx, dy = h.y - my;
-      if (Math.abs(dx) > h.r || Math.abs(dy) > h.r) continue;
-      d = Math.hypot(dx, dy);
-      hit = d <= h.r;
-    }
-    if (!hit) continue;
-    const pr = h.priority != null ? h.priority : 1;
-    if (!best || pr < best.pr || (pr === best.pr && d < best.d)) best = { h, pr, d };
-  }
-  return best ? best.h : null;
-}
-
 function drawSolarHoverOverlay(ctx, W, H, parentP, hits, ts, boundMaxX = null) {
-  const hov = STATE.solar.hovered;
-  if (!hov || !hov.key) return;
-  const live = (hits || []).find(h => h.hitKey === hov.key);
-  if (!live || !live.hover) return;
   const maxX = (boundMaxX != null && boundMaxX < W) ? Math.max(150, boundMaxX - 6) : (W - 8);
-  const px = parentP ? parentP.x : maxX * 0.5;
-  const py = parentP ? parentP.y : H * 0.52;
-  const hr = Math.max(8, (live.hover.r || live.r || 10) + 4);
-  const isCenter = live.hitKey === "sun" || live.hitKey === "hub:core";
-  const avoidRects = [
-    { x1: 0, y1: 0, x2: W, y2: 20 },
-    { x1: live.x - hr, y1: live.y - hr, x2: live.x + hr, y2: live.y + hr },
-  ];
-  if (!isCenter && STATE.solar.mode !== "hub") {
-    avoidRects.push({ x1: px - 24, y1: py - 24, x2: px + 24, y2: py + 24 });
-  }
-  const vx = live.x - px;
-  const vy = live.y - py;
-  const sideOut = live.x >= px ? 1.0 : -1.0;
-  const dirX = isCenter ? 1.0 : (Math.abs(vx) < 48 ? sideOut : vx);
-  const dirY = isCenter ? -0.35 : (Math.abs(vx) < 48 ? (vy >= 0 ? 0.22 : -0.22) : (Math.abs(vy) < 20 ? (live.y > H * 0.52 ? -0.50 : 0.50) : vy * 0.6));
-  draw3DHoverCallout(ctx, {
-    x: live.x, y: live.y,
-    W, H, minX: 8, maxX, minY: 24, maxY: H - 6,
-    maxW: Math.min(208, Math.max(140, (maxX - 16) * 0.76)),
-    leadLen: 20,
-    parentX: px, parentY: py,
-    dirX, dirY,
-    avoidRects,
-    anim: STATE.solar.hoverAnim,
-    key: `${STATE.solar.mode}:${live.hitKey}`,
-    ts,
-    durMs: 80,
-    ...live.hover,
+  drawSolarHoverCallout(ctx, {
+    W, H, parentP, hits, hovered: STATE.solar.hovered, hoverAnim: STATE.solar.hoverAnim,
+    modeKey: STATE.solar.mode, ts, boundMaxX, topAvoid: 20, minY: 24, bottomMargin: 6, sideThr: 48,
+    maxW: Math.min(208, Math.max(140, (maxX - 16) * 0.76)), avoidCenter: STATE.solar.mode !== "hub",
   });
 }
 
@@ -3696,9 +3645,7 @@ function drawRepoSolar(ctx, W, H, solarW, showRadar, sProj, stroke3DOrbit, trySo
           `${(d.samples || 0).toLocaleString()} scans · ${d.res_mm ? d.res_mm + "mm" : "--"} · ${d.max_b ? "b=" + d.max_b : "--"}`,
           `${d.dwi_vols ? d.dwi_vols + " vols · " : ""}NDC ${Number.isFinite(ndc) && ndc > 0 ? ndc.toFixed(2) : "--"} · click to inspect`,
         ],
-        segs: Number.isFinite(ndc) && ndc > 0
-          ? [{ v: Math.min(1, ndc), col: dom.hex }, { v: Math.max(0, 1 - ndc), col: "rgba(148,163,184,0.28)" }]
-          : [],
+        segs: Number.isFinite(ndc) && ndc > 0 ? ratioSegs(ndc, dom.hex) : [],
       },
     });
   }
@@ -3806,7 +3753,7 @@ function drawAccountSolar(ctx, W, H, solarW, showRadar, sProj, stroke3DOrbit, tr
           `${r.dataset_count} sets · ${r.samples.toLocaleString()} scans · ${dom.label}`,
           `${rm && rm.note ? rm.note + " · " : ""}med ${r.med_res ? r.med_res + "mm" : "--"} · ${r.med_b ? "b=" + r.med_b : "--"} · NDC ${r.med_ndc != null ? r.med_ndc.toFixed(2) : "--"}`,
         ],
-        segs: [{ v: share, col: dom.hex }, { v: Math.max(0, 1 - share), col: "rgba(148,163,184,0.28)" }],
+        segs: ratioSegs(share, dom.hex),
       },
     });
   }
@@ -3986,7 +3933,7 @@ function drawSolarSystem(ts) {
           `${ob.count.toLocaleString()} files · ${fmtBytes(ob.bytes)}${ob.dl > 0 ? " · ↓ " + fmtDl(ob.dl) : ""}`,
           `${Math.round(100 * ob.count / totFiles)}% of dataset files · click to ${isSel ? "show all" : "filter " + ob.label}`,
         ],
-        segs: [{ v: share, col: ob.color }, { v: Math.max(0, 1 - share), col: "rgba(148,163,184,0.28)" }],
+        segs: ratioSegs(share, ob.color),
       };
       const rDraw = r * (isHov ? 1.14 : 1.0);
       drawGlowSprite(ctx, px, py, rDraw * (isHov ? 2.0 : 1.65), ob.rgb, isHov ? 0.40 : 0.28);
@@ -4112,22 +4059,14 @@ bind3DGestures(solarCanvasEl, {
   wheelScale: 0.0015, stopWheelPropagation: true,
   onHideHover: () => { STATE.solar.hovered = null; },
   onHover: (ev) => {
-    if (ev.target === solarCanvasEl && STATE.solar.open) {
-      const rect = solarCanvasEl.getBoundingClientRect();
-      const hit = hitTestSolar(ev.clientX - rect.left, ev.clientY - rect.top);
-      if (hit) {
-        STATE.solar.hovered = { key: hit.hitKey };
-        solarCanvasEl.style.cursor = hit.kind === "sun" ? "default" : "pointer";
-      } else {
-        STATE.solar.hovered = null;
-        solarCanvasEl.style.cursor = "grab";
-      }
-    } else {
-      STATE.solar.hovered = null;
-    }
+    if (ev.target !== solarCanvasEl || !STATE.solar.open) { STATE.solar.hovered = null; return; }
+    const rect = solarCanvasEl.getBoundingClientRect();
+    const hit = hitTestSolarTargets(STATE.solar.planetHits, ev.clientX - rect.left, ev.clientY - rect.top);
+    STATE.solar.hovered = hit ? { key: hit.hitKey } : null;
+    solarCanvasEl.style.cursor = hit ? (hit.kind === "sun" ? "default" : "pointer") : "grab";
   },
   onTap: (mx, my) => {
-    const h = hitTestSolar(mx, my);
+    const h = hitTestSolarTargets(STATE.solar.planetHits, mx, my);
     if (!h || h.kind === "sun") return;
     if (h.kind === "repo" && h.repoKey) {
       selectEntity("repo", h.repoKey, true, true);
