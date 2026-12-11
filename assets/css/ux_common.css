@@ -1,4 +1,4 @@
-/* Generated from AI-Skill/ux/ux_common.py (v2026-12-11 11:04 · ux_common.py · modified 2026-12-11 11:04:03) — do not hand-edit. */
+/* Generated from AI-Skill/ux/ux_common.py (v2026-12-11 11:30 · ux_common.py · modified 2026-12-11 11:30:40) — do not hand-edit. */
 :root, .ux-app {
   --bg: #ffffff;
     --bg-sub: #f7f9fc;
@@ -351,7 +351,7 @@
     padding: 2px 7px; gap: 7px; background: var(--bg);
   }
 .ux-app .pipe-tag { font-weight: 800; font-size: 9px; letter-spacing: 0.06em; white-space: nowrap; }
-.ux-app .pipe-stages { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; flex: 1; }
+.ux-app .pipe-stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 5px; flex: 1; }
 .ux-app .pipe-item { display: flex; align-items: center; justify-content: space-between; padding: 1px 6px; border: 1px solid transparent; border-radius: var(--r-inp); gap: 5px; }
 .ux-app .pipe-item.active { border-color: var(--pink); background: var(--pink-soft); }
 .ux-app .pipe-name { font-size: 9.5px; font-weight: 800; }

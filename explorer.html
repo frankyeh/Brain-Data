@@ -364,7 +364,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
     <div class="top-l">
       <div class="brand">
         <span class="live-dot"></span>
-        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-11 00:00:37">v2026-12-11 00:00</span>
+        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-11 11:30:45">v2026-12-11 11:30</span>
       </div>
     </div>
     <div class="top-c">
@@ -526,7 +526,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
   </div>
   </div><!-- /.workspace -->
 </div>
-<script src="/assets/js/ux_common.js?v=202612111104"></script>
+<script src="/assets/js/ux_common.js?v=202612111130"></script>
 <script>
 const DOM_COLOR = {
   human:   { hex: "#44749d", rgb: "68, 116, 157",  label: "HUMAN" },
@@ -534,23 +534,55 @@ const DOM_COLOR = {
   animal:  { hex: "#528a6b", rgb: "82, 138, 107",  label: "ANIMAL" },
 };
 
-const SPIRAL_ARMS = [
-  { key: "openneuro",   label: "OPENNEURO ARM",   baseAngle: 0.15,                   color: "#44749d", rgb: "68, 116, 157" },
-  { key: "others",      label: "OTHERS ARM",      baseAngle: 0.15 + Math.PI / 3,     color: "#b88b4a", rgb: "184, 139, 74" },
-  { key: "hcp",         label: "HCP ARM",         baseAngle: 0.15 + 2 * Math.PI / 3, color: "#8b6796", rgb: "139, 103, 150" },
-  { key: "indi",        label: "INDI ARM",        baseAngle: 0.15 + Math.PI,         color: "#b8705c", rgb: "184, 112, 92" },
-  { key: "dandi_nitrc", label: "DANDI/NITRC ARM", baseAngle: 0.15 + 4 * Math.PI / 3, color: "#528a6b", rgb: "82, 138, 107" },
-  { key: "nih",         label: "NIH / ABCD ARM",  baseAngle: 0.15 + 5 * Math.PI / 3, color: "#458585", rgb: "69, 133, 133" },
+const ARM_PALETTE = [
+  { color: "#44749d", rgb: "68, 116, 157" },
+  { color: "#b8705c", rgb: "184, 112, 92" },
+  { color: "#528a6b", rgb: "82, 138, 107" },
+  { color: "#458585", rgb: "69, 133, 133" },
+  { color: "#8b6796", rgb: "139, 103, 150" },
+  { color: "#3b7ea1", rgb: "59, 126, 161" },
+  { color: "#b88b4a", rgb: "184, 139, 74" },
+  { color: "#9b5d7a", rgb: "155, 93, 122" },
 ];
 
 function classifyArmKey(account) {
-  const a = (account || "").toLowerCase();
-  if (a.includes("openneuro")) return "openneuro";
-  if (a.includes("hcp")) return "hcp";
-  if (a.includes("nih")) return "nih";
-  if (a.includes("indi")) return "indi";
-  if (a.includes("dandi") || a.includes("nitrc")) return "dandi_nitrc";
-  return "others";
+  return String(account || "others").trim().toLowerCase() || "others";
+}
+
+function getAccountMetaEntry(armKey) {
+  const k = classifyArmKey(armKey);
+  if (STATE.accountMeta[k]) return STATE.accountMeta[k];
+  const hit = Object.keys(STATE.accountMeta).find(x => x.toLowerCase() === k);
+  return hit ? STATE.accountMeta[hit] : null;
+}
+
+function buildSpiralArmSpecs(reposRef) {
+  const seen = new Set();
+  const keys = [];
+  const addKey = (raw) => {
+    const k = classifyArmKey(raw);
+    if (!seen.has(k)) { seen.add(k); keys.push(k); }
+  };
+  const present = new Set((reposRef || []).map(r => classifyArmKey(r.account)));
+  Object.entries(STATE.accountMeta || {})
+    .sort((a, b) => (a[1].order ?? 999) - (b[1].order ?? 999))
+    .forEach(([aid]) => { if (!present.size || present.has(classifyArmKey(aid))) addKey(aid); });
+  (reposRef || []).forEach(r => addKey(r.account));
+  if (!keys.length) addKey("others");
+  const n = keys.length;
+  return keys.map((key, idx) => {
+    const am = getAccountMetaEntry(key) || {};
+    const shortLabel = (am.label || key.replace(/^data-/, "")).toUpperCase();
+    const pal = ARM_PALETTE[idx % ARM_PALETTE.length];
+    return {
+      key,
+      shortLabel,
+      label: `${shortLabel} ARM`,
+      baseAngle: 0.15 + (idx / Math.max(1, n)) * Math.PI * 2,
+      color: pal.color,
+      rgb: pal.rgb,
+    };
+  });
 }
 
 const IDLE_DELAY_MS = 10000;
@@ -658,10 +690,10 @@ function markUserControl() {
 }
 
 const DEFAULT_STORAGE = {
-  osn_used_tb: 1.02, osn_limit_tb: 10.0, osn_files: 111800,
-  gh_accounts: 8, gh_releases: 505, gh_assets: 276974,
+  osn_used_tb: 0, osn_limit_tb: 10.0, osn_files: 0,
+  gh_accounts: 0, gh_releases: 0, gh_assets: 0,
   archive_label: "HPC ARCHIVE", archive_subtitle: "Canonical HPC Archive", archive_path: "/archive/fdh",
-  archive_used_tb: 1.10, archive_limit_tb: 5.0, archive_files: 142000,
+  archive_used_tb: 0, archive_limit_tb: 0, archive_files: 0,
 };
 
 function getStorageMetrics(data) {
@@ -813,7 +845,7 @@ function buildSourceSnapshot(raw, sid) {
 
   const datasets = [];
   const repoMap = new Map();
-  const orgs = { openneuro: 0, hcp: 0, nih: 0, indi: 0, dandi_nitrc: 0, others: 0 };
+  const orgs = {};
   const domSamples = { human: 0, disease: 0, animal: 0 };
   const domDatasets = { human: 0, disease: 0, animal: 0 };
   const phys = { res_hi: 0, res_mid: 0, res_lo: 0, b_ultra: 0, b_multi: 0, b_std: 0, ndc_hi: 0, ndc_mid: 0, ndc_lo: 0 };
@@ -833,7 +865,8 @@ function buildSourceSnapshot(raw, sid) {
     const dom = item.domain || "human";
     domSamples[dom] = (domSamples[dom] || 0) + (item.samples || 0);
     domDatasets[dom] = (domDatasets[dom] || 0) + 1;
-    orgs[classifyArmKey(item.account)] += item.samples || 0;
+    const ak = classifyArmKey(item.account);
+    orgs[ak] = (orgs[ak] || 0) + (item.samples || 0);
     addSrcStats(totSt, item);
     if (item.src_fz > 0) fzDatasets += 1;
 
@@ -971,9 +1004,9 @@ function buildFdhResources(data) {
 
   const srcTotals = (data && data.source_totals) || {};
   const rawDsTotal = Math.max(1, ((STATE.rawData && STATE.rawData.datasets) || (data && data.datasets) || []).length);
-  const osnLim = Math.max(0.1, st.osn_limit_tb);
+  const osnLim = Math.max(0.1, st.osn_limit_tb || 10.0);
   const sourceCards = STATE.sources.map((src, idx) => {
-    const isOsn = src.type === "flat_http" && src.id === "osn";
+    const isFlat = src.type === "flat_http";
     const isGh = src.type === "github_releases";
     const hostLabel = src.base.replace(/^https?:\/\//, "");
     const shortLbl = shortSourceLabel(src);
@@ -981,22 +1014,22 @@ function buildFdhResources(data) {
     const stt = srcTotals[src.id] || null;
     const fmts = stt ? fmtFormatCounts(stt.fz, stt.sz, stt.nii) : "";
     const base = { id: `fdh:src:${src.id}`, label: shortLbl.toUpperCase(), cli: `> ${hostLabel} (${src.type || "mirror"})` };
-    if (isOsn) {
+    if (isFlat) {
       const usedTb = stt && stt.bytes > 0 ? stt.bytes / TIB_BYTES : st.osn_used_tb;
       const files = stt ? stt.files : st.osn_files;
       return {
-        ...base, shortVal: `${usedTb.toFixed(2)} / ${st.osn_limit_tb.toFixed(0)} TB`,
+        ...base, shortVal: `${usedTb.toFixed(2)} / ${osnLim.toFixed(0)} TB`,
         pct: Math.round(100 * usedTb / osnLim), color: "#458585", barCls: "animal", size: 10.0,
-        detail: `${src.name}: ${usedTb.toFixed(2)} / ${st.osn_limit_tb.toFixed(0)} TB (${(100 * usedTb / osnLim).toFixed(1)}%) · ${files.toLocaleString()} files${fmts ? ` (${fmts})` : ""}${stt ? ` · ${stt.datasets} sets` : ""}`,
+        detail: `${src.name}: ${usedTb.toFixed(2)} / ${osnLim.toFixed(0)} TB (${(100 * usedTb / osnLim).toFixed(1)}%) · ${files.toLocaleString()} files${fmts ? ` (${fmts})` : ""}${stt ? ` · ${stt.datasets} sets` : ""}`,
         links: `<a href="${esc(rootUrl)}" target="_blank">${esc(shortLbl)} ↗</a><span style="color:var(--muted)">${fmtDl(files)} files${stt ? ` · ${fmtDl(stt.fz)} .fz` : ""}</span>`,
       };
     }
     const files = stt && stt.files > 0 ? stt.files : (isGh ? st.gh_assets : 0);
     const bytes = stt && stt.bytes > 0 ? stt.bytes : (isGh ? (st.gh_used_tb || 0) * TIB_BYTES : 0);
-    const hasStats = Boolean(stt || isGh);
+    const hasStats = Boolean(stt || (isGh && files > 0));
     const linkLbl = isGh ? FDH_REPO : shortLbl;
     const linkNote = !hasStats ? "sources.json"
-      : isGh ? (stt ? `${fmtDl(stt.fz)} .fz · ${st.gh_releases} rels` : `${st.gh_releases} releases`)
+      : isGh ? (stt ? `${fmtDl(stt.fz)} .fz${st.gh_releases > 0 ? ` · ${st.gh_releases} rels` : ""}` : `${st.gh_releases} releases`)
       : `${stt.datasets} sets · ${fmtDl(stt.fz)} .fz`;
     return {
       ...base,
@@ -1006,24 +1039,38 @@ function buildFdhResources(data) {
       barCls: isGh ? "amber" : (idx % 2 ? "animal" : "amber"),
       size: isGh ? 9.5 : 9.4,
       detail: hasStats
-        ? `${src.name}: ${files.toLocaleString()} files${bytes > 0 ? ` (${fmtBytes(bytes)})` : ""}${fmts ? ` · ${fmts}` : ""}${stt ? ` across ${stt.datasets} datasets` : ` across ${st.gh_releases} releases`}`
+        ? `${src.name}: ${files.toLocaleString()} files${bytes > 0 ? ` (${fmtBytes(bytes)})` : ""}${fmts ? ` · ${fmts}` : ""}${stt ? ` across ${stt.datasets} datasets` : (st.gh_releases > 0 ? ` across ${st.gh_releases} releases` : "")}`
         : `${src.name} (${src.type || "mirror"}) · ${hostLabel}`,
       links: `<a href="${esc(rootUrl)}" target="_blank">${esc(linkLbl)} ↗</a><span style="color:var(--muted)">${linkNote}</span>`,
     };
   });
+
+  const milestone = Math.ceil(Math.max(10000, samples + 1) / 50000) * 50000;
+  const archiveCard = (st.archive_used_tb > 0 || st.archive_files > 0) ? [{
+    id: "fdh:archive",
+    label: st.archive_label,
+    shortVal: st.archive_limit_tb > 0 ? `${st.archive_used_tb.toFixed(1)} / ${st.archive_limit_tb.toFixed(0)} TB` : `${st.archive_used_tb.toFixed(1)} TB`,
+    pct: st.archive_limit_tb > 0 ? Math.round(100 * st.archive_used_tb / st.archive_limit_tb) : 100,
+    color: "#528a6b",
+    barCls: "animal",
+    size: 9.3,
+    detail: `Canonical archive: ${st.archive_used_tb.toFixed(2)} TB${st.archive_limit_tb > 0 ? ` / ${st.archive_limit_tb.toFixed(0)} TB (${(100*st.archive_used_tb/st.archive_limit_tb).toFixed(1)}%)` : ""}${st.archive_files > 0 ? ` · ${fmtDl(st.archive_files)} files` : ""}`,
+    cli: `> ${st.archive_path} (canonical HPC backup)`,
+    links: `<span style="color:var(--muted)">${esc(st.archive_subtitle)}</span><span style="color:var(--muted)">${st.archive_files > 0 ? `${fmtDl(st.archive_files)} files` : ""}</span>`,
+  }] : [];
 
   return [
     {
       id: "fdh:samples",
       label: "TOTAL SAMPLES",
       shortVal: `${samples.toLocaleString()} scans`,
-      pct: Math.min(100, Math.round(100 * samples / 50000)),
+      pct: Math.min(100, Math.round(100 * samples / milestone)),
       color: "#44749d",
       barCls: "",
       size: 10.6,
       detail: `Human ${(t.human_samples||0).toLocaleString()} · Disease ${(t.disease_samples||0).toLocaleString()} · Animal ${(t.animal_samples||0).toLocaleString()}`,
       cli: `> ${samples.toLocaleString()} harmonized fiber scans across ${dsCnt} datasets`,
-      links: `<a href="${esc(PORTAL_URL)}" target="_blank">${esc(PORTAL_URL.replace(/^https?:\/\//, ""))} ↗</a><span style="color:var(--muted)">milestone: ${Math.round(100*samples/50000)}% of 50K</span>`,
+      links: `<a href="${esc(PORTAL_URL)}" target="_blank">${esc(PORTAL_URL.replace(/^https?:\/\//, ""))} ↗</a><span style="color:var(--muted)">milestone: ${Math.round(100*samples/milestone)}% of ${milestone/1000}K</span>`,
     },
     {
       id: "fdh:datasets",
@@ -1038,18 +1085,7 @@ function buildFdhResources(data) {
       links: `<a href="${esc(qcUrl)}" target="_blank">qc-data release ↗</a><span style="color:var(--muted)">${repoCnt} repos</span>`,
     },
     ...sourceCards,
-    {
-      id: "fdh:archive",
-      label: st.archive_label,
-      shortVal: `${st.archive_used_tb.toFixed(1)} / ${st.archive_limit_tb.toFixed(0)} TB`,
-      pct: Math.round(100 * st.archive_used_tb / Math.max(0.1, st.archive_limit_tb)),
-      color: "#528a6b",
-      barCls: "animal",
-      size: 9.3,
-      detail: `Canonical archive: ${st.archive_used_tb.toFixed(2)} TB / ${st.archive_limit_tb.toFixed(0)} TB (${(100*st.archive_used_tb/Math.max(0.1, st.archive_limit_tb)).toFixed(1)}%) · ${(st.archive_files/1000).toFixed(0)}K files`,
-      cli: `> ${st.archive_path} (canonical HPC backup)`,
-      links: `<span style="color:var(--muted)">${esc(st.archive_subtitle)}</span><span style="color:var(--muted)">${(st.archive_files/1000).toFixed(0)}K files</span>`,
-    },
+    ...archiveCard,
     {
       id: "fdh:pipeline",
       label: "OPEN PIPELINE",
@@ -1103,20 +1139,21 @@ function rebuildGalaxy(data) {
   const dsById = {};
   for (const x of (datasetsRef || [])) dsById[x.id] = x;
 
-  // Group repos into their related Spiral Arm family
+  // Group repos into data-driven Spiral Arms derived from sources.json accounts
   const repos = reposRef || [];
+  const armSpecs = buildSpiralArmSpecs(repos);
   const armBuckets = {};
-  for (const a of SPIRAL_ARMS) armBuckets[a.key] = [];
+  for (const a of armSpecs) armBuckets[a.key] = [];
   repos.forEach((r, globalIdx) => {
     const ak = classifyArmKey(r.account);
-    (armBuckets[ak] || armBuckets.others).push({ r, globalIdx });
+    (armBuckets[ak] || (armBuckets[ak] = [])).push({ r, globalIdx });
   });
 
   STATE.spiralArms3d = [];
   const constellations = [];
   const dsToRepos = new Map();
 
-  SPIRAL_ARMS.forEach((arm, armIdx) => {
+  armSpecs.forEach((arm, armIdx) => {
     const items = armBuckets[arm.key] || [];
     // Sort repos inside each spiral arm by descending samples (heaviest hub closest to galactic core)
     items.sort((a, b) => b.r.samples - a.r.samples);
@@ -1290,7 +1327,7 @@ function getAccountSummary(accountId) {
   if (!repos.length && !datasets.length) return null;
   const am = STATE.accountMeta[accountId] || {};
   const armKey = classifyArmKey(accountId);
-  const arm = STATE.spiralArms3d.find(a => a.key === armKey) || SPIRAL_ARMS.find(a => a.key === armKey) || SPIRAL_ARMS[0];
+  const arm = STATE.spiralArms3d.find(a => a.key === armKey) || buildSpiralArmSpecs(STATE.data.repos || []).find(a => a.key === armKey) || { key: armKey, shortLabel: armKey.replace(/^data-/, "").toUpperCase(), label: `${armKey.replace(/^data-/, "").toUpperCase()} ARM`, color: ARM_PALETTE[0].color, rgb: ARM_PALETTE[0].rgb };
   const domSamples = { human: 0, disease: 0, animal: 0 };
   let samples = 0;
   for (const r of repos) {
@@ -1350,8 +1387,8 @@ function updateViewPill() {
   const parts = [];
   let col = "#44749d";
   if (STATE.orgFilter) {
-    const arm = SPIRAL_ARMS.find(a => a.key === STATE.orgFilter);
-    parts.push(arm ? arm.label : STATE.orgFilter.toUpperCase());
+    const arm = (STATE.spiralArms3d || []).find(a => a.key === STATE.orgFilter);
+    parts.push(arm ? arm.label : STATE.orgFilter.replace(/^data-/, "").toUpperCase());
     if (arm) col = arm.color;
   }
   if (STATE.domainFilter !== "all") {
@@ -1631,21 +1668,18 @@ function renderData(rawInput) {
     }
   }
 
-  // Band 3: Org hubs (real proportional share bars — zero fake sparklines)
+  // Band 3: Org hubs derived dynamically from sources.json spiral arms (zero hardcoded org names)
   const orgs = data.orgs || {};
-  const orgList = [
-    { key: "openneuro", label: "OPENNEURO", val: orgs.openneuro || 0 },
-    { key: "hcp", label: "HCP", val: orgs.hcp || 0 },
-    { key: "nih", label: "NIH / ABCD", val: orgs.nih || 0 },
-    { key: "indi", label: "INDI", val: orgs.indi || 0 },
-    { key: "dandi_nitrc", label: "DANDI/NITRC", val: orgs.dandi_nitrc || 0 },
-    { key: "others", label: "OTHERS", val: orgs.others || 0 },
-  ];
+  const orgList = (STATE.spiralArms3d || []).map(a => ({
+    key: a.key,
+    label: a.shortLabel || a.label.replace(/\s+ARM$/i, ""),
+    val: orgs[a.key] != null ? orgs[a.key] : (a.samples || 0),
+  }));
   const maxOrg = Math.max(1, ...orgList.map(o => o.val));
   document.getElementById("orgStages").innerHTML = orgList.map((o) => {
     const shareW = o.val > 0 ? Math.max(4, Math.round(100 * o.val / maxOrg)) : 0;
     const active = STATE.orgFilter === o.key;
-    return `<div class="pipe-item ${active ? 'active' : ''}" data-org="${o.key}"><span class="pipe-name">${o.label}</span><span class="pipe-share"><i style="width:${shareW}%"></i></span><span class="pipe-num">${o.val.toLocaleString()}</span></div>`;
+    return `<div class="pipe-item ${active ? 'active' : ''}" data-org="${esc(o.key)}"><span class="pipe-name">${esc(o.label)}</span><span class="pipe-share"><i style="width:${shareW}%"></i></span><span class="pipe-num">${o.val.toLocaleString()}</span></div>`;
   }).join("");
   document.querySelectorAll("#orgStages .pipe-item").forEach(el => {
     el.addEventListener("click", () => toggleArmFilter(el.getAttribute("data-org")));
@@ -2216,19 +2250,21 @@ function drawHubCore(ctx, coreC, cam, ts, tryPlaceLabel) {
   const domTot = domSegs.reduce((acc, sg) => acc + sg.v, 0);
 
   const activeSrc = getActiveSource();
-  const isOsnActive = Boolean(activeSrc && activeSrc.id === "osn");
+  const flatSrc = getSourceByType("flat_http");
+  const flatLbl = (flatSrc ? shortSourceLabel(flatSrc) : "MIRROR").toUpperCase();
+  const isFlatActive = Boolean(activeSrc && activeSrc.type === "flat_http");
   const osnUsed = stObj ? parseFiniteNum(stObj.osn_used_tb) : null;
   const osnLim = stObj ? parseFiniteNum(stObj.osn_limit_tb) : null;
-  const hasOsn = Boolean(osnUsed != null && osnUsed >= 0 && osnLim != null && osnLim > 0);
+  const hasOsn = Boolean(osnUsed != null && osnUsed > 0 && osnLim != null && osnLim > 0);
   const srcBytes = hasData ? parseFiniteNum(totObj.bytes) : null;
   const srcFz = hasData ? parseFiniteNum(totObj.fz) : null;
   const srcFzDs = hasData ? parseFiniteNum(totObj.fz_datasets) : null;
-  const gaugePct = isOsnActive
+  const gaugePct = isFlatActive
     ? (hasOsn ? Math.max(0, Math.min(100, (osnUsed / osnLim) * 100)) : null)
     : (totDs > 0 && srcFzDs != null ? Math.max(0, Math.min(100, (srcFzDs / totDs) * 100)) : null);
   const hasGauge = gaugePct != null;
   const gaugeCol = !hasGauge ? "#9c9082"
-    : (!isOsnActive ? "#8b6796" : (gaugePct >= 85 ? "#b0656c" : (gaugePct >= 65 ? "#b88b4a" : "#458585")));
+    : (!isFlatActive ? "#8b6796" : (gaugePct >= 85 ? "#b0656c" : (gaugePct >= 65 ? "#b88b4a" : "#458585")));
 
   const innerR3 = R3 * 1.22;
   const outerR3 = R3 * 1.56;
@@ -2274,11 +2310,11 @@ function drawHubCore(ctx, coreC, cam, ts, tryPlaceLabel) {
     { txt: `${aDs != null ? aDs : "--"}A`, col: DOM_COLOR.animal.hex },
   ];
   const fzTail = srcFz != null ? ` · ${fmtDl(srcFz)} .fz` : "";
-  const ringTail = (isOsnActive && hasOsn)
-    ? { txt: `OSN ${osnUsed.toFixed(1)}/${osnLim.toFixed(0)}T${fzTail}`, col: gaugeCol }
+  const ringTail = (isFlatActive && hasOsn)
+    ? { txt: `${flatLbl} ${osnUsed.toFixed(1)}/${osnLim.toFixed(0)}T${fzTail}`, col: gaugeCol }
     : (srcBytes > 0)
     ? { txt: `${(activeSrc ? shortSourceLabel(activeSrc) : "STORAGE").toUpperCase()} ${fmtBytes(srcBytes)}${fzTail}`, col: gaugeCol }
-    : (hasOsn ? { txt: `OSN ${osnUsed.toFixed(1)}/${osnLim.toFixed(0)}T`, col: "#458585" } : null);
+    : (hasOsn ? { txt: `${flatLbl} ${osnUsed.toFixed(1)}/${osnLim.toFixed(0)}T`, col: "#458585" } : null);
   if (ringTail) fdhRingSegs.push({ txt: " · ", col: "#9c9082" }, ringTail);
   const ringText = {
     segs: fdhRingSegs,
@@ -2993,8 +3029,8 @@ function openHubCard(focusResId = null, preserveView = false) {
     { k: "Hi-Res ≤ 1.5mm", v: `${phs.res_hi || 0} datasets` },
     { k: "Ultra-b ≥ 3000", v: `${phs.b_ultra || 0} datasets` },
     { k: "High NDC ≥ 0.90", v: `${phs.ndc_hi || 0} / ${t.datasets || 0}` },
-    { k: `${flatSrc ? shortSourceLabel(flatSrc) : "Mirror"} Files`, v: `${(st.osn_files || 0).toLocaleString()} mirrored` },
-    { k: "HPC Archive", v: `${(st.archive_files || 0).toLocaleString()} canonical` },
+    ...(st.osn_files > 0 ? [{ k: `${flatSrc ? shortSourceLabel(flatSrc) : "Mirror"} Files`, v: `${st.osn_files.toLocaleString()} mirrored` }] : []),
+    ...(st.archive_files > 0 ? [{ k: st.archive_label || "HPC Archive", v: `${st.archive_files.toLocaleString()} canonical` }] : []),
   ].map(x => `<div class="sfile-row"><span style="color:var(--ink);font-weight:700">${esc(x.k)}</span><span class="sfile-sz">${esc(x.v)}</span></div>`).join("");
   flBox.innerHTML = armsHtml + physHtml;
   flBox.querySelectorAll("a[data-hub-arm]").forEach(el => {
