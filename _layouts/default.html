@@ -8,6 +8,7 @@
     {% endif %}
 {% seo %}
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/svg+xml" href="/images/fdh_logo.svg">
     <link rel="stylesheet" href="{{ '/assets/css/ux_common.css?v=' | append: site.github.build_revision | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
   </head>
@@ -52,7 +53,7 @@
     <header class="topbar">
       <div class="dec"></div>
       <div class="bar">
-        <a class="brand" href="/"><img src="/images/customLogo.png" alt="" style="height:30px;vertical-align:middle"> <span class="brandtxt" style="vertical-align:middle">Fiber Data Hub</span></a>
+        <a class="brand" href="/"><img src="/images/fdh_logo.svg" alt="" width="32" height="32" style="height:32px;width:32px;vertical-align:middle"> <span class="brandtxt" style="vertical-align:middle">Fiber Data Hub</span></a>
         <nav class="nav" aria-label="Primary">
           <a href="/explorer.html"{% if page.url == '/explorer.html' or page.url contains '/mds/' or page.url == '/repos.html' %} class="on"{% endif %}>Repositories</a>
           <div class="nav-dd sup-dd">

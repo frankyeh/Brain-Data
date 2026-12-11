@@ -1,0 +1,23 @@
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fiber Data Hub">
+  <defs>
+    <radialGradient id="fdhCore" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dce7f7"/>
+    </radialGradient>
+  </defs>
+  <path d="M32 23 C33.5 13, 42 7.5, 50 10.5" fill="none" stroke="#3e63dd" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M39.8 27.5 C49 23.5, 57.5 28.5, 58 37" fill="none" stroke="#0891b2" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M39.8 36.5 C47.5 42.5, 47.5 52.5, 40.5 57" fill="none" stroke="#30a46c" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M32 41 C30.5 51, 22 56.5, 14 53.5" fill="none" stroke="#c68023" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M24.2 36.5 C15 40.5, 6.5 35.5, 6 27" fill="none" stroke="#e5484d" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M24.2 27.5 C16.5 21.5, 16.5 11.5, 23.5 7" fill="none" stroke="#5476b4" stroke-width="2.7" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="11.8" fill="none" stroke="#e2e8f0" stroke-width="2.4"/>
+  <circle cx="32" cy="32" r="8.6" fill="url(#fdhCore)" stroke="#1e293b" stroke-width="1.8"/>
+  <circle cx="32" cy="32" r="2.8" fill="#1e293b"/>
+  <circle cx="50" cy="10.5" r="3.2" fill="#3e63dd" stroke="#fff" stroke-width="1.1"/>
+  <circle cx="58" cy="37" r="3.0" fill="#0891b2" stroke="#fff" stroke-width="1.1"/>
+  <circle cx="40.5" cy="57" r="3.2" fill="#30a46c" stroke="#fff" stroke-width="1.1"/>
+  <circle cx="14" cy="53.5" r="2.9" fill="#c68023" stroke="#fff" stroke-width="1.1"/>
+  <circle cx="6" cy="27" r="3.2" fill="#e5484d" stroke="#fff" stroke-width="1.1"/>
+  <circle cx="23.5" cy="7" r="2.9" fill="#5476b4" stroke="#fff" stroke-width="1.1"/>
+</svg>
