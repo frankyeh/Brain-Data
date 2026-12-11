@@ -364,7 +364,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
     <div class="top-l">
       <div class="brand">
         <span class="live-dot"></span>
-        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-09 20:02:09">v2026-12-09 20:02</span>
+        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-11 00:00:37">v2026-12-11 00:00</span>
       </div>
     </div>
     <div class="top-c">
@@ -526,7 +526,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
   </div>
   </div><!-- /.workspace -->
 </div>
-<script src="/assets/js/ux_common.js?v=202612091958"></script>
+<script src="/assets/js/ux_common.js?v=202612110905"></script>
 <script>
 const DOM_COLOR = {
   human:   { hex: "#44749d", rgb: "68, 116, 157",  label: "HUMAN" },
@@ -4590,13 +4590,13 @@ async function fetchUniverse() {
 
 const MOBILE_UX = initResponsiveUX({
   stageEl: "#fdhApp .graph-frame",
-  hideSelector: "#fdhApp .cat-bar, #fdhApp .pipeline-strip, #fdhApp .grid-3, #fdhApp .grid-4",
+  hideSelector: "#fdhApp .pipeline-strip, #fdhApp .grid-3, #fdhApp .grid-4",
   panels: [
-    { id: "datasets", label: "01 DATASETS",  el: document.getElementById("pDatasets").closest(".panel") },
-    { id: "explore",  label: "02 COHORTS",   el: document.getElementById("pExplore").closest(".panel") },
-    { id: "proto",    label: "03 PROTOCOLS", el: document.getElementById("pProto").closest(".panel") },
-    { id: "res",      label: "04 RES",       el: document.getElementById("pRes").closest(".panel") },
-    { id: "updates",  label: "05 UPDATES",   el: document.getElementById("pGh").closest(".panel") },
+    { id: "datasets", label: "DATASETS",  el: document.getElementById("pDatasets").closest(".panel") },
+    { id: "explore",  label: "COHORTS",   el: document.getElementById("pExplore").closest(".panel") },
+    { id: "proto",    label: "PROTOCOLS", el: document.getElementById("pProto").closest(".panel") },
+    { id: "res",      label: "RES",       el: document.getElementById("pRes").closest(".panel") },
+    { id: "updates",  label: "UPDATES",   el: document.getElementById("pGh").closest(".panel") },
   ],
   onLayoutChange: () => {
     const r = uniCanvas.getBoundingClientRect();

@@ -1,4 +1,4 @@
-/* Generated from AI-Skill/ux/ux_common.py (v2026-12-09 19:58 · ux_common.py · modified 2026-12-09 19:58:03) — do not hand-edit. */
+/* Generated from AI-Skill/ux/ux_common.py (v2026-12-11 09:05 · ux_common.py · modified 2026-12-11 09:05:35) — do not hand-edit. */
 :root, .ux-app {
   --bg: #ffffff;
     --bg-sub: #f7f9fc;
@@ -121,6 +121,8 @@
 .ux-app .tb-ibtn.primary { border-color: var(--pink); background: var(--pink); color: #ffffff; }
 .ux-app .tb-ibtn.primary:hover { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
 .ux-app .tb-ibtn:disabled { opacity: 0.45; cursor: default; }
+@keyframes uxSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.ux-app .tb-ibtn.spinning svg, .ux-app .btn.ibtn.spinning svg { animation: uxSpin 0.8s linear infinite; }
 .ux-app .tb-meta-chip {
     font-size: 8.5px; font-weight: 700; color: var(--muted); padding: 1px 7px;
     border: 1px solid #e2e8f0; border-radius: var(--r-pill); background: #f8fafc; white-space: nowrap;

@@ -1,13 +1,16 @@
-/* Generated from AI-Skill/ux/ux_common.py (v2026-12-09 19:58 · ux_common.py · modified 2026-12-09 19:58:03) — do not hand-edit. */
+/* Generated from AI-Skill/ux/ux_common.py (v2026-12-11 09:05 · ux_common.py · modified 2026-12-11 09:05:35) — do not hand-edit. */
 
-const UX_ICO_MAP = {"orbit":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"2.2\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9.5\" ry=\"4\" transform=\"rotate(-24 12 12)\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9.5\" ry=\"4\" transform=\"rotate(24 12 12)\"/></svg>","reset":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"7\"/><line x1=\"12\" y1=\"2\" x2=\"12\" y2=\"5\"/><line x1=\"12\" y1=\"19\" x2=\"12\" y2=\"22\"/><line x1=\"2\" y1=\"12\" x2=\"5\" y2=\"12\"/><line x1=\"19\" y1=\"12\" x2=\"22\" y2=\"12\"/></svg>","sync":"<svg viewBox=\"0 0 24 24\"><polyline points=\"23 4 23 10 17 10\"/><polyline points=\"1 20 1 14 7 14\"/><path d=\"M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15\"/></svg>","fullscreen":"<svg viewBox=\"0 0 24 24\"><path d=\"M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3\"/></svg>","settings":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z\"/></svg>","restart":"<svg viewBox=\"0 0 24 24\"><path d=\"M23 4v6h-6\"/><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"/></svg>","search":"<svg viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"/></svg>","more":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"19\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"5\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/></svg>","sliders":"<svg viewBox=\"0 0 24 24\"><line x1=\"4\" y1=\"21\" x2=\"4\" y2=\"14\"/><line x1=\"4\" y1=\"10\" x2=\"4\" y2=\"3\"/><line x1=\"12\" y1=\"21\" x2=\"12\" y2=\"12\"/><line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"3\"/><line x1=\"20\" y1=\"21\" x2=\"20\" y2=\"16\"/><line x1=\"20\" y1=\"12\" x2=\"20\" y2=\"3\"/><line x1=\"1\" y1=\"14\" x2=\"7\" y2=\"14\"/><line x1=\"9\" y1=\"8\" x2=\"15\" y2=\"8\"/><line x1=\"17\" y1=\"16\" x2=\"23\" y2=\"16\"/></svg>","up":"<svg viewBox=\"0 0 24 24\"><line x1=\"12\" y1=\"19\" x2=\"12\" y2=\"5\"/><polyline points=\"5 12 12 5 19 12\"/></svg>","folder-plus":"<svg viewBox=\"0 0 24 24\"><path d=\"M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z\"/><line x1=\"12\" y1=\"11\" x2=\"12\" y2=\"17\"/><line x1=\"9\" y1=\"14\" x2=\"15\" y2=\"14\"/></svg>","folder-open":"<svg viewBox=\"0 0 24 24\"><path d=\"M2 6a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v2H2V6z\"/><path d=\"M2 10h20l-2 9a2 2 0 0 1-2 1H6a2 2 0 0 1-2-1l-2-9z\"/></svg>","upload":"<svg viewBox=\"0 0 24 24\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"17 8 12 3 7 8\"/><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"15\"/></svg>","cut":"<svg viewBox=\"0 0 24 24\"><circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><line x1=\"20\" y1=\"4\" x2=\"8.12\" y2=\"15.88\"/><line x1=\"14.47\" y1=\"14.48\" x2=\"20\" y2=\"20\"/><line x1=\"8.12\" y1=\"8.12\" x2=\"12\" y2=\"12\"/></svg>","copy":"<svg viewBox=\"0 0 24 24\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/></svg>","paste":"<svg viewBox=\"0 0 24 24\"><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/></svg>","trash":"<svg viewBox=\"0 0 24 24\"><polyline points=\"3 6 5 6 21 6\"/><path d=\"M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6\"/><path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2\"/></svg>","external":"<svg viewBox=\"0 0 24 24\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"/></svg>","cloud":"<svg viewBox=\"0 0 24 24\"><path d=\"M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z\"/></svg>","expand":"<svg viewBox=\"0 0 24 24\"><polyline points=\"15 3 21 3 21 9\"/><polyline points=\"9 21 3 21 3 15\"/><line x1=\"21\" y1=\"3\" x2=\"14\" y2=\"10\"/><line x1=\"3\" y1=\"21\" x2=\"10\" y2=\"14\"/></svg>","close":"<svg viewBox=\"0 0 24 24\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"/><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"/></svg>","locate":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3m0 14v3M2 12h3m14 0h3\"/><circle cx=\"12\" cy=\"12\" r=\"8\"/></svg>","pulse":"<svg viewBox=\"0 0 24 24\"><polyline points=\"22 12 18 12 15 21 9 3 6 12 2 12\"/></svg>","fly":"<svg viewBox=\"0 0 24 24\"><polygon points=\"3 11 22 2 13 21 11 13 3 11\"/></svg>","mic":"<svg viewBox=\"0 0 24 24\"><path d=\"M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><line x1=\"12\" y1=\"19\" x2=\"12\" y2=\"23\"/><line x1=\"8\" y1=\"23\" x2=\"16\" y2=\"23\"/></svg>","pause":"<svg viewBox=\"0 0 24 24\"><rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/></svg>","group":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"7\" height=\"16\" rx=\"1.5\"/><rect x=\"14\" y=\"4\" width=\"7\" height=\"16\" rx=\"1.5\"/><line x1=\"10\" y1=\"12\" x2=\"14\" y2=\"12\"/></svg>","login":"<svg viewBox=\"0 0 24 24\"><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\"/><polyline points=\"10 17 15 12 10 7\"/><line x1=\"15\" y1=\"12\" x2=\"3\" y2=\"12\"/></svg>","layout":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"9\" y1=\"3\" x2=\"9\" y2=\"21\"/></svg>","shuffle":"<svg viewBox=\"0 0 24 24\"><polyline points=\"16 3 21 3 21 8\"/><line x1=\"4\" y1=\"20\" x2=\"21\" y2=\"3\"/><polyline points=\"21 16 21 21 16 21\"/><line x1=\"15\" y1=\"15\" x2=\"21\" y2=\"21\"/><line x1=\"4\" y1=\"4\" x2=\"9\" y2=\"9\"/></svg>","check":"<svg viewBox=\"0 0 24 24\"><polyline points=\"20 6 9 17 4 12\"/></svg>","play":"<svg viewBox=\"0 0 24 24\"><polygon points=\"6 4 20 12 6 20 6 4\"/></svg>","reply":"<svg viewBox=\"0 0 24 24\"><polyline points=\"9 14 4 9 9 4\"/><path d=\"M20 20v-7a4 4 0 0 0-4-4H4\"/></svg>","send":"<svg viewBox=\"0 0 24 24\"><line x1=\"22\" y1=\"2\" x2=\"11\" y2=\"13\"/><polygon points=\"22 2 15 22 11 13 2 9 22 2\"/></svg>","sparkle":"<svg viewBox=\"0 0 24 24\"><path d=\"M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z\"/></svg>","shield":"<svg viewBox=\"0 0 24 24\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/></svg>","calendar":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/></svg>","calendar-plus":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/><line x1=\"12\" y1=\"13\" x2=\"12\" y2=\"19\"/><line x1=\"9\" y1=\"16\" x2=\"15\" y2=\"16\"/></svg>","star":"<svg viewBox=\"0 0 24 24\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg>","terminal":"<svg viewBox=\"0 0 24 24\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>","download":"<svg viewBox=\"0 0 24 24\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\"/></svg>","back":"<svg viewBox=\"0 0 24 24\"><line x1=\"19\" y1=\"12\" x2=\"5\" y2=\"12\"/><polyline points=\"12 19 5 12 12 5\"/></svg>","undo":"<svg viewBox=\"0 0 24 24\"><polyline points=\"9 14 4 9 9 4\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 0 11H11\"/></svg>","globe":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9.5\"/><ellipse cx=\"12\" cy=\"12\" rx=\"4.2\" ry=\"9.5\"/><line x1=\"2.5\" y1=\"12\" x2=\"21.5\" y2=\"12\"/></svg>","split":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><line x1=\"12\" y1=\"4\" x2=\"12\" y2=\"20\"/></svg>","volume":"<svg viewBox=\"0 0 24 24\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"/><path d=\"M15.54 8.46a5 5 0 0 1 0 7.07\"/><path d=\"M19.07 4.93a10 10 0 0 1 0 14.14\"/></svg>","volume-mute":"<svg viewBox=\"0 0 24 24\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"/><line x1=\"23\" y1=\"9\" x2=\"17\" y2=\"15\"/><line x1=\"17\" y1=\"9\" x2=\"23\" y2=\"15\"/></svg>","edit":"<svg viewBox=\"0 0 24 24\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z\"/></svg>","save":"<svg viewBox=\"0 0 24 24\"><path d=\"M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z\"/><polyline points=\"17 21 17 13 7 13 7 21\"/><polyline points=\"7 3 7 8 15 8\"/></svg>","eye":"<svg viewBox=\"0 0 24 24\"><path d=\"M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>","wrap":"<svg viewBox=\"0 0 24 24\"><line x1=\"3\" y1=\"6\" x2=\"21\" y2=\"6\"/><path d=\"M3 12h15a3 3 0 1 1 0 6h-4\"/><polyline points=\"16 16 14 18 16 20\"/><line x1=\"3\" y1=\"18\" x2=\"9\" y2=\"18\"/></svg>","users":"<svg viewBox=\"0 0 24 24\"><path d=\"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M23 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/></svg>","clock":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><polyline points=\"12 7 12 12 15.5 14\"/></svg>","chat":"<svg viewBox=\"0 0 24 24\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/></svg>","list":"<svg viewBox=\"0 0 24 24\"><line x1=\"8\" y1=\"6\" x2=\"21\" y2=\"6\"/><line x1=\"8\" y1=\"12\" x2=\"21\" y2=\"12\"/><line x1=\"8\" y1=\"18\" x2=\"21\" y2=\"18\"/><circle cx=\"4\" cy=\"6\" r=\"1\"/><circle cx=\"4\" cy=\"12\" r=\"1\"/><circle cx=\"4\" cy=\"18\" r=\"1\"/></svg>","paperclip":"<svg viewBox=\"0 0 24 24\"><path d=\"M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48\"/></svg>","home":"<svg viewBox=\"0 0 24 24\"><path d=\"M3 10.5L12 3l9 7.5\"/><path d=\"M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5\"/></svg>","music":"<svg viewBox=\"0 0 24 24\"><path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/></svg>","timeline":"<svg viewBox=\"0 0 24 24\"><line x1=\"3\" y1=\"12\" x2=\"21\" y2=\"12\"/><circle cx=\"7\" cy=\"12\" r=\"2.2\"/><circle cx=\"13\" cy=\"12\" r=\"2.2\"/><circle cx=\"19\" cy=\"12\" r=\"2.2\"/></svg>","clusters":"<svg viewBox=\"0 0 24 24\"><circle cx=\"7\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"7\" r=\"2.5\"/><circle cx=\"13\" cy=\"17\" r=\"3.5\"/></svg>","columns":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"5\" height=\"16\" rx=\"1\"/><rect x=\"9.5\" y=\"4\" width=\"5\" height=\"16\" rx=\"1\"/><rect x=\"16\" y=\"4\" width=\"5\" height=\"16\" rx=\"1\"/></svg>","unified":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"10\" width=\"18\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"16\" width=\"18\" height=\"4\" rx=\"1\"/></svg>","image":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><polyline points=\"21 15 16 10 5 21\"/></svg>"};
+const UX_ICO_MAP = {"orbit":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"2.2\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9.5\" ry=\"4\" transform=\"rotate(-24 12 12)\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9.5\" ry=\"4\" transform=\"rotate(24 12 12)\"/></svg>","reset":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"7\"/><line x1=\"12\" y1=\"2\" x2=\"12\" y2=\"5\"/><line x1=\"12\" y1=\"19\" x2=\"12\" y2=\"22\"/><line x1=\"2\" y1=\"12\" x2=\"5\" y2=\"12\"/><line x1=\"19\" y1=\"12\" x2=\"22\" y2=\"12\"/></svg>","sync":"<svg viewBox=\"0 0 24 24\"><polyline points=\"23 4 23 10 17 10\"/><polyline points=\"1 20 1 14 7 14\"/><path d=\"M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15\"/></svg>","fullscreen":"<svg viewBox=\"0 0 24 24\"><path d=\"M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3\"/></svg>","settings":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z\"/></svg>","restart":"<svg viewBox=\"0 0 24 24\"><path d=\"M23 4v6h-6\"/><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"/></svg>","search":"<svg viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"/></svg>","more":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"19\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"5\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/></svg>","sliders":"<svg viewBox=\"0 0 24 24\"><line x1=\"4\" y1=\"21\" x2=\"4\" y2=\"14\"/><line x1=\"4\" y1=\"10\" x2=\"4\" y2=\"3\"/><line x1=\"12\" y1=\"21\" x2=\"12\" y2=\"12\"/><line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"3\"/><line x1=\"20\" y1=\"21\" x2=\"20\" y2=\"16\"/><line x1=\"20\" y1=\"12\" x2=\"20\" y2=\"3\"/><line x1=\"1\" y1=\"14\" x2=\"7\" y2=\"14\"/><line x1=\"9\" y1=\"8\" x2=\"15\" y2=\"8\"/><line x1=\"17\" y1=\"16\" x2=\"23\" y2=\"16\"/></svg>","up":"<svg viewBox=\"0 0 24 24\"><line x1=\"12\" y1=\"19\" x2=\"12\" y2=\"5\"/><polyline points=\"5 12 12 5 19 12\"/></svg>","folder-plus":"<svg viewBox=\"0 0 24 24\"><path d=\"M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z\"/><line x1=\"12\" y1=\"11\" x2=\"12\" y2=\"17\"/><line x1=\"9\" y1=\"14\" x2=\"15\" y2=\"14\"/></svg>","folder-open":"<svg viewBox=\"0 0 24 24\"><path d=\"M2 6a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v2H2V6z\"/><path d=\"M2 10h20l-2 9a2 2 0 0 1-2 1H6a2 2 0 0 1-2-1l-2-9z\"/></svg>","upload":"<svg viewBox=\"0 0 24 24\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"17 8 12 3 7 8\"/><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"15\"/></svg>","cut":"<svg viewBox=\"0 0 24 24\"><circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><line x1=\"20\" y1=\"4\" x2=\"8.12\" y2=\"15.88\"/><line x1=\"14.47\" y1=\"14.48\" x2=\"20\" y2=\"20\"/><line x1=\"8.12\" y1=\"8.12\" x2=\"12\" y2=\"12\"/></svg>","copy":"<svg viewBox=\"0 0 24 24\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/></svg>","paste":"<svg viewBox=\"0 0 24 24\"><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/></svg>","trash":"<svg viewBox=\"0 0 24 24\"><polyline points=\"3 6 5 6 21 6\"/><path d=\"M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6\"/><path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2\"/></svg>","external":"<svg viewBox=\"0 0 24 24\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"/></svg>","cloud":"<svg viewBox=\"0 0 24 24\"><path d=\"M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z\"/></svg>","expand":"<svg viewBox=\"0 0 24 24\"><polyline points=\"15 3 21 3 21 9\"/><polyline points=\"9 21 3 21 3 15\"/><line x1=\"21\" y1=\"3\" x2=\"14\" y2=\"10\"/><line x1=\"3\" y1=\"21\" x2=\"10\" y2=\"14\"/></svg>","close":"<svg viewBox=\"0 0 24 24\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"/><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"/></svg>","locate":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3m0 14v3M2 12h3m14 0h3\"/><circle cx=\"12\" cy=\"12\" r=\"8\"/></svg>","pulse":"<svg viewBox=\"0 0 24 24\"><polyline points=\"22 12 18 12 15 21 9 3 6 12 2 12\"/></svg>","fly":"<svg viewBox=\"0 0 24 24\"><polygon points=\"3 11 22 2 13 21 11 13 3 11\"/></svg>","mic":"<svg viewBox=\"0 0 24 24\"><path d=\"M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><line x1=\"12\" y1=\"19\" x2=\"12\" y2=\"23\"/><line x1=\"8\" y1=\"23\" x2=\"16\" y2=\"23\"/></svg>","pause":"<svg viewBox=\"0 0 24 24\"><rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/></svg>","group":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"7\" height=\"16\" rx=\"1.5\"/><rect x=\"14\" y=\"4\" width=\"7\" height=\"16\" rx=\"1.5\"/><line x1=\"10\" y1=\"12\" x2=\"14\" y2=\"12\"/></svg>","login":"<svg viewBox=\"0 0 24 24\"><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\"/><polyline points=\"10 17 15 12 10 7\"/><line x1=\"15\" y1=\"12\" x2=\"3\" y2=\"12\"/></svg>","layout":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"9\" y1=\"3\" x2=\"9\" y2=\"21\"/></svg>","shuffle":"<svg viewBox=\"0 0 24 24\"><polyline points=\"16 3 21 3 21 8\"/><line x1=\"4\" y1=\"20\" x2=\"21\" y2=\"3\"/><polyline points=\"21 16 21 21 16 21\"/><line x1=\"15\" y1=\"15\" x2=\"21\" y2=\"21\"/><line x1=\"4\" y1=\"4\" x2=\"9\" y2=\"9\"/></svg>","check":"<svg viewBox=\"0 0 24 24\"><polyline points=\"20 6 9 17 4 12\"/></svg>","play":"<svg viewBox=\"0 0 24 24\"><polygon points=\"6 4 20 12 6 20 6 4\"/></svg>","reply":"<svg viewBox=\"0 0 24 24\"><polyline points=\"9 14 4 9 9 4\"/><path d=\"M20 20v-7a4 4 0 0 0-4-4H4\"/></svg>","send":"<svg viewBox=\"0 0 24 24\"><line x1=\"22\" y1=\"2\" x2=\"11\" y2=\"13\"/><polygon points=\"22 2 15 22 11 13 2 9 22 2\"/></svg>","sparkle":"<svg viewBox=\"0 0 24 24\"><path d=\"M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z\"/></svg>","shield":"<svg viewBox=\"0 0 24 24\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/></svg>","calendar":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/></svg>","calendar-plus":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/><line x1=\"12\" y1=\"13\" x2=\"12\" y2=\"19\"/><line x1=\"9\" y1=\"16\" x2=\"15\" y2=\"16\"/></svg>","star":"<svg viewBox=\"0 0 24 24\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg>","terminal":"<svg viewBox=\"0 0 24 24\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>","download":"<svg viewBox=\"0 0 24 24\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\"/></svg>","back":"<svg viewBox=\"0 0 24 24\"><line x1=\"19\" y1=\"12\" x2=\"5\" y2=\"12\"/><polyline points=\"12 19 5 12 12 5\"/></svg>","undo":"<svg viewBox=\"0 0 24 24\"><polyline points=\"9 14 4 9 9 4\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 0 11H11\"/></svg>","globe":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9.5\"/><ellipse cx=\"12\" cy=\"12\" rx=\"4.2\" ry=\"9.5\"/><line x1=\"2.5\" y1=\"12\" x2=\"21.5\" y2=\"12\"/></svg>","split":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><line x1=\"12\" y1=\"4\" x2=\"12\" y2=\"20\"/></svg>","volume":"<svg viewBox=\"0 0 24 24\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"/><path d=\"M15.54 8.46a5 5 0 0 1 0 7.07\"/><path d=\"M19.07 4.93a10 10 0 0 1 0 14.14\"/></svg>","volume-mute":"<svg viewBox=\"0 0 24 24\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"/><line x1=\"23\" y1=\"9\" x2=\"17\" y2=\"15\"/><line x1=\"17\" y1=\"9\" x2=\"23\" y2=\"15\"/></svg>","edit":"<svg viewBox=\"0 0 24 24\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z\"/></svg>","save":"<svg viewBox=\"0 0 24 24\"><path d=\"M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z\"/><polyline points=\"17 21 17 13 7 13 7 21\"/><polyline points=\"7 3 7 8 15 8\"/></svg>","eye":"<svg viewBox=\"0 0 24 24\"><path d=\"M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>","wrap":"<svg viewBox=\"0 0 24 24\"><line x1=\"3\" y1=\"6\" x2=\"21\" y2=\"6\"/><path d=\"M3 12h15a3 3 0 1 1 0 6h-4\"/><polyline points=\"16 16 14 18 16 20\"/><line x1=\"3\" y1=\"18\" x2=\"9\" y2=\"18\"/></svg>","users":"<svg viewBox=\"0 0 24 24\"><path d=\"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M23 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/></svg>","clock":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><polyline points=\"12 7 12 12 15.5 14\"/></svg>","chat":"<svg viewBox=\"0 0 24 24\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/></svg>","list":"<svg viewBox=\"0 0 24 24\"><line x1=\"8\" y1=\"6\" x2=\"21\" y2=\"6\"/><line x1=\"8\" y1=\"12\" x2=\"21\" y2=\"12\"/><line x1=\"8\" y1=\"18\" x2=\"21\" y2=\"18\"/><circle cx=\"4\" cy=\"6\" r=\"1\"/><circle cx=\"4\" cy=\"12\" r=\"1\"/><circle cx=\"4\" cy=\"18\" r=\"1\"/></svg>","paperclip":"<svg viewBox=\"0 0 24 24\"><path d=\"M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48\"/></svg>","home":"<svg viewBox=\"0 0 24 24\"><path d=\"M3 10.5L12 3l9 7.5\"/><path d=\"M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5\"/></svg>","music":"<svg viewBox=\"0 0 24 24\"><path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/></svg>","timeline":"<svg viewBox=\"0 0 24 24\"><line x1=\"3\" y1=\"12\" x2=\"21\" y2=\"12\"/><circle cx=\"7\" cy=\"12\" r=\"2.2\"/><circle cx=\"13\" cy=\"12\" r=\"2.2\"/><circle cx=\"19\" cy=\"12\" r=\"2.2\"/></svg>","clusters":"<svg viewBox=\"0 0 24 24\"><circle cx=\"7\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"7\" r=\"2.5\"/><circle cx=\"13\" cy=\"17\" r=\"3.5\"/></svg>","columns":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"5\" height=\"16\" rx=\"1\"/><rect x=\"9.5\" y=\"4\" width=\"5\" height=\"16\" rx=\"1\"/><rect x=\"16\" y=\"4\" width=\"5\" height=\"16\" rx=\"1\"/></svg>","unified":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"10\" width=\"18\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"16\" width=\"18\" height=\"4\" rx=\"1\"/></svg>","image":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><polyline points=\"21 15 16 10 5 21\"/></svg>","video":"<svg viewBox=\"0 0 24 24\"><rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"/><polygon points=\"23 8 16 12 23 16 23 8\"/></svg>","bell":"<svg viewBox=\"0 0 24 24\"><path d=\"M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9\"/><path d=\"M13.73 21a2 2 0 0 1-3.46 0\"/></svg>","camera":"<svg viewBox=\"0 0 24 24\"><path d=\"M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z\"/><circle cx=\"12\" cy=\"13\" r=\"4\"/></svg>"};
 function uxIco(name, sz) {
   const raw = UX_ICO_MAP[name];
   if (!raw) return '';
   const n = sz || 12;
   return raw.replace('<svg ', `<svg style="width:${n}px;height:${n}px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex-shrink:0" `);
 }
-const MONO_FONT = '"JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace';
+function isLocalOrigin() {
+  const h = location.hostname;
+  return h === "127.0.0.1" || h === "localhost" || h === "[::1]";
+}
 function isAppFocused() {
   try {
     if (window.top && window.top.document && typeof window.top.document.hasFocus === "function") {
@@ -17,8 +20,229 @@ function isAppFocused() {
   return document.hasFocus();
 }
 function isViewportHidden() {
-  return document.hidden || window.innerWidth === 0 || window.innerHeight === 0;
+  if (document.hidden || window.innerWidth === 0 || window.innerHeight === 0) return true;
+  try {
+    const fe = window.frameElement;
+    if (fe && fe.classList && fe.classList.contains("cb-frame") && !fe.classList.contains("active")) return true;
+  } catch (e) {}
+  return false;
 }
+const _UX_POLLERS = new Set();
+const _UX_WAKE_HOOKS = new Set();
+let _uxWakeTimer = 0, _uxLastActEmit = 0;
+function _uxActHost() {
+  try { if (window.top && window.top.document) return window.top; } catch (e) {}
+  return window;
+}
+function uxIdleMs() {
+  const ts = Number(_uxActHost().__UX_LAST_ACT__ || 0);
+  return ts ? Math.max(0, Date.now() - ts) : 0;
+}
+function _uxWakeLocal(fromActivity) {
+  clearTimeout(_uxWakeTimer);
+  _uxWakeTimer = setTimeout(() => {
+    if (isViewportHidden()) return;
+    for (const p of _UX_POLLERS) p.wake(Boolean(fromActivity));
+    for (const fn of _UX_WAKE_HOOKS) { try { fn(Boolean(fromActivity)); } catch (e) {} }
+  }, 150);
+}
+function uxNotifyActiveFrameWake(force) {
+  try {
+    const fr = document.querySelector(".cb-frame.active");
+    if (fr && fr.contentWindow) fr.contentWindow.postMessage({ type: "cb-wake", force: Boolean(force) }, location.origin);
+  } catch (e) {}
+}
+function _uxHasSleeping() {
+  for (const p of _UX_POLLERS) if (p.isSleeping && p.isSleeping()) return true;
+  return false;
+}
+function uxMarkActive(forceWake) {
+  const h = _uxActHost();
+  const now = Date.now();
+  const prev = Number(h.__UX_LAST_ACT__ || 0);
+  h.__UX_LAST_ACT__ = now;
+  const wokeFromIdle = Boolean(forceWake || (prev && (now - prev) >= 90000) || _uxHasSleeping());
+  if (!wokeFromIdle) return;
+  _uxWakeLocal(!forceWake);
+  try {
+    if (window.top && window.top !== window) window.top.postMessage({ type: "cb-wake", force: Boolean(forceWake) }, location.origin);
+    else uxNotifyActiveFrameWake(Boolean(forceWake));
+  } catch (e) {}
+}
+if (!_uxActHost().__UX_LAST_ACT__) _uxActHost().__UX_LAST_ACT__ = Date.now();
+for (const _ev of ["pointerdown", "keydown", "wheel", "touchstart"]) {
+  window.addEventListener(_ev, () => uxMarkActive(false), { passive: true, capture: true });
+}
+window.addEventListener("pointermove", () => {
+  const now = Date.now();
+  if (now - _uxLastActEmit < 1500) return;
+  _uxLastActEmit = now;
+  uxMarkActive(false);
+}, { passive: true, capture: true });
+window.addEventListener("message", (ev) => {
+  if (ev.origin !== location.origin || !ev.data) return;
+  if (ev.data.type === "cb-hide") {
+    for (const p of _UX_POLLERS) p.onHide();
+    return;
+  }
+  if (ev.data.type !== "cb-wake") return;
+  _uxActHost().__UX_LAST_ACT__ = Date.now();
+  _uxWakeLocal(!ev.data.force);
+});
+document.addEventListener("visibilitychange", () => {
+  if (!isViewportHidden()) uxMarkActive(true);
+  else for (const p of _UX_POLLERS) p.onHide();
+});
+window.addEventListener("focus", () => { if (!isViewportHidden()) uxMarkActive(true); });
+window.addEventListener("blur", () => { for (const p of _UX_POLLERS) p.reschedule(); });
+let _uxWasHidden = isViewportHidden();
+window.addEventListener("resize", () => {
+  const hidden = isViewportHidden();
+  const becameVisible = _uxWasHidden && !hidden;
+  _uxWasHidden = hidden;
+  if (becameVisible) uxMarkActive(true);
+  else if (hidden) for (const p of _UX_POLLERS) p.onHide();
+});
+function bindVisibilityWake(onWake, opts = {}) {
+  const minMs = Number(opts.minMs != null ? opts.minMs : (isLocalOrigin() ? 800 : 3000));
+  let wasHidden = isViewportHidden(), lastTs = 0;
+  const fire = () => {
+    if (isViewportHidden()) { wasHidden = true; return; }
+    const now = Date.now();
+    if (lastTs && (now - lastTs) < minMs) return;
+    lastTs = now;
+    onWake();
+  };
+  window.addEventListener("message", (ev) => {
+    if (!ev || ev.origin !== location.origin || !ev.data || ev.data.type !== "cb-chrome") return;
+    const h = isViewportHidden();
+    const becameVisible = wasHidden && !h;
+    wasHidden = h;
+    if (becameVisible) fire();
+  });
+  _UX_WAKE_HOOKS.add(fire);
+}
+function createAdaptivePoller(fn, opts = {}) {
+  const local = isLocalOrigin();
+  const readMs = (v, def) => (typeof v === "function" ? Number(v()) : Number(v != null ? v : def));
+  const wakeMinMs = Number(opts.wakeMinMs != null ? opts.wakeMinMs : (local ? 800 : 4000));
+  const activeIdleMs = Number(opts.activeIdleMs != null ? opts.activeIdleMs : 120000);
+  const sleepAfterMs = Number(opts.sleepAfterMs != null ? opts.sleepAfterMs : 300000);
+  let timer = 0, inFlight = false, lastRun = 0, sleeping = false, stopped = false;
+
+  const isHidden = () => (opts.hidden ? Boolean(opts.hidden()) : isViewportHidden());
+  const computeDelay = () => {
+    if (local) return Math.max(500, readMs(opts.localMs, 5000));
+    const base = Math.max(1000, readMs(opts.remoteMs, readMs(opts.localMs, 30000)));
+    const idle = uxIdleMs();
+    const focused = isAppFocused();
+    if (idle >= sleepAfterMs || (!focused && idle >= activeIdleMs)) return 0;
+    if (!focused || idle >= activeIdleMs) {
+      if (opts.idleMs === 0) return 0;
+      return Math.max(base * 2, readMs(opts.idleMs, Math.max(base * 3, 120000)));
+    }
+    return base;
+  };
+  const schedule = (overrideMs) => {
+    clearTimeout(timer); timer = 0;
+    if (stopped) return;
+    if (isHidden()) { sleeping = true; return; }
+    const ms = overrideMs != null ? overrideMs : computeDelay();
+    if (!ms || ms <= 0) { sleeping = true; return; }
+    sleeping = false;
+    timer = setTimeout(() => tick(false), ms);
+  };
+  const tick = async (isWake) => {
+    clearTimeout(timer); timer = 0;
+    if (stopped || isHidden()) { sleeping = true; return; }
+    const now = Date.now();
+    if (isWake && lastRun && (now - lastRun) < wakeMinMs) { schedule(); return; }
+    if (!isWake && !local && computeDelay() <= 0) { sleeping = true; return; }
+    if (inFlight) { schedule(); return; }
+    inFlight = true;
+    lastRun = now;
+    let err = false;
+    try { await fn(Boolean(isWake)); } catch (e) { err = true; }
+    finally {
+      inFlight = false;
+      if (err && opts.errorMs) schedule(readMs(opts.errorMs, 5000));
+      else schedule();
+    }
+  };
+  const api = {
+    trigger(force = false) {
+      if (stopped) return;
+      if (force) lastRun = 0;
+      tick(true);
+    },
+    wake(fromActivity = false) {
+      if (stopped || isHidden()) return;
+      if (sleeping || !fromActivity) tick(true);
+      else if (!timer && !inFlight) schedule();
+    },
+    onHide() { clearTimeout(timer); timer = 0; sleeping = true; },
+    isSleeping() { return sleeping && !stopped && !isHidden(); },
+    reschedule() { if (!inFlight && !stopped) schedule(); },
+    stop() { stopped = true; clearTimeout(timer); timer = 0; _UX_POLLERS.delete(api); },
+  };
+  _UX_POLLERS.add(api);
+  if (opts.immediate) tick(true);
+  else schedule();
+  return api;
+}
+function createManagedSSE(url, opts = {}) {
+  const local = isLocalOrigin();
+  const activeIdleMs = Number(opts.activeIdleMs != null ? opts.activeIdleMs : 120000);
+  const sleepAfterMs = Number(opts.sleepAfterMs != null ? opts.sleepAfterMs : 300000);
+  const baseRetry = Number(opts.retryMs || 3500);
+  const maxRetry = Number(opts.maxRetryMs || 60000);
+  let es = null, retryTimer = 0, backoff = baseRetry, stopped = false;
+
+  const shouldSleep = () => {
+    if (stopped || isViewportHidden()) return true;
+    if (local) return false;
+    const idle = uxIdleMs();
+    return idle >= sleepAfterMs || (!isAppFocused() && idle >= activeIdleMs);
+  };
+  const closeES = () => {
+    clearTimeout(retryTimer); retryTimer = 0;
+    if (es) { try { es.close(); } catch (e) {} es = null; }
+  };
+  const openES = () => {
+    if (shouldSleep() || es) return;
+    clearTimeout(retryTimer); retryTimer = 0;
+    try {
+      const conn = new EventSource(url);
+      es = conn;
+      conn.onopen = (ev) => { backoff = baseRetry; if (opts.onOpen) opts.onOpen(ev); };
+      if (opts.onMessage) conn.onmessage = opts.onMessage;
+      if (opts.events) {
+        for (const [k, handler] of Object.entries(opts.events)) conn.addEventListener(k, handler);
+      }
+      conn.onerror = (ev) => {
+        if (opts.onError) opts.onError(ev, conn);
+        if (es === conn) { try { conn.close(); } catch (e) {} es = null; }
+        if (shouldSleep()) return;
+        const delay = backoff;
+        backoff = Math.min(maxRetry, Math.round(backoff * 2));
+        retryTimer = setTimeout(openES, delay);
+      };
+    } catch (e) {}
+  };
+  const idleGuard = local ? 0 : setInterval(() => { if (es && shouldSleep()) closeES(); }, 30000);
+  const api = {
+    wake() { if (!shouldSleep()) openES(); },
+    onHide() { closeES(); },
+    isSleeping() { return !es && !retryTimer && !stopped && !isViewportHidden(); },
+    reschedule() { if (es && shouldSleep()) closeES(); },
+    stop() { stopped = true; if (idleGuard) clearInterval(idleGuard); closeES(); _UX_POLLERS.delete(api); },
+  };
+  _UX_POLLERS.add(api);
+  openES();
+  return api;
+}
+
+const MONO_FONT = '"JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace';
 function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, m => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[m]));
 }
@@ -27,6 +251,25 @@ function fmtBytes(b, units = ["B", "KB", "MB", "GB", "TB"]) {
   let i = 0, v = b;
   while (v >= 1024 && i < units.length - 1) { v /= 1024; i++; }
   return (v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2)) + " " + units[i];
+}
+function fmtAgo(val, opts = {}) {
+  if (val == null || val === "" || (opts.isAge ? val < 0 : Number(val) < (opts.minEpoch || 1))) return opts.empty != null ? opts.empty : "";
+  const sec = Math.max(0, opts.isAge ? Number(val) : (Date.now() / 1000 - Number(val)));
+  if (opts.justNowSec && sec < opts.justNowSec) return opts.justNow || "just now";
+  const suf = opts.suffix || "";
+  if (sec < 60) return opts.minUnit === "m" ? `1m${suf}` : `${Math.floor(sec)}s${suf}`;
+  if (sec < 3600) return `${Math.floor(sec / 60)}m${suf}`;
+  if (sec < 86400) return `${Math.floor(sec / 3600)}h${suf}`;
+  const days = Math.floor(sec / 86400);
+  if (opts.yesterday && days === 1) return "Yesterday";
+  if (opts.maxDays && days >= opts.maxDays) {
+    const d = new Date(Number(val) * 1000);
+    return d.getFullYear() !== new Date().getFullYear()
+      ? `${d.toLocaleString("en-US", { month: "short" })} '${String(d.getFullYear()).slice(-2)}`
+      : d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  }
+  if (opts.months && days >= 30) return `${Math.round(days / 30)}mo${suf}`;
+  return `${days}d${suf}`;
 }
 function mulberry32(a) {
   return function() {
@@ -78,20 +321,6 @@ function prepCanvas(canvas, maxDpr = 1.5) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, W, H);
   return { ctx, W, H, dpr, rect: { width: W, height: H } };
-}
-function bindVisibilityWake(onWake) {
-  document.addEventListener("visibilitychange", () => {
-    if (!isViewportHidden()) onWake();
-  });
-  window.addEventListener("resize", () => {
-    if (!isViewportHidden()) onWake();
-  });
-  window.addEventListener("focus", () => {
-    if (!isViewportHidden()) onWake();
-  });
-  window.addEventListener("message", (ev) => {
-    if (ev && ev.data && ev.data.type === "cb-chrome" && !isViewportHidden()) onWake();
-  });
 }
 const _HEX_RGB_CACHE = new Map();
 function hexRgb(hex) {
@@ -963,51 +1192,64 @@ function bindEscapeDismiss(steps, opts = {}) {
     }
   });
 }
-function bindTwoStepRestart(btn, opts) {
-  if (!btn) return;
-  let timer = null, armed = false;
-  const lblEl = btn.querySelector("span") || btn;
-  const idleLabel = opts.idleLabel || (lblEl.textContent || "Restart Server").trim();
-  btn.addEventListener("click", async () => {
+function bindArmedAction(btn, opts = {}) {
+  const el = typeof btn === "string" ? document.getElementById(btn) : btn;
+  if (!el) return null;
+  let armed = false, tm = null;
+  const lbl = opts.labelEl || el.querySelector("span") || el;
+  const idle = opts.idleLabel != null ? opts.idleLabel : lbl.innerHTML;
+  const cls = opts.armClass || "confirm-warn";
+  const setIdle = () => {
+    if (typeof idle === "string" && idle.trim().startsWith("<")) lbl.innerHTML = idle;
+    else lbl.textContent = idle;
+  };
+  const disarm = () => { clearTimeout(tm); tm = null; armed = false; el.classList.remove(cls); setIdle(); };
+  el.addEventListener("click", async (ev) => {
+    if (typeof opts.beforeArm === "function" && !opts.beforeArm(ev)) return;
     if (!armed) {
-      armed = true;
-      btn.classList.add("confirm-warn");
-      lblEl.textContent = "Confirm Restart?";
-      timer = setTimeout(() => {
-        armed = false;
-        btn.classList.remove("confirm-warn");
-        lblEl.textContent = idleLabel;
-      }, 3500);
+      armed = true; el.classList.add(cls); lbl.textContent = opts.armLabel || "Confirm?";
+      tm = setTimeout(disarm, opts.timeoutMs || 3500);
       return;
     }
-    clearTimeout(timer);
-    armed = false;
-    btn.classList.remove("confirm-warn");
-    lblEl.textContent = "Restarting...";
-    btn.disabled = true;
-    if (opts.onRestarting) opts.onRestarting();
-    let oldBoot = opts.getBootId ? (opts.getBootId() || "") : "";
-    try {
-      const rr = await fetch(opts.restartUrl || "/api/restart", { method: "POST" });
-      if (rr.ok) {
-        const rj = await rr.json();
-        if (rj && rj.boot_id) oldBoot = rj.boot_id;
-      }
-    } catch (e) {}
-    setTimeout(() => {
-      const pollBack = setInterval(async () => {
-        try {
-          const r = await fetch(opts.pollUrl, { cache: "no-store" });
-          if (!r.ok) return;
-          const j = await r.json();
-          if (!oldBoot || (j && j.boot_id && j.boot_id !== oldBoot)) {
-            clearInterval(pollBack);
-            location.reload();
-          }
-        } catch (e) {}
-      }, 500);
-      setTimeout(() => { clearInterval(pollBack); location.reload(); }, opts.timeoutMs || 15000);
-    }, 900);
+    disarm();
+    if (typeof opts.onConfirm === "function") await opts.onConfirm(ev, el, lbl);
+  });
+  return { disarm };
+}
+function bindTwoStepRestart(btn, opts) {
+  if (!btn) return;
+  const lblEl = btn.querySelector("span") || btn;
+  bindArmedAction(btn, {
+    labelEl: lblEl,
+    idleLabel: opts.idleLabel || (lblEl.textContent || "Restart Server").trim(),
+    armLabel: "Confirm Restart?",
+    onConfirm: async () => {
+      lblEl.textContent = "Restarting...";
+      btn.disabled = true;
+      if (opts.onRestarting) opts.onRestarting();
+      let oldBoot = opts.getBootId ? (opts.getBootId() || "") : "";
+      try {
+        const rr = await fetch(opts.restartUrl || "/api/restart", { method: "POST" });
+        if (rr.ok) {
+          const rj = await rr.json();
+          if (rj && rj.boot_id) oldBoot = rj.boot_id;
+        }
+      } catch (e) {}
+      setTimeout(() => {
+        const pollBack = setInterval(async () => {
+          try {
+            const r = await fetch(opts.pollUrl, { cache: "no-store" });
+            if (!r.ok) return;
+            const j = await r.json();
+            if (!oldBoot || (j && j.boot_id && j.boot_id !== oldBoot)) {
+              clearInterval(pollBack);
+              location.reload();
+            }
+          } catch (e) {}
+        }, 500);
+        setTimeout(() => { clearInterval(pollBack); location.reload(); }, opts.timeoutMs || 15000);
+      }, 900);
+    },
   });
 }
 function stepHoverCalloutEase(anim, key, ts, durMs) {
@@ -1308,6 +1550,30 @@ function showUXToast(msg, isErr = false, opts = {}) {
   clearTimeout(_uxToastTimer);
   _uxToastTimer = setTimeout(() => el.classList.remove("show"), opts.durationMs || 2700);
 }
+async function copyUXText(text, okMsg, opts = {}) {
+  const s = String(text == null ? "" : text);
+  if (!s) return false;
+  let ok = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(s); ok = true; }
+  } catch (_) {}
+  if (!ok) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = s; ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;left:-9999px;top:-9999px;opacity:0";
+      document.body.appendChild(ta); ta.select();
+      ok = !!document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch (_) {}
+  }
+  if (ok) {
+    if (typeof opts.onOk === "function") opts.onOk();
+    else if (okMsg) showUXToast(okMsg, false, opts.toastOpts);
+  } else if (typeof opts.onErr === "function") opts.onErr();
+  else if (opts.errMsg !== false) showUXToast(opts.errMsg || "Clipboard copy failed", true, opts.toastOpts);
+  return ok;
+}
 
 function createUXApiClient(cfg = {}) {
   const checkOk = !!cfg.checkOk;
@@ -1410,6 +1676,185 @@ function drawUXFloorText3D(ctx, pFn, text, wx, wz, fontSizeWorld, colorStr, opts
     if (!opts.strokeOnly) ctx.fillText(lines[i], 0, yy);
   }
   ctx.restore();
+}
+
+function bind3DGestures(canvasEl, cfg) {
+  const pointers = new Map();
+  const st = cfg.state;
+  let pinchDist = 0, pinchMidX = 0, pinchMidY = 0, hadPinch = false;
+  let lastTapTs = 0, lastTapX = 0, lastTapY = 0;
+
+  const setDraggingUi = (on, pan = false) => {
+    if (cfg.useDraggingClass) {
+      canvasEl.classList.toggle("dragging", on && !pan);
+      canvasEl.classList.toggle("panning", on && pan);
+    } else {
+      canvasEl.style.cursor = on ? (pan ? "move" : "grabbing") : "grab";
+    }
+  };
+  const doOrbit = (dx, dy, isTouch) => {
+    if (cfg.onOrbit) { cfg.onOrbit(dx, dy, isTouch); return; }
+    st.az += dx * cfg.rotAz;
+    st.el = Math.max(cfg.minEl, Math.min(cfg.maxEl, st.el + dy * cfg.rotEl));
+  };
+  const doPan = (dx, dy, isTouch) => {
+    if (cfg.onPan) { cfg.onPan(dx, dy, isTouch); return; }
+    const denom = Math.max(cfg.panMinZoom || 0.25, st.zoom || 1);
+    st.panX += dx / denom;
+    st.panY += dy / denom;
+  };
+  const doZoom = (factor, ev) => {
+    if (cfg.onZoom) { cfg.onZoom(factor, ev); return; }
+    st.zoom = Math.max(cfg.minZoom, Math.min(cfg.maxZoom, st.zoom * factor));
+  };
+  const syncPinch = () => {
+    const pts = Array.from(pointers.values());
+    if (pts.length < 2) { pinchDist = 0; return; }
+    pinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    pinchMidX = (pts[0].x + pts[1].x) * 0.5;
+    pinchMidY = (pts[0].y + pts[1].y) * 0.5;
+  };
+  const canvasXY = (ev) => {
+    const r = canvasEl.getBoundingClientRect();
+    return [ev.clientX - r.left, ev.clientY - r.top];
+  };
+  const resetGestures = () => {
+    pointers.clear();
+    pinchDist = 0;
+    hadPinch = st.dragging = st.panning = st.dragMoved = false;
+    setDraggingUi(false, false);
+    canvasEl.style.cursor = "grab";
+  };
+  const finishPointer = (ev, isCancel) => {
+    try { canvasEl.releasePointerCapture(ev.pointerId); } catch (e) {}
+    if (ev.pointerType !== "mouse") {
+      if (!pointers.has(ev.pointerId)) return;
+      pointers.delete(ev.pointerId);
+      if (pointers.size >= 2) { syncPinch(); return; }
+      if (pointers.size === 1) {
+        pinchDist = 0;
+        const rem = pointers.values().next().value;
+        if (rem) { rem.startX = rem.x; rem.startY = rem.y; }
+        return;
+      }
+      const tap = !isCancel && !st.dragMoved && !hadPinch;
+      resetGestures();
+      if (tap) {
+        const [mx, my] = canvasXY(ev), now = performance.now();
+        if (cfg.onDblClick && (now - lastTapTs) < 320 && Math.hypot(ev.clientX - lastTapX, ev.clientY - lastTapY) < 28) {
+          lastTapTs = 0;
+          cfg.onDblClick(mx, my, true);
+        } else {
+          lastTapTs = now; lastTapX = ev.clientX; lastTapY = ev.clientY;
+          if (cfg.onTap) cfg.onTap(mx, my, true);
+        }
+      }
+      return;
+    }
+    if (st.panning) { st.panning = false; setDraggingUi(false, false); canvasEl.style.cursor = "grab"; return; }
+    if (!st.dragging) return;
+    st.dragging = false;
+    setDraggingUi(false, false);
+    if (!isCancel && !st.dragMoved && ev.target === canvasEl && cfg.onTap) {
+      const [mx, my] = canvasXY(ev);
+      cfg.onTap(mx, my, false);
+    }
+  };
+
+  canvasEl.style.touchAction = "none";
+  canvasEl.addEventListener("auxclick", (ev) => { if (ev.button === 1) ev.preventDefault(); });
+  if (cfg.rightPan) canvasEl.addEventListener("contextmenu", (ev) => ev.preventDefault());
+  if (cfg.onLeave) canvasEl.addEventListener("pointerleave", cfg.onLeave);
+  canvasEl.addEventListener("pointerdown", (ev) => {
+    const isTouch = ev.pointerType !== "mouse";
+    if (!isTouch && ev.button !== 0 && ev.button !== 1 && !(cfg.rightPan && ev.button === 2)) return;
+    if (isTouch && ev.cancelable) ev.preventDefault();
+    try { canvasEl.setPointerCapture(ev.pointerId); } catch (e) {}
+    if (cfg.onInteract) cfg.onInteract();
+
+    if (isTouch) {
+      if (cfg.onHideHover) cfg.onHideHover();
+      pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY, startX: ev.clientX, startY: ev.clientY });
+      st.panning = false;
+      st.dragging = true;
+      setDraggingUi(true, false);
+      if (pointers.size === 1) {
+        st.dragMoved = hadPinch = false; pinchDist = 0;
+        if (cfg.onDown) cfg.onDown(ev, true);
+      } else {
+        hadPinch = st.dragMoved = true; syncPinch();
+      }
+      return;
+    }
+    if (cfg.onDown) cfg.onDown(ev, false);
+    st.dragMoved = false;
+    st.dragStartX = st.dragLastX = ev.clientX;
+    st.dragStartY = st.dragLastY = ev.clientY;
+    if (ev.button === 1 || (cfg.rightPan && ev.button === 2) || (ev.button === 0 && ev.shiftKey)) {
+      ev.preventDefault();
+      st.panning = true;
+      setDraggingUi(true, true);
+      canvasEl.style.cursor = "move";
+      return;
+    }
+    st.dragging = true;
+    setDraggingUi(true, false);
+  });
+  window.addEventListener("pointermove", (ev) => {
+    if (ev.pointerType !== "mouse") {
+      const p = pointers.get(ev.pointerId);
+      if (!p) return;
+      if (ev.cancelable) ev.preventDefault();
+      if (cfg.onInteract) cfg.onInteract();
+      if (cfg.onHideHover) cfg.onHideHover();
+      const dx = ev.clientX - p.x, dy = ev.clientY - p.y;
+      p.x = ev.clientX; p.y = ev.clientY;
+      if (pointers.size >= 2) {
+        const pts = Array.from(pointers.values());
+        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        const midX = (pts[0].x + pts[1].x) * 0.5, midY = (pts[0].y + pts[1].y) * 0.5;
+        if (pinchDist > 8 && dist > 8) {
+          doZoom(dist / pinchDist, null);
+          doPan(midX - pinchMidX, midY - pinchMidY, true);
+        }
+        pinchDist = dist; pinchMidX = midX; pinchMidY = midY;
+        st.dragMoved = true;
+        return;
+      }
+      if (Math.hypot(p.x - p.startX, p.y - p.startY) > 10) st.dragMoved = true;
+      doOrbit(dx, dy, true);
+      return;
+    }
+    if (st.panning || st.dragging) {
+      if (ev.buttons === 0) { resetGestures(); return; }
+      if (cfg.onInteract) cfg.onInteract();
+      const dx = ev.clientX - st.dragLastX, dy = ev.clientY - st.dragLastY;
+      st.dragLastX = ev.clientX; st.dragLastY = ev.clientY;
+      if (Math.hypot(ev.clientX - st.dragStartX, ev.clientY - st.dragStartY) > 4) st.dragMoved = true;
+      if (st.panning) doPan(dx, dy, false);
+      else doOrbit(dx, dy, false);
+      if (cfg.onHideHover) cfg.onHideHover();
+      return;
+    }
+    if (cfg.onHover) cfg.onHover(ev);
+  });
+  window.addEventListener("pointerup", (ev) => finishPointer(ev, false));
+  window.addEventListener("pointercancel", (ev) => finishPointer(ev, true));
+  canvasEl.addEventListener("lostpointercapture", (ev) => { if (pointers.has(ev.pointerId)) finishPointer(ev, true); });
+  window.addEventListener("blur", () => { if (pointers.size || st.dragging || st.panning) resetGestures(); });
+  for (const name of ["touchstart", "touchmove"]) {
+    canvasEl.addEventListener(name, (ev) => { if (ev.cancelable) ev.preventDefault(); }, { passive: false });
+  }
+  for (const name of ["gesturestart", "gesturechange"]) {
+    canvasEl.addEventListener(name, (ev) => ev.preventDefault(), { passive: false });
+  }
+  canvasEl.addEventListener("wheel", (ev) => {
+    ev.preventDefault();
+    if (cfg.stopWheelPropagation) ev.stopPropagation();
+    if (cfg.onInteract) cfg.onInteract();
+    doZoom(Math.exp(-ev.deltaY * (cfg.wheelScale || 0.0014)), ev);
+  }, { passive: false });
+  if (cfg.onDblClick) canvasEl.addEventListener("dblclick", (ev) => { const [mx, my] = canvasXY(ev); cfg.onDblClick(mx, my, false); });
 }
 
 const DOT_SPRITE_CACHE = {};
@@ -1674,161 +2119,6 @@ function drawTargetingReticle(ctx, target, ts, opts) {
     }
   }
   ctx.restore();
-}
-function bind3DGestures(canvasEl, cfg) {
-  const pointers = new Map();
-  const st = cfg.state;
-  let pinchDist = 0, pinchMidX = 0, pinchMidY = 0, hadPinch = false;
-  let lastTapTs = 0, lastTapX = 0, lastTapY = 0;
-
-  const setDraggingUi = (on) => {
-    if (cfg.useDraggingClass) canvasEl.classList.toggle("dragging", on);
-    else canvasEl.style.cursor = on ? "grabbing" : "grab";
-  };
-  const syncPinch = () => {
-    const pts = Array.from(pointers.values());
-    if (pts.length < 2) { pinchDist = 0; return; }
-    pinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-    pinchMidX = (pts[0].x + pts[1].x) * 0.5;
-    pinchMidY = (pts[0].y + pts[1].y) * 0.5;
-  };
-  const fireTap = (ev) => {
-    if (!cfg.onTap) return;
-    const rect = canvasEl.getBoundingClientRect();
-    cfg.onTap(ev.clientX - rect.left, ev.clientY - rect.top);
-  };
-  const resetGestures = () => {
-    pointers.clear();
-    pinchDist = 0;
-    hadPinch = st.dragging = st.panning = st.dragMoved = false;
-    setDraggingUi(false);
-    canvasEl.style.cursor = "grab";
-  };
-  const finishPointer = (ev, isCancel) => {
-    try { canvasEl.releasePointerCapture(ev.pointerId); } catch (e) {}
-    if (ev.pointerType !== "mouse") {
-      if (!pointers.has(ev.pointerId)) return;
-      pointers.delete(ev.pointerId);
-      if (pointers.size >= 2) { syncPinch(); return; }
-      if (pointers.size === 1) {
-        pinchDist = 0;
-        const rem = pointers.values().next().value;
-        if (rem) { rem.startX = rem.x; rem.startY = rem.y; }
-        return;
-      }
-      const tap = !isCancel && !st.dragMoved && !hadPinch;
-      resetGestures();
-      if (tap) {
-        const now = performance.now();
-        if (cfg.onDblClick && (now - lastTapTs) < 320 && Math.hypot(ev.clientX - lastTapX, ev.clientY - lastTapY) < 28) {
-          lastTapTs = 0;
-          cfg.onDblClick();
-        } else {
-          lastTapTs = now; lastTapX = ev.clientX; lastTapY = ev.clientY;
-          fireTap(ev);
-        }
-      }
-      return;
-    }
-    if (st.panning) { st.panning = false; canvasEl.style.cursor = "grab"; return; }
-    if (!st.dragging) return;
-    st.dragging = false;
-    setDraggingUi(false);
-    if (!isCancel && !st.dragMoved && ev.target === canvasEl) fireTap(ev);
-  };
-
-  canvasEl.style.touchAction = "none";
-  canvasEl.addEventListener("auxclick", (ev) => { if (ev.button === 1) ev.preventDefault(); });
-  canvasEl.addEventListener("pointerdown", (ev) => {
-    const isTouch = ev.pointerType !== "mouse";
-    if (!isTouch && ev.button !== 0 && ev.button !== 1) return;
-    if (isTouch && ev.cancelable) ev.preventDefault();
-    try { canvasEl.setPointerCapture(ev.pointerId); } catch (e) {}
-    if (cfg.onInteract) cfg.onInteract();
-
-    if (isTouch) {
-      if (cfg.onHideHover) cfg.onHideHover();
-      pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY, startX: ev.clientX, startY: ev.clientY });
-      st.panning = false;
-      st.dragging = true;
-      setDraggingUi(true);
-      if (pointers.size === 1) { st.dragMoved = hadPinch = false; pinchDist = 0; }
-      else { hadPinch = st.dragMoved = true; syncPinch(); }
-      return;
-    }
-    st.dragMoved = false;
-    st.dragStartX = st.dragLastX = ev.clientX;
-    st.dragStartY = st.dragLastY = ev.clientY;
-    if (ev.button === 1 || (ev.button === 0 && ev.shiftKey)) {
-      ev.preventDefault();
-      st.panning = true;
-      canvasEl.style.cursor = "move";
-      return;
-    }
-    st.dragging = true;
-    setDraggingUi(true);
-  });
-  window.addEventListener("pointermove", (ev) => {
-    if (ev.pointerType !== "mouse") {
-      const p = pointers.get(ev.pointerId);
-      if (!p) return;
-      if (ev.cancelable) ev.preventDefault();
-      if (cfg.onInteract) cfg.onInteract();
-      if (cfg.onHideHover) cfg.onHideHover();
-      const dx = ev.clientX - p.x, dy = ev.clientY - p.y;
-      p.x = ev.clientX; p.y = ev.clientY;
-      if (pointers.size >= 2) {
-        const pts = Array.from(pointers.values());
-        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-        const midX = (pts[0].x + pts[1].x) * 0.5, midY = (pts[0].y + pts[1].y) * 0.5;
-        if (pinchDist > 8 && dist > 8) {
-          st.zoom = Math.max(cfg.minZoom, Math.min(cfg.maxZoom, st.zoom * (dist / pinchDist)));
-          st.panX += (midX - pinchMidX) / Math.max(cfg.panMinZoom, st.zoom);
-          st.panY += (midY - pinchMidY) / Math.max(cfg.panMinZoom, st.zoom);
-        }
-        pinchDist = dist; pinchMidX = midX; pinchMidY = midY;
-        st.dragMoved = true;
-        return;
-      }
-      if (Math.hypot(p.x - p.startX, p.y - p.startY) > 10) st.dragMoved = true;
-      st.az += dx * cfg.rotAz;
-      st.el = Math.max(cfg.minEl, Math.min(cfg.maxEl, st.el + dy * cfg.rotEl));
-      return;
-    }
-    if (st.panning || st.dragging) {
-      if (cfg.onInteract) cfg.onInteract();
-      const dx = ev.clientX - st.dragLastX, dy = ev.clientY - st.dragLastY;
-      st.dragLastX = ev.clientX; st.dragLastY = ev.clientY;
-      if (Math.hypot(ev.clientX - st.dragStartX, ev.clientY - st.dragStartY) > 4) st.dragMoved = true;
-      if (st.panning) {
-        st.panX += dx / Math.max(cfg.panMinZoom, st.zoom);
-        st.panY += dy / Math.max(cfg.panMinZoom, st.zoom);
-      } else {
-        st.az += dx * cfg.rotAz;
-        st.el = Math.max(cfg.minEl, Math.min(cfg.maxEl, st.el + dy * cfg.rotEl));
-      }
-      if (cfg.onHideHover) cfg.onHideHover();
-      return;
-    }
-    if (cfg.onHover) cfg.onHover(ev);
-  });
-  window.addEventListener("pointerup", (ev) => finishPointer(ev, false));
-  window.addEventListener("pointercancel", (ev) => finishPointer(ev, true));
-  canvasEl.addEventListener("lostpointercapture", (ev) => { if (pointers.has(ev.pointerId)) finishPointer(ev, true); });
-  window.addEventListener("blur", () => { if (pointers.size || st.dragging || st.panning) resetGestures(); });
-  for (const name of ["touchstart", "touchmove"]) {
-    canvasEl.addEventListener(name, (ev) => { if (ev.cancelable) ev.preventDefault(); }, { passive: false });
-  }
-  for (const name of ["gesturestart", "gesturechange"]) {
-    canvasEl.addEventListener(name, (ev) => ev.preventDefault(), { passive: false });
-  }
-  canvasEl.addEventListener("wheel", (ev) => {
-    ev.preventDefault();
-    if (cfg.stopWheelPropagation) ev.stopPropagation();
-    if (cfg.onInteract) cfg.onInteract();
-    st.zoom = Math.max(cfg.minZoom, Math.min(cfg.maxZoom, st.zoom * Math.exp(-ev.deltaY * cfg.wheelScale)));
-  }, { passive: false });
-  if (cfg.onDblClick) canvasEl.addEventListener("dblclick", () => cfg.onDblClick());
 }
 function rotLocal3(v, ay, ax, az0 = 0) {
   const cY = Math.cos(ay), sY = Math.sin(ay), cX = Math.cos(ax), sX = Math.sin(ax);
