@@ -364,7 +364,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
     <div class="top-l">
       <div class="brand">
         <span class="live-dot"></span>
-        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-11 11:52:49">v2026-12-11 11:52</span>
+        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-11 13:42:38">v2026-12-11 13:42</span>
       </div>
     </div>
     <div class="top-c">
@@ -526,7 +526,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
   </div>
   </div><!-- /.workspace -->
 </div>
-<script src="/assets/js/ux_common.js?v=202612111130"></script>
+<script src="/assets/js/ux_common.js?v=202612111254"></script>
 <script>
 const DOM_COLOR = {
   human:   { hex: "#44749d", rgb: "68, 116, 157",  label: "HUMAN" },
@@ -4471,7 +4471,7 @@ async function _fetchRepoCatalog(src, ds) {
 }
 
 function _extractCatalogDataset(cat, ds, src) {
-  let name = "", body = "", matchedTag = false;
+  let name = "", body = "", matchedTag = false, omittedFz = 0;
   const items = [];
   for (const entry of (cat.tags || [])) {
     const rawTag = String(entry.tag_name || "");
@@ -4488,13 +4488,18 @@ function _extractCatalogDataset(cat, ds, src) {
         : (src.type === "github_releases")
         ? (urls[src.id] ? String(urls[src.id]) : ((hasM && src.download_base && a.name) ? `${src.download_base}/${encodeURIComponent(ds.account)}/${encodeURIComponent(ds.repo)}/releases/download/${encodeURIComponent(rawTag)}/${encodeURIComponent(a.name)}` : ""))
         : "";
-      if (!url) continue;
+      if (!url) {
+        const nl = String(a.name || "").toLowerCase();
+        if (nl.endsWith(".fz") || nl.endsWith(".fib.gz")) omittedFz += 1;
+        continue;
+      }
       items.push([a.name || "", Number(a.size || 0), Number(a.download_count || 0), url, rawTag || ds.tag]);
     }
   }
-  if (!matchedTag) return { matchedTag: false, result: null };
+  if (!matchedTag) return { matchedTag: false, omittedFz: 0, result: null };
   return {
     matchedTag: true,
+    omittedFz,
     result: _classifyAssets(ds, src, {
       name, body,
       published_at: _fmtTs(cat.generated_at || cat.date),
@@ -4521,8 +4526,8 @@ async function fetchDatasetAssets(ds, srcArg) {
   if (src.type === "github_releases") {
     try {
       const cat = await _fetchRepoCatalog(src, ds);
-      const { matchedTag, result } = _extractCatalogDataset(cat, ds, src);
-      if (matchedTag && (result.planets.fz.count > 0 || result.total_files >= 10)) return result;
+      const { matchedTag, omittedFz, result } = _extractCatalogDataset(cat, ds, src);
+      if (matchedTag && omittedFz === 0 && result.total_files > 0) return result;
     } catch (e) {}
 
     const hdrs = { Accept: "application/vnd.github+json" };
@@ -4548,7 +4553,7 @@ async function fetchDatasetAssets(ds, srcArg) {
     let name = (primary.name || "").trim(), body = (primary.body || "").slice(0, 16000);
     async function loadRelAssets(rel) {
       let rAssets = Array.isArray(rel.assets) ? [...rel.assets] : [];
-      if (!rel.id || rAssets.length < 30) return rAssets;
+      if (!rel.id || (rAssets.length !== 30 && rAssets.length !== 100)) return rAssets;
       if (rem <= 1) { truncated = true; return rAssets; }
       const r1 = await fetch(`${baseRepo}/releases/${rel.id}/assets?per_page=100&page=1`, { headers: hdrs });
       if (!r1.ok) { truncated = true; return rAssets; }
@@ -4630,7 +4635,7 @@ async function fetchGitHubPipeline() {
 async function fetchUniverse() {
   try {
     const [rData, rSrc] = await Promise.all([
-      fetch("/assets/fdh_universe.json?v=202612111130"),
+      fetch("/assets/fdh_universe.json?v=202612111254"),
       fetch(SOURCES_JSON_URL).catch(() => null),
     ]);
     let liveSrc = null;
