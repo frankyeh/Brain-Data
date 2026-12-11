@@ -1,4 +1,4 @@
-/* Generated from AI-Skill/ux/ux_common.py (v2026-12-11 09:05 · ux_common.py · modified 2026-12-11 09:05:35) — do not hand-edit. */
+/* Generated from AI-Skill/ux/ux_common.py (v2026-12-11 11:04 · ux_common.py · modified 2026-12-11 11:04:03) — do not hand-edit. */
 :root, .ux-app {
   --bg: #ffffff;
     --bg-sub: #f7f9fc;
@@ -215,7 +215,7 @@
   .ux-app .btn.ibtn { min-width: 27px; height: 27px; padding: 0 5px; }
   .ux-app .tb-ibtn { min-width: 26px; min-height: 26px; }
 }
-.ux-app .ux-tip {
+.ux-tip {
     position: fixed; z-index: 9999; pointer-events: none;
     max-width: min(260px, calc(100vw - 16px)); padding: 4px 8px;
     border-radius: 6px; background: rgba(15, 23, 42, 0.95); color: #f8fafc;
@@ -224,7 +224,7 @@
     box-shadow: 0 6px 18px rgba(15, 23, 42, 0.28);
     opacity: 0; transform: translateY(2px); transition: opacity 0.12s ease, transform 0.12s ease;
   }
-.ux-app .ux-tip.show { opacity: 1; transform: translateY(0); }
+.ux-tip.show { opacity: 1; transform: translateY(0); }
 .ux-app .seg {
     display: inline-flex; align-items: center; height: var(--tb-ctrl-h); padding: 1.5px; gap: 1px;
     border: 1px solid #dce3ee; border-radius: var(--r-btn); background: #f1f5f9; overflow: hidden; flex-shrink: 0;
