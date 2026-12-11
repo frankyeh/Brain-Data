@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T19:03:16Z",
+  "generated_at": "2026-12-11T06:11:20Z",
   "sources_mirrors": [
     "https://uma1.osn.mghpcc.org/fiber-data-hub-public/sources.json",
     "https://brain.labsolver.org/sources.json"
@@ -54,6 +54,10 @@
     "data-others": {
       "label": "Others",
       "note": "Curated community cohorts, multi-site studies, and atlases"
+    },
+    "data-harmonized": {
+      "label": "Harmonized",
+      "note": "Harmonized 2-shell (2.0 mm) human dMRI database stratified by age and disease"
     }
   },
   "repos": [
@@ -140,6 +144,18 @@
     {
       "id": "data-others/atlas",
       "label": "data-others/atlas"
+    },
+    {
+      "id": "data-harmonized/brain",
+      "label": "data-harmonized/brain (Age-stratified normal controls)"
+    },
+    {
+      "id": "data-harmonized/disease",
+      "label": "data-harmonized/disease (Non-lesion clinical cohorts)"
+    },
+    {
+      "id": "data-harmonized/disease2",
+      "label": "data-harmonized/disease2 (Focal structural lesion cohorts)"
     }
   ]
 }
