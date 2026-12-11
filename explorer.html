@@ -364,7 +364,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
     <div class="top-l">
       <div class="brand">
         <span class="live-dot"></span>
-        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-11 11:30:45">v2026-12-11 11:30</span>
+        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-11 11:52:49">v2026-12-11 11:52</span>
       </div>
     </div>
     <div class="top-c">
@@ -690,9 +690,9 @@ function markUserControl() {
 }
 
 const DEFAULT_STORAGE = {
-  osn_used_tb: 0, osn_limit_tb: 10.0, osn_files: 0,
+  osn_used_tb: 0, osn_limit_tb: 0, osn_files: 0,
   gh_accounts: 0, gh_releases: 0, gh_assets: 0,
-  archive_label: "HPC ARCHIVE", archive_subtitle: "Canonical HPC Archive", archive_path: "/archive/fdh",
+  archive_label: "", archive_subtitle: "", archive_path: "",
   archive_used_tb: 0, archive_limit_tb: 0, archive_files: 0,
 };
 
@@ -707,9 +707,24 @@ function getStorageMetrics(data) {
   };
 }
 
-const SOURCES_JSON_URL = "https://brain.labsolver.org/sources.json";
+const SOURCES_JSON_URL = (location.protocol.startsWith("http") && !/^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname))
+  ? `${location.origin}/sources.json`
+  : "https://brain.labsolver.org/sources.json";
 const PORTAL_URL = new URL(SOURCES_JSON_URL).origin;
 const FDH_REPO = "frankyeh/FiberDataHub";
+function getFdhRepo() {
+  return String((STATE.rawData && STATE.rawData.fdh_repo) || (STATE.sourcesConfig && STATE.sourcesConfig.repo) || FDH_REPO);
+}
+function getQcTag() {
+  return String((STATE.rawData && STATE.rawData.qc_tag) || (STATE.sourcesConfig && STATE.sourcesConfig.qc_tag) || "qc-data");
+}
+function getPortalUrl() {
+  const u = (STATE.rawData && STATE.rawData.sources_url) || SOURCES_JSON_URL;
+  try { return new URL(u).origin; } catch (e) { return PORTAL_URL; }
+}
+function getSiteHost() {
+  return getPortalUrl().replace(/^https?:\/\//, "");
+}
 
 function shortSourceLabel(src) {
   if (!src) return "";
@@ -998,13 +1013,15 @@ function buildFdhResources(data) {
   const waitCnt = gh.waiting_count || 0;
   const ghSrc = getSourceByType("github_releases");
   const ghWeb = getSourceWebBase(ghSrc);
-  const fdhProjUrl = ghWeb ? `${ghWeb}/${FDH_REPO}` : PORTAL_URL;
-  const qcUrl = ghWeb ? `${ghWeb}/${FDH_REPO}/releases/tag/qc-data` : SOURCES_JSON_URL;
-  const issuesUrl = ghWeb ? `${ghWeb}/${FDH_REPO}/issues` : PORTAL_URL;
+  const fdhRepo = getFdhRepo();
+  const portalUrl = getPortalUrl();
+  const fdhProjUrl = ghWeb ? `${ghWeb}/${fdhRepo}` : portalUrl;
+  const qcUrl = ghWeb ? `${ghWeb}/${fdhRepo}/releases/tag/${encodeURIComponent(getQcTag())}` : SOURCES_JSON_URL;
+  const issuesUrl = ghWeb ? `${ghWeb}/${fdhRepo}/issues` : portalUrl;
 
   const srcTotals = (data && data.source_totals) || {};
   const rawDsTotal = Math.max(1, ((STATE.rawData && STATE.rawData.datasets) || (data && data.datasets) || []).length);
-  const osnLim = Math.max(0.1, st.osn_limit_tb || 10.0);
+  const osnLim = Number(st.osn_limit_tb || 0);
   const sourceCards = STATE.sources.map((src, idx) => {
     const isFlat = src.type === "flat_http";
     const isGh = src.type === "github_releases";
@@ -1017,17 +1034,22 @@ function buildFdhResources(data) {
     if (isFlat) {
       const usedTb = stt && stt.bytes > 0 ? stt.bytes / TIB_BYTES : st.osn_used_tb;
       const files = stt ? stt.files : st.osn_files;
+      const srcLim = Number(src.limit_tb || osnLim || 0);
+      const hasLim = srcLim > 0;
+      const pctVal = hasLim
+        ? Math.min(100, Math.round(100 * usedTb / srcLim))
+        : (stt && stt.datasets > 0 ? Math.min(100, Math.max(4, Math.round(100 * stt.datasets / rawDsTotal))) : 100);
       return {
-        ...base, shortVal: `${usedTb.toFixed(2)} / ${osnLim.toFixed(0)} TB`,
-        pct: Math.round(100 * usedTb / osnLim), color: "#458585", barCls: "animal", size: 10.0,
-        detail: `${src.name}: ${usedTb.toFixed(2)} / ${osnLim.toFixed(0)} TB (${(100 * usedTb / osnLim).toFixed(1)}%) · ${files.toLocaleString()} files${fmts ? ` (${fmts})` : ""}${stt ? ` · ${stt.datasets} sets` : ""}`,
+        ...base, shortVal: hasLim ? `${usedTb.toFixed(2)} / ${srcLim.toFixed(0)} TB` : `${usedTb.toFixed(2)} TB · ${fmtDl(files)}`,
+        pct: pctVal, color: "#458585", barCls: "animal", size: 10.0,
+        detail: `${src.name}: ${usedTb.toFixed(2)}${hasLim ? ` / ${srcLim.toFixed(0)} TB (${(100 * usedTb / srcLim).toFixed(1)}%)` : " TB"} · ${files.toLocaleString()} files${fmts ? ` (${fmts})` : ""}${stt ? ` · ${stt.datasets} sets` : ""}`,
         links: `<a href="${esc(rootUrl)}" target="_blank">${esc(shortLbl)} ↗</a><span style="color:var(--muted)">${fmtDl(files)} files${stt ? ` · ${fmtDl(stt.fz)} .fz` : ""}</span>`,
       };
     }
     const files = stt && stt.files > 0 ? stt.files : (isGh ? st.gh_assets : 0);
     const bytes = stt && stt.bytes > 0 ? stt.bytes : (isGh ? (st.gh_used_tb || 0) * TIB_BYTES : 0);
     const hasStats = Boolean(stt || (isGh && files > 0));
-    const linkLbl = isGh ? FDH_REPO : shortLbl;
+    const linkLbl = isGh ? fdhRepo : shortLbl;
     const linkNote = !hasStats ? "sources.json"
       : isGh ? (stt ? `${fmtDl(stt.fz)} .fz${st.gh_releases > 0 ? ` · ${st.gh_releases} rels` : ""}` : `${st.gh_releases} releases`)
       : `${stt.datasets} sets · ${fmtDl(stt.fz)} .fz`;
@@ -1048,15 +1070,15 @@ function buildFdhResources(data) {
   const milestone = Math.ceil(Math.max(10000, samples + 1) / 50000) * 50000;
   const archiveCard = (st.archive_used_tb > 0 || st.archive_files > 0) ? [{
     id: "fdh:archive",
-    label: st.archive_label,
+    label: st.archive_label || "ARCHIVE",
     shortVal: st.archive_limit_tb > 0 ? `${st.archive_used_tb.toFixed(1)} / ${st.archive_limit_tb.toFixed(0)} TB` : `${st.archive_used_tb.toFixed(1)} TB`,
     pct: st.archive_limit_tb > 0 ? Math.round(100 * st.archive_used_tb / st.archive_limit_tb) : 100,
     color: "#528a6b",
     barCls: "animal",
     size: 9.3,
-    detail: `Canonical archive: ${st.archive_used_tb.toFixed(2)} TB${st.archive_limit_tb > 0 ? ` / ${st.archive_limit_tb.toFixed(0)} TB (${(100*st.archive_used_tb/st.archive_limit_tb).toFixed(1)}%)` : ""}${st.archive_files > 0 ? ` · ${fmtDl(st.archive_files)} files` : ""}`,
-    cli: `> ${st.archive_path} (canonical HPC backup)`,
-    links: `<span style="color:var(--muted)">${esc(st.archive_subtitle)}</span><span style="color:var(--muted)">${st.archive_files > 0 ? `${fmtDl(st.archive_files)} files` : ""}</span>`,
+    detail: `Archive: ${st.archive_used_tb.toFixed(2)} TB${st.archive_limit_tb > 0 ? ` / ${st.archive_limit_tb.toFixed(0)} TB (${(100*st.archive_used_tb/st.archive_limit_tb).toFixed(1)}%)` : ""}${st.archive_files > 0 ? ` · ${fmtDl(st.archive_files)} files` : ""}`,
+    cli: st.archive_path ? `> ${st.archive_path}` : "> configured archive",
+    links: `<span style="color:var(--muted)">${esc(st.archive_subtitle || "Archive")}</span><span style="color:var(--muted)">${st.archive_files > 0 ? `${fmtDl(st.archive_files)} files` : ""}</span>`,
   }] : [];
 
   return [
@@ -1070,7 +1092,7 @@ function buildFdhResources(data) {
       size: 10.6,
       detail: `Human ${(t.human_samples||0).toLocaleString()} · Disease ${(t.disease_samples||0).toLocaleString()} · Animal ${(t.animal_samples||0).toLocaleString()}`,
       cli: `> ${samples.toLocaleString()} harmonized fiber scans across ${dsCnt} datasets`,
-      links: `<a href="${esc(PORTAL_URL)}" target="_blank">${esc(PORTAL_URL.replace(/^https?:\/\//, ""))} ↗</a><span style="color:var(--muted)">milestone: ${Math.round(100*samples/milestone)}% of ${milestone/1000}K</span>`,
+      links: `<a href="${esc(portalUrl)}" target="_blank">${esc(getSiteHost())} ↗</a><span style="color:var(--muted)">milestone: ${Math.round(100*samples/milestone)}% of ${milestone/1000}K</span>`,
     },
     {
       id: "fdh:datasets",
@@ -1610,7 +1632,7 @@ function renderData(rawInput) {
   const t = data.totals || {};
 
   const subEl = document.getElementById("subHeader");
-  if (subEl) subEl.textContent = `brain.labsolver.org · qc-data ${data.qc_release_updated || ""} · ${data.fetch_seconds || 0}s sync`;
+  if (subEl) subEl.textContent = `${getSiteHost()} · ${getQcTag()} ${data.qc_release_updated || ""} · ${data.fetch_seconds || 0}s sync`;
   document.getElementById("statusBadge").innerHTML = data.syncing
     ? '<span class="live-dot"></span>SYNCING...'
     : '<span class="live-dot"></span>LIVE';
@@ -2182,7 +2204,7 @@ let _uniLastDrawTs = 0;
 const parseFiniteNum = (v) => (v !== null && v !== undefined && typeof v !== "boolean" && !(typeof v === "string" && v.trim() === "") && Number.isFinite(Number(v))) ? Number(v) : null;
 
 // True 3D Rotating Alabaster-Porcelain Sphere + Tilted 3D Saturn Ring Band for FIBER DATA HUB:
-// Clean 5-station globe identity on the sphere + live totals, domain mix & OSN mirror telemetry curved around the Saturn ring!
+// Clean 5-station globe identity on the sphere + live totals, domain mix & mirror telemetry curved around the Saturn ring!
 function makeUnitCircle(steps, inclusive = false) {
   const out = [];
   for (let s = 0, end = inclusive ? steps + 1 : steps; s < end; s++) {
@@ -2255,12 +2277,13 @@ function drawHubCore(ctx, coreC, cam, ts, tryPlaceLabel) {
   const isFlatActive = Boolean(activeSrc && activeSrc.type === "flat_http");
   const osnUsed = stObj ? parseFiniteNum(stObj.osn_used_tb) : null;
   const osnLim = stObj ? parseFiniteNum(stObj.osn_limit_tb) : null;
-  const hasOsn = Boolean(osnUsed != null && osnUsed > 0 && osnLim != null && osnLim > 0);
+  const hasOsn = Boolean(osnUsed != null && osnUsed > 0);
+  const hasOsnLim = Boolean(hasOsn && osnLim != null && osnLim > 0);
   const srcBytes = hasData ? parseFiniteNum(totObj.bytes) : null;
   const srcFz = hasData ? parseFiniteNum(totObj.fz) : null;
   const srcFzDs = hasData ? parseFiniteNum(totObj.fz_datasets) : null;
   const gaugePct = isFlatActive
-    ? (hasOsn ? Math.max(0, Math.min(100, (osnUsed / osnLim) * 100)) : null)
+    ? (hasOsnLim ? Math.max(0, Math.min(100, (osnUsed / osnLim) * 100)) : (totDs > 0 && srcFzDs != null ? Math.max(0, Math.min(100, (srcFzDs / totDs) * 100)) : null))
     : (totDs > 0 && srcFzDs != null ? Math.max(0, Math.min(100, (srcFzDs / totDs) * 100)) : null);
   const hasGauge = gaugePct != null;
   const gaugeCol = !hasGauge ? "#9c9082"
@@ -2310,11 +2333,12 @@ function drawHubCore(ctx, coreC, cam, ts, tryPlaceLabel) {
     { txt: `${aDs != null ? aDs : "--"}A`, col: DOM_COLOR.animal.hex },
   ];
   const fzTail = srcFz != null ? ` · ${fmtDl(srcFz)} .fz` : "";
+  const flatCapTxt = hasOsnLim ? `${osnUsed.toFixed(1)}/${osnLim.toFixed(0)}T` : (hasOsn ? `${osnUsed.toFixed(1)}T` : "");
   const ringTail = (isFlatActive && hasOsn)
-    ? { txt: `${flatLbl} ${osnUsed.toFixed(1)}/${osnLim.toFixed(0)}T${fzTail}`, col: gaugeCol }
+    ? { txt: `${flatLbl} ${flatCapTxt}${fzTail}`, col: gaugeCol }
     : (srcBytes > 0)
     ? { txt: `${(activeSrc ? shortSourceLabel(activeSrc) : "STORAGE").toUpperCase()} ${fmtBytes(srcBytes)}${fzTail}`, col: gaugeCol }
-    : (hasOsn ? { txt: `${flatLbl} ${osnUsed.toFixed(1)}/${osnLim.toFixed(0)}T`, col: "#458585" } : null);
+    : (hasOsn ? { txt: `${flatLbl} ${flatCapTxt}`, col: "#458585" } : null);
   if (ringTail) fdhRingSegs.push({ txt: " · ", col: "#9c9082" }, ringTail);
   const ringText = {
     segs: fdhRingSegs,
@@ -2439,11 +2463,12 @@ function drawHubCore(ctx, coreC, cam, ts, tryPlaceLabel) {
     ctx.fillStyle = "#221e1a";
     ctx.fillText("FIBER DATA HUB", 0, -R3 * 0.08);
 
+    const siteHost = getSiteHost();
     ctx.font = `700 ${(R3 * 0.108).toFixed(1)}px ` + MONO_FONT;
     ctx.lineWidth = R3 * 0.032;
-    ctx.strokeText("brain.labsolver.org", 0, R3 * 0.09);
+    ctx.strokeText(siteHost, 0, R3 * 0.09);
     ctx.fillStyle = "#62594f";
-    ctx.fillText("brain.labsolver.org", 0, R3 * 0.09);
+    ctx.fillText(siteHost, 0, R3 * 0.09);
 
     const bw = R3 * 1.00;
     drawHubMiniBar(ctx, -bw * 0.5, R3 * 0.18, bw, R3 * 0.064, domSegs, "rgba(156, 144, 130, 0.30)");
@@ -4566,16 +4591,17 @@ async function fetchGitHubPipeline() {
   const ghWeb = getSourceWebBase(ghSrc);
   const fallback = () => {
     const el = document.getElementById("pGh");
+    const fdhRepo = getFdhRepo();
     if (el && !el.querySelector(".iss-row") && ghWeb) {
-      el.innerHTML = `<div class="iss-row"><a href="${esc(ghWeb + "/" + FDH_REPO + "/issues")}" target="_blank">Browse FiberDataHub Updates ↗</a><span class="iss-tag ip">issues</span></div>`;
+      el.innerHTML = `<div class="iss-row"><a href="${esc(ghWeb + "/" + fdhRepo + "/issues")}" target="_blank">Browse ${esc(fdhRepo)} Updates ↗</a><span class="iss-tag ip">issues</span></div>`;
     }
   };
   if (!ghSrc) { fallback(); return; }
   try {
     const hdrs = { Accept: "application/vnd.github+json" };
     const [rOpen, rClosed] = await Promise.all([
-      fetch(`${ghSrc.base}/repos/${FDH_REPO}/issues?state=open&per_page=100`, { headers: hdrs }),
-      fetch(`${ghSrc.base}/repos/${FDH_REPO}/issues?state=closed&per_page=8`, { headers: hdrs }),
+      fetch(`${ghSrc.base}/repos/${getFdhRepo()}/issues?state=open&per_page=100`, { headers: hdrs }),
+      fetch(`${ghSrc.base}/repos/${getFdhRepo()}/issues?state=closed&per_page=8`, { headers: hdrs }),
     ]);
     if (!rOpen.ok) { fallback(); return; }
     const openRaw = (await rOpen.json()).filter(i => !i.pull_request);
@@ -4604,7 +4630,7 @@ async function fetchGitHubPipeline() {
 async function fetchUniverse() {
   try {
     const [rData, rSrc] = await Promise.all([
-      fetch("/assets/fdh_universe.json"),
+      fetch("/assets/fdh_universe.json?v=202612111130"),
       fetch(SOURCES_JSON_URL).catch(() => null),
     ]);
     let liveSrc = null;
