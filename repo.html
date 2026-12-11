@@ -1,0 +1,364 @@
+---
+layout: default
+title: Repository
+---
+<style>
+  .repo-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 10px 14px; margin: 0 0 18px;
+    border: 1px solid var(--line, #e2e8f0); border-radius: 10px;
+    background: var(--soft, #f8fafc); font-size: 13px;
+  }
+  .repo-bar-id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; color: var(--ink, #111827); }
+  .repo-bar-note { color: var(--muted, #64748b); font-size: 12.5px; margin-top: 2px; }
+  .repo-bar-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .repo-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    border: 1px solid var(--line, #d1d5db); background: #fff; color: var(--ink, #111827);
+    text-decoration: none !important; transition: border-color .15s, background .15s;
+  }
+  .repo-pill:hover { border-color: #3e63dd; color: #3e63dd; background: #f0f4ff; }
+  .repo-pill.primary { background: #111827; color: #fff; border-color: #111827; }
+  .repo-pill.primary:hover { background: #1f2937; color: #fff; }
+  .repo-status {
+    padding: 18px 16px; border-radius: 10px; border: 1px dashed var(--line, #cbd5e1);
+    color: var(--muted, #64748b); font-size: 14px;
+  }
+  .repo-status.err { border-color: #fca5a5; background: #fef2f2; color: #991b1b; }
+  #repoBody img { max-width: 100%; height: auto; border-radius: 8px; }
+  #repoBody table { width: 100%; border-collapse: collapse; margin: 14px 0; display: block; overflow-x: auto; }
+  #repoBody th, #repoBody td { border: 1px solid var(--line, #e2e8f0); padding: 7px 10px; text-align: left; }
+  #repoBody th { background: var(--soft, #f8fafc); font-weight: 600; }
+  #repoBody blockquote { margin: 14px 0; padding: 8px 14px; border-left: 3px solid #3e63dd; background: var(--soft, #f8fafc); color: var(--muted, #475569); }
+  #repoBody pre { overflow-x: auto; }
+</style>
+
+<div class="repo-bar" id="repoBar">
+  <div>
+    <div class="repo-bar-id" id="repoTitle">Loading repository…</div>
+    <div class="repo-bar-note" id="repoNote"></div>
+  </div>
+  <div class="repo-bar-links" id="repoLinks"></div>
+</div>
+<div id="repoBody"><div class="repo-status">Fetching live README.md from Fiber Data Hub…</div></div>
+
+<script>
+(function () {
+  var REPO_RE = /^[a-z0-9][a-z0-9-]*\/[a-z0-9._-]+$/i;
+  var sourcesCache = null;
+
+  function escHtml(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function slugify(txt, used) {
+    var base = String(txt || "").toLowerCase().replace(/<[^>]+>/g, "")
+      .replace(/[^a-z0-9\s-]/g, "").trim().replace(/\s+/g, "-") || "section";
+    var id = base, n = 1;
+    while (used[id]) { id = base + "-" + (n++); }
+    used[id] = true;
+    return id;
+  }
+
+  function resolveUrl(href, repoId, branch, isImg) {
+    var u = String(href || "").trim();
+    if (!u) return "";
+    if (/^(https?:|mailto:|#)/i.test(u)) return u;
+    if (/^javascript:/i.test(u)) return "";
+    var clean = u.replace(/^\.?\//, "");
+    return isImg
+      ? "https://raw.githubusercontent.com/" + repoId + "/" + branch + "/" + clean
+      : "https://github.com/" + repoId + "/blob/" + branch + "/" + clean;
+  }
+
+  function renderInline(src, repoId, branch) {
+    var tokens = [];
+    function stash(html) { tokens.push(html); return "\x00T" + (tokens.length - 1) + "\x00"; }
+
+    // 1. Inline code spans
+    var s = String(src || "").replace(/`([^`]+)`/g, function (_, c) {
+      return stash("<code>" + escHtml(c) + "</code>");
+    });
+    // 2. Safe inline <img> tags (e.g. GitHub user-attachments in README.md)
+    s = s.replace(/<img\b([^>]*?)\/?>/gi, function (_, attrs) {
+      var mSrc = attrs.match(/\bsrc\s*=\s*(?:"([^"]+)"|'([^']+)')/i);
+      var rawSrc = mSrc ? (mSrc[1] || mSrc[2] || "") : "";
+      var safeSrc = resolveUrl(rawSrc, repoId, branch, true);
+      if (!safeSrc || !/^https?:\/\//i.test(safeSrc)) return "";
+      var mAlt = attrs.match(/\balt\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+      var mW = attrs.match(/\bwidth\s*=\s*(?:"(\d+(?:px|%)?)"|'(\d+(?:px|%)?)'|(\d+))/i);
+      var alt = mAlt ? (mAlt[1] || mAlt[2] || "") : "";
+      var w = mW ? (mW[1] || mW[2] || mW[3] || "") : "";
+      return stash('<img src="' + escHtml(safeSrc) + '" alt="' + escHtml(alt) + '"' + (w ? ' style="max-width:' + escHtml(w) + (/^\d+$/.test(w) ? 'px' : '') + '"' : "") + " loading=\"lazy\">");
+    });
+    // 3. Safe <br> tags
+    s = s.replace(/<br\s*\/?>/gi, function () { return stash("<br>"); });
+    // 4. Safe <a href="...">text</a> tags
+    s = s.replace(/<a\b[^>]*\bhref\s*=\s*(?:"([^"]+)"|'([^']+)')[^>]*>([\s\S]*?)<\/a>/gi, function (_, h1, h2, inner) {
+      var u = resolveUrl(h1 || h2, repoId, branch, false);
+      if (!u) return escHtml(inner);
+      var ext = /^https?:\/\//i.test(u) ? ' target="_blank" rel="noopener"' : "";
+      return stash('<a href="' + escHtml(u) + '"' + ext + ">" + renderInline(inner, repoId, branch) + "</a>");
+    });
+    // 5. Markdown images ![alt](url)
+    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g, function (_, alt, url) {
+      var u = resolveUrl(url, repoId, branch, true);
+      return u ? stash('<img src="' + escHtml(u) + '" alt="' + escHtml(alt) + '" loading="lazy">') : "";
+    });
+    // 6. Markdown links [text](url)
+    s = s.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g, function (_, label, url) {
+      var u = resolveUrl(url, repoId, branch, false);
+      if (!u) return escHtml(label);
+      var ext = /^https?:\/\//i.test(u) ? ' target="_blank" rel="noopener"' : "";
+      return stash('<a href="' + escHtml(u) + '"' + ext + ">" + renderInline(label, repoId, branch) + "</a>");
+    });
+
+    // Escape remaining raw HTML & strip ChatGPT citation markers if present
+    s = escHtml(s.replace(/\s*:contentReference\[[^\]]*\]\{[^}]*\}/g, ""));
+
+    // Bold, italic, strikethrough, bare URLs
+    s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+         .replace(/__([^_]+)__/g, "<strong>$1</strong>")
+         .replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, "$1<em>$2</em>")
+         .replace(/~~([^~]+)~~/g, "<del>$1</del>")
+         .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, function (_, pre, u) {
+           return pre + '<a href="' + u + '" target="_blank" rel="noopener">' + u + "</a>";
+         });
+
+    return s.replace(/\x00T(\d+)\x00/g, function (_, idx) { return tokens[Number(idx)] || ""; });
+  }
+
+  function mdToHtml(md, repoId, branch) {
+    var lines = String(md || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
+    var out = [], usedIds = {}, i = 0, n = lines.length;
+
+    function splitTableRow(ln) {
+      var t = ln.trim().replace(/^\|/, "").replace(/\|$/, "");
+      return t.split("|").map(function (c) { return c.trim(); });
+    }
+    function isTableSep(ln) {
+      return /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(ln);
+    }
+
+    while (i < n) {
+      var ln = lines[i];
+      if (!ln.trim()) { i++; continue; }
+
+      // Fenced code block
+      var mf = ln.match(/^\s*```([a-z0-9_+-]*)\s*$/i);
+      if (mf) {
+        var lang = mf[1] || "", code = [];
+        i++;
+        while (i < n && !/^\s*```\s*$/.test(lines[i])) { code.push(lines[i]); i++; }
+        if (i < n) i++;
+        out.push('<pre><code' + (lang ? ' class="language-' + escHtml(lang) + '"' : "") + ">" + escHtml(code.join("\n")) + "</code></pre>");
+        continue;
+      }
+
+      // ATX heading
+      var mh = ln.match(/^\s*(#{1,6})\s+(.+?)\s*#*\s*$/);
+      if (mh) {
+        var lvl = mh[1].length;
+        var htmlTxt = renderInline(mh[2], repoId, branch);
+        var id = slugify(htmlTxt, usedIds);
+        out.push("<h" + lvl + ' id="' + escHtml(id) + '">' + htmlTxt + "</h" + lvl + ">");
+        i++;
+        continue;
+      }
+
+      // Horizontal rule
+      if (/^\s*(?:[-*_]\s*){3,}$/.test(ln)) {
+        out.push("<hr>");
+        i++;
+        continue;
+      }
+
+      // GFM pipe table
+      if (ln.indexOf("|") !== -1 && i + 1 < n && isTableSep(lines[i + 1])) {
+        var hdrs = splitTableRow(ln);
+        var aligns = splitTableRow(lines[i + 1]).map(function (c) {
+          if (/^:-+:$/.test(c)) return "center";
+          if (/-+:$/.test(c)) return "right";
+          return "";
+        });
+        i += 2;
+        var rows = [];
+        while (i < n && lines[i].trim() && lines[i].indexOf("|") !== -1) {
+          rows.push(splitTableRow(lines[i]));
+          i++;
+        }
+        var ths = hdrs.map(function (h, idx) {
+          return "<th" + (aligns[idx] ? ' style="text-align:' + aligns[idx] + '"' : "") + ">" + renderInline(h, repoId, branch) + "</th>";
+        }).join("");
+        var trs = rows.map(function (r) {
+          return "<tr>" + hdrs.map(function (_, idx) {
+            return "<td" + (aligns[idx] ? ' style="text-align:' + aligns[idx] + '"' : "") + ">" + renderInline(r[idx] || "", repoId, branch) + "</td>";
+          }).join("") + "</tr>";
+        }).join("");
+        out.push("<table><thead><tr>" + ths + "</tr></thead><tbody>" + trs + "</tbody></table>");
+        continue;
+      }
+
+      // Blockquote
+      if (/^\s*>\s?/.test(ln)) {
+        var bq = [];
+        while (i < n && /^\s*>\s?/.test(lines[i])) { bq.push(lines[i].replace(/^\s*>\s?/, "")); i++; }
+        out.push("<blockquote>" + mdToHtml(bq.join("\n"), repoId, branch) + "</blockquote>");
+        continue;
+      }
+
+      // Lists (unordered / ordered)
+      var ml = ln.match(/^(\s*)([-*+]|\d+\.)\s+(.*)$/);
+      if (ml) {
+        var isOl = /\d+\./.test(ml[2]);
+        var tag = isOl ? "ol" : "ul", items = [];
+        while (i < n) {
+          var mi = lines[i].match(/^(\s*)([-*+]|\d+\.)\s+(.*)$/);
+          if (!mi || (/\d+\./.test(mi[2]) !== isOl)) break;
+          var itemLines = [mi[3]];
+          i++;
+          while (i < n && lines[i].trim() && !/^(\s*)([-*+]|\d+\.)\s+/.test(lines[i]) && !/^\s*(#{1,6}\s|```|>|\|)/.test(lines[i])) {
+            itemLines.push(lines[i].trim());
+            i++;
+          }
+          items.push("<li>" + renderInline(itemLines.join(" "), repoId, branch) + "</li>");
+        }
+        out.push("<" + tag + ">" + items.join("") + "</" + tag + ">");
+        continue;
+      }
+
+      // Paragraph (or standalone HTML <img>)
+      var para = [];
+      while (i < n && lines[i].trim() && !/^\s*(#{1,6}\s|```|>|[-*+]\s|\d+\.\s|(?:[-*_]\s*){3,}$)/.test(lines[i])) {
+        if (lines[i].indexOf("|") !== -1 && i + 1 < n && isTableSep(lines[i + 1])) break;
+        para.push(lines[i]);
+        i++;
+      }
+      var joined = para.map(function (pl) {
+        return /\s{2}$/.test(pl) ? renderInline(pl.trim(), repoId, branch) + "<br>" : renderInline(pl.trim(), repoId, branch);
+      }).join("\n");
+      out.push("<p>" + joined + "</p>");
+    }
+    return out.join("\n");
+  }
+
+  function rebuildToc() {
+    var toc = document.getElementById("doc-toc");
+    var body = document.getElementById("repoBody");
+    if (!toc || !body) return;
+    toc.innerHTML = "";
+    var hs = body.querySelectorAll("h2[id], h3[id]");
+    if (!hs.length) return;
+    var h6 = document.createElement("h6");
+    h6.style.cssText = "margin:0 0 8px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)";
+    h6.textContent = "On this page";
+    toc.appendChild(h6);
+    for (var i = 0; i < hs.length; i++) {
+      var a = document.createElement("a");
+      a.href = "#" + hs[i].id;
+      a.textContent = hs[i].textContent;
+      if (hs[i].tagName === "H3") a.style.paddingLeft = "18px";
+      if (i === 0) a.className = "cur";
+      toc.appendChild(a);
+    }
+  }
+
+  function updatePager(repos, repoId) {
+    var pager = document.querySelector(".doc .pager");
+    if (!pager || !Array.isArray(repos)) return;
+    var idx = repos.findIndex(function (r) { return r.id === repoId; });
+    var prev = idx > 0 ? repos[idx - 1] : null;
+    var next = (idx >= 0 && idx + 1 < repos.length) ? repos[idx + 1] : null;
+    pager.innerHTML =
+      (prev ? '<a href="/repo.html?r=' + encodeURIComponent(prev.id) + '" data-fdh-repo="' + escHtml(prev.id) + '"><small>← Previous</small>' + escHtml(prev.id) + "</a>" : "<span></span>") +
+      (next ? '<a href="/repo.html?r=' + encodeURIComponent(next.id) + '" data-fdh-repo="' + escHtml(next.id) + '"><small>Next →</small>' + escHtml(next.id) + "</a>" : "<span></span>");
+  }
+
+  function getRequestedRepo(sources) {
+    var sp = new URLSearchParams(location.search);
+    var r = (sp.get("r") || sp.get("repo") || (location.hash ? location.hash.slice(1) : "") || "").trim();
+    if (REPO_RE.test(r)) return r;
+    return (sources && sources.repos && sources.repos[0] && sources.repos[0].id) || "data-openneuro/brain";
+  }
+
+  async function loadSources() {
+    if (sourcesCache) return sourcesCache;
+    try {
+      var r = await fetch("/sources.json");
+      if (r.ok) sourcesCache = await r.json();
+    } catch (e) {}
+    return sourcesCache || { accounts: {}, repos: [], sources: [] };
+  }
+
+  async function fetchReadme(repoId) {
+    var branches = ["main", "master"];
+    var lastErr = "HTTP error";
+    for (var i = 0; i < branches.length; i++) {
+      var br = branches[i];
+      try {
+        var resp = await fetch("https://raw.githubusercontent.com/" + repoId + "/" + br + "/README.md");
+        if (resp.ok) return { text: await resp.text(), branch: br };
+        lastErr = "HTTP " + resp.status;
+      } catch (e) {
+        lastErr = (e && e.message) ? e.message : "network error";
+      }
+    }
+    throw new Error("Could not load README.md for " + repoId + " (" + lastErr + ")");
+  }
+
+  async function loadRepo(repoOverride) {
+    var sources = await loadSources();
+    var repoId = repoOverride && REPO_RE.test(repoOverride) ? repoOverride : getRequestedRepo(sources);
+    var org = repoId.split("/")[0];
+    var acct = (sources.accounts && sources.accounts[org]) || {};
+    var meta = (sources.repos || []).find(function (x) { return x.id === repoId; }) || { id: repoId, label: repoId };
+    var osnSrc = (sources.sources || []).find(function (s) { return s.id === "osn"; });
+    var osnBase = (osnSrc && osnSrc.base) || "https://uma1.osn.mghpcc.org/fiber-data-hub-public";
+
+    document.title = repoId + " · Fiber Data Hub";
+    var crumbs = document.querySelector(".doc .crumbs");
+    if (crumbs) crumbs.textContent = "Fiber Data Hub › " + org + " › " + repoId.split("/")[1];
+    var chip = document.getElementById("section-chip");
+    if (chip) chip.innerHTML = "<span>" + escHtml(org) + " › <b>" + escHtml(repoId) + "</b></span><span>▾</span>";
+
+    document.getElementById("repoTitle").textContent = meta.label || repoId;
+    document.getElementById("repoNote").textContent = acct.note ? ((acct.label ? acct.label + " — " : "") + acct.note) : "Live README loaded dynamically from Fiber Data Hub";
+    document.getElementById("repoLinks").innerHTML =
+      '<a class="repo-pill primary" href="https://github.com/' + encodeURI(repoId) + '/releases" target="_blank" rel="noopener">GitHub Releases ↗</a>' +
+      '<a class="repo-pill" href="' + escHtml(osnBase + "/" + repoId + "/index.json") + '" target="_blank" rel="noopener">OSN Catalog ↗</a>' +
+      '<a class="repo-pill" href="/explorer.html">3D Explorer</a>' +
+      '<a class="repo-pill" href="https://github.com/' + encodeURI(repoId) + '/blob/main/README.md" target="_blank" rel="noopener">README.md ↗</a>';
+
+    if (window.__fdhSyncSidebarActive) window.__fdhSyncSidebarActive(repoId);
+    updatePager(sources.repos || [], repoId);
+
+    var bodyEl = document.getElementById("repoBody");
+    bodyEl.innerHTML = '<div class="repo-status">Loading live README.md for <code>' + escHtml(repoId) + "</code>…</div>";
+    try {
+      var res = await fetchReadme(repoId);
+      bodyEl.innerHTML = mdToHtml(res.text, repoId, res.branch);
+      rebuildToc();
+    } catch (err) {
+      bodyEl.innerHTML = '<div class="repo-status err"><strong>Failed to load live README.md</strong> — ' + escHtml(err.message) +
+        '. <a href="https://github.com/' + encodeURI(repoId) + '" target="_blank" rel="noopener">Open repository on GitHub ↗</a></div>';
+    }
+  }
+
+  // Smooth client-side repo switching when clicking another repo link while already on /repo.html
+  document.addEventListener("click", function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest("a[data-fdh-repo]") : null;
+    if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    var r = a.getAttribute("data-fdh-repo");
+    if (!r || !REPO_RE.test(r)) return;
+    ev.preventDefault();
+    if (history.pushState) history.pushState({ r: r }, "", "/repo.html?r=" + encodeURIComponent(r));
+    window.scrollTo({ top: 0, behavior: "instant" });
+    loadRepo(r);
+  });
+  window.addEventListener("popstate", function () { loadRepo(); });
+  loadRepo();
+})();
+</script>

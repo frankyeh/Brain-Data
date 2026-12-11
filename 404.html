@@ -1,0 +1,15 @@
+---
+layout: default
+title: Page not found
+permalink: /404.html
+---
+<script>
+(function () {
+  var m = location.pathname.match(/^\/mds\/([a-z0-9-]+)\/([a-z0-9._-]+?)(?:\.html?)?$/i);
+  if (m) location.replace("/repo.html?r=" + encodeURIComponent(m[1] + "/" + m[2]));
+})();
+</script>
+
+# Page not found
+
+The page you requested could not be found. Browse all live repositories in the [3D Explorer](/explorer.html) or view the [Download guide](/download.html).

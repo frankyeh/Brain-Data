@@ -55,7 +55,7 @@
       <div class="bar">
         <a class="brand" href="/"><img src="/images/fdh_logo.svg" alt="" width="32" height="32" style="height:32px;width:32px;vertical-align:middle"> <span class="brandtxt" style="vertical-align:middle">Fiber Data Hub</span></a>
         <nav class="nav" aria-label="Primary">
-          <a href="/explorer.html"{% if page.url == '/explorer.html' or page.url contains '/mds/' or page.url == '/repos.html' %} class="on"{% endif %}>Repositories</a>
+          <a href="/explorer.html"{% if page.url == '/explorer.html' or page.url == '/repo.html' or page.url contains '/mds/' or page.url == '/repos.html' %} class="on"{% endif %}>Repositories</a>
           <div class="nav-dd sup-dd">
             <a class="nav-item{% if page.url == '/hcp_template.html' or page.url == '/hcp_trk_atlas.html' %} on{% endif %}" id="tpl" href="/hcp_template.html">Templates &amp; atlases<span class="caret">▾</span></a>
             <div class="sup-menu" id="tpl-menu">
@@ -103,10 +103,10 @@
         {%- elsif found_cur == false and forloop.first -%}
           {%- assign is_open = true -%}
         {%- endif -%}
-        <details{% if is_open %} open{% endif %}>
+        <details{% if group.org %} data-org-group="{{ group.group }}"{% endif %}{% if is_open %} open{% endif %}>
           <summary><h6>{{ group.group }} <span class="caret">▾</span></h6></summary>
           {%- for item in group.items -%}
-          <a href="{{ item.url }}"{% if item.url == page.url %} class="cur" aria-current="page"{% endif %}>{{ item.title }}</a>
+          <a href="{{ item.url }}"{% if group.org %} data-fdh-repo="{{ item.title }}"{% endif %}{% if item.url == page.url %} class="cur" aria-current="page"{% endif %}>{{ item.title }}</a>
           {%- endfor -%}
         </details>
         {%- endfor -%}
@@ -259,6 +259,80 @@
             toc.appendChild(a);
           }
         }
+      }
+
+      // Dynamically sync left sidebar org repo list from /sources.json (zero hardcoded repo maintenance)
+      var sideEl = document.querySelector(".doc aside.side");
+      function syncSidebarActive(activeRepo) {
+        if (!sideEl) return;
+        var links = sideEl.querySelectorAll("a[data-fdh-repo]");
+        for (var k = 0; k < links.length; k++) {
+          var isCur = Boolean(activeRepo && links[k].getAttribute("data-fdh-repo") === activeRepo);
+          links[k].classList.toggle("cur", isCur);
+          if (isCur) {
+            links[k].setAttribute("aria-current", "page");
+            var det = links[k].closest("details");
+            if (det) det.open = true;
+          } else {
+            links[k].removeAttribute("aria-current");
+          }
+        }
+      }
+      window.__fdhSyncSidebarActive = syncSidebarActive;
+      if (sideEl) {
+        var activeRepo = location.pathname === "/repo.html"
+          ? ((new URLSearchParams(location.search).get("r") || new URLSearchParams(location.search).get("repo") || "").trim())
+          : "";
+        if (activeRepo) syncSidebarActive(activeRepo);
+        fetch("/sources.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+          if (!d || !Array.isArray(d.repos) || !d.repos.length) return;
+          var liveRepo = location.pathname === "/repo.html"
+            ? ((new URLSearchParams(location.search).get("r") || new URLSearchParams(location.search).get("repo") || "").trim())
+            : "";
+          var byOrg = {}, order = [];
+          d.repos.forEach(function (item) {
+            var id = String(item && item.id || "").trim();
+            if (!id || id.indexOf("/") === -1) return;
+            var org = id.split("/")[0];
+            if (!byOrg[org]) { byOrg[org] = []; order.push(org); }
+            byOrg[org].push({ id: id, label: String(item.label || id) });
+          });
+          var oldOrgDetails = sideEl.querySelectorAll("details[data-org-group]");
+          var anchor = null;
+          for (var j = 0; j < oldOrgDetails.length; j++) {
+            anchor = oldOrgDetails[j].nextElementSibling;
+            oldOrgDetails[j].remove();
+          }
+          var frag = document.createDocumentFragment();
+          order.forEach(function (org) {
+            var det = document.createElement("details");
+            det.setAttribute("data-org-group", org);
+            var sum = document.createElement("summary");
+            var h6 = document.createElement("h6");
+            h6.textContent = org + " ";
+            var caret = document.createElement("span");
+            caret.className = "caret";
+            caret.textContent = "▾";
+            h6.appendChild(caret);
+            sum.appendChild(h6);
+            det.appendChild(sum);
+            byOrg[org].forEach(function (r) {
+              var a = document.createElement("a");
+              a.href = "/repo.html?r=" + encodeURIComponent(r.id);
+              a.setAttribute("data-fdh-repo", r.id);
+              a.textContent = r.id;
+              if (r.label && r.label !== r.id) a.title = r.label;
+              if (liveRepo && r.id === liveRepo) {
+                a.className = "cur";
+                a.setAttribute("aria-current", "page");
+                det.open = true;
+              }
+              det.appendChild(a);
+            });
+            frag.appendChild(det);
+          });
+          sideEl.insertBefore(frag, anchor);
+        }).catch(function () {});
       }
     })();
     </script>
