@@ -1,4 +1,4 @@
-/* Generated from AI-Skill/ux/ux_common.py (v2026-12-11 12:54 · ux_common.py · modified 2026-12-11 12:54:51) — do not hand-edit. */
+/* Generated from AI-Skill/ux/kernel/ux_common.py (v2026-12-12 18:45 · kit.py · modified 2026-12-12 18:45:09) — do not hand-edit. */
 :root, .ux-app {
   --bg: #ffffff;
     --bg-sub: #f7f9fc;
@@ -363,18 +363,17 @@
 .ux-app .sel-row { background: var(--pink-soft) !important; outline: 1px solid var(--pink); }
 
 /* Embedded full-viewport shell & host-site isolation (preserves ux_common 3-tier radii) */
-html:has(body.ux-viewport), body.ux-viewport,
-html:has(body.fdh-viewport), body.fdh-viewport {
+html:has(body.ux-viewport), body.ux-viewport {
   height: 100dvh;
   height: 100vh;
   margin: 0;
   overflow: hidden;
 }
-body.ux-viewport, body.fdh-viewport {
+body.ux-viewport {
   display: flex;
   flex-direction: column;
 }
-body.ux-viewport > header.topbar, body.fdh-viewport > header.topbar {
+body.ux-viewport > header.topbar {
   flex: 0 0 auto;
   z-index: 60 !important;
 }
@@ -408,8 +407,7 @@ body.ux-viewport > header.topbar, body.fdh-viewport > header.topbar {
   .ux-app.shell { padding: 6px 10px 8px; }
 }
 @media (max-height: 620px) {
-  html:has(body.ux-viewport), body.ux-viewport,
-  html:has(body.fdh-viewport), body.fdh-viewport {
+  html:has(body.ux-viewport), body.ux-viewport {
     height: auto;
     overflow-y: auto;
   }

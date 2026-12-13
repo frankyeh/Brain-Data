@@ -364,7 +364,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
     <div class="top-l">
       <div class="brand">
         <span class="live-dot"></span>
-        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-11 13:42:38">v2026-12-11 13:42</span>
+        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-12 19:24:39">v2026-12-12 19:24</span>
       </div>
     </div>
     <div class="top-c">
@@ -526,7 +526,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
   </div>
   </div><!-- /.workspace -->
 </div>
-<script src="/assets/js/ux_common.js?v=202612111254"></script>
+<script src="/assets/js/ux_common.js?v=202612121845"></script>
 <script>
 const DOM_COLOR = {
   human:   { hex: "#44749d", rgb: "68, 116, 157",  label: "HUMAN" },
@@ -854,6 +854,14 @@ function drawDatasetStar(ctx, x, y, r, dom, alpha, hasFz, selected = false) {
   drawSoftDot(ctx, x, y, r, selected ? "26, 26, 34" : dom.rgb, alpha);
 }
 
+const _EXCLUDED_TOTAL_ACCOUNTS = new Set(["data-harmonized"]);
+const _EXCLUDED_TOTAL_REPOS = new Set(["data-others/atlas"]);
+function countsTowardTotals(account, repo) {
+  const a = String(account || "").trim().toLowerCase();
+  const r = String(repo || "").trim().toLowerCase();
+  return !_EXCLUDED_TOTAL_ACCOUNTS.has(a) && !_EXCLUDED_TOTAL_REPOS.has(`${a}/${r}`);
+}
+
 function buildSourceSnapshot(raw, sid) {
   if (!raw || !Array.isArray(raw.datasets)) return raw;
   if (!sid || !raw.datasets.some(d => d && d.src && typeof d.src === "object")) return raw;
@@ -878,16 +886,18 @@ function buildSourceSnapshot(raw, sid) {
     datasets.push(item);
 
     const dom = item.domain || "human";
-    domSamples[dom] = (domSamples[dom] || 0) + (item.samples || 0);
-    domDatasets[dom] = (domDatasets[dom] || 0) + 1;
+    const inTot = countsTowardTotals(item.account, item.repo);
+    if (inTot) {
+      domSamples[dom] = (domSamples[dom] || 0) + (item.samples || 0);
+      domDatasets[dom] = (domDatasets[dom] || 0) + 1;
+      if (item.src_fz > 0) fzDatasets += 1;
+      if (item.res_mm != null) phys[item.res_mm <= 1.55 ? "res_hi" : (item.res_mm <= 2.25 ? "res_mid" : "res_lo")] += 1;
+      if (item.max_b != null) phys[item.max_b >= 3000 ? "b_ultra" : (item.max_b >= 1500 ? "b_multi" : "b_std")] += 1;
+      if (item.ndc != null) phys[item.ndc >= 0.90 ? "ndc_hi" : (item.ndc >= 0.80 ? "ndc_mid" : "ndc_lo")] += 1;
+    }
     const ak = classifyArmKey(item.account);
     orgs[ak] = (orgs[ak] || 0) + (item.samples || 0);
     addSrcStats(totSt, item);
-    if (item.src_fz > 0) fzDatasets += 1;
-
-    if (item.res_mm != null) phys[item.res_mm <= 1.55 ? "res_hi" : (item.res_mm <= 2.25 ? "res_mid" : "res_lo")] += 1;
-    if (item.max_b != null) phys[item.max_b >= 3000 ? "b_ultra" : (item.max_b >= 1500 ? "b_multi" : "b_std")] += 1;
-    if (item.ndc != null) phys[item.ndc >= 0.90 ? "ndc_hi" : (item.ndc >= 0.80 ? "ndc_mid" : "ndc_lo")] += 1;
 
     let rm = repoMap.get(item.repo_key);
     if (!rm) {
@@ -927,11 +937,13 @@ function buildSourceSnapshot(raw, sid) {
     _sourceId: sid,
     totals: {
       samples: domSamples.human + domSamples.disease + domSamples.animal,
-      datasets: datasets.length, repos: repos.length,
+      datasets: domDatasets.human + domDatasets.disease + domDatasets.animal,
+      repos: repos.filter(r => countsTowardTotals(r.account, r.repo)).length,
       human_samples: domSamples.human, disease_samples: domSamples.disease, animal_samples: domSamples.animal,
       human_datasets: domDatasets.human, disease_datasets: domDatasets.disease, animal_datasets: domDatasets.animal,
       files: totSt.src_files, bytes: totSt.src_bytes, fz: totSt.src_fz, sz: totSt.src_sz, nii: totSt.src_nii, dz: totSt.src_dz,
       fz_datasets: fzDatasets,
+      excluded_from_totals: ["data-harmonized/*", "data-others/atlas"],
     },
     orgs, physics: phys, repos, datasets,
   };
@@ -4373,7 +4385,7 @@ if (srcSelectEl) {
     }
   });
 }
-// Twin mirror of ux/fdh_universe.py (_SPLIT_TAG_RE / _accumulate_assets / UniverseState.get_dataset_assets)
+// Twin mirror of ux/apps/fdh/fdh_universe.py (_SPLIT_TAG_RE / _accumulate_assets / UniverseState.get_dataset_assets)
 const _catalogCache = {};
 const _catalogPending = {};
 const _CATALOG_TTL_MS = 1800000;
@@ -4635,7 +4647,7 @@ async function fetchGitHubPipeline() {
 async function fetchUniverse() {
   try {
     const [rData, rSrc] = await Promise.all([
-      fetch("/assets/fdh_universe.json?v=202612111254"),
+      fetch("/assets/fdh_universe.json?v=202612121845"),
       fetch(SOURCES_JSON_URL).catch(() => null),
     ]);
     let liveSrc = null;
