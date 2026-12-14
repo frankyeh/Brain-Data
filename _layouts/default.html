@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="{{ '/assets/css/ux_common.css?v=' | append: site.github.build_revision | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
   </head>
-  <body{% if page.full_viewport %} class="fdh-viewport"{% endif %}>
+  <body{% if page.full_viewport %} class="ux-viewport fdh-viewport"{% endif %}>
     <a class="skip-link" href="#content">Skip to main content</a>
 {%- assign is_home = false -%}
 {%- if page.layout == 'home' or page.url == '/' or page.url == '/index.html' -%}
