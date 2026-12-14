@@ -364,7 +364,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
     <div class="top-l">
       <div class="brand">
         <span class="live-dot"></span>
-        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="fdh_universe.py · modified 2026-12-12 19:24:39">v2026-12-12 19:24</span>
+        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="index.html · modified 2026-12-13 17:18:50">v2026-12-13 17:18</span>
       </div>
     </div>
     <div class="top-c">
@@ -526,7 +526,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
   </div>
   </div><!-- /.workspace -->
 </div>
-<script src="/assets/js/ux_common.js?v=202612121845"></script>
+<script src="/assets/js/ux_common.js?v=202612132006"></script>
 <script>
 const DOM_COLOR = {
   human:   { hex: "#44749d", rgb: "68, 116, 157",  label: "HUMAN" },
@@ -2249,23 +2249,9 @@ function drawHubCore(ctx, coreC, cam, ts, tryPlaceLabel) {
   const totRepos = hasData ? parseFiniteNum(totObj.repos) : null;
 
   // Isotropic 1:1 3D sphere & Saturn-ring camera centered on world origin (0, 0, 0) without galactic xStretch distortion
-  const toCamSphere = (x, y, z) => {
-    const rx = x * cosA - z * sinA;
-    const rz0 = x * sinA + z * cosA;
-    return { rx, ry: y * cosE - rz0 * sinE, rz: y * sinE + rz0 * cosE };
-  };
-  const camDir = (dx, dy, dz) => {
-    const rx = dx * cosA - dz * sinA;
-    const rz0 = dx * sinA + dz * cosA;
-    return [rx, dy * cosE - rz0 * sinE, dy * sinE + rz0 * cosE];
-  };
-  const projectSphere = (dx, dy, dz) => {
-    const c = toCamSphere(dx, dy, dz);
-    const sc = (fov * STATE.zoom * fitScale) / Math.max(80, fov + c.rz + 320);
-    return { x: cx0 + c.rx * sc, y: cy0 + c.ry * sc, sc, rz: c.rz };
-  };
-  const camRightW = [cosA, 0, -sinA];
-  const camDownW  = [-sinE * sinA, cosE, -sinE * cosA];
+  const { toCam: toCamSphere, camDir, project: projectSphere, camRightW, camDownW } = createGalaxyCamera({
+    cosA, sinA, cosE, sinE, cx0, cy0, fZoom: fov * STATE.zoom * fitScale, fovOff: fov + 320, minDenom: 80,
+  });
 
   const { buildSurfaceFrame, drawSaturnRings } = createSaturn3DHelpers(ctx, {
     toCam: toCamSphere, camDir, project: projectSphere,
@@ -2519,7 +2505,6 @@ function drawHubCore(ctx, coreC, cam, ts, tryPlaceLabel) {
 let _uniCanvasCache = null, _solarCanvasCache = null, _miniCanvasCache = null, _shellElCache = null, _solarDockElCache = null;
 
 function drawUniverse(ts) {
-  requestAnimationFrame(drawUniverse);
   if (isViewportHidden()) { STATE.lastFrameTs = 0; return; }
   const isActive = STATE.dragging || STATE.panning || !!STATE.hovered
     || (STATE.solar && (STATE.solar.dragging || STATE.solar.panning || !!STATE.solar.hovered))
@@ -2584,14 +2569,9 @@ function drawUniverse(ts) {
   const fitScale = Math.max(0.54, Math.min(1.0, W / 960));
   const xStretch = (W / Math.max(1, H)) > 1.7 ? 1.32 : 1.18;
 
-  const project = (x, y, z) => {
-    const rx = x * cosA - z * sinA;
-    const rz0 = x * sinA + z * cosA;
-    const ry = y * cosE - rz0 * sinE;
-    const rz = y * sinE + rz0 * cosE;
-    const sc = (fov * STATE.zoom * fitScale) / Math.max(80, fov + rz + 320);
-    return { x: cx0 + rx * sc * xStretch, y: cy0 + ry * sc, sc, rz };
-  };
+  const { project } = createGalaxyCamera({
+    cosA, sinA, cosE, sinE, cx0, cy0, fZoom: fov * STATE.zoom * fitScale, fovOff: fov + 320, minDenom: 80, xStretch,
+  });
 
   // Subtle crosshairs + orbital reference rings
   ctx.strokeStyle = "rgba(180, 180, 200, 0.22)";
@@ -3724,17 +3704,35 @@ function drawRepoSolar(ctx, W, H, solarW, showRadar, sProj, stroke3DOrbit, trySo
   }
   ctx.restore();
 
+const _LOG10_125 = Math.log10(125);
+const _LOG10_500 = Math.log10(500);
+const _clampVitals = (v) => Math.max(0.06, Math.min(1.0, v));
+
+function buildVitalsAxes(firstAxis, res, maxB, vols, ndc, lastAxis) {
+  const bLbl = maxB == null ? "--" : (maxB >= 10000 ? `${(maxB / 1000).toFixed(0)}k` : `${maxB}`);
+  return [
+    firstAxis,
+    { k: "RES",   val: res != null ? _clampVitals((3.2 - res) / 2.5) : 0.08, txt: res != null ? `${res}mm` : "--" },
+    { k: "MAX-B", val: maxB != null && maxB > 0 ? _clampVitals(Math.log10(Math.max(1.2, maxB / 200)) / _LOG10_125) : 0.08, txt: bLbl },
+    { k: "VOLS",  val: vols != null && vols > 0 ? _clampVitals(Math.log10(vols + 1) / _LOG10_500) : 0.08, txt: vols != null ? `${vols}v` : "--" },
+    { k: "NDC",   val: ndc != null ? _clampVitals((ndc - 0.55) / 0.45) : 0.08, txt: ndc != null ? ndc.toFixed(2) : "--" },
+    lastAxis,
+  ];
+}
+
+const SOLAR_COMET_PRESETS = [
+  { frac: 0.92, ecc: 0.66, bScale: 0.46, tilt: -0.48, inc:  0.34, dir:  1, speed: 0.000095, phase: 0.7 },
+  { frac: 0.76, ecc: 0.56, bScale: 0.58, tilt:  2.26, inc: -0.38, dir: -1, speed: 0.000072, phase: 2.4 },
+  { frac: 1.02, ecc: 0.70, bScale: 0.38, tilt:  0.94, inc:  0.28, dir:  1, speed: 0.000060, phase: 4.2 },
+  { frac: 0.66, ecc: 0.50, bScale: 0.62, tilt: -2.02, inc: -0.30, dir: -1, speed: 0.000110, phase: 5.1 },
+].map((c) => ({ ...c, bFactor: Math.sqrt(1 - c.ecc * c.ecc) * c.bScale, cosT: Math.cos(c.tilt), sinT: Math.sin(c.tilt) }));
+
   if (showRadar) {
-    const clamp01 = (v) => Math.max(0.06, Math.min(1.0, v));
-    const bLbl = repo.med_b == null ? "--" : (repo.med_b >= 10000 ? `${(repo.med_b / 1000).toFixed(0)}k` : `${repo.med_b}`);
-    drawVitalsRadar(ctx, solarW, W, H, dom, [
-      { k: "SCANS", val: clamp01(Math.log10((repo.samples || 1) + 1) / Math.log10(8000)), txt: `${repo.samples.toLocaleString()}` },
-      { k: "RES",   val: repo.med_res != null ? clamp01((3.2 - repo.med_res) / 2.5) : 0.08, txt: repo.med_res != null ? `${repo.med_res}mm` : "--" },
-      { k: "MAX-B", val: repo.med_b != null ? clamp01(Math.log10(Math.max(1.2, repo.med_b / 200)) / Math.log10(125)) : 0.08, txt: bLbl },
-      { k: "VOLS",  val: medVols != null ? clamp01(Math.log10(medVols + 1) / Math.log10(500)) : 0.08, txt: medVols != null ? `${medVols}v` : "--" },
-      { k: "NDC",   val: repo.med_ndc != null ? clamp01((repo.med_ndc - 0.55) / 0.45) : 0.08, txt: repo.med_ndc != null ? repo.med_ndc.toFixed(2) : "--" },
-      { k: "SETS",  val: clamp01(Math.log10((repo.dataset_count || 1) + 1) / Math.log10(80)), txt: `${repo.dataset_count} sets` },
-    ]);
+    drawVitalsRadar(ctx, solarW, W, H, dom, buildVitalsAxes(
+      { k: "SCANS", val: _clampVitals(Math.log10((repo.samples || 1) + 1) / Math.log10(8000)), txt: `${repo.samples.toLocaleString()}` },
+      repo.med_res, repo.med_b, medVols, repo.med_ndc,
+      { k: "SETS",  val: _clampVitals(Math.log10((repo.dataset_count || 1) + 1) / Math.log10(80)), txt: `${repo.dataset_count} sets` },
+    ));
   }
   STATE.solar.planetHits = hits;
   drawSolarHoverOverlay(ctx, W, H, sunP, hits, ts, showRadar ? solarW : W);
@@ -3833,16 +3831,11 @@ function drawAccountSolar(ctx, W, H, solarW, showRadar, sProj, stroke3DOrbit, tr
   ctx.restore();
 
   if (showRadar) {
-    const clamp01 = (v) => Math.max(0.06, Math.min(1.0, v));
-    const bLbl = acct.medB == null ? "--" : (acct.medB >= 10000 ? `${(acct.medB / 1000).toFixed(0)}k` : `${acct.medB}`);
-    drawVitalsRadar(ctx, solarW, W, H, armSpec, [
-      { k: "SCANS", val: clamp01(Math.log10((acct.samples || 1) + 1) / Math.log10(20000)), txt: `${acct.samples.toLocaleString()}` },
-      { k: "RES",   val: acct.medRes != null ? clamp01((3.2 - acct.medRes) / 2.5) : 0.08, txt: acct.medRes != null ? `${acct.medRes}mm` : "--" },
-      { k: "MAX-B", val: acct.medB != null ? clamp01(Math.log10(Math.max(1.2, acct.medB / 200)) / Math.log10(125)) : 0.08, txt: bLbl },
-      { k: "VOLS",  val: acct.medVols != null ? clamp01(Math.log10(acct.medVols + 1) / Math.log10(500)) : 0.08, txt: acct.medVols != null ? `${acct.medVols}v` : "--" },
-      { k: "NDC",   val: acct.medNdc != null ? clamp01((acct.medNdc - 0.55) / 0.45) : 0.08, txt: acct.medNdc != null ? acct.medNdc.toFixed(2) : "--" },
-      { k: "REPOS", val: clamp01(Math.log10((acct.repoCount || 1) + 1) / Math.log10(8)), txt: `${acct.repoCount}r · ${acct.datasetCount}d` },
-    ]);
+    drawVitalsRadar(ctx, solarW, W, H, armSpec, buildVitalsAxes(
+      { k: "SCANS", val: _clampVitals(Math.log10((acct.samples || 1) + 1) / Math.log10(20000)), txt: `${acct.samples.toLocaleString()}` },
+      acct.medRes, acct.medB, acct.medVols, acct.medNdc,
+      { k: "REPOS", val: _clampVitals(Math.log10((acct.repoCount || 1) + 1) / Math.log10(8)), txt: `${acct.repoCount}r · ${acct.datasetCount}d` },
+    ));
   }
   STATE.solar.planetHits = hits;
   drawSolarHoverOverlay(ctx, W, H, sunP, hits, ts, showRadar ? solarW : W);
@@ -3861,13 +3854,10 @@ function drawSolarSystem(ts) {
   const cosSA = Math.cos(STATE.solar.az), sinSA = Math.sin(STATE.solar.az);
   const cosSE = Math.cos(STATE.solar.el), sinSE = Math.sin(STATE.solar.el);
   const sFov = 460, sZoom = STATE.solar.zoom;
-
-  const sProj = (x, y, z) => {
-    const rx = x * cosSA - z * sinSA, rz0 = x * sinSA + z * cosSA;
-    const ry = y * cosSE - rz0 * sinSE, rz = y * sinSE + rz0 * cosSE;
-    const sc = (sFov * sZoom) / Math.max(70, sFov + rz + 120);
-    return { x: scx + rx * sc, y: scy + ry * sc, sc, rz };
-  };
+  const sProj = createGalaxyCamera({
+    cosA: cosSA, sinA: sinSA, cosE: cosSE, sinE: sinSE,
+    cx0: scx, cy0: scy, fZoom: sFov * sZoom, fovOff: sFov + 120, minDenom: 70,
+  }).project;
   const stroke3DOrbit = (unitPts, toProj) => {
     if (!unitPts.length) return;
     ctx.beginPath();
@@ -3930,12 +3920,6 @@ function drawSolarSystem(ts) {
     ctx.restore();
   }
 
-  const COMET_PRESETS = [
-    { frac: 0.92, ecc: 0.66, bScale: 0.46, tilt: -0.48, inc:  0.34, dir:  1, speed: 0.000095, phase: 0.7 },
-    { frac: 0.76, ecc: 0.56, bScale: 0.58, tilt:  2.26, inc: -0.38, dir: -1, speed: 0.000072, phase: 2.4 },
-    { frac: 1.02, ecc: 0.70, bScale: 0.38, tilt:  0.94, inc:  0.28, dir:  1, speed: 0.000060, phase: 4.2 },
-    { frac: 0.66, ecc: 0.50, bScale: 0.62, tilt: -2.02, inc: -0.30, dir: -1, speed: 0.000110, phase: 5.1 },
-  ];
   const metaFiles = metaObj.files || [];
   const cometCount = Math.min(4, metaFiles.length || (metaObj.count > 0 ? 1 : 0));
   const isMetaSel = STATE.solar.activePlanet === "meta" || (hovKey && hovKey.startsWith("comet:"));
@@ -3943,10 +3927,10 @@ function drawSolarSystem(ts) {
   if (!STATE.solar.loading && cometCount > 0) {
     for (let ci = 0; ci < cometCount; ci++) {
       const f = metaFiles[ci] || { name: `meta (${metaObj.count})`, size: metaObj.bytes || 0, downloads: metaObj.downloads || 0 };
-      const cp = COMET_PRESETS[ci % COMET_PRESETS.length];
+      const cp = SOLAR_COMET_PRESETS[ci % SOLAR_COMET_PRESETS.length];
       const semiA = baseScale * cp.frac, ecc = cp.ecc;
-      const semiB = semiA * Math.sqrt(1 - ecc * ecc) * cp.bScale, focalShift = semiA * ecc;
-      const cosT = Math.cos(cp.tilt), sinT = Math.sin(cp.tilt);
+      const semiB = semiA * cp.bFactor, focalShift = semiA * ecc;
+      const cosT = cp.cosT, sinT = cp.sinT;
       const cometProj = (cE, sE) => {
         const lx = semiA * cE - focalShift, lz = semiB * sE;
         return sProj(lx * cosT - lz * sinT, lz * cp.inc, lx * sinT + lz * cosT);
@@ -4093,23 +4077,18 @@ function drawSolarSystem(ts) {
   ctx.restore();
 
   if (showRadar) {
-    const clamp01 = (v) => Math.max(0.06, Math.min(1.0, v));
     const nSamples = Number(ds.samples || 0);
     const resMm = ds.res_mm != null ? Number(ds.res_mm) : null;
     const maxB = ds.max_b != null ? Number(ds.max_b) : null;
     const dwiVols = ds.dwi_vols != null ? Number(ds.dwi_vols) : null;
     const ndcVal = ds.ndc != null ? Number(ds.ndc) : null;
     const outCnt = Number(ds.outliers || 0);
-    const cleanScore = nSamples > 0 ? clamp01(1.0 - Math.min(1.0, outCnt / Math.max(1, nSamples * 2.5))) : 0.5;
-    const bLabel = maxB == null ? "--" : (maxB >= 10000 ? `${(maxB / 1000).toFixed(0)}k` : `${maxB}`);
-    drawVitalsRadar(ctx, solarW, W, H, dom, [
-      { k: "N",     val: nSamples > 0 ? clamp01(Math.log10(nSamples + 1) / Math.log10(1500)) : 0.08, txt: nSamples > 0 ? `n=${nSamples}` : "--" },
-      { k: "RES",   val: resMm != null ? clamp01((3.2 - resMm) / 2.5) : 0.08,                        txt: resMm != null ? `${resMm}mm` : "--" },
-      { k: "MAX-B", val: maxB != null && maxB > 0 ? clamp01(Math.log10(Math.max(1.2, maxB / 200)) / Math.log10(125)) : 0.08, txt: bLabel },
-      { k: "VOLS",  val: dwiVols != null && dwiVols > 0 ? clamp01(Math.log10(dwiVols + 1) / Math.log10(500)) : 0.08, txt: dwiVols != null ? `${dwiVols}v` : "--" },
-      { k: "NDC",   val: ndcVal != null ? clamp01((ndcVal - 0.55) / 0.45) : 0.08,                    txt: ndcVal != null ? ndcVal.toFixed(2) : "--" },
-      { k: "CLEAN", val: cleanScore,                                                                  txt: outCnt === 0 ? "0 out" : `${outCnt} out` },
-    ]);
+    const cleanScore = nSamples > 0 ? _clampVitals(1.0 - Math.min(1.0, outCnt / Math.max(1, nSamples * 2.5))) : 0.5;
+    drawVitalsRadar(ctx, solarW, W, H, dom, buildVitalsAxes(
+      { k: "N",     val: nSamples > 0 ? _clampVitals(Math.log10(nSamples + 1) / Math.log10(1500)) : 0.08, txt: nSamples > 0 ? `n=${nSamples}` : "--" },
+      resMm, maxB, dwiVols, ndcVal,
+      { k: "CLEAN", val: cleanScore, txt: outCnt === 0 ? "0 out" : `${outCnt} out` },
+    ));
   }
   STATE.solar.planetHits = hits;
   drawSolarHoverOverlay(ctx, W, H, sunP, hits, ts, showRadar ? solarW : W);
@@ -4171,16 +4150,9 @@ function drawMiniMap() {
     if (canvas.width === expectedPw && canvas.height === expectedPh
         && STATE._miniKey === `${stateKey}|${entry.W}x${entry.H}@${dpr}|${expectedPw}x${expectedPh}`) return;
   }
-  const cv = prepCanvas(canvas, 1.5);
+  const cv = prepUXMiniMap(canvas);
   if (!cv) return;
-  const { ctx, W, H } = cv;
-  const mx0 = W * 0.5, my0 = H * 0.54;
-  ctx.strokeStyle = "rgba(180,180,200,0.35)";
-  ctx.lineWidth = 0.8;
-  ctx.beginPath();
-  ctx.moveTo(mx0, 12); ctx.lineTo(mx0, H - 3);
-  ctx.moveTo(5, my0); ctx.lineTo(W - 5, my0);
-  ctx.stroke();
+  const { ctx, W, H, mx0, my0 } = cv;
 
   const scale = 0.044;
   const selAcctArm = (selObj && selObj.kind === "account") ? classifyArmKey(selObj.id) : null;
@@ -4385,7 +4357,7 @@ if (srcSelectEl) {
     }
   });
 }
-// Twin mirror of ux/apps/fdh/fdh_universe.py (_SPLIT_TAG_RE / _accumulate_assets / UniverseState.get_dataset_assets)
+// Twin mirror of ux/apps/fdh/backend.py (_SPLIT_TAG_RE / _accumulate_assets / UniverseState.get_dataset_dict)
 const _catalogCache = {};
 const _catalogPending = {};
 const _CATALOG_TTL_MS = 1800000;
@@ -4647,7 +4619,7 @@ async function fetchGitHubPipeline() {
 async function fetchUniverse() {
   try {
     const [rData, rSrc] = await Promise.all([
-      fetch("/assets/fdh_universe.json?v=202612121845"),
+      fetch("/assets/fdh_universe.json?v=202612132006"),
       fetch(SOURCES_JSON_URL).catch(() => null),
     ]);
     let liveSrc = null;
@@ -4687,5 +4659,5 @@ const MOBILE_UX = initResponsiveUX({
 });
 
 fetchUniverse();
-requestAnimationFrame(drawUniverse);
+startVisibilityRaf(drawUniverse, () => { STATE.lastFrameTs = 0; });
 </script>

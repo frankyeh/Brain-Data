@@ -1,4 +1,4 @@
-/* Generated from AI-Skill/ux/kernel/ux_common.py (v2026-12-12 18:45 · kit.py · modified 2026-12-12 18:45:09) — do not hand-edit. */
+/* Generated from AI-Skill/ux/kernel/ux_common.py (v2026-12-13 20:06 · kit.py · modified 2026-12-13 20:06:01) — do not hand-edit. */
 :root, .ux-app {
   --bg: #ffffff;
     --bg-sub: #f7f9fc;
@@ -88,38 +88,33 @@
   }
 .ux-app .tb-search:focus-within { background: #ffffff; border-color: var(--pink); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.10); }
 .ux-app .tb-search svg { width: 11px; height: 11px; stroke: #94a3b8; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.ux-app .tb-pill, .ux-app .tb-ibtn {
+    border: 1px solid #dce3ee; border-radius: var(--r-btn); background: #f8fafc;
+    cursor: pointer; touch-action: manipulation;
+    transition: border-color 0.12s, background 0.12s, color 0.12s;
+  }
 .ux-app .tb-pill {
     display: inline-flex; align-items: center; gap: 4px; height: var(--tb-ctrl-h); padding: 0 8px;
-    border: 1px solid #dce3ee; border-radius: var(--r-btn); background: #f8fafc;
     font-family: var(--sans); font-size: 10.5px; font-weight: 600; color: var(--ink);
-    white-space: nowrap; cursor: pointer; touch-action: manipulation;
-    transition: border-color 0.12s, background 0.12s, color 0.12s;
+    white-space: nowrap;
   }
 .ux-app .tb-pill svg { width: 11px; height: 11px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; pointer-events: none; }
-.ux-app .tb-pill:hover { border-color: #cbd5e1; background: #f1f5f9; color: var(--ink); }
+.ux-app .tb-pill:hover, .ux-app .tb-ibtn:hover { border-color: #cbd5e1; background: #f1f5f9; color: var(--ink); }
 .ux-app .tb-pill:disabled { opacity: 0.42; cursor: default; pointer-events: none; }
 .ux-app .tb-pill.active, .ux-app .tb-pill.open { border-color: #93c5fd; background: #eff6ff; color: var(--pink); }
-.ux-app .tb-pill.primary { border-color: var(--pink); background: var(--pink); color: #ffffff; }
-.ux-app .tb-pill.primary:hover { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
-.ux-app .tb-pill.soft { border-color: #bfdbfe; background: #eff6ff; color: var(--pink); }
-.ux-app .tb-pill.soft:hover { background: #dbeafe; }
-.ux-app .tb-pill.warn { border-color: #fde68a; background: #fffbeb; color: #b45309; }
-.ux-app .tb-pill.warn:hover { background: #fef3c7; }
+.ux-app .tb-pill.soft, .ux-app .tb-ibtn.soft { border-color: #bfdbfe; background: #eff6ff; color: var(--pink); }
+.ux-app .tb-pill.soft:hover, .ux-app .tb-ibtn.soft:hover { background: #dbeafe; }
+.ux-app .tb-pill.warn, .ux-app .tb-ibtn.warn { border-color: #fde68a; background: #fffbeb; color: #b45309; }
+.ux-app .tb-pill.warn:hover, .ux-app .tb-ibtn.warn:hover { background: #fef3c7; }
+.ux-app .tb-pill.primary, .ux-app .tb-ibtn.primary { border-color: var(--pink); background: var(--pink); color: #ffffff; }
+.ux-app .tb-pill.primary:hover, .ux-app .tb-ibtn.primary:hover { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
 .ux-app .tb-ibtn {
-    width: var(--tb-ctrl-h); height: var(--tb-ctrl-h); border: 1px solid #dce3ee; border-radius: var(--r-btn);
-    background: #f8fafc; color: #475569; display: inline-flex; align-items: center; justify-content: center;
-    padding: 0; cursor: pointer; flex-shrink: 0; touch-action: manipulation; -webkit-touch-callout: none; user-select: none;
-    transition: border-color 0.12s, background 0.12s, color 0.12s;
+    width: var(--tb-ctrl-h); height: var(--tb-ctrl-h); color: #475569;
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0; flex-shrink: 0; -webkit-touch-callout: none; user-select: none;
   }
 .ux-app .tb-ibtn svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-.ux-app .tb-ibtn:hover { border-color: #cbd5e1; background: #f1f5f9; color: var(--ink); }
 .ux-app .tb-ibtn.active, .ux-app .tb-ibtn.open { border-color: #93c5fd; background: var(--pink-soft); color: var(--pink); }
-.ux-app .tb-ibtn.soft { border-color: #bfdbfe; background: #eff6ff; color: var(--pink); }
-.ux-app .tb-ibtn.soft:hover { background: #dbeafe; }
-.ux-app .tb-ibtn.warn { border-color: #fde68a; background: #fffbeb; color: #b45309; }
-.ux-app .tb-ibtn.warn:hover { background: #fef3c7; }
-.ux-app .tb-ibtn.primary { border-color: var(--pink); background: var(--pink); color: #ffffff; }
-.ux-app .tb-ibtn.primary:hover { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
 .ux-app .tb-ibtn:disabled { opacity: 0.45; cursor: default; }
 @keyframes uxSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 .ux-app .tb-ibtn.spinning svg, .ux-app .btn.ibtn.spinning svg { animation: uxSpin 0.8s linear infinite; }

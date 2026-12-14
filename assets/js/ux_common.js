@@ -1,4 +1,4 @@
-/* Generated from AI-Skill/ux/kernel/ux_common.py (v2026-12-12 18:45 · kit.py · modified 2026-12-12 18:45:09) — do not hand-edit. */
+/* Generated from AI-Skill/ux/kernel/ux_common.py (v2026-12-13 20:06 · kit.py · modified 2026-12-13 20:06:01) — do not hand-edit. */
 
 const UX_ICO_MAP = {"orbit":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"2.2\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9.5\" ry=\"4\" transform=\"rotate(-24 12 12)\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9.5\" ry=\"4\" transform=\"rotate(24 12 12)\"/></svg>","reset":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"7\"/><line x1=\"12\" y1=\"2\" x2=\"12\" y2=\"5\"/><line x1=\"12\" y1=\"19\" x2=\"12\" y2=\"22\"/><line x1=\"2\" y1=\"12\" x2=\"5\" y2=\"12\"/><line x1=\"19\" y1=\"12\" x2=\"22\" y2=\"12\"/></svg>","sync":"<svg viewBox=\"0 0 24 24\"><polyline points=\"23 4 23 10 17 10\"/><polyline points=\"1 20 1 14 7 14\"/><path d=\"M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15\"/></svg>","fullscreen":"<svg viewBox=\"0 0 24 24\"><path d=\"M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3\"/></svg>","settings":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z\"/></svg>","restart":"<svg viewBox=\"0 0 24 24\"><path d=\"M23 4v6h-6\"/><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"/></svg>","search":"<svg viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"/></svg>","more":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"19\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"5\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/></svg>","sliders":"<svg viewBox=\"0 0 24 24\"><line x1=\"4\" y1=\"21\" x2=\"4\" y2=\"14\"/><line x1=\"4\" y1=\"10\" x2=\"4\" y2=\"3\"/><line x1=\"12\" y1=\"21\" x2=\"12\" y2=\"12\"/><line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"3\"/><line x1=\"20\" y1=\"21\" x2=\"20\" y2=\"16\"/><line x1=\"20\" y1=\"12\" x2=\"20\" y2=\"3\"/><line x1=\"1\" y1=\"14\" x2=\"7\" y2=\"14\"/><line x1=\"9\" y1=\"8\" x2=\"15\" y2=\"8\"/><line x1=\"17\" y1=\"16\" x2=\"23\" y2=\"16\"/></svg>","up":"<svg viewBox=\"0 0 24 24\"><line x1=\"12\" y1=\"19\" x2=\"12\" y2=\"5\"/><polyline points=\"5 12 12 5 19 12\"/></svg>","folder-plus":"<svg viewBox=\"0 0 24 24\"><path d=\"M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z\"/><line x1=\"12\" y1=\"11\" x2=\"12\" y2=\"17\"/><line x1=\"9\" y1=\"14\" x2=\"15\" y2=\"14\"/></svg>","folder-open":"<svg viewBox=\"0 0 24 24\"><path d=\"M2 6a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v2H2V6z\"/><path d=\"M2 10h20l-2 9a2 2 0 0 1-2 1H6a2 2 0 0 1-2-1l-2-9z\"/></svg>","upload":"<svg viewBox=\"0 0 24 24\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"17 8 12 3 7 8\"/><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"15\"/></svg>","cut":"<svg viewBox=\"0 0 24 24\"><circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><line x1=\"20\" y1=\"4\" x2=\"8.12\" y2=\"15.88\"/><line x1=\"14.47\" y1=\"14.48\" x2=\"20\" y2=\"20\"/><line x1=\"8.12\" y1=\"8.12\" x2=\"12\" y2=\"12\"/></svg>","copy":"<svg viewBox=\"0 0 24 24\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/></svg>","paste":"<svg viewBox=\"0 0 24 24\"><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/></svg>","trash":"<svg viewBox=\"0 0 24 24\"><polyline points=\"3 6 5 6 21 6\"/><path d=\"M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6\"/><path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2\"/></svg>","external":"<svg viewBox=\"0 0 24 24\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"/></svg>","cloud":"<svg viewBox=\"0 0 24 24\"><path d=\"M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z\"/></svg>","expand":"<svg viewBox=\"0 0 24 24\"><polyline points=\"15 3 21 3 21 9\"/><polyline points=\"9 21 3 21 3 15\"/><line x1=\"21\" y1=\"3\" x2=\"14\" y2=\"10\"/><line x1=\"3\" y1=\"21\" x2=\"10\" y2=\"14\"/></svg>","close":"<svg viewBox=\"0 0 24 24\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"/><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"/></svg>","locate":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3m0 14v3M2 12h3m14 0h3\"/><circle cx=\"12\" cy=\"12\" r=\"8\"/></svg>","pulse":"<svg viewBox=\"0 0 24 24\"><polyline points=\"22 12 18 12 15 21 9 3 6 12 2 12\"/></svg>","fly":"<svg viewBox=\"0 0 24 24\"><polygon points=\"3 11 22 2 13 21 11 13 3 11\"/></svg>","mic":"<svg viewBox=\"0 0 24 24\"><path d=\"M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><line x1=\"12\" y1=\"19\" x2=\"12\" y2=\"23\"/><line x1=\"8\" y1=\"23\" x2=\"16\" y2=\"23\"/></svg>","pause":"<svg viewBox=\"0 0 24 24\"><rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/></svg>","group":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"7\" height=\"16\" rx=\"1.5\"/><rect x=\"14\" y=\"4\" width=\"7\" height=\"16\" rx=\"1.5\"/><line x1=\"10\" y1=\"12\" x2=\"14\" y2=\"12\"/></svg>","login":"<svg viewBox=\"0 0 24 24\"><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\"/><polyline points=\"10 17 15 12 10 7\"/><line x1=\"15\" y1=\"12\" x2=\"3\" y2=\"12\"/></svg>","layout":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"9\" y1=\"3\" x2=\"9\" y2=\"21\"/></svg>","shuffle":"<svg viewBox=\"0 0 24 24\"><polyline points=\"16 3 21 3 21 8\"/><line x1=\"4\" y1=\"20\" x2=\"21\" y2=\"3\"/><polyline points=\"21 16 21 21 16 21\"/><line x1=\"15\" y1=\"15\" x2=\"21\" y2=\"21\"/><line x1=\"4\" y1=\"4\" x2=\"9\" y2=\"9\"/></svg>","check":"<svg viewBox=\"0 0 24 24\"><polyline points=\"20 6 9 17 4 12\"/></svg>","play":"<svg viewBox=\"0 0 24 24\"><polygon points=\"6 4 20 12 6 20 6 4\"/></svg>","reply":"<svg viewBox=\"0 0 24 24\"><polyline points=\"9 14 4 9 9 4\"/><path d=\"M20 20v-7a4 4 0 0 0-4-4H4\"/></svg>","send":"<svg viewBox=\"0 0 24 24\"><line x1=\"22\" y1=\"2\" x2=\"11\" y2=\"13\"/><polygon points=\"22 2 15 22 11 13 2 9 22 2\"/></svg>","sparkle":"<svg viewBox=\"0 0 24 24\"><path d=\"M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z\"/></svg>","shield":"<svg viewBox=\"0 0 24 24\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/></svg>","calendar":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/></svg>","calendar-plus":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/><line x1=\"12\" y1=\"13\" x2=\"12\" y2=\"19\"/><line x1=\"9\" y1=\"16\" x2=\"15\" y2=\"16\"/></svg>","star":"<svg viewBox=\"0 0 24 24\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg>","terminal":"<svg viewBox=\"0 0 24 24\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>","download":"<svg viewBox=\"0 0 24 24\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\"/></svg>","back":"<svg viewBox=\"0 0 24 24\"><line x1=\"19\" y1=\"12\" x2=\"5\" y2=\"12\"/><polyline points=\"12 19 5 12 12 5\"/></svg>","undo":"<svg viewBox=\"0 0 24 24\"><polyline points=\"9 14 4 9 9 4\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 0 11H11\"/></svg>","globe":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9.5\"/><ellipse cx=\"12\" cy=\"12\" rx=\"4.2\" ry=\"9.5\"/><line x1=\"2.5\" y1=\"12\" x2=\"21.5\" y2=\"12\"/></svg>","split":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><line x1=\"12\" y1=\"4\" x2=\"12\" y2=\"20\"/></svg>","volume":"<svg viewBox=\"0 0 24 24\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"/><path d=\"M15.54 8.46a5 5 0 0 1 0 7.07\"/><path d=\"M19.07 4.93a10 10 0 0 1 0 14.14\"/></svg>","volume-mute":"<svg viewBox=\"0 0 24 24\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"/><line x1=\"23\" y1=\"9\" x2=\"17\" y2=\"15\"/><line x1=\"17\" y1=\"9\" x2=\"23\" y2=\"15\"/></svg>","edit":"<svg viewBox=\"0 0 24 24\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z\"/></svg>","save":"<svg viewBox=\"0 0 24 24\"><path d=\"M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z\"/><polyline points=\"17 21 17 13 7 13 7 21\"/><polyline points=\"7 3 7 8 15 8\"/></svg>","eye":"<svg viewBox=\"0 0 24 24\"><path d=\"M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>","wrap":"<svg viewBox=\"0 0 24 24\"><line x1=\"3\" y1=\"6\" x2=\"21\" y2=\"6\"/><path d=\"M3 12h15a3 3 0 1 1 0 6h-4\"/><polyline points=\"16 16 14 18 16 20\"/><line x1=\"3\" y1=\"18\" x2=\"9\" y2=\"18\"/></svg>","users":"<svg viewBox=\"0 0 24 24\"><path d=\"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M23 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/></svg>","clock":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><polyline points=\"12 7 12 12 15.5 14\"/></svg>","chat":"<svg viewBox=\"0 0 24 24\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/></svg>","list":"<svg viewBox=\"0 0 24 24\"><line x1=\"8\" y1=\"6\" x2=\"21\" y2=\"6\"/><line x1=\"8\" y1=\"12\" x2=\"21\" y2=\"12\"/><line x1=\"8\" y1=\"18\" x2=\"21\" y2=\"18\"/><circle cx=\"4\" cy=\"6\" r=\"1\"/><circle cx=\"4\" cy=\"12\" r=\"1\"/><circle cx=\"4\" cy=\"18\" r=\"1\"/></svg>","paperclip":"<svg viewBox=\"0 0 24 24\"><path d=\"M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48\"/></svg>","home":"<svg viewBox=\"0 0 24 24\"><path d=\"M3 10.5L12 3l9 7.5\"/><path d=\"M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5\"/></svg>","music":"<svg viewBox=\"0 0 24 24\"><path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/></svg>","timeline":"<svg viewBox=\"0 0 24 24\"><line x1=\"3\" y1=\"12\" x2=\"21\" y2=\"12\"/><circle cx=\"7\" cy=\"12\" r=\"2.2\"/><circle cx=\"13\" cy=\"12\" r=\"2.2\"/><circle cx=\"19\" cy=\"12\" r=\"2.2\"/></svg>","clusters":"<svg viewBox=\"0 0 24 24\"><circle cx=\"7\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"7\" r=\"2.5\"/><circle cx=\"13\" cy=\"17\" r=\"3.5\"/></svg>","columns":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"5\" height=\"16\" rx=\"1\"/><rect x=\"9.5\" y=\"4\" width=\"5\" height=\"16\" rx=\"1\"/><rect x=\"16\" y=\"4\" width=\"5\" height=\"16\" rx=\"1\"/></svg>","unified":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"10\" width=\"18\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"16\" width=\"18\" height=\"4\" rx=\"1\"/></svg>","image":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><polyline points=\"21 15 16 10 5 21\"/></svg>","video":"<svg viewBox=\"0 0 24 24\"><rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"/><polygon points=\"23 8 16 12 23 16 23 8\"/></svg>","bell":"<svg viewBox=\"0 0 24 24\"><path d=\"M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9\"/><path d=\"M13.73 21a2 2 0 0 1-3.46 0\"/></svg>","camera":"<svg viewBox=\"0 0 24 24\"><path d=\"M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z\"/><circle cx=\"12\" cy=\"13\" r=\"4\"/></svg>"};
 function uxIco(name, sz) {
@@ -79,29 +79,32 @@ window.addEventListener("pointermove", () => {
   _uxLastActEmit = now;
   uxMarkActive(false);
 }, { passive: true, capture: true });
+function _uxPollNotify(fnName, onlyIfVisible) {
+  if (onlyIfVisible && isViewportHidden()) return;
+  for (const p of _UX_POLLERS) if (p[fnName]) p[fnName]();
+}
 window.addEventListener("message", (ev) => {
   if (ev.origin !== location.origin || !ev.data) return;
-  if (ev.data.type === "cb-hide") {
-    for (const p of _UX_POLLERS) p.onHide();
-    return;
-  }
+  if (ev.data.type === "cb-hide") return _uxPollNotify("onHide", false);
+  if (ev.data.type === "cb-chrome") return _uxPollNotify("onShow", true);
   if (ev.data.type !== "cb-wake") return;
   _uxActHost().__UX_LAST_ACT__ = Date.now();
+  _uxPollNotify("onShow", false);
   _uxWakeLocal(!ev.data.force);
 });
 document.addEventListener("visibilitychange", () => {
-  if (!isViewportHidden()) uxMarkActive(true);
-  else for (const p of _UX_POLLERS) p.onHide();
+  if (!isViewportHidden()) { _uxPollNotify("onShow", false); uxMarkActive(true); }
+  else _uxPollNotify("onHide", false);
 });
 window.addEventListener("focus", () => { if (!isViewportHidden()) uxMarkActive(true); });
-window.addEventListener("blur", () => { for (const p of _UX_POLLERS) p.reschedule(); });
+window.addEventListener("blur", () => _uxPollNotify("reschedule", false));
 let _uxWasHidden = isViewportHidden();
 window.addEventListener("resize", () => {
   const hidden = isViewportHidden();
   const becameVisible = _uxWasHidden && !hidden;
   _uxWasHidden = hidden;
-  if (becameVisible) uxMarkActive(true);
-  else if (hidden) for (const p of _UX_POLLERS) p.onHide();
+  if (becameVisible) { _uxPollNotify("onShow", false); uxMarkActive(true); }
+  else if (hidden) _uxPollNotify("onHide", false);
 });
 function bindVisibilityWake(onWake, opts = {}) {
   const minMs = Number(opts.minMs != null ? opts.minMs : (isLocalOrigin() ? 800 : 3000));
@@ -121,6 +124,31 @@ function bindVisibilityWake(onWake, opts = {}) {
     if (becameVisible) fire();
   });
   _UX_WAKE_HOOKS.add(fire);
+}
+function startVisibilityRaf(drawFn, onPause) {
+  let rafId = 0;
+  const tick = (ts) => {
+    rafId = 0;
+    if (isViewportHidden()) { if (onPause) onPause(); return; }
+    drawFn(ts);
+    if (!isViewportHidden()) rafId = requestAnimationFrame(tick);
+    else if (onPause) onPause();
+  };
+  const wake = () => { if (!rafId && !isViewportHidden()) rafId = requestAnimationFrame(tick); };
+  const hide = () => {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    if (onPause) onPause();
+  };
+  const poller = {
+    wake,
+    onShow: wake,
+    onHide: hide,
+    reschedule() {},
+    isSleeping() { return false; },
+  };
+  _UX_POLLERS.add(poller);
+  wake();
+  return { wake, stop() { hide(); _UX_POLLERS.delete(poller); } };
 }
 function createAdaptivePoller(fn, opts = {}) {
   const local = isLocalOrigin();
@@ -196,16 +224,27 @@ function createManagedSSE(url, opts = {}) {
   const sleepAfterMs = Number(opts.sleepAfterMs != null ? opts.sleepAfterMs : 300000);
   const baseRetry = Number(opts.retryMs || 3500);
   const maxRetry = Number(opts.maxRetryMs || 60000);
-  let es = null, retryTimer = 0, backoff = baseRetry, stopped = false;
+  let es = null, retryTimer = 0, idleGuard = 0, backoff = baseRetry, stopped = false;
 
-  const shouldSleep = () => {
-    if (stopped || isViewportHidden()) return true;
-    if (local) return false;
+  const sleepRemainMs = () => {
+    if (stopped || isViewportHidden()) return 0;
+    if (local) return -1;
     const idle = uxIdleMs();
-    return idle >= sleepAfterMs || (!isAppFocused() && idle >= activeIdleMs);
+    const ms = Math.min(sleepAfterMs - idle, isAppFocused() ? Infinity : activeIdleMs - idle);
+    return Math.max(0, ms);
+  };
+  const shouldSleep = () => sleepRemainMs() === 0;
+  const clearIdleTimer = () => { if (idleGuard) { clearTimeout(idleGuard); idleGuard = 0; } };
+  const armIdleSleep = () => {
+    clearIdleTimer();
+    if (local || !es) return;
+    const rem = sleepRemainMs();
+    if (rem <= 0) return closeES();
+    idleGuard = setTimeout(() => { idleGuard = 0; armIdleSleep(); }, Math.min(rem + 250, 600000));
   };
   const closeES = () => {
     clearTimeout(retryTimer); retryTimer = 0;
+    clearIdleTimer();
     if (es) { try { es.close(); } catch (e) {} es = null; }
   };
   const openES = () => {
@@ -214,6 +253,7 @@ function createManagedSSE(url, opts = {}) {
     try {
       const conn = new EventSource(url);
       es = conn;
+      armIdleSleep();
       conn.onopen = (ev) => { backoff = baseRetry; if (opts.onOpen) opts.onOpen(ev); };
       if (opts.onMessage) conn.onmessage = opts.onMessage;
       if (opts.events) {
@@ -222,6 +262,7 @@ function createManagedSSE(url, opts = {}) {
       conn.onerror = (ev) => {
         if (opts.onError) opts.onError(ev, conn);
         if (es === conn) { try { conn.close(); } catch (e) {} es = null; }
+        clearIdleTimer();
         if (shouldSleep()) return;
         const delay = backoff;
         backoff = Math.min(maxRetry, Math.round(backoff * 2));
@@ -229,13 +270,12 @@ function createManagedSSE(url, opts = {}) {
       };
     } catch (e) {}
   };
-  const idleGuard = local ? 0 : setInterval(() => { if (es && shouldSleep()) closeES(); }, 30000);
   const api = {
     wake() { if (!shouldSleep()) openES(); },
     onHide() { closeES(); },
     isSleeping() { return !es && !retryTimer && !stopped && !isViewportHidden(); },
-    reschedule() { if (es && shouldSleep()) closeES(); },
-    stop() { stopped = true; if (idleGuard) clearInterval(idleGuard); closeES(); _UX_POLLERS.delete(api); },
+    reschedule() { if (es) armIdleSleep(); },
+    stop() { stopped = true; closeES(); _UX_POLLERS.delete(api); },
   };
   _UX_POLLERS.add(api);
   openES();
@@ -1229,19 +1269,30 @@ function bindTwoStepRestart(btn, opts) {
       if (opts.onRestarting) opts.onRestarting();
       let oldBoot = opts.getBootId ? (opts.getBootId() || "") : "";
       try {
-        const rr = await fetch(opts.restartUrl || "/api/restart", { method: "POST" });
-        if (rr.ok) {
-          const rj = await rr.json();
+        if (typeof opts.onRestart === "function") {
+          const rj = await opts.onRestart();
           if (rj && rj.boot_id) oldBoot = rj.boot_id;
+        } else {
+          const rr = await fetch(opts.restartUrl || "/api/restart", { method: "POST" });
+          if (rr.ok) {
+            const rj = await rr.json();
+            if (rj && rj.boot_id) oldBoot = rj.boot_id;
+          }
         }
       } catch (e) {}
       setTimeout(() => {
         const pollBack = setInterval(async () => {
           try {
-            const r = await fetch(opts.pollUrl, { cache: "no-store" });
-            if (!r.ok) return;
-            const j = await r.json();
-            if (!oldBoot || (j && j.boot_id && j.boot_id !== oldBoot)) {
+            let j = null;
+            if (typeof opts.pollFn === "function") {
+              j = await opts.pollFn();
+            } else {
+              const r = await fetch(opts.pollUrl, { cache: "no-store" });
+              if (!r.ok) return;
+              j = await r.json();
+            }
+            const bid = (j && (j.boot_id || (j.data && j.data.boot_id))) || "";
+            if (!oldBoot || (bid && bid !== oldBoot)) {
               clearInterval(pollBack);
               location.reload();
             }
@@ -1266,6 +1317,17 @@ function stepHoverCalloutEase(anim, key, ts, durMs) {
   const t0 = anim ? anim.t0 : now;
   const rawP = Math.max(0, Math.min(1, (now - t0) / durMs));
   return 1 - Math.pow(1 - rawP, 3);
+}
+function clipCanvasText(ctx, txt, maxPx, minLen = 3) {
+  const s = String(txt || "");
+  if (!s || maxPx <= 0 || ctx.measureText(s).width <= maxPx) return s;
+  let lo = Math.min(minLen, s.length), hi = s.length;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (ctx.measureText(s.slice(0, mid) + "…").width <= maxPx) lo = mid;
+    else hi = mid - 1;
+  }
+  return s.slice(0, lo) + "…";
 }
 function draw3DHoverCallout(ctx, opts) {
   if (!ctx || !opts) return null;
@@ -1333,24 +1395,17 @@ function draw3DHoverCallout(ctx, opts) {
     ux = vx / vm; uy = vy / vm;
   }
 
-  const clipText = (txt, maxPx) => {
-    if (!txt || ctx.measureText(txt).width <= maxPx) return txt;
-    let s = txt;
-    while (s.length > 3 && ctx.measureText(s + "…").width > maxPx) s = s.slice(0, -1);
-    return s + "…";
-  };
-
   ctx.save();
   ctx.font = "800 9.5px " + MONO_FONT;
   const prefW = prefix ? ctx.measureText(prefix).width : 0;
-  const fitTitle = opts.titleWidth != null ? title : clipText(title, Math.max(44, maxContentW - prefW));
+  const fitTitle = opts.titleWidth != null ? title : clipCanvasText(ctx, title, Math.max(44, maxContentW - prefW), 3);
   const titleW = opts.titleWidth != null ? opts.titleWidth : ctx.measureText(fitTitle).width;
 
   let maxLineW = 0;
   const fitLines = [];
   for (const ln of rawLines) {
     ctx.font = ln.font;
-    const fTxt = clipText(ln.txt, maxContentW);
+    const fTxt = clipCanvasText(ctx, ln.txt, maxContentW, 3);
     const w = fTxt ? ctx.measureText(fTxt).width : 0;
     if (w > maxLineW) maxLineW = w;
     fitLines.push({ txt: fTxt, col: ln.col, font: ln.font });
@@ -1541,13 +1596,19 @@ function drawSolarHoverCallout(ctx, opts) {
 }
 
 let _uxToastTimer = null;
+function clearUXToastTimer() {
+  clearTimeout(_uxToastTimer);
+  _uxToastTimer = null;
+}
 function showUXToast(msg, isErr = false, opts = {}) {
   const el = document.getElementById(opts.id || "toast");
   if (!el) return;
+  if (Array.isArray(opts.clearClasses) && opts.clearClasses.length) el.classList.remove(...opts.clearClasses);
   el.textContent = msg;
-  el.style.borderLeftColor = isErr ? (opts.errColor || "#c9564e") : (opts.okColor || "#2563eb");
+  if (opts.errClass) el.classList.toggle(opts.errClass, !!isErr);
+  else el.style.borderLeftColor = isErr ? (opts.errColor || "#c9564e") : (opts.okColor || "#2563eb");
   el.classList.add("show");
-  clearTimeout(_uxToastTimer);
+  clearUXToastTimer();
   _uxToastTimer = setTimeout(() => el.classList.remove("show"), opts.durationMs || 2700);
 }
 async function copyUXText(text, okMsg, opts = {}) {
@@ -1598,8 +1659,12 @@ function createUXApiClient(cfg = {}) {
     const r = await fetch(url, fetchOpts);
     const j = await _parseJsonResp(r);
     if (!_retried && j._nonJson && (r.status === 502 || r.status === 503 || r.status === 504 || r.status === 200)) {
-      await new Promise(res => setTimeout(res, 350));
-      return apiPost(url, body, opts, true);
+      if (opts && opts.idempotent === true) {
+        await new Promise(res => setTimeout(res, 350));
+        return apiPost(url, body, opts, true);
+      }
+      j.ambiguous = true;
+      j.error = `Ambiguous server response (HTTP ${r.status}) — verify whether the action completed before retrying`;
     }
     if (r.status === 403 && !_retried && typeof cfg.on403Refresh === "function" && (!cfg.csrfHeader || String((j && j.error) || "").includes(cfg.csrfHeader))) {
       if (await cfg.on403Refresh()) return apiPost(url, body, opts, true);
@@ -1607,7 +1672,18 @@ function createUXApiClient(cfg = {}) {
     if (checkOk && (!r.ok || j.ok === false)) throw new Error(j.error || `HTTP ${r.status}`);
     return j;
   }
-  return { apiGet, apiPost };
+  async function apiPostOk(url, body = {}, errFallback = "Request failed", opts = {}) {
+    const notify = cfg.toast || showUXToast;
+    try {
+      const r = await apiPost(url, body, opts);
+      if (r && r.ok) return r;
+      notify((r && r.error) || errFallback, true);
+    } catch (err) {
+      notify((err && err.message) || errFallback, true);
+    }
+    return null;
+  }
+  return { apiGet, apiPost, apiPostOk };
 }
 
 function projectIso3D(cam, wx, wy, wz, W, H, opts = {}) {
@@ -1667,9 +1743,7 @@ function drawUXFloorText3D(ctx, pFn, text, wx, wz, fontSizeWorld, colorStr, opts
     if (maxLines > 1 && typeof opts.wrapFn === "function") {
       lines = opts.wrapFn(ctx, text, maxW, maxLines);
     } else if (ctx.measureText(lines[0]).width > maxW) {
-      let s = lines[0];
-      while (s.length > 2 && ctx.measureText(s + "…").width > maxW) s = s.slice(0, -1);
-      lines = [s + "…"];
+      lines = [clipCanvasText(ctx, lines[0], maxW, 2)];
     }
   }
   const lineH = fs * (opts.lineHeight || 1.15);
@@ -1867,10 +1941,214 @@ function bind3DGestures(canvasEl, cfg) {
   if (cfg.onDblClick) canvasEl.addEventListener("dblclick", (ev) => { const [mx, my] = canvasXY(ev); cfg.onDblClick(mx, my, false); });
 }
 
+function syncUXSelectHtml(selEl, optHtml, { value = "", validIds = null, fallback = "", syncEls = [] } = {}) {
+  if (!selEl) return "";
+  if (selEl.dataset.sig !== optHtml) {
+    selEl.innerHTML = optHtml;
+    selEl.dataset.sig = optHtml;
+  }
+  const has = v => v && (!validIds || validIds.includes(v));
+  const nextVal = has(value) ? value : (has(selEl.value) ? selEl.value : (fallback || ""));
+  if (nextVal) selEl.value = nextVal;
+  for (const el of syncEls) {
+    if (!el) continue;
+    if (el.dataset.sig !== optHtml) {
+      el.innerHTML = optHtml;
+      el.dataset.sig = optHtml;
+    }
+    if (selEl.value && (!validIds || validIds.includes(selEl.value))) el.value = selEl.value;
+  }
+  return selEl.value || "";
+}
+function createUXV1Client(appId, cfg = {}) {
+  const app = String(appId || "").trim().toLowerCase();
+  if (!app) throw new Error("appId is required for createUXV1Client");
+  const base = String(cfg.base || "").replace(/\/+$/, "");
+  const v1Base = `${base}/api/v1/${encodeURIComponent(app)}`;
+  const cleanOp = (op) => {
+    const raw = String(op || "").trim();
+    const pref = app + ".";
+    return (raw.toLowerCase().startsWith(pref) ? raw.slice(pref.length) : raw).replace(/^\/+|\/+$/g, "");
+  };
+  const cfgHeaders = () => (typeof cfg.headers === "function" ? (cfg.headers() || {}) : (cfg.headers || {}));
+  const mergeHeaders = (extra) => Object.assign({}, cfgHeaders(), extra || {});
+  async function parseV1(resp, opts = {}) {
+    const raw = await resp.text();
+    let j = null;
+    if (raw && raw.trim()) {
+      try { j = JSON.parse(raw); } catch (_) { j = null; }
+    }
+    if (!j || typeof j !== "object") {
+      const err = new Error(`Invalid server response (HTTP ${resp.status})`);
+      err.status = resp.status;
+      err.code = "INVALID_RESPONSE";
+      err.raw = raw;
+      throw err;
+    }
+    if (!resp.ok || j.ok === false) {
+      const eObj = (j.error && typeof j.error === "object") ? j.error : null;
+      const msg = (eObj && eObj.message) || (typeof j.error === "string" && j.error) || `HTTP ${resp.status}`;
+      const err = new Error(msg);
+      err.status = resp.status;
+      err.code = (eObj && eObj.code) || j.code || "API_ERROR";
+      err.details = (eObj && eObj.details) || j.details;
+      err.requestId = j.request_id;
+      err.raw = j;
+      throw err;
+    }
+    return opts.raw ? j : ("data" in j ? j.data : j);
+  }
+  async function requestJson(url, init = {}, opts = {}) {
+    const fetchOpts = Object.assign({}, init);
+    if (opts.signal) fetchOpts.signal = opts.signal;
+    const resp = await fetch(url, fetchOpts);
+    return parseV1(resp, opts);
+  }
+  function query(op, params = {}, opts = {}) {
+    const name = cleanOp(op);
+    const p = (params && typeof params === "object") ? params : {};
+    const hasNested = Object.values(p).some(v => v !== null && typeof v === "object");
+    if (String(opts.method || "").toUpperCase() === "POST" || hasNested) {
+      return requestJson(`${v1Base}/queries/${encodeURIComponent(name)}`, {
+        method: "POST",
+        headers: mergeHeaders(Object.assign({ "Content-Type": "application/json" }, opts.headers)),
+        body: JSON.stringify(p),
+      }, opts);
+    }
+    const qs = new URLSearchParams();
+    for (const [k, v] of Object.entries(p)) {
+      if (v !== null && v !== undefined) qs.set(k, String(v));
+    }
+    const qstr = qs.toString();
+    return requestJson(`${v1Base}/queries/${encodeURIComponent(name)}${qstr ? "?" + qstr : ""}`, {
+      method: "GET",
+      cache: "no-store",
+      headers: mergeHeaders(opts.headers),
+    }, opts);
+  }
+  function command(op, params = {}, opts = {}) {
+    const name = cleanOp(op);
+    const extra = { "Content-Type": "application/json" };
+    if (opts.idempotencyKey) extra["X-Idempotency-Key"] = String(opts.idempotencyKey);
+    if (opts.confirmToken) extra["X-CB-Confirm-Token"] = String(opts.confirmToken);
+    return requestJson(`${v1Base}/commands/${encodeURIComponent(name)}`, {
+      method: "POST",
+      headers: mergeHeaders(Object.assign(extra, opts.headers)),
+      body: JSON.stringify(params || {}),
+    }, opts);
+  }
+  function confirm(op, params = {}, opts = {}) {
+    return requestJson(`${v1Base}/confirm`, {
+      method: "POST",
+      headers: mergeHeaders(Object.assign({ "Content-Type": "application/json" }, opts.headers)),
+      body: JSON.stringify({ op_id: cleanOp(op), params: params || {} }),
+    }, opts);
+  }
+  function capabilities(opts = {}) {
+    return requestJson(`${base}/api/v1/capabilities`, {
+      method: "GET",
+      cache: "no-store",
+      headers: mergeHeaders(opts.headers),
+    }, opts);
+  }
+  const refOf = (x) => (x && typeof x === "object") ? String(x.ref || "").trim() : String(x || "").trim();
+  const blob = {
+    ref: refOf,
+    url(x, opts = {}) {
+      let u = (x && typeof x === "object" && typeof x.url === "string" && x.url.startsWith("/api/v1/"))
+        ? `${base}${x.url}`
+        : `${v1Base}/blobs/${encodeURIComponent(refOf(x))}`;
+      if (opts && opts.download) u += (u.includes("?") ? "&" : "?") + "download=1";
+      return u;
+    },
+    async put(data, opts = {}) {
+      const qs = new URLSearchParams();
+      const fname = opts.filename || (data && typeof data === "object" && typeof data.name === "string" ? data.name : "");
+      if (fname) qs.set("filename", String(fname));
+      const ttl = opts.ttlSec != null ? opts.ttlSec : opts.ttl;
+      if (ttl != null) qs.set("ttl", String(ttl));
+      const qstr = qs.toString();
+      const ctype = opts.contentType || (data && typeof data === "object" && data.type) || "application/octet-stream";
+      const res = await requestJson(`${v1Base}/blobs${qstr ? "?" + qstr : ""}`, {
+        method: "POST",
+        headers: mergeHeaders(Object.assign({ "Content-Type": ctype }, opts.headers)),
+        body: data,
+      }, Object.assign({}, opts, { raw: true }));
+      return opts.raw ? res : res.blob;
+    },
+    async get(refOrObj, opts = {}) {
+      const hdrs = mergeHeaders(opts.headers);
+      if (opts.range) hdrs.Range = String(opts.range);
+      const fetchOpts = { method: "GET", headers: hdrs };
+      if (opts.signal) fetchOpts.signal = opts.signal;
+      const resp = await fetch(blob.url(refOrObj, opts), fetchOpts);
+      if (!resp.ok) {
+        let j = null;
+        try { j = await resp.json(); } catch (_) {}
+        const err = new Error((j && (j.error && (j.error.message || j.error))) || `HTTP ${resp.status}`);
+        err.status = resp.status;
+        err.code = (j && j.error && j.error.code) || "BLOB_ERROR";
+        err.raw = j;
+        throw err;
+      }
+      const mode = opts.as || "blob";
+      if (mode === "response") return resp;
+      if (mode === "arrayBuffer") return resp.arrayBuffer();
+      if (mode === "text") return resp.text();
+      if (mode === "json") return resp.json();
+      return resp.blob();
+    },
+    delete(refOrObj, opts = {}) {
+      return requestJson(`${v1Base}/blobs/${encodeURIComponent(refOf(refOrObj))}`, {
+        method: "DELETE",
+        headers: mergeHeaders(opts.headers),
+      }, opts);
+    },
+    clear(opts = {}) {
+      return requestJson(`${v1Base}/blobs`, {
+        method: "DELETE",
+        headers: mergeHeaders(opts.headers),
+      }, opts);
+    },
+  };
+  const decodeEv = (raw) => {
+    if (typeof raw !== "string") return raw;
+    try { return JSON.parse(raw); } catch (_) { return raw; }
+  };
+  const events = {
+    url: () => `${v1Base}/events`,
+    subscribe(handlers = {}, opts = {}) {
+      const h = typeof handlers === "function" ? { onMessage: handlers } : (handlers || {});
+      const es = new EventSource(events.url(), opts.withCredentials ? { withCredentials: true } : undefined);
+      if (typeof h.onOpen === "function") es.addEventListener("open", h.onOpen);
+      if (typeof h.onError === "function") es.addEventListener("error", h.onError);
+      if (typeof h.onMessage === "function") es.onmessage = (ev) => h.onMessage(decodeEv(ev.data), ev);
+      for (const [k, fn] of Object.entries(h)) {
+        if (k === "onOpen" || k === "onError" || k === "onMessage" || typeof fn !== "function") continue;
+        es.addEventListener(k, (ev) => fn(decodeEv(ev.data), ev));
+      }
+      return { source: es, close: () => es.close() };
+    },
+  };
+  return { app, base: v1Base, query, command, confirm, capabilities, blob, events };
+}
+if (typeof window !== "undefined") {
+  window.UX = Object.assign(window.UX || {}, { v1: createUXV1Client });
+}
+
 const DOT_SPRITE_CACHE = {};
 const GLOW_SPRITE_CACHE = {};
 const RING_GLYPH_CACHE = new Map();
 const _UNIT_CIRC_CACHE = {};
+const _RETICLE_RECT_CACHE = new WeakMap();
+function _getCachedRect(el, now) {
+  let ent = _RETICLE_RECT_CACHE.get(el);
+  if (!ent || (now - ent.ts) > 250) {
+    ent = { ts: now, r: el.getBoundingClientRect() };
+    _RETICLE_RECT_CACHE.set(el, ent);
+  }
+  return ent.r;
+}
 function getUnitCircle(steps) {
   let tbl = _UNIT_CIRC_CACHE[steps];
   if (tbl) return tbl;
@@ -1886,26 +2164,27 @@ function getUnitCircle(steps) {
 }
 function hexToRgbStr(col) {
   if (col.includes(",")) return col;
+  if (typeof hexRgb === "function") return hexRgb(col).join(", ");
   const h = col.replace("#", "");
   const n = parseInt(h.length === 3 ? h.split("").map(c => c + c).join("") : h, 16);
   return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
 }
-function getDotSprite(col) {
+function _getRadialSprite(cache, col, stops) {
   const rgb = hexToRgbStr(col);
-  if (DOT_SPRITE_CACHE[rgb]) return DOT_SPRITE_CACHE[rgb];
+  if (cache[rgb]) return cache[rgb];
   const c = document.createElement("canvas");
   c.width = c.height = 64;
   const g = c.getContext("2d");
   const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-  gr.addColorStop(0.00, `rgba(${rgb}, 1.00)`);
-  gr.addColorStop(0.42, `rgba(${rgb}, 0.95)`);
-  gr.addColorStop(0.70, `rgba(${rgb}, 0.35)`);
-  gr.addColorStop(1.00, `rgba(${rgb}, 0.00)`);
+  for (const [off, a] of stops) gr.addColorStop(off, `rgba(${rgb}, ${a})`);
   g.fillStyle = gr;
   g.fillRect(0, 0, 64, 64);
-  DOT_SPRITE_CACHE[rgb] = c;
+  cache[rgb] = c;
   return c;
 }
+const _DOT_STOPS = [[0.00, "1.00"], [0.42, "0.95"], [0.70, "0.35"], [1.00, "0.00"]];
+const _GLOW_STOPS = [[0.00, "1.00"], [0.48, "0.42"], [0.76, "0.13"], [1.00, "0.00"]];
+function getDotSprite(col) { return _getRadialSprite(DOT_SPRITE_CACHE, col, _DOT_STOPS); }
 function drawSoftDot(ctx, x, y, r, col, alpha = 1) {
   const spr = getDotSprite(col);
   const sz = r * 1.75;
@@ -1914,22 +2193,7 @@ function drawSoftDot(ctx, x, y, r, col, alpha = 1) {
   ctx.drawImage(spr, x - sz, y - sz, sz * 2, sz * 2);
   ctx.globalAlpha = prev;
 }
-function getGlowSprite(col) {
-  const rgb = hexToRgbStr(col);
-  if (GLOW_SPRITE_CACHE[rgb]) return GLOW_SPRITE_CACHE[rgb];
-  const c = document.createElement("canvas");
-  c.width = c.height = 64;
-  const g = c.getContext("2d");
-  const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-  gr.addColorStop(0.00, `rgba(${rgb}, 1.00)`);
-  gr.addColorStop(0.48, `rgba(${rgb}, 0.42)`);
-  gr.addColorStop(0.76, `rgba(${rgb}, 0.13)`);
-  gr.addColorStop(1.00, `rgba(${rgb}, 0.00)`);
-  g.fillStyle = gr;
-  g.fillRect(0, 0, 64, 64);
-  GLOW_SPRITE_CACHE[rgb] = c;
-  return c;
-}
+function getGlowSprite(col) { return _getRadialSprite(GLOW_SPRITE_CACHE, col, _GLOW_STOPS); }
 function drawGlowSprite(ctx, x, y, r, col, alpha = 1) {
   if (r <= 0.5 || alpha <= 0.003) return;
   const prev = ctx.globalAlpha;
@@ -2110,8 +2374,8 @@ function drawTargetingReticle(ctx, target, ts, opts) {
   }
 
   if (!opts.dockEl || !opts.canvasEl) return;
-  const dockRect = opts.dockEl.getBoundingClientRect();
-  const cRect = opts.canvasEl.getBoundingClientRect();
+  const dockRect = opts.dockRect || _getCachedRect(opts.dockEl, ts);
+  const cRect = opts.canvasRect || _getCachedRect(opts.canvasEl, ts);
   ctx.save();
   ctx.strokeStyle = col;
   ctx.globalAlpha = 0.50;
@@ -2137,6 +2401,27 @@ function rotLocal3(v, ay, ax, az0 = 0) {
   if (!az0) return [x1, y2, z2];
   const cZ = Math.cos(az0), sZ = Math.sin(az0);
   return [x1 * cZ - y2 * sZ, x1 * sZ + y2 * cZ, z2];
+}
+function createGalaxyCamera(cfg) {
+  const { cosA, sinA, cosE, sinE, cx0, cy0, fZoom, fovOff, minDenom = 140, xStretch = 1 } = cfg;
+  const toCam = (x, y, z) => {
+    const rx = x * cosA - z * sinA, rz0 = x * sinA + z * cosA;
+    return { rx, ry: y * cosE - rz0 * sinE, rz: y * sinE + rz0 * cosE };
+  };
+  const camDir = (dx, dy, dz) => {
+    const rx = dx * cosA - dz * sinA, rz0 = dx * sinA + dz * cosA;
+    return [rx, dy * cosE - rz0 * sinE, dy * sinE + rz0 * cosE];
+  };
+  const project = (x, y, z) => {
+    const c = toCam(x, y, z);
+    const sc = fZoom / Math.max(minDenom, fovOff + c.rz);
+    return { x: cx0 + c.rx * sc * xStretch, y: cy0 + c.ry * sc, sc, rz: c.rz };
+  };
+  return {
+    toCam, camDir, project,
+    camRightW: [cosA, 0, -sinA],
+    camDownW: [-sinE * sinA, cosE, -sinE * cosA],
+  };
 }
 function createSaturn3DHelpers(ctx, cam) {
   const {
@@ -2207,8 +2492,8 @@ function createSaturn3DHelpers(ctx, cam) {
     return { cCam, eXc, eZc, dX, dZ, ringFaceDot };
   }
 
-  function drawTilted3DOrbit(cx, cy, cz, rad, tiltX, tiltZ, segs, lineW, centerRz, drawBack) {
-    const rb = buildRingCamBasis(cx, cy, cz, rad, tiltX, tiltZ);
+  function drawTilted3DOrbit(cx, cy, cz, rad, tiltX, tiltZ, segs, lineW, centerRz, drawBack, _rb = null) {
+    const rb = _rb || buildRingCamBasis(cx, cy, cz, rad, tiltX, tiltZ);
     if (!rb) return;
     const { cCam, eXc, eZc, dX, dZ } = rb;
     const fScale = fov * scaleMul;
@@ -2277,9 +2562,9 @@ function createSaturn3DHelpers(ctx, cam) {
     ctx.restore();
   }
 
-  function drawSaturnRingText(cx, cy, cz, textR3, tiltX, tiltZ, segs, fontWorldPx, spinAng, drawBack, sc, haloCol = "rgba(255, 255, 255, 0.90)") {
+  function drawSaturnRingText(cx, cy, cz, textR3, tiltX, tiltZ, segs, fontWorldPx, spinAng, drawBack, sc, haloCol = "rgba(255, 255, 255, 0.90)", _rb = null) {
     if (!segs || !segs.length || fontWorldPx * sc < 4.2) return;
-    const rb = buildRingCamBasis(cx, cy, cz, textR3, tiltX, tiltZ, true);
+    const rb = _rb || buildRingCamBasis(cx, cy, cz, textR3, tiltX, tiltZ, true);
     if (!rb || rb.ringFaceDot < 0.14) return;
     const { cCam, eXc, eZc, dX, dZ, ringFaceDot } = rb;
     const fScale = fov * scaleMul;
@@ -2346,10 +2631,10 @@ function createSaturn3DHelpers(ctx, cam) {
     ctx.globalAlpha = prevAlpha;
   }
 
-  function drawTilted3DAnnularSector(cx, cy, cz, innerR3, outerR3, tiltX, tiltZ, a0, a1, drawBack, style) {
+  function drawTilted3DAnnularSector(cx, cy, cz, innerR3, outerR3, tiltX, tiltZ, a0, a1, drawBack, style, _rb = null) {
     const span = a1 - a0;
     if (Math.abs(span) < 1e-5 || outerR3 <= innerR3) return;
-    const rb = buildRingCamBasis(cx, cy, cz, outerR3, tiltX, tiltZ);
+    const rb = _rb || buildRingCamBasis(cx, cy, cz, outerR3, tiltX, tiltZ);
     if (!rb) return;
     const { cCam, eXc, eZc, dX, dZ } = rb;
     const fScale = fov * scaleMul;
@@ -2458,9 +2743,14 @@ function createSaturn3DHelpers(ctx, cam) {
   }
 
   function drawSaturnRings(cx, cy, cz, innerR3, outerR3, tiltX, tiltZ, outerSegs, innerSegs, shelfRgb, selCol, isSelOrHov, arrivalPulse, drawBack, sc, ringText = null, bandStyle = null) {
+    const hasRingText = Boolean(ringText && ringText.segs && ringText.segs.length);
+    const propMode = Boolean(bandStyle && bandStyle.mode === "proportional");
+    const maxR = propMode ? outerR3 : Math.max(outerR3 * 1.07, outerR3 + 2.2);
+    const rb = buildRingCamBasis(cx, cy, cz, maxR, tiltX, tiltZ, hasRingText);
+    if (!rb) return;
     const scClamped = Math.max(0.55, Math.min(1.55, sc));
     const shelfR3 = (innerR3 + outerR3) * 0.5;
-    if (bandStyle && bandStyle.mode === "proportional") {
+    if (propMode) {
       // True 3D proportional Saturn band: the wide band ITSELF encodes usage % (zero decorative hairlines or thin mystery lines!)
       const pctRaw = bandStyle.pct;
       const hasPct = pctRaw != null && Number.isFinite(Number(pctRaw));
@@ -2496,34 +2786,34 @@ function createSaturn3DHelpers(ctx, cam) {
           edgeCol: `rgba(${trackRgb}, ${trackEdgeA.toFixed(3)})`,
           edgeW: trackEdgeW,
           dash: !hasPct ? [4, 4] : null,
-        });
+        }, rb);
       } else if (pct >= 99.8) {
         drawTilted3DAnnularSector(cx, cy, cz, innerR3, outerR3, tiltX, tiltZ, aStart, aStart + Math.PI * 2, drawBack, {
           fillCol: `rgba(${fillRgb}, ${Math.min(0.62, usedFillA).toFixed(3)})`,
           edgeCol: `rgba(${fillRgb}, ${usedEdgeA.toFixed(3)})`,
           edgeW: usedEdgeW,
-        });
+        }, rb);
       } else {
         const fillSpan = (minVisPct / 100) * Math.PI * 2;
         drawTilted3DAnnularSector(cx, cy, cz, innerR3, outerR3, tiltX, tiltZ, aStart + fillSpan, aStart + Math.PI * 2, drawBack, {
           fillCol: `rgba(${trackRgb}, ${trackFillA.toFixed(3)})`,
           edgeCol: `rgba(${trackRgb}, ${trackEdgeA.toFixed(3)})`,
           edgeW: trackEdgeW,
-        });
+        }, rb);
         drawTilted3DAnnularSector(cx, cy, cz, innerR3, outerR3, tiltX, tiltZ, aStart, aStart + fillSpan, drawBack, {
           fillCol: `rgba(${fillRgb}, ${Math.min(0.62, usedFillA).toFixed(3)})`,
           edgeCol: `rgba(${fillRgb}, ${usedEdgeA.toFixed(3)})`,
           edgeW: usedEdgeW,
           capCol: `rgba(${fillRgb}, ${Math.min(1, usedEdgeA + 0.10).toFixed(3)})`,
           capW,
-        });
+        }, rb);
       }
 
-      if (ringText && ringText.segs && ringText.segs.length) {
+      if (hasRingText) {
         drawSaturnRingText(
           cx, cy, cz, shelfR3, tiltX, tiltZ,
           ringText.segs, ringText.fontWorldPx || 8.8, ringText.spinAng || 0, drawBack, sc,
-          ringText.haloCol || "rgba(255, 255, 255, 0.94)"
+          ringText.haloCol || "rgba(255, 255, 255, 0.94)", rb
         );
       }
       return;
@@ -2533,34 +2823,66 @@ function createSaturn3DHelpers(ctx, cam) {
     const shelfSegs = [
       { a0: 0, a1: Math.PI * 2, col: `rgba(${shelfRgb}, ${drawBack ? "0.08" : "0.135"})`, lw: shelfW, alpha: 1.0 },
     ];
-    drawTilted3DOrbit(cx, cy, cz, shelfR3, tiltX, tiltZ, shelfSegs, shelfW, 0, drawBack);
+    drawTilted3DOrbit(cx, cy, cz, shelfR3, tiltX, tiltZ, shelfSegs, shelfW, 0, drawBack, rb);
     drawTilted3DOrbit(cx, cy, cz, outerR3 + 2.2, tiltX, tiltZ, [
       { a0: 0, a1: Math.PI * 2, col: `rgba(${shelfRgb}, ${drawBack ? "0.22" : "0.35"})`, lw: Math.max(0.7, 0.95 * scClamped), alpha: 1.0 },
-    ], 0.9, 0, drawBack);
+    ], 0.9, 0, drawBack, rb);
     drawTilted3DOrbit(cx, cy, cz, Math.max(4, innerR3 - 2.0), tiltX, tiltZ, [
       { a0: 0, a1: Math.PI * 2, col: `rgba(${shelfRgb}, ${drawBack ? "0.18" : "0.28"})`, lw: Math.max(0.65, 0.85 * scClamped), alpha: 1.0 },
-    ], 0.85, 0, drawBack);
+    ], 0.85, 0, drawBack, rb);
 
     if (innerSegs && innerSegs.length) {
-      drawTilted3DOrbit(cx, cy, cz, innerR3, tiltX, tiltZ, innerSegs, Math.max(1.8, 2.5 * scClamped), 0, drawBack);
+      drawTilted3DOrbit(cx, cy, cz, innerR3, tiltX, tiltZ, innerSegs, Math.max(1.8, 2.5 * scClamped), 0, drawBack, rb);
     }
     if (outerSegs && outerSegs.length) {
-      drawTilted3DOrbit(cx, cy, cz, outerR3, tiltX, tiltZ, outerSegs, Math.max(2.3, 3.6 * scClamped), 0, drawBack);
+      drawTilted3DOrbit(cx, cy, cz, outerR3, tiltX, tiltZ, outerSegs, Math.max(2.3, 3.6 * scClamped), 0, drawBack, rb);
     }
-    if (ringText && ringText.segs && ringText.segs.length) {
+    if (hasRingText) {
       drawSaturnRingText(
         cx, cy, cz, shelfR3, tiltX, tiltZ,
         ringText.segs, ringText.fontWorldPx || 8.8, ringText.spinAng || 0, drawBack, sc,
-        ringText.haloCol || "rgba(255, 255, 255, 0.90)"
+        ringText.haloCol || "rgba(255, 255, 255, 0.90)", rb
       );
     }
     if (isSelOrHov || arrivalPulse > 0.08) {
       const hAlpha = isSelOrHov ? 0.72 : Math.min(0.85, arrivalPulse * 0.85);
       drawTilted3DOrbit(cx, cy, cz, outerR3 * 1.07, tiltX, tiltZ, [
         { a0: 0, a1: Math.PI * 2, col: selCol, lw: Math.max(1.1, 1.5 * scClamped), alpha: hAlpha },
-      ], 1.4, 0, drawBack);
+      ], 1.4, 0, drawBack, rb);
     }
   }
 
   return { buildSurfaceFrame, drawTilted3DOrbit, drawTilted3DAnnularSector, drawSaturnRingText, drawSaturnRings };
+}
+
+function prepUXMiniMap(canvasEl, { maxDpr = 1.5, cyRatio = 0.54, padX = 5, padTop = 12, padBot = 3 } = {}) {
+  const cv = prepCanvas(canvasEl, maxDpr);
+  if (!cv) return null;
+  const { ctx, W, H, dpr } = cv;
+  const mx0 = W * 0.5, my0 = H * cyRatio;
+  ctx.strokeStyle = "rgba(180,180,200,0.35)";
+  ctx.lineWidth = 0.8;
+  ctx.beginPath();
+  ctx.moveTo(mx0, padTop); ctx.lineTo(mx0, H - padBot);
+  ctx.moveTo(padX, my0); ctx.lineTo(W - padX, my0);
+  ctx.stroke();
+  const batches = new Map();
+  const pushDot = (col, x, y, r) => {
+    let arr = batches.get(col);
+    if (!arr) { arr = []; batches.set(col, arr); }
+    arr.push(x, y, r);
+  };
+  const flushDots = () => {
+    for (const [col, pts] of batches.entries()) {
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      for (let i = 0; i < pts.length; i += 3) {
+        ctx.moveTo(pts[i] + pts[i + 2], pts[i + 1]);
+        ctx.arc(pts[i], pts[i + 1], pts[i + 2], 0, Math.PI * 2);
+      }
+      ctx.fill();
+    }
+    batches.clear();
+  };
+  return { ctx, W, H, dpr, mx0, my0, pushDot, flushDots };
 }
