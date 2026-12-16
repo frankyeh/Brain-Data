@@ -25,7 +25,6 @@ full_viewport: true
     --ok: #528a6b;
   }
 #fdhApp .live-dot { box-shadow: 0 0 5px rgba(61, 125, 99, 0.55); }
-#fdhApp .btn.confirm-warn { border-color: var(--amber); background: rgba(184, 139, 74, 0.14); color: #8c5a18; }
 #fdhApp .cat-tab[data-domain="human"] .sq { background: var(--pink); }
 #fdhApp .cat-tab[data-domain="disease"] .sq { background: var(--disease); }
 #fdhApp .cat-tab[data-domain="animal"] .sq { background: var(--animal); }
@@ -238,12 +237,20 @@ html[data-ux-layout="upright"] #fdhApp .solar-dock, html[data-ux-layout="horizon
     inset: 4px !important; width: auto !important; max-width: none !important; height: auto !important;
   }
 html[data-ux-layout="upright"] #fdhApp #btnLayout, html[data-ux-layout="horizontal"] #fdhApp #btnLayout, html[data-ux-layout="upright"] #fdhApp .top-r > .tb-div, html[data-ux-layout="horizontal"] #fdhApp .top-r > .tb-div, html[data-ux-device="phone"] #fdhApp #btnFullscreen { display: none !important; }
-html[data-ux-device="phone"] #fdhApp .ux-mtab { padding: 3.5px 5.5px; font-size: 8.5px; letter-spacing: 0.01em; }
-html[data-ux-device="phone"] #fdhApp .topbar .top-c { flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+html[data-ux-device="phone"] #fdhApp .topbar .top-c { flex: 1 1 auto; min-width: 0; overflow: hidden; }
 html[data-ux-device="tablet"] #fdhApp .topbar .top-c { flex: 1 1 auto; min-width: 0; justify-content: center; overflow-x: auto; scrollbar-width: none; }
 html[data-ux-device="tablet"] #fdhApp .counter-card { top: 8px; left: 8px; width: 156px; padding: 4px 7px; }
 html[data-ux-device="tablet"] #fdhApp .counter-card .big { font-size: 17px; }
 html[data-ux-device="tablet"] #fdhApp .spotlight-card { width: 268px; }
+@media (max-width: 760px) {
+  html[data-cb-merged="1"] #fdhApp .topbar .top-r { flex-shrink: 0; }
+  html[data-cb-merged="1"] #fdhApp #srcSelect { width: 66px; max-width: 66px; flex-shrink: 0; font-size: 8.5px; padding: 0 3px; }
+  html[data-cb-merged="1"] #fdhApp #btnLayout { display: none; }
+  html[data-cb-merged="1"] #fdhApp .cat-tab { padding: 0 4px; gap: 2px; }
+  html[data-cb-merged="1"] #fdhApp .cat-tab .lbl { font-size: 7.5px; }
+  html[data-cb-merged="1"] #fdhApp .cat-tab .val { font-size: 8px; }
+  #fdhApp .solar-pill { height: var(--ux-btn-h-sm, 32px); padding: var(--ux-btn-pad-sm, 0 9px); font-size: var(--ux-btn-fs-sm, 11px); }
+}
 #fdhApp .solar-h {
     flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between;
     padding: 5px 9px; border-bottom: 1px solid var(--line); background: var(--bg-sub); gap: 6px; min-width: 0;
@@ -258,7 +265,7 @@ html[data-ux-device="tablet"] #fdhApp .spotlight-card { width: 268px; }
     padding: 6px 10px; border-bottom: 1px solid var(--line);
     border-left: 3px solid var(--pink);
     background: linear-gradient(180deg, #fafaff 0%, #ffffff 100%);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif;
+    font-family: var(--sans);
     font-size: 11px; line-height: 1.45; color: #2b2b38;
     max-height: 82px; overflow-y: auto;
   }
@@ -364,7 +371,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
     <div class="top-l">
       <div class="brand">
         <span class="live-dot"></span>
-        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="index.html · modified 2026-12-13 17:18:50">v2026-12-13 17:18</span>
+        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="index.html · modified 2026-12-16 04:34:16">v2026-12-16 04:34</span>
       </div>
     </div>
     <div class="top-c">
@@ -526,7 +533,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
   </div>
   </div><!-- /.workspace -->
 </div>
-<script src="/assets/js/ux_common.js?v=202612132006"></script>
+<script src="/assets/js/ux_common.js?v=202612152327"></script>
 <script>
 const DOM_COLOR = {
   human:   { hex: "#44749d", rgb: "68, 116, 157",  label: "HUMAN" },
@@ -651,6 +658,9 @@ const STATE = {
   protoSort: "max_b",
   protoSearch: "",
   _etag: "",
+  _dsById: new Map(),
+  _repoByKey: new Map(),
+  _projConst: [],
   _galReposRef: null,
   _galDatasetsRef: null,
   _galRev: 0,
@@ -801,12 +811,8 @@ function applySourcesConfig(cfg) {
   }
   const sel = document.getElementById("srcSelect");
   if (sel) {
-    const sig = sources.map(s => `${s.id}:${s.name}`).join("|");
-    if (sel.dataset.sig !== sig) {
-      sel.innerHTML = sources.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");
-      sel.dataset.sig = sig;
-    }
-    sel.value = STATE.activeSourceId;
+    const html = sources.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");
+    syncUXSelectHtml(sel, html, { value: STATE.activeSourceId });
   }
   return prevSig !== nextSig || prevSrcId !== STATE.activeSourceId;
 }
@@ -953,8 +959,8 @@ function refreshOpenSolarDock() {
   if (!STATE.solar.open) return;
   const { mode, ds, repo, account, focusResId } = STATE.solar;
   if (mode === "hub") { openHubCard(focusResId, true); return; }
-  const target = (mode === "dataset" && ds) ? (STATE.data && STATE.data.datasets || []).find(x => x.id === ds.id)
-    : (mode === "repo" && repo) ? (STATE.data && STATE.data.repos || []).find(x => x.key === repo.key)
+  const target = (mode === "dataset" && ds) ? STATE._dsById.get(ds.id)
+    : (mode === "repo" && repo) ? STATE._repoByKey.get(repo.key)
     : (mode === "account" && account) ? getAccountSummary(account.id) : null;
   if (!target) { closeSolarCard(); return; }
   if (mode === "dataset") openSolarCard(target, true);
@@ -1169,9 +1175,7 @@ function rebuildGalaxy(data) {
     return;
   }
 
-  // Index datasets once for O(1) lookup (supports both full dataset objects and compact static string IDs)
-  const dsById = {};
-  for (const x of (datasetsRef || [])) dsById[x.id] = x;
+  const dsById = STATE._dsById;
 
   // Group repos into data-driven Spiral Arms derived from sources.json accounts
   const repos = reposRef || [];
@@ -1242,7 +1246,7 @@ function rebuildGalaxy(data) {
 
       const stars = (r.datasets || []).map((ds, di) => {
         const dsId = (typeof ds === "string") ? ds : ds.id;
-        const fullDs = dsById[dsId] || (typeof ds === "object"
+        const fullDs = dsById.get(dsId) || (typeof ds === "object"
           ? { ...ds, repo_key: r.key, domain: r.domain, account: r.account }
           : { id: dsId, tag: dsId.split("/").pop(), samples: 1, repo_key: r.key, domain: r.domain, account: r.account });
         const srng = mulberry32(strHash(dsId));
@@ -1301,6 +1305,11 @@ function rebuildGalaxy(data) {
   }
 }
 
+function matchesActiveFilters(item) {
+  if (STATE.domainFilter !== "all" && STATE.domainFilter !== "resources" && item.domain !== STATE.domainFilter) return false;
+  return !(STATE.orgFilter && classifyArmKey(item.account) !== STATE.orgFilter);
+}
+
 function matchesEntityQuery(account, repoKey, extraFields, q) {
   if (!q) return true;
   if (repoKey && repoKey.toLowerCase().includes(q)) return true;
@@ -1318,11 +1327,9 @@ function matchesEntityQuery(account, repoKey, extraFields, q) {
 function getFilteredDatasets(searchText = STATE.search) {
   if (!STATE.data) return [];
   const q = String(searchText || "").trim().toLowerCase();
-  return (STATE.data.datasets || []).filter(d => {
-    if (STATE.domainFilter !== "all" && STATE.domainFilter !== "resources" && d.domain !== STATE.domainFilter) return false;
-    if (STATE.orgFilter && classifyArmKey(d.account) !== STATE.orgFilter) return false;
-    return matchesEntityQuery(d.account, d.repo_key, [d.id, d.tag], q);
-  });
+  return (STATE.data.datasets || []).filter(d =>
+    matchesActiveFilters(d) && matchesEntityQuery(d.account, d.repo_key, [d.id, d.tag], q)
+  );
 }
 
 function resetDomainTab() {
@@ -1440,7 +1447,7 @@ function updateViewPill() {
       parts.push(sel.id.replace(/^data-/, ""));
       if (c) col = (DOM_COLOR[c.repo.domain] || DOM_COLOR.human).hex;
     } else if (sel.kind === "dataset") {
-      const d = (STATE.data && STATE.data.datasets || []).find(x => x.id === sel.id);
+      const d = STATE._dsById.get(sel.id);
       parts.push(d ? d.tag : sel.id);
       if (d) col = (DOM_COLOR[d.domain] || DOM_COLOR.human).hex;
     } else if (sel.kind === "resource") {
@@ -1473,8 +1480,10 @@ function returnToOverview(resetCamera = false, forceRender = false) {
   const filterChanged = clearArmFilters();
   STATE.selected = { kind: "hub", id: "fdh-hub" };
   if (resetCamera) applyFdhFitReset();
-  if ((filterChanged || forceRender) && STATE.data) {
+  if (forceRender && STATE.data) {
     renderData(STATE.data);
+  } else if (filterChanged && STATE.data) {
+    renderFilteredViews(false);
   } else {
     updateSpotlight();
     syncBottomSelection(false);
@@ -1495,16 +1504,14 @@ function toggleArmFilter(armKey) {
       closeSolarCard();
     }
   }
-  if (STATE.data) renderData(STATE.data);
+  if (STATE.data) renderFilteredViews(false);
 }
 
 function selectEntity(kind, id, from3D = false, focusCam = !from3D) {
   markUserControl();
-  const obj = kind === "dataset"
-    ? (STATE.data && STATE.data.datasets || []).find(x => x.id === id)
-    : (kind === "repo"
-        ? (STATE.data && STATE.data.repos || []).find(x => x.key === id)
-        : (kind === "account" ? getAccountSummary(id) : null));
+  const obj = kind === "dataset" ? STATE._dsById.get(id)
+    : (kind === "repo" ? STATE._repoByKey.get(id)
+    : (kind === "account" ? getAccountSummary(id) : null));
   if ((kind === "dataset" || kind === "repo" || kind === "account") && !obj) return;
 
   STATE.selected = { kind, id };
@@ -1531,7 +1538,7 @@ function selectEntity(kind, id, from3D = false, focusCam = !from3D) {
   else STATE.focusAz = null;
 
   if (filterChanged && STATE.data) {
-    renderData(STATE.data);
+    renderFilteredViews(true);
   }
   updateSpotlight();
   syncBottomSelection(from3D);
@@ -1556,7 +1563,7 @@ function syncBottomSelection(scrollIntoView = false) {
   if (kind === "resource") {
     targetEl = document.querySelector(`#pRes [data-res-id="${CSS.escape(id)}"]`);
   } else if (kind === "dataset") {
-    const dsObj = (STATE.data && STATE.data.datasets || []).find(x => x.id === id);
+    const dsObj = STATE._dsById.get(id);
     if (dsObj) {
       const needExpand = STATE.collapsedAccounts.has(dsObj.account) || !STATE.expandedRepos.has(dsObj.repo_key);
       if (needExpand) {
@@ -1574,7 +1581,7 @@ function syncBottomSelection(scrollIntoView = false) {
     const protoEl = document.querySelector(`#pProto [data-ds="${CSS.escape(id)}"]`);
     if (protoEl) protoEl.classList.add("sel-row");
   } else if (kind === "repo") {
-    const repoObj = (STATE.data && STATE.data.repos || []).find(x => x.key === id);
+    const repoObj = STATE._repoByKey.get(id);
     if (repoObj && STATE.collapsedAccounts.has(repoObj.account)) {
       STATE.collapsedAccounts.delete(repoObj.account);
       renderDatasetsPanel(true);
@@ -1608,7 +1615,6 @@ function renderGitHubAndResources(data, refreshOverlay = false) {
       <div class="bar-track"><div class="bar-fill ${r.barCls}" style="width:${Math.max(4, Math.min(100, r.pct))}%"></div></div>
       <span style="text-align:right;font-weight:700;white-space:nowrap;">${esc(r.shortVal)}</span>
     </div>`).join("");
-  bindEntityClicks("#pRes .res-row", "resource", "data-res-id");
 
   // 05 Updates & Issues Queue
   document.getElementById("hGh").textContent = `${nrCount} rev · ${gh.open_total || 0} open`;
@@ -1641,13 +1647,13 @@ function renderData(rawInput) {
   const base = STATE.rawData || rawInput;
   const data = (base && STATE.activeSourceId) ? buildSourceSnapshot(base, STATE.activeSourceId) : base;
   STATE.data = data;
+  STATE._dsById = new Map((data && data.datasets || []).map(x => [x.id, x]));
+  STATE._repoByKey = new Map((data && data.repos || []).map(x => [x.key, x]));
   const t = data.totals || {};
 
   const subEl = document.getElementById("subHeader");
   if (subEl) subEl.textContent = `${getSiteHost()} · ${getQcTag()} ${data.qc_release_updated || ""} · ${data.fetch_seconds || 0}s sync`;
-  document.getElementById("statusBadge").innerHTML = data.syncing
-    ? '<span class="live-dot"></span>SYNCING...'
-    : '<span class="live-dot"></span>LIVE';
+  updateStatusBadge(data);
 
   document.getElementById("tAll").textContent = (t.samples || 0).toLocaleString();
   document.getElementById("tHuman").textContent = (t.human_samples || 0).toLocaleString();
@@ -1659,8 +1665,8 @@ function renderData(rawInput) {
 
   if (STATE.selected) {
     const { kind, id } = STATE.selected;
-    const missing = (kind === "dataset" && !(data.datasets || []).some(x => x.id === id))
-      || (kind === "repo" && !(data.repos || []).some(x => x.key === id))
+    const missing = (kind === "dataset" && !STATE._dsById.has(id))
+      || (kind === "repo" && !STATE._repoByKey.has(id))
       || (kind === "account" && !getAccountSummary(id));
     if (missing) {
       STATE.selected = { kind: "hub", id: "fdh-hub" };
@@ -1715,12 +1721,9 @@ function renderData(rawInput) {
     const active = STATE.orgFilter === o.key;
     return `<div class="pipe-item ${active ? 'active' : ''}" data-org="${esc(o.key)}"><span class="pipe-name">${esc(o.label)}</span><span class="pipe-share"><i style="width:${shareW}%"></i></span><span class="pipe-num">${o.val.toLocaleString()}</span></div>`;
   }).join("");
-  document.querySelectorAll("#orgStages .pipe-item").forEach(el => {
-    el.addEventListener("click", () => toggleArmFilter(el.getAttribute("data-org")));
-  });
 
   // 01 Dataset Tree, 02 Merged Cohorts/Repos Search, 03 Protocol Search
-  renderDatasetsPanel();
+  renderDatasetsPanel(true);
   renderExplorePanel(true);
   renderProtoPanel(true);
 
@@ -1730,6 +1733,33 @@ function renderData(rawInput) {
   syncBottomSelection(false);
   updateViewPill();
   if (srcChanged) refreshOpenSolarDock();
+}
+
+function updateStatusBadge(snap) {
+  const el = document.getElementById("statusBadge");
+  if (!el || !snap) return;
+  if (snap.syncing) {
+    el.innerHTML = '<span class="live-dot"></span>SYNCING...';
+  } else if (snap.error) {
+    el.innerHTML = `<span style="color:var(--amber);font-weight:800;" title="${esc(snap.error)}">SYNC ERR</span>`;
+  } else {
+    el.innerHTML = '<span class="live-dot"></span>LIVE';
+  }
+}
+
+function renderFilteredViews(skipSync = false) {
+  if (!STATE.data) return;
+  document.querySelectorAll("#orgStages .pipe-item[data-org]").forEach(el => {
+    el.classList.toggle("active", STATE.orgFilter === el.getAttribute("data-org"));
+  });
+  renderDatasetsPanel(true);
+  renderExplorePanel(true);
+  renderProtoPanel(true);
+  if (!skipSync) {
+    updateSpotlight();
+    syncBottomSelection(false);
+    updateViewPill();
+  }
 }
 
 function barRowHtml(attrs, dotHtml, lbl, title, barCls, pct, valTxt, extraStyle = "") {
@@ -1771,11 +1801,8 @@ function syncExploreSortSelect() {
     const mapped = _SORT_MODE_MAP[STATE.exploreSort];
     STATE.exploreSort = (mapped && opts.some(o => o.key === mapped)) ? mapped : "samples";
   }
-  if (sel.dataset.mode !== STATE.exploreMode) {
-    sel.innerHTML = opts.map(o => `<option value="${o.key}">${esc(o.label)}</option>`).join("");
-    sel.dataset.mode = STATE.exploreMode;
-  }
-  sel.value = STATE.exploreSort;
+  const html = opts.map(o => `<option value="${o.key}">${esc(o.label)}</option>`).join("");
+  syncUXSelectHtml(sel, html, { value: STATE.exploreSort });
 }
 
 function compareBySortSpec(a, b, spec) {
@@ -1787,13 +1814,14 @@ function compareBySortSpec(a, b, spec) {
   return (b.samples || 0) - (a.samples || 0);
 }
 
+const _protoSecResB = d => [d.res_mm ? `${d.res_mm}mm` : "", d.max_b ? `b=${d.max_b}` : ""].filter(Boolean).join(" · ");
 const PROTO_SORTS = [
   { key: "max_b",    label: "Max b-val ↓",    dir: -1, val: d => d.max_b,    fmt: v => `b=${v}`,       col: "--disease", sec: d => [d.res_mm ? `${d.res_mm}mm` : "", d.dwi_vols ? `${d.dwi_vols}v` : ""].filter(Boolean).join(" · ") },
   { key: "res_mm",   label: "Resolution ↑",   dir: 1,  val: d => d.res_mm,   fmt: v => `${v}mm`,       col: "--animal",  sec: d => [d.max_b ? `b=${d.max_b}` : "", d.dwi_vols ? `${d.dwi_vols}v` : ""].filter(Boolean).join(" · ") },
-  { key: "dwi_vols", label: "DWI Vols ↓",     dir: -1, val: d => d.dwi_vols, fmt: v => `${v}v`,        col: "--indigo",  sec: d => [d.res_mm ? `${d.res_mm}mm` : "", d.max_b ? `b=${d.max_b}` : ""].filter(Boolean).join(" · ") },
-  { key: "ndc",      label: "Quality (NDC) ↓",dir: -1, val: d => d.ndc,      fmt: v => v.toFixed(2),   col: "--pink",    sec: d => [d.res_mm ? `${d.res_mm}mm` : "", d.max_b ? `b=${d.max_b}` : ""].filter(Boolean).join(" · ") },
-  { key: "contrast", label: "Contrast ↓",     dir: -1, val: d => d.contrast, fmt: v => `c=${v.toFixed(2)}`, col: "--amber", sec: d => [d.res_mm ? `${d.res_mm}mm` : "", d.max_b ? `b=${d.max_b}` : ""].filter(Boolean).join(" · ") },
-  { key: "samples",  label: "Samples ↓",      dir: -1, val: d => d.samples,  fmt: v => `n=${v.toLocaleString()}`, col: "--ink", sec: d => [d.res_mm ? `${d.res_mm}mm` : "", d.max_b ? `b=${d.max_b}` : ""].filter(Boolean).join(" · ") },
+  { key: "dwi_vols", label: "DWI Vols ↓",     dir: -1, val: d => d.dwi_vols, fmt: v => `${v}v`,        col: "--indigo" },
+  { key: "ndc",      label: "Quality (NDC) ↓",dir: -1, val: d => d.ndc,      fmt: v => v.toFixed(2),   col: "--pink" },
+  { key: "contrast", label: "Contrast ↓",     dir: -1, val: d => d.contrast, fmt: v => `c=${v.toFixed(2)}`, col: "--amber" },
+  { key: "samples",  label: "Samples ↓",      dir: -1, val: d => d.samples,  fmt: v => `n=${v.toLocaleString()}`, col: "--ink" },
 ];
 
 function _cmpNum(v, op, target) {
@@ -1805,31 +1833,45 @@ function _cmpNum(v, op, target) {
   return v === target;
 }
 
-function matchesProtocolQuery(d, rawQ) {
+function parseProtocolQuery(rawQ) {
   const q = String(rawQ || "").trim().toLowerCase();
-  if (!q) return true;
-  const specStr = `${d.res_mm ? d.res_mm + "mm" : ""} ${d.max_b ? "b=" + d.max_b + " b" + d.max_b : ""} ${d.dwi_vols ? d.dwi_vols + "v" : ""} ${d.ndc != null ? "ndc=" + d.ndc.toFixed(2) : ""}`;
+  if (!q) return null;
+  const numChecks = [], textToks = [];
   for (const tok of q.split(/\s+/)) {
     if (!tok) continue;
     let m = tok.match(/^(b|bval|res|mm|v|vols|dwi|ndc|n|samples|c|contrast)(>=|<=|>|<|=)(\d+(?:\.\d+)?)$/);
     if (m) {
       const k = m[1], op = m[2], num = parseFloat(m[3]);
-      const val = (k === "b" || k === "bval") ? d.max_b
-        : (k === "res" || k === "mm") ? d.res_mm
-        : (k === "v" || k === "vols" || k === "dwi") ? d.dwi_vols
-        : k === "ndc" ? d.ndc
-        : (k === "n" || k === "samples") ? d.samples : d.contrast;
-      if (!_cmpNum(val, op, num)) return false;
+      const field = (k === "b" || k === "bval") ? "max_b"
+        : (k === "res" || k === "mm") ? "res_mm"
+        : (k === "v" || k === "vols" || k === "dwi") ? "dwi_vols"
+        : k === "ndc" ? "ndc"
+        : (k === "n" || k === "samples") ? "samples" : "contrast";
+      numChecks.push({ field, op, num });
       continue;
     }
     m = tok.match(/^(>=|<=|>|<)(\d+(?:\.\d+)?)(mm|v)?$/);
     if (m) {
       const op = m[1], num = parseFloat(m[2]), unit = m[3] || "";
-      const val = unit === "mm" ? d.res_mm : (unit === "v" ? d.dwi_vols : (num >= 100 ? d.max_b : d.res_mm));
-      if (!_cmpNum(val, op, num)) return false;
+      const field = unit === "mm" ? "res_mm" : (unit === "v" ? "dwi_vols" : (num >= 100 ? "max_b" : "res_mm"));
+      numChecks.push({ field, op, num });
       continue;
     }
-    if (!matchesEntityQuery(d.account, d.repo_key, [d.id, d.tag, specStr], tok)) return false;
+    textToks.push(tok);
+  }
+  return (numChecks.length || textToks.length) ? { numChecks, textToks } : null;
+}
+
+function matchesParsedProtocol(d, parsed) {
+  if (!parsed) return true;
+  for (const c of parsed.numChecks) {
+    if (!_cmpNum(d[c.field], c.op, c.num)) return false;
+  }
+  if (parsed.textToks.length) {
+    const specStr = `${d.res_mm ? d.res_mm + "mm" : ""} ${d.max_b ? "b=" + d.max_b + " b" + d.max_b : ""} ${d.dwi_vols ? d.dwi_vols + "v" : ""} ${d.ndc != null ? "ndc=" + d.ndc.toFixed(2) : ""}`;
+    for (const tok of parsed.textToks) {
+      if (!matchesEntityQuery(d.account, d.repo_key, [d.id, d.tag, specStr], tok)) return false;
+    }
   }
   return true;
 }
@@ -1841,22 +1883,23 @@ function renderProtoPanel(skipSync = false) {
   }
   if (sel) sel.value = STATE.protoSort;
   const spec = PROTO_SORTS.find(o => o.key === STATE.protoSort) || PROTO_SORTS[0];
-  const base = (STATE.data && STATE.data.datasets || []).filter(d => {
-    if (STATE.domainFilter !== "all" && STATE.domainFilter !== "resources" && d.domain !== STATE.domainFilter) return false;
-    if (STATE.orgFilter && classifyArmKey(d.account) !== STATE.orgFilter) return false;
-    return matchesProtocolQuery(d, STATE.protoSearch);
-  });
-  const sorted = [...base].sort((a, b) => compareBySortSpec(a, b, spec));
-
-  const hiRes = sorted.filter(d => d.res_mm != null && d.res_mm <= 1.55).length;
-  const ultraB = sorted.filter(d => d.max_b != null && d.max_b >= 3000).length;
+  const parsedQ = parseProtocolQuery(STATE.protoSearch);
+  const sorted = [];
+  let hiRes = 0, ultraB = 0;
+  for (const d of (STATE.data && STATE.data.datasets || [])) {
+    if (!matchesActiveFilters(d) || !matchesParsedProtocol(d, parsedQ)) continue;
+    sorted.push(d);
+    if (d.res_mm != null && d.res_mm <= 1.55) hiRes++;
+    if (d.max_b != null && d.max_b >= 3000) ultraB++;
+  }
+  sorted.sort((a, b) => compareBySortSpec(a, b, spec));
   document.getElementById("hProtoCnt").textContent = String(sorted.length);
   document.getElementById("hProtoMeta").textContent = `≤1.5mm:${hiRes} · b≥3k:${ultraB}`;
   document.getElementById("pProto").innerHTML = sorted.map(d => {
     const v = spec.val(d);
     const hasV = v != null && v > 0;
     const priTxt = hasV ? spec.fmt(v) : "--";
-    const secTxt = spec.sec(d) || `n=${d.samples}`;
+    const secTxt = (spec.sec || _protoSecResB)(d) || `n=${d.samples}`;
     const tip = `${d.id} · n=${d.samples.toLocaleString()} · ${d.res_mm ? d.res_mm + "mm" : "--"} · ${d.max_b ? "b=" + d.max_b : "--"} · ${d.dwi_vols ? d.dwi_vols + " vols" : "--"} · NDC ${d.ndc != null ? d.ndc.toFixed(2) : "--"}${d.contrast != null ? " · contrast " + d.contrast.toFixed(2) : ""}`;
     return `<div class="proto-row" data-ds="${esc(d.id)}" data-repo="${esc(d.repo_key)}" title="${esc(tip)}">
       <span class="proto-name">${domDotHtml(d.domain, d.src_fz === 0)}${esc(d.tag)}</span>
@@ -1867,29 +1910,17 @@ function renderProtoPanel(skipSync = false) {
   if (!skipSync) syncBottomSelection(false);
 }
 
-(function bindProtoControls() {
-  const sortEl = document.getElementById("protoSort");
-  if (sortEl) {
-    sortEl.addEventListener("change", () => {
-      STATE.protoSort = sortEl.value;
-      renderProtoPanel();
-    });
-  }
-  const searchEl = document.getElementById("protoSearch");
-  if (searchEl) {
-    searchEl.addEventListener("input", () => {
-      STATE.protoSearch = searchEl.value;
-      renderProtoPanel();
-    });
-  }
-  const listEl = document.getElementById("pProto");
-  if (listEl) {
-    listEl.addEventListener("click", (ev) => {
-      const row = ev.target.closest(".proto-row[data-ds]");
-      if (row) selectEntity("dataset", row.getAttribute("data-ds"), false);
-    });
-  }
-})();
+function onId(id, evName, fn) {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener(evName, fn);
+}
+
+onId("protoSort", "change", (ev) => { STATE.protoSort = ev.target.value; renderProtoPanel(); });
+onId("protoSearch", "input", (ev) => { STATE.protoSearch = ev.target.value; renderProtoPanel(); });
+onId("pProto", "click", (ev) => {
+  const row = ev.target.closest(".proto-row[data-ds]");
+  if (row) selectEntity("dataset", row.getAttribute("data-ds"), false);
+});
 
 function renderExplorePanel(skipSync = false) {
   syncExploreSortSelect();
@@ -1899,14 +1930,10 @@ function renderExplorePanel(skipSync = false) {
   const q = STATE.exploreSearch.trim().toLowerCase();
 
   let items = isRepos
-    ? (STATE.data && STATE.data.repos || []).filter(r => {
-        if (STATE.domainFilter !== "all" && STATE.domainFilter !== "resources" && r.domain !== STATE.domainFilter) return false;
-        if (STATE.orgFilter && classifyArmKey(r.account) !== STATE.orgFilter) return false;
-        return matchesEntityQuery(r.account, r.key, [r.repo], q);
-      })
+    ? (STATE.data && STATE.data.repos || []).filter(r => matchesActiveFilters(r) && matchesEntityQuery(r.account, r.key, [r.repo], q))
     : getFilteredDatasets(STATE.exploreSearch);
 
-  items = [...items].sort((a, b) => compareBySortSpec(a, b, spec));
+  items.sort((a, b) => compareBySortSpec(a, b, spec));
 
   const validVals = items.map(spec.val).filter(v => v != null && v > 0);
   const maxVal = spec.fixedMax || (validVals.length ? Math.max(...validVals) : 1);
@@ -1933,47 +1960,27 @@ function renderExplorePanel(skipSync = false) {
   if (!skipSync) syncBottomSelection(false);
 }
 
-(function bindExploreControls() {
-  const tabs = document.getElementById("exploreModeTabs");
-  if (tabs) {
-    tabs.addEventListener("click", (ev) => {
-      const btn = ev.target.closest(".seg-btn[data-emode]");
-      if (!btn) return;
-      const mode = btn.getAttribute("data-emode");
-      if (mode === STATE.exploreMode) return;
-      STATE.exploreMode = mode;
-      tabs.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
-      renderExplorePanel();
-    });
+onId("exploreModeTabs", "click", (ev) => {
+  const btn = ev.target.closest(".seg-btn[data-emode]");
+  if (!btn) return;
+  const mode = btn.getAttribute("data-emode");
+  if (mode === STATE.exploreMode) return;
+  STATE.exploreMode = mode;
+  ev.currentTarget.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+  renderExplorePanel();
+});
+onId("exploreSort", "change", (ev) => { STATE.exploreSort = ev.target.value; renderExplorePanel(); });
+onId("exploreSearch", "input", (ev) => { STATE.exploreSearch = ev.target.value; renderExplorePanel(); });
+onId("pExplore", "click", (ev) => {
+  const row = ev.target.closest(".bar-row");
+  if (!row) return;
+  const dsId = row.getAttribute("data-ds");
+  if (dsId) selectEntity("dataset", dsId, false);
+  else {
+    const rk = row.getAttribute("data-repo");
+    if (rk) selectEntity("repo", rk, false);
   }
-  const sortEl = document.getElementById("exploreSort");
-  if (sortEl) {
-    sortEl.addEventListener("change", () => {
-      STATE.exploreSort = sortEl.value;
-      renderExplorePanel();
-    });
-  }
-  const searchEl = document.getElementById("exploreSearch");
-  if (searchEl) {
-    searchEl.addEventListener("input", () => {
-      STATE.exploreSearch = searchEl.value;
-      renderExplorePanel();
-    });
-  }
-  const listEl = document.getElementById("pExplore");
-  if (listEl) {
-    listEl.addEventListener("click", (ev) => {
-      const row = ev.target.closest(".bar-row");
-      if (!row) return;
-      const dsId = row.getAttribute("data-ds");
-      if (dsId) selectEntity("dataset", dsId, false);
-      else {
-        const rk = row.getAttribute("data-repo");
-        if (rk) selectEntity("repo", rk, false);
-      }
-    });
-  }
-})();
+});
 
 function _compareTreeOrder(aOrd, bOrd, aSamples, bSamples, aKey, bKey) {
   if (aOrd !== bOrd) return aOrd - bOrd;
@@ -2068,6 +2075,7 @@ function renderDatasetsPanel(skipSync = false) {
 (function bindDatasetsTree() {
   const el = document.getElementById("pDatasets");
   if (!el) return;
+  const toggleSet = (set, key) => { if (set.has(key)) set.delete(key); else set.add(key); };
   el.addEventListener("click", (ev) => {
     const dsRow = ev.target.closest(".ds-row[data-ds]");
     if (dsRow) {
@@ -2079,8 +2087,7 @@ function renderDatasetsPanel(skipSync = false) {
     if (repoRow) {
       const rk = repoRow.getAttribute("data-repo");
       if (chev) {
-        if (STATE.expandedRepos.has(rk)) STATE.expandedRepos.delete(rk);
-        else STATE.expandedRepos.add(rk);
+        toggleSet(STATE.expandedRepos, rk);
         renderDatasetsPanel();
         return;
       }
@@ -2101,8 +2108,7 @@ function renderDatasetsPanel(skipSync = false) {
     if (acctRow) {
       const aid = acctRow.getAttribute("data-acct");
       if (chev) {
-        if (STATE.collapsedAccounts.has(aid)) STATE.collapsedAccounts.delete(aid);
-        else STATE.collapsedAccounts.add(aid);
+        toggleSet(STATE.collapsedAccounts, aid);
         renderDatasetsPanel();
         return;
       }
@@ -2115,62 +2121,74 @@ function renderDatasetsPanel(skipSync = false) {
   });
 })();
 
-function bindEntityClicks(selector, kind = "dataset", attr = "data-ds") {
-  document.querySelectorAll(selector).forEach(el => {
-    el.addEventListener("click", () => selectEntity(kind, el.getAttribute(attr), false));
-  });
-}
+const _spotEls = {
+  title: document.getElementById("spotTitle"),
+  badge: document.getElementById("spotBadge"),
+  desc:  document.getElementById("spotDesc"),
+  cli:   document.getElementById("spotCli"),
+  links: document.getElementById("spotLinks"),
+};
+document.getElementById("orgStages").addEventListener("click", (ev) => {
+  const el = ev.target.closest(".pipe-item[data-org]");
+  if (el) toggleArmFilter(el.getAttribute("data-org"));
+});
+document.getElementById("pRes").addEventListener("click", (ev) => {
+  const el = ev.target.closest(".res-row[data-res-id]");
+  if (el) selectEntity("resource", el.getAttribute("data-res-id"), false);
+});
+_spotEls.links.addEventListener("click", (ev) => {
+  const a = ev.target.closest("a[id]");
+  if (!a || !STATE.selected) return;
+  const aid = a.id;
+  if (aid === "btnOpenHubSpot") { ev.preventDefault(); openHubCard(null); }
+  else if (aid === "btnResetAcctSpot") { ev.preventDefault(); returnToOverview(false); }
+  else if (aid === "btnOpenSolarSpot") { ev.preventDefault(); const d = STATE._dsById.get(STATE.selected.id); if (d) openSolarCard(d); }
+  else if (aid === "btnOpenAcctSpot") { ev.preventDefault(); const acct = getAccountSummary(STATE.selected.id); if (acct) openAccountCard(acct); }
+  else if (aid === "btnOpenRepoSpot") { ev.preventDefault(); const r = STATE._repoByKey.get(STATE.selected.id); if (r) openRepoCard(r); }
+});
 
 function updateSpotlight() {
   if (!STATE.selected) return;
   const { kind, id } = STATE.selected;
+  const setSpot = (title, badge, bg, desc, cli, links) => {
+    _spotEls.title.textContent = title;
+    _spotEls.badge.textContent = badge;
+    _spotEls.badge.style.background = bg;
+    _spotEls.desc.textContent = desc;
+    _spotEls.cli.textContent = cli;
+    _spotEls.links.innerHTML = links;
+  };
 
   if (kind === "hub") {
     const t = (STATE.data && STATE.data.totals) || {};
     const gh = (STATE.data && STATE.data.github) || {};
-    const st = getStorageMetrics(STATE.data);
-    document.getElementById("spotTitle").textContent = "FIBER DATA HUB";
-    document.getElementById("spotBadge").textContent = `${(t.samples || 0).toLocaleString()} scans`;
-    document.getElementById("spotBadge").style.background = "#5e574e";
-    document.getElementById("spotDesc").textContent = `${t.datasets || 0} datasets · ${t.repos || 0} repos · Human ${(t.human_samples || 0).toLocaleString()} · Disease ${(t.disease_samples || 0).toLocaleString()} · Animal ${(t.animal_samples || 0).toLocaleString()}`;
     const activeSrc = getActiveSource();
     const ghWeb = getSourceWebBase(getSourceByType("github_releases"));
     const projLink = ghWeb ? `<a href="${esc(ghWeb + "/" + FDH_REPO)}" target="_blank">Pipeline ↗</a>` : "";
     const hubStore = t.files != null ? ` · ${fmtStorageLine(t.bytes, t.fz, t.sz, t.nii, true)}` : "";
-    document.getElementById("spotCli").textContent = `> source: ${activeSrc ? shortSourceLabel(activeSrc) : "--"}${hubStore} · ${gh.open_total || 0} open issues`;
-    document.getElementById("spotLinks").innerHTML = `<a href="#" id="btnOpenHubSpot">Inspect Resources ◉</a><a href="${esc(SOURCES_JSON_URL)}" target="_blank">sources.json ↗</a>${projLink}`;
-    const bHub = document.getElementById("btnOpenHubSpot");
-    if (bHub) bHub.addEventListener("click", (ev) => { ev.preventDefault(); openHubCard(null); });
-    return;
+    return setSpot(
+      "FIBER DATA HUB", `${(t.samples || 0).toLocaleString()} scans`, "#5e574e",
+      `${t.datasets || 0} datasets · ${t.repos || 0} repos · Human ${(t.human_samples || 0).toLocaleString()} · Disease ${(t.disease_samples || 0).toLocaleString()} · Animal ${(t.animal_samples || 0).toLocaleString()}`,
+      `> source: ${activeSrc ? shortSourceLabel(activeSrc) : "--"}${hubStore} · ${gh.open_total || 0} open issues`,
+      `<a href="#" id="btnOpenHubSpot">Inspect Resources ◉</a><a href="${esc(SOURCES_JSON_URL)}" target="_blank">sources.json ↗</a>${projLink}`
+    );
   }
-
   if (kind === "resource") {
     const r = STATE.resources3d.find(x => x.id === id);
-    if (!r) return;
-    document.getElementById("spotTitle").textContent = `FDH RESOURCE · ${r.label}`;
-    document.getElementById("spotBadge").textContent = r.shortVal;
-    document.getElementById("spotBadge").style.background = r.color;
-    document.getElementById("spotDesc").textContent = r.detail;
-    document.getElementById("spotCli").textContent = r.cli;
-    document.getElementById("spotLinks").innerHTML = r.links;
+    if (r) setSpot(`FDH RESOURCE · ${r.label}`, r.shortVal, r.color, r.detail, r.cli, r.links);
     return;
   }
-
   if (kind === "dataset") {
-    const d = (STATE.data && STATE.data.datasets || []).find(x => x.id === id);
+    const d = STATE._dsById.get(id);
     if (!d) return;
     const dom = DOM_COLOR[d.domain] || DOM_COLOR.human;
-    document.getElementById("spotTitle").textContent = d.tag;
-    document.getElementById("spotBadge").textContent = `${d.samples.toLocaleString()} samples`;
-    document.getElementById("spotBadge").style.background = dom.hex;
-    document.getElementById("spotDesc").textContent = `${d.repo_key} · ${dom.label} · ${d.res_mm ? d.res_mm+'mm' : '--'} · b=${d.max_b || '--'} · NDC=${d.ndc || '--'}`;
-    document.getElementById("spotCli").textContent = `> ${srcStorageLine(d) || `${d.dwi_vols || "--"} vols · contrast ${d.contrast || "--"} · outliers ${d.outliers || 0}`}`;
-    document.getElementById("spotLinks").innerHTML = `${renderDsiOpenLink(d.account, d.repo, d.tag, "DSI Studio")}${renderSourceLinksHtml(s => getSourceUrl(s, d.account, d.repo, d.tag))}<a href="#" id="btnOpenSolarSpot">Solar ◉</a>`;
-    const bSol = document.getElementById("btnOpenSolarSpot");
-    if (bSol) bSol.addEventListener("click", (ev) => { ev.preventDefault(); openSolarCard(d); });
-    return;
+    return setSpot(
+      d.tag, `${d.samples.toLocaleString()} samples`, dom.hex,
+      `${d.repo_key} · ${dom.label} · ${d.res_mm ? d.res_mm + "mm" : "--"} · b=${d.max_b || "--"} · NDC=${d.ndc || "--"}`,
+      `> ${srcStorageLine(d) || `${d.dwi_vols || "--"} vols · contrast ${d.contrast || "--"} · outliers ${d.outliers || 0}`}`,
+      `${renderDsiOpenLink(d.account, d.repo, d.tag, "DSI Studio")}${renderSourceLinksHtml(s => getSourceUrl(s, d.account, d.repo, d.tag))}<a href="#" id="btnOpenSolarSpot">Solar ◉</a>`
+    );
   }
-
   if (kind === "account") {
     const acct = getAccountSummary(id);
     if (!acct) return;
@@ -2179,34 +2197,27 @@ function updateSpotlight() {
       acct.domSamples.disease ? `Disease ${acct.domSamples.disease.toLocaleString()}` : "",
       acct.domSamples.animal ? `Animal ${acct.domSamples.animal.toLocaleString()}` : "",
     ].filter(Boolean).join(" · ");
-    document.getElementById("spotTitle").textContent = acct.label !== acct.id ? `${acct.label} (${acct.id})` : acct.id;
-    document.getElementById("spotBadge").textContent = `${acct.samples.toLocaleString()} samples`;
-    document.getElementById("spotBadge").style.background = acct.arm.color;
-    document.getElementById("spotDesc").textContent = `${acct.repoCount} repos · ${acct.datasetCount} datasets${domParts ? " · " + domParts : ""}`;
-    document.getElementById("spotCli").textContent = `> ${acct.note || (acct.arm.label + " · " + acct.repos.slice(0, 4).map(r => r.repo).join(", "))}`;
     const ghWeb = getSourceWebBase(getSourceByType("github_releases"));
     const acctLink = ghWeb ? `<a href="${esc(ghWeb + "/" + encodeURIComponent(acct.id))}" target="_blank" rel="noopener">GitHub ↗</a>` : "";
-    document.getElementById("spotLinks").innerHTML = `${acctLink}<a href="#" id="btnOpenAcctSpot">Inspect ◉</a><a href="#" id="btnResetAcctSpot">Show All</a>`;
-    const bAc = document.getElementById("btnOpenAcctSpot");
-    if (bAc) bAc.addEventListener("click", (ev) => { ev.preventDefault(); openAccountCard(acct); });
-    const bRs = document.getElementById("btnResetAcctSpot");
-    if (bRs) bRs.addEventListener("click", (ev) => { ev.preventDefault(); returnToOverview(false); });
-    return;
+    return setSpot(
+      acct.label !== acct.id ? `${acct.label} (${acct.id})` : acct.id,
+      `${acct.samples.toLocaleString()} samples`, acct.arm.color,
+      `${acct.repoCount} repos · ${acct.datasetCount} datasets${domParts ? " · " + domParts : ""}`,
+      `> ${acct.note || (acct.arm.label + " · " + acct.repos.slice(0, 4).map(r => r.repo).join(", "))}`,
+      `${acctLink}<a href="#" id="btnOpenAcctSpot">Inspect ◉</a><a href="#" id="btnResetAcctSpot">Show All</a>`
+    );
   }
-
   if (kind === "repo") {
     const item = STATE.constellations.find(x => x.repo.key === id);
     if (!item) return;
     const r = item.repo;
     const dom = DOM_COLOR[r.domain] || DOM_COLOR.human;
-    document.getElementById("spotTitle").textContent = r.key;
-    document.getElementById("spotBadge").textContent = `${r.samples.toLocaleString()} samples`;
-    document.getElementById("spotBadge").style.background = dom.hex;
-    document.getElementById("spotDesc").textContent = `${r.dataset_count} datasets · ${dom.label} · med ${r.med_res || '--'}mm · b=${r.med_b || '--'} · NDC ${r.med_ndc || '--'}`;
-    document.getElementById("spotCli").textContent = `> ${srcStorageLine(r) || `top: ${(r.top_tags || []).slice(0, 4).join(", ")}`}`;
-    document.getElementById("spotLinks").innerHTML = `${renderDsiOpenLink(r.account, r.repo, "", "DSI Studio")}${renderSourceLinksHtml(s => getSourceUrl(s, r.account, r.repo))}<a href="#" id="btnOpenRepoSpot">Inspect ◉</a>`;
-    const bRp = document.getElementById("btnOpenRepoSpot");
-    if (bRp) bRp.addEventListener("click", (ev) => { ev.preventDefault(); openRepoCard(r); });
+    setSpot(
+      r.key, `${r.samples.toLocaleString()} samples`, dom.hex,
+      `${r.dataset_count} datasets · ${dom.label} · med ${r.med_res || "--"}mm · b=${r.med_b || "--"} · NDC ${r.med_ndc || "--"}`,
+      `> ${srcStorageLine(r) || `top: ${(r.top_tags || []).slice(0, 4).join(", ")}`}`,
+      `${renderDsiOpenLink(r.account, r.repo, "", "DSI Studio")}${renderSourceLinksHtml(s => getSourceUrl(s, r.account, r.repo))}<a href="#" id="btnOpenRepoSpot">Inspect ◉</a>`
+    );
   }
 }
 
@@ -2233,6 +2244,7 @@ const MERIDIAN_LAT_20 = Array.from({ length: 21 }, (_, j) => {
   const lat = -Math.PI * 0.48 + (j / 20) * Math.PI * 0.96;
   return [Math.cos(lat), Math.sin(lat)];
 });
+const HUB_GAUGE_COSL = Math.cos(0.52), HUB_GAUGE_SINL = Math.sin(0.52);
 let _hubGaugeCacheKey = null, _hubGaugeStepCols = null;
 
 function drawHubCore(ctx, coreC, cam, ts, tryPlaceLabel) {
@@ -2349,16 +2361,20 @@ function drawHubCore(ctx, coreC, cam, ts, tryPlaceLabel) {
   // 1. Back half of tilted 3D Saturn ring (physically behind the sphere!)
   drawSaturnRings(0, 0, 0, innerR3, outerR3, tiltX, tiltZ, outerSegs, innerSegs, "120, 108, 94", "#4d463e", isHubSel || isHubHov, 0, true, coreC.sc, ringText);
 
-  // 2. Smooth Matte Ceramic-Alabaster 3D Sphere Body
-  const spGrad = ctx.createRadialGradient(
-    coreC.x - sr * 0.30, coreC.y - sr * 0.32, sr * 0.12,
-    coreC.x + sr * 0.10, coreC.y + sr * 0.12, sr * 1.10
-  );
-  spGrad.addColorStop(0.00, "#fffefd");
-  spGrad.addColorStop(0.44, "#f5f1ea");
-  spGrad.addColorStop(0.76, "#e3dad0");
-  spGrad.addColorStop(1.00, "#bfb2a3");
-  ctx.fillStyle = spGrad;
+  // 2. Smooth Matte Ceramic-Alabaster 3D Sphere Body (cached radial gradient by key)
+  const spKey = `${Math.round(coreC.x * 2)},${Math.round(coreC.y * 2)},${Math.round(sr * 2)}`;
+  if (_hubSphereGradKey !== spKey) {
+    _hubSphereGradKey = spKey;
+    _hubSphereGrad = ctx.createRadialGradient(
+      coreC.x - sr * 0.30, coreC.y - sr * 0.32, sr * 0.12,
+      coreC.x + sr * 0.10, coreC.y + sr * 0.12, sr * 1.10
+    );
+    _hubSphereGrad.addColorStop(0.00, "#fffefd");
+    _hubSphereGrad.addColorStop(0.44, "#f5f1ea");
+    _hubSphereGrad.addColorStop(0.76, "#e3dad0");
+    _hubSphereGrad.addColorStop(1.00, "#bfb2a3");
+  }
+  ctx.fillStyle = _hubSphereGrad;
   ctx.beginPath(); ctx.arc(coreC.x, coreC.y, sr, 0, Math.PI * 2); ctx.fill();
 
   // Clip 3D globe meridians, curved lower latitude gauge, and 5-station surface identity strictly to the sphere limb
@@ -2394,8 +2410,7 @@ function drawHubCore(ctx, coreC, cam, ts, tryPlaceLabel) {
 
   // 4. Flush Curved 3D Lower Latitude Gauge (lat = +0.52 rad): Active storage fill / .fz coverage on the globe
   {
-    const latRad = 0.52;
-    const cosL = Math.cos(latRad), sinL = Math.sin(latRad);
+    const cosL = HUB_GAUGE_COSL, sinL = HUB_GAUGE_SINL;
     const steps = 64;
     const gaugeKey = `${hasGauge ? 1 : 0}|${gaugePct == null ? "null" : gaugePct.toFixed(1)}|${gaugeCol}`;
     if (gaugeKey !== _hubGaugeCacheKey) {
@@ -2440,6 +2455,7 @@ function drawHubCore(ctx, coreC, cam, ts, tryPlaceLabel) {
   }
 
   // 5. True 5-Station 3D Globe Identity on the Sphere Surface (3 equatorial stations + North/South poles!)
+  const siteHost = getSiteHost();
   const renderGlobeFace = (nW, minDot) => {
     const sf = buildSurfaceFrame(0, 0, 0, surfR, nW);
     if (!sf || sf.frontDot < minDot) return;
@@ -2461,7 +2477,6 @@ function drawHubCore(ctx, coreC, cam, ts, tryPlaceLabel) {
     ctx.fillStyle = "#221e1a";
     ctx.fillText("FIBER DATA HUB", 0, -R3 * 0.08);
 
-    const siteHost = getSiteHost();
     ctx.font = `700 ${(R3 * 0.108).toFixed(1)}px ` + MONO_FONT;
     ctx.lineWidth = R3 * 0.032;
     ctx.strokeText(siteHost, 0, R3 * 0.09);
@@ -2502,18 +2517,82 @@ function drawHubCore(ctx, coreC, cam, ts, tryPlaceLabel) {
   };
 }
 
-let _uniCanvasCache = null, _solarCanvasCache = null, _miniCanvasCache = null, _shellElCache = null, _solarDockElCache = null;
+const uniCanvas = document.getElementById("uniCanvas");
+const solarCanvasEl = document.getElementById("solarCanvas");
+let _miniCanvasCache = null, _hubSphereGradKey = "", _hubSphereGrad = null;
 
+function buildFdhHoverSpec(liveHit, coreC, W, H) {
+  if (liveHit.kind === "dataset" && liveHit.ds) {
+    const ds = liveHit.ds, ndc = Number(ds.ndc), dsStore = srcStorageLine(ds);
+    return {
+      prefix: `${String(liveHit.repoKey || "").replace(/^data-/i, "")} / `,
+      title: ds.tag || liveHit.id,
+      lines: [
+        `${(ds.samples || 0).toLocaleString()} scans · ${ds.res_mm ? ds.res_mm + "mm" : "--"} · b=${ds.max_b || "--"}${Number.isFinite(ndc) ? ` · NDC ${ndc.toFixed(2)}` : ""}`,
+        ...(dsStore ? [dsStore] : []),
+      ],
+      col: liveHit.col || "#2563eb",
+      parentX: liveHit.parentX, parentY: liveHit.parentY,
+      r: liveHit.sr || 6,
+      segs: Number.isFinite(ndc) && ndc > 0 ? ratioSegs(ndc, liveHit.col || "#2563eb") : [],
+    };
+  }
+  if (liveHit.kind === "repo" && liveHit.repo) {
+    const rp = liveHit.repo;
+    const totS = Math.max(1, (STATE.data && STATE.data.totals && STATE.data.totals.samples) || rp.samples || 1);
+    const share = Math.min(1, Math.max(0.06, (rp.samples || 0) / totS * 6));
+    const rpStore = srcStorageLine(rp);
+    return {
+      prefix: `${liveHit.armLabel || "REPO"} / `,
+      title: String(rp.key || "").replace(/^data-/i, ""),
+      lines: [`${rp.dataset_count || 0} sets · ${(rp.samples || 0).toLocaleString()} scans`, ...(rpStore ? [rpStore] : [])],
+      col: liveHit.col || "#2563eb",
+      parentX: coreC.x, parentY: coreC.y,
+      r: liveHit.sr || 10,
+      segs: ratioSegs(share, liveHit.col || "#2563eb"),
+    };
+  }
+  if (liveHit.kind === "hub") {
+    const tH = (STATE.data && STATE.data.totals) || {}, aSrc = getActiveSource();
+    const hubStore = tH.files != null ? `${aSrc ? shortSourceLabel(aSrc) : "Source"}: ${fmtStorageLine(tH.bytes, tH.fz, tH.sz, tH.nii)}` : null;
+    return {
+      prefix: "FDH HUB · ",
+      title: "FIBER DATA HUB",
+      lines: [
+        `${liveHit.totScans != null ? liveHit.totScans.toLocaleString() : "--"} scans · ${liveHit.totDs != null ? liveHit.totDs : "--"} sets${liveHit.totRepos != null ? ` · ${liveHit.totRepos} repos` : ""}`,
+        ...(hubStore ? [hubStore] : []),
+      ],
+      col: "#4d463e",
+      parentX: W * 0.5, parentY: H * 0.48,
+      r: liveHit.sr || 30, leadLen: 18,
+      segs: (liveHit.domSegs || []).map(s => ({ v: s.v, col: s.col })),
+    };
+  }
+  if (liveHit.kind === "arm" && liveHit.arm) {
+    const a = liveHit.arm, actHint = STATE.orgFilter === a.key ? "click to show all" : "click to filter";
+    const armStore = a.files > 0 ? `${fmtStorageLine(a.bytes, a.fz, a.sz, a.nii)} · ${actHint}` : actHint;
+    return {
+      prefix: "SPIRAL ARM · ",
+      title: a.label,
+      lines: [`${a.repoCount} repos · ${a.datasetCount || 0} sets · ${(a.samples || 0).toLocaleString()} scans`, armStore],
+      col: a.color || "#2563eb",
+      parentX: coreC.x, parentY: coreC.y,
+      r: 12,
+    };
+  }
+  return null;
+}
+
+const GALAXY_REF_RINGS = [[118, "rgba(100,130,160,0.20)"], [295, "rgba(180,190,206,0.22)"], [505, "rgba(180,190,206,0.16)"], [725, "rgba(180,190,206,0.12)"]];
+
+const _uniIsActive = (ts) => Boolean(STATE.dragging || STATE.panning || ((STATE.hovered || (STATE.solar && (STATE.solar.dragging || STATE.solar.panning || STATE.solar.hovered))) && uxIdleMs() < 15000 && isAppFocused()) || (ts - STATE.lastUserInteractTs) < 1200);
 function drawUniverse(ts) {
   if (isViewportHidden()) { STATE.lastFrameTs = 0; return; }
-  const isActive = STATE.dragging || STATE.panning || !!STATE.hovered
-    || (STATE.solar && (STATE.solar.dragging || STATE.solar.panning || !!STATE.solar.hovered))
-    || (ts - STATE.lastUserInteractTs) < 1200;
-  const minFrameMs = (isActive || isAppFocused()) ? 0 : 100;
+  const minFrameMs = _uniIsActive(ts) ? 0 : (isAppFocused() ? 40 : 100);
   if (minFrameMs > 0 && (ts - _uniLastDrawTs) < minFrameMs) return;
   _uniLastDrawTs = ts;
 
-  const canvas = _uniCanvasCache || (_uniCanvasCache = document.getElementById("uniCanvas"));
+  const canvas = uniCanvas;
   const cv = prepCanvas(canvas, 1.5);
   if (!cv) return;
   const { ctx, W, H } = cv;
@@ -2578,7 +2657,7 @@ function drawUniverse(ts) {
   ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(0, cy0); ctx.lineTo(W, cy0); ctx.moveTo(cx0, 0); ctx.lineTo(cx0, H); ctx.stroke();
 
-  for (const [ringR, col] of [[118, "rgba(100,130,160,0.20)"], [295, "rgba(180,190,206,0.22)"], [505, "rgba(180,190,206,0.16)"], [725, "rgba(180,190,206,0.12)"]]) {
+  for (const [ringR, col] of GALAXY_REF_RINGS) {
     ctx.strokeStyle = col;
     ctx.beginPath();
     for (let s = 0; s < UNIT_RING_72.length; s++) {
@@ -2603,7 +2682,13 @@ function drawUniverse(ts) {
     const isArmFiltered = Boolean(STATE.orgFilter && STATE.orgFilter === arm.key);
     const isArmFocus = !isArmEmpty && (isArmFiltered || Boolean(selAcctArm && selAcctArm === arm.key));
     const isArmDimmed = isArmEmpty || dimOrbits || Boolean(STATE.orgFilter && STATE.orgFilter !== arm.key) || Boolean(selAcctArm && selAcctArm !== arm.key);
-    const pts2d = arm.curvePts.map(pt => project(pt.x, pt.y, pt.z));
+    const pts2d = arm._pts2d || (arm._pts2d = arm.curvePts.map(() => ({ x: 0, y: 0 })));
+    for (let i = 0; i < arm.curvePts.length; i++) {
+      const pt = arm.curvePts[i];
+      const q = project(pt.x, pt.y, pt.z);
+      pts2d[i].x = q.x;
+      pts2d[i].y = q.y;
+    }
 
     ctx.save();
     ctx.lineCap = "round";
@@ -2640,11 +2725,16 @@ function drawUniverse(ts) {
   }
 
   // Draw constellations back-to-front along their Spiral Arms, depth-interleaved with the central 3D Sphere at rz = 0!
-  const projConst = STATE.constellations.map(c => {
+  const projConst = STATE._projConst;
+  projConst.length = STATE.constellations.length;
+  for (let i = 0; i < STATE.constellations.length; i++) {
+    const c = STATE.constellations[i];
     const p = project(c.cx, c.cy, c.cz);
     c.screenX = p.x; c.screenY = p.y; c.screenR = c.spread * p.sc;
-    return { c, p };
-  }).sort((a, b) => b.p.rz - a.p.rz);
+    c._p = p;
+    projConst[i] = c;
+  }
+  projConst.sort((a, b) => b._p.rz - a._p.rz);
 
   const pendingRepoLabels = [];
   const pendingStarLabels = [];
@@ -2653,7 +2743,8 @@ function drawUniverse(ts) {
   let hubOut = null;
   let acctLead = null;
 
-  for (const { c, p } of projConst) {
+  for (const c of projConst) {
+    const p = c._p;
     if (!hubDrawn && p.rz < 0) {
       hubOut = drawHubCore(ctx, coreC, camCtx, ts, tryPlaceLabel);
       clickable.push(hubOut.hit);
@@ -2824,9 +2915,8 @@ function drawUniverse(ts) {
 
   STATE.allNodes3d = clickable;
   if (reticleTarget) {
-    if (!_solarDockElCache || !_solarDockElCache.isConnected) _solarDockElCache = document.getElementById("solarDock");
     const tetherDock = (STATE.solar.open && STATE.selected && ["dataset", "repo", "account", "hub", "resource"].includes(STATE.selected.kind))
-      ? _solarDockElCache : null;
+      ? _solarEls.dock : null;
     drawTargetingReticle(ctx, reticleTarget, ts, {
       W, H, minX: 16, padR: dockPadR,
       dockEl: tetherDock, canvasEl: canvas, dockBelow: false,
@@ -2844,66 +2934,7 @@ function drawUniverse(ts) {
         { x1: 0, y1: 0, x2: 240, y2: 112 },
         { x1: W - 135, y1: H - 108, x2: W, y2: H },
       ];
-      let spec = null;
-      if (liveHit.kind === "dataset" && liveHit.ds) {
-        const ds = liveHit.ds;
-        const ndc = Number(ds.ndc);
-        const dsStore = srcStorageLine(ds);
-        spec = {
-          prefix: `${String(liveHit.repoKey || "").replace(/^data-/i, "")} / `,
-          title: ds.tag || liveHit.id,
-          lines: [
-            `${(ds.samples || 0).toLocaleString()} scans · ${ds.res_mm ? ds.res_mm + "mm" : "--"} · b=${ds.max_b || "--"}${Number.isFinite(ndc) ? ` · NDC ${ndc.toFixed(2)}` : ""}`,
-            ...(dsStore ? [dsStore] : []),
-          ],
-          col: liveHit.col || "#2563eb",
-          parentX: liveHit.parentX, parentY: liveHit.parentY,
-          r: liveHit.sr || 6,
-          segs: Number.isFinite(ndc) && ndc > 0 ? ratioSegs(ndc, liveHit.col || "#2563eb") : [],
-        };
-      } else if (liveHit.kind === "repo" && liveHit.repo) {
-        const rp = liveHit.repo;
-        const totS = Math.max(1, (STATE.data && STATE.data.totals && STATE.data.totals.samples) || rp.samples || 1);
-        const share = Math.min(1, Math.max(0.06, (rp.samples || 0) / totS * 6));
-        const rpStore = srcStorageLine(rp);
-        spec = {
-          prefix: `${liveHit.armLabel || "REPO"} / `,
-          title: String(rp.key || "").replace(/^data-/i, ""),
-          lines: [`${rp.dataset_count || 0} sets · ${(rp.samples || 0).toLocaleString()} scans`, ...(rpStore ? [rpStore] : [])],
-          col: liveHit.col || "#2563eb",
-          parentX: coreC.x, parentY: coreC.y,
-          r: liveHit.sr || 10,
-          segs: ratioSegs(share, liveHit.col || "#2563eb"),
-        };
-      } else if (liveHit.kind === "hub") {
-        const tH = (STATE.data && STATE.data.totals) || {};
-        const aSrc = getActiveSource();
-        const hubStore = tH.files != null ? `${aSrc ? shortSourceLabel(aSrc) : "Source"}: ${fmtStorageLine(tH.bytes, tH.fz, tH.sz, tH.nii)}` : null;
-        spec = {
-          prefix: "FDH HUB · ",
-          title: "FIBER DATA HUB",
-          lines: [
-            `${liveHit.totScans != null ? liveHit.totScans.toLocaleString() : "--"} scans · ${liveHit.totDs != null ? liveHit.totDs : "--"} sets${liveHit.totRepos != null ? ` · ${liveHit.totRepos} repos` : ""}`,
-            ...(hubStore ? [hubStore] : []),
-          ],
-          col: "#4d463e",
-          parentX: W * 0.5, parentY: H * 0.48,
-          r: liveHit.sr || 30, leadLen: 18,
-          segs: (liveHit.domSegs || []).map(s => ({ v: s.v, col: s.col })),
-        };
-      } else if (liveHit.kind === "arm" && liveHit.arm) {
-        const a = liveHit.arm;
-        const actHint = STATE.orgFilter === a.key ? "click to show all" : "click to filter";
-        const armStore = a.files > 0 ? `${fmtStorageLine(a.bytes, a.fz, a.sz, a.nii)} · ${actHint}` : actHint;
-        spec = {
-          prefix: "SPIRAL ARM · ",
-          title: a.label,
-          lines: [`${a.repoCount} repos · ${a.datasetCount || 0} sets · ${(a.samples || 0).toLocaleString()} scans`, armStore],
-          col: a.color || "#2563eb",
-          parentX: coreC.x, parentY: coreC.y,
-          r: 12,
-        };
-      }
+      const spec = buildFdhHoverSpec(liveHit, coreC, W, H);
       if (spec) {
         draw3DHoverCallout(ctx, {
           x: liveHit.x, y: liveHit.y,
@@ -2919,11 +2950,59 @@ function drawUniverse(ts) {
   if (STATE.solar.open) drawSolarSystem(ts);
 }
 
+const _graphFrameEl = document.querySelector(".graph-frame");
+const _solarEls = {
+  dock:   document.getElementById("solarDock"),
+  title:  document.getElementById("solarTitle"),
+  repo:   document.getElementById("solarRepo"),
+  badge:  document.getElementById("solarBadge"),
+  size:   document.getElementById("solarTotalSize"),
+  links:  document.getElementById("solarLinks"),
+  intro:  document.getElementById("solarIntro"),
+  stats:  document.getElementById("solarStats"),
+  planets:document.getElementById("solarPlanets"),
+  files:  document.getElementById("solarFiles"),
+  stageLbl: document.querySelector(".solar-stage-lbl"),
+};
+const _EMPTY_BUCKET = { count: 0, bytes: 0, downloads: 0, files: [] };
+const SOLAR_PLANET_DEFS = [
+  { key: "fz",   label: "● .fz",      color: "#8b6796", slice: 25, inPlanets: true },
+  { key: "sz",   label: "● .sz",      color: "#44749d", slice: 25, inPlanets: true },
+  { key: "nii",  label: "● .nii.gz",  color: "#528a6b", slice: 25, inPlanets: true },
+  { key: "dz",   label: "◐ .dz moon", color: "#b88b4a", slice: 6,  inPlanets: false },
+  { key: "meta", label: "☄ meta",     color: "#b8705c", slice: 12, inPlanets: false },
+];
+
+_solarEls.planets.addEventListener("click", (ev) => {
+  const el = ev.target.closest(".planet-row");
+  if (!el) return;
+  const hubRes = el.getAttribute("data-hub-res");
+  if (hubRes) { openHubCard(hubRes); return; }
+  const jumpRepo = el.getAttribute("data-jump-repo");
+  if (jumpRepo) { selectEntity("repo", jumpRepo, true, true); return; }
+  const jumpDs = el.getAttribute("data-jump-ds");
+  if (jumpDs) { selectEntity("dataset", jumpDs, true); return; }
+  const pkey = el.getAttribute("data-pkey");
+  if (pkey) {
+    STATE.solar.activePlanet = (STATE.solar.activePlanet === pkey) ? "all" : pkey;
+    renderSolarSidebar();
+  }
+});
+_solarEls.files.addEventListener("click", (ev) => {
+  const aArm = ev.target.closest("a[data-hub-arm]");
+  if (aArm) { ev.preventDefault(); toggleArmFilter(aArm.getAttribute("data-hub-arm")); return; }
+  const aDs = ev.target.closest("a[data-jump-ds]");
+  if (aDs) {
+    ev.preventDefault();
+    selectEntity("dataset", aDs.getAttribute("data-jump-ds"), true, STATE.solar.mode === "account");
+  }
+});
+
 function closeSolarCard() {
   STATE.solar.open = false;
   STATE.solar.hovered = null;
-  document.getElementById("solarDock").classList.remove("open");
-  document.querySelector(".graph-frame").classList.remove("solar-open");
+  _solarEls.dock.classList.remove("open");
+  if (_graphFrameEl) _graphFrameEl.classList.remove("solar-open");
   updateViewPill();
 }
 
@@ -2935,16 +3014,39 @@ function fmtDl(n) {
   return String(v);
 }
 
+function solarDsListHtml(list, withRepo, emptyMsg) {
+  return list.map(d => `
+    <div class="sfile-row">
+      <a class="sfile-nm" href="#" data-jump-ds="${esc(d.id)}" title="Inspect ${esc(withRepo ? d.id : d.tag)} Solar System">★ ${esc(d.tag)}${withRepo ? ` <span style="color:var(--muted);font-weight:600">(${esc(d.repo)})</span>` : ""}</a>
+      <span class="sfile-sz">n=${d.samples.toLocaleString()} · ${d.res_mm ? d.res_mm + "mm" : "--"} · ${d.ndc != null ? d.ndc.toFixed(2) : "--"}</span>
+    </div>`).join("") || `<div class="empty-note">${emptyMsg}</div>`;
+}
+
+function setSolarStats(items) {
+  _solarEls.stats.innerHTML = items.map(([k, v, st]) =>
+    `<div class="solar-stat"><div class="sk">${k}</div><div class="sv"${st ? ` style="${st}"` : ""}>${v}</div></div>`
+  ).join("");
+}
+
+function planetRowHtml(attrs, active, color, label, pct, col3, col4, extraCls = "") {
+  return `<div class="planet-row${active ? " active" : ""}${extraCls}" ${attrs}>
+    <span style="font-weight:800;color:${color};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${label}</span>
+    <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color}"></div></div>
+    <span style="text-align:right;font-weight:800;white-space:nowrap">${col3}</span>
+    <span style="text-align:right;color:var(--muted)">${col4}</span>
+  </div>`;
+}
+
 function renderSolarStats(ds, assets) {
   const dlTxt = (assets && assets.ok && assets.total_downloads != null)
     ? `↓ ${fmtDl(assets.total_downloads)}`
     : (STATE.solar.loading ? "…" : "--");
-  document.getElementById("solarStats").innerHTML = `
-    <div class="solar-stat"><div class="sk">RES</div><div class="sv">${ds.res_mm ? ds.res_mm + "mm" : "--"}</div></div>
-    <div class="solar-stat"><div class="sk">MAX-B</div><div class="sv">${ds.max_b ? "b=" + ds.max_b : "--"}</div></div>
-    <div class="solar-stat"><div class="sk">NDC</div><div class="sv">${ds.ndc != null ? ds.ndc.toFixed(3) : "--"}</div></div>
-    <div class="solar-stat"><div class="sk">DOWNLOADS</div><div class="sv" style="color:var(--pink)">${dlTxt}</div></div>
-  `;
+  setSolarStats([
+    ["RES", ds.res_mm ? ds.res_mm + "mm" : "--"],
+    ["MAX-B", ds.max_b ? "b=" + ds.max_b : "--"],
+    ["NDC", ds.ndc != null ? ds.ndc.toFixed(3) : "--"],
+    ["DOWNLOADS", dlTxt, "color:var(--pink)"],
+  ]);
 }
 
 function resetSolarCamera() {
@@ -2966,23 +3068,25 @@ function openSolarDock(mode, cfg, preserveView = false) {
   STATE.solar.assets = null;
   if (!preserveView) resetSolarCamera();
 
-  const dockEl = document.getElementById("solarDock");
-  dockEl.classList.add("open");
-  if (!preserveView) requestAnimationFrame(() => { try { dockEl.focus({ preventScroll: true }); } catch (e) {} });
-  document.querySelector(".graph-frame").classList.add("solar-open");
-  document.getElementById("solarTitle").textContent = cfg.title;
-  const repoEl = document.getElementById("solarRepo");
-  repoEl.textContent = cfg.repoText;
-  repoEl.style.cursor = cfg.onRepoClick ? "pointer" : "default";
-  repoEl.title = cfg.repoTitle || "";
-  repoEl.onclick = cfg.onRepoClick || null;
-  const badgeEl = document.getElementById("solarBadge");
-  badgeEl.textContent = cfg.badge;
-  badgeEl.style.background = cfg.badgeColor;
-  document.getElementById("solarTotalSize").textContent = cfg.totalSize;
-  document.getElementById("solarLinks").innerHTML = cfg.linksHtml;
-  const lblEl = document.querySelector(".solar-stage-lbl");
-  if (lblEl) lblEl.textContent = cfg.stageLabel;
+  _solarEls.dock.classList.add("open");
+  if (!preserveView) requestAnimationFrame(() => { try { _solarEls.dock.focus({ preventScroll: true }); } catch (e) {} });
+  if (_graphFrameEl) _graphFrameEl.classList.add("solar-open");
+  _solarEls.title.textContent = cfg.title;
+  _solarEls.repo.textContent = cfg.repoText;
+  _solarEls.repo.style.cursor = cfg.onRepoClick ? "pointer" : "default";
+  _solarEls.repo.title = cfg.repoTitle || "";
+  _solarEls.repo.onclick = cfg.onRepoClick || null;
+  _solarEls.badge.textContent = cfg.badge;
+  _solarEls.badge.style.background = cfg.badgeColor;
+  _solarEls.size.textContent = cfg.totalSize;
+  _solarEls.links.innerHTML = cfg.linksHtml;
+  if (_solarEls.stageLbl) _solarEls.stageLbl.textContent = cfg.stageLabel;
+}
+
+function setSolarIntroHtml(html) {
+  if (!_solarEls.intro) return;
+  _solarEls.intro.className = "solar-intro has-note";
+  _solarEls.intro.innerHTML = `<div class="solar-intro-md">${html}</div>`;
 }
 
 function openHubCard(focusResId = null, preserveView = false) {
@@ -3008,34 +3112,25 @@ function openHubCard(focusResId = null, preserveView = false) {
   }, preserveView);
 
   const focusRes = focusResId ? resources.find(r => r.id === focusResId) : null;
-  const introBox = document.getElementById("solarIntro");
-  if (introBox) {
-    introBox.className = "solar-intro has-note";
-    introBox.innerHTML = focusRes
-      ? `<div class="solar-intro-md"><strong>${esc(focusRes.label)}</strong> (${esc(focusRes.shortVal)}) — ${esc(focusRes.detail)}</div>`
-      : `<div class="solar-intro-md"><strong>Fiber Data Hub</strong> — ${(t.samples || 0).toLocaleString()} harmonized diffusion MRI scans across ${t.datasets || 0} datasets &amp; ${t.repos || 0} repositories. Sources discovered from <code>sources.json</code>: ${srcNames}, backed by <strong>${esc(st.archive_subtitle)}</strong> (${st.archive_used_tb.toFixed(1)}/${st.archive_limit_tb.toFixed(0)} TB).</div>`;
-  }
+  setSolarIntroHtml(focusRes
+    ? `<strong>${esc(focusRes.label)}</strong> (${esc(focusRes.shortVal)}) — ${esc(focusRes.detail)}`
+    : `<strong>Fiber Data Hub</strong> — ${(t.samples || 0).toLocaleString()} harmonized diffusion MRI scans across ${t.datasets || 0} datasets &amp; ${t.repos || 0} repositories. Sources discovered from <code>sources.json</code>: ${srcNames}, backed by <strong>${esc(st.archive_subtitle)}</strong> (${st.archive_used_tb.toFixed(1)}/${st.archive_limit_tb.toFixed(0)} TB).`);
 
-  document.getElementById("solarStats").innerHTML = `
-    <div class="solar-stat"><div class="sk">HUMAN</div><div class="sv" style="color:${DOM_COLOR.human.hex}">${(t.human_samples || 0).toLocaleString()}</div></div>
-    <div class="solar-stat"><div class="sk">DISEASE</div><div class="sv" style="color:${DOM_COLOR.disease.hex}">${(t.disease_samples || 0).toLocaleString()}</div></div>
-    <div class="solar-stat"><div class="sk">ANIMAL</div><div class="sv" style="color:${DOM_COLOR.animal.hex}">${(t.animal_samples || 0).toLocaleString()}</div></div>
-    <div class="solar-stat"><div class="sk">PIPELINE</div><div class="sv" style="color:#a87c4f">${(gh.need_review || []).length}r · ${gh.open_total || 0}o</div></div>
-  `;
+  setSolarStats([
+    ["HUMAN", (t.human_samples || 0).toLocaleString(), `color:${DOM_COLOR.human.hex}`],
+    ["DISEASE", (t.disease_samples || 0).toLocaleString(), `color:${DOM_COLOR.disease.hex}`],
+    ["ANIMAL", (t.animal_samples || 0).toLocaleString(), `color:${DOM_COLOR.animal.hex}`],
+    ["PIPELINE", `${(gh.need_review || []).length}r · ${gh.open_total || 0}o`, "color:#a87c4f"],
+  ]);
 
-  const plBox = document.getElementById("solarPlanets");
-  plBox.innerHTML = resources.map(r => `
-    <div class="planet-row ${focusResId === r.id ? "active" : ""}" data-hub-res="${esc(r.id)}" title="${esc(r.detail)}">
-      <span style="font-weight:800;color:${r.color};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">● ${esc(r.label)}</span>
-      <div class="bar-track"><div class="bar-fill" style="width:${Math.max(4, Math.min(100, r.pct))}%;background:${r.color}"></div></div>
-      <span style="text-align:right;font-weight:800;white-space:nowrap">${esc(r.shortVal)}</span>
-      <span style="text-align:right;color:var(--muted)">${r.pct}%</span>
-    </div>`).join("") || '<div class="empty-note">No resources</div>';
-  plBox.querySelectorAll(".planet-row[data-hub-res]").forEach(el => {
-    el.addEventListener("click", () => openHubCard(el.getAttribute("data-hub-res")));
-  });
+  _solarEls.planets.innerHTML = resources.map(r =>
+    planetRowHtml(
+      `data-hub-res="${esc(r.id)}" title="${esc(r.detail)}"`,
+      focusResId === r.id, r.color, `● ${esc(r.label)}`,
+      Math.max(4, Math.min(100, r.pct)), esc(r.shortVal), `${r.pct}%`
+    )
+  ).join("") || '<div class="empty-note">No resources</div>';
 
-  const flBox = document.getElementById("solarFiles");
   const armsHtml = (STATE.spiralArms3d || []).map(a => `
     <div class="sfile-row">
       <a class="sfile-nm" href="#" data-hub-arm="${esc(a.key)}" style="color:${a.color}">◉ ${esc(a.label)} (${a.repoCount} repos)</a>
@@ -3049,13 +3144,7 @@ function openHubCard(focusResId = null, preserveView = false) {
     ...(st.osn_files > 0 ? [{ k: `${flatSrc ? shortSourceLabel(flatSrc) : "Mirror"} Files`, v: `${st.osn_files.toLocaleString()} mirrored` }] : []),
     ...(st.archive_files > 0 ? [{ k: st.archive_label || "HPC Archive", v: `${st.archive_files.toLocaleString()} canonical` }] : []),
   ].map(x => `<div class="sfile-row"><span style="color:var(--ink);font-weight:700">${esc(x.k)}</span><span class="sfile-sz">${esc(x.v)}</span></div>`).join("");
-  flBox.innerHTML = armsHtml + physHtml;
-  flBox.querySelectorAll("a[data-hub-arm]").forEach(el => {
-    el.addEventListener("click", (ev) => {
-      ev.preventDefault();
-      toggleArmFilter(el.getAttribute("data-hub-arm"));
-    });
-  });
+  _solarEls.files.innerHTML = armsHtml + physHtml;
 }
 
 function openAccountCard(acctOrId, preserveView = false) {
@@ -3078,49 +3167,32 @@ function openAccountCard(acctOrId, preserveView = false) {
     stageLabel: "ACCOUNT CONSTELLATION · CLICK ANY REPO ORB + ACCOUNT VITALS RADAR",
   }, preserveView);
 
-  const introBox = document.getElementById("solarIntro");
-  if (introBox) {
-    const domParts = [
-      acct.domSamples.human ? `Human ${acct.domSamples.human.toLocaleString()}` : "",
-      acct.domSamples.disease ? `Disease ${acct.domSamples.disease.toLocaleString()}` : "",
-      acct.domSamples.animal ? `Animal ${acct.domSamples.animal.toLocaleString()}` : "",
-    ].filter(Boolean).join(" · ");
-    introBox.className = "solar-intro has-note";
-    introBox.innerHTML = `<div class="solar-intro-md"><strong>${esc(acct.label)}</strong> (<code>${esc(acct.id)}</code>)${acct.note ? ` — ${esc(acct.note)}.` : ""} ${acct.repoCount} repositories · ${acct.datasetCount} datasets · ${acct.samples.toLocaleString()} scans${domParts ? ` (${domParts})` : ""}.</div>`;
-  }
+  const domParts = [
+    acct.domSamples.human ? `Human ${acct.domSamples.human.toLocaleString()}` : "",
+    acct.domSamples.disease ? `Disease ${acct.domSamples.disease.toLocaleString()}` : "",
+    acct.domSamples.animal ? `Animal ${acct.domSamples.animal.toLocaleString()}` : "",
+  ].filter(Boolean).join(" · ");
+  setSolarIntroHtml(`<strong>${esc(acct.label)}</strong> (<code>${esc(acct.id)}</code>)${acct.note ? ` — ${esc(acct.note)}.` : ""} ${acct.repoCount} repositories · ${acct.datasetCount} datasets · ${acct.samples.toLocaleString()} scans${domParts ? ` (${domParts})` : ""}.`);
 
-  document.getElementById("solarStats").innerHTML = `
-    <div class="solar-stat"><div class="sk">REPOS</div><div class="sv">${acct.repoCount}</div></div>
-    <div class="solar-stat"><div class="sk">SETS</div><div class="sv">${acct.datasetCount}</div></div>
-    <div class="solar-stat"><div class="sk">MED RES</div><div class="sv">${acct.medRes ? acct.medRes + "mm" : "--"}</div></div>
-    <div class="solar-stat"><div class="sk">MED NDC</div><div class="sv" style="color:${acct.arm.color}">${acct.medNdc != null ? acct.medNdc.toFixed(3) : "--"}</div></div>
-  `;
+  setSolarStats([
+    ["REPOS", acct.repoCount],
+    ["SETS", acct.datasetCount],
+    ["MED RES", acct.medRes ? acct.medRes + "mm" : "--"],
+    ["MED NDC", acct.medNdc != null ? acct.medNdc.toFixed(3) : "--", `color:${acct.arm.color}`],
+  ]);
 
   const maxS = acct.repos.length ? Math.max(1, acct.repos[0].samples || 1) : 1;
-  const plBox = document.getElementById("solarPlanets");
-  plBox.innerHTML = acct.repos.map(r => {
+  _solarEls.planets.innerHTML = acct.repos.map(r => {
     const dom = DOM_COLOR[r.domain] || DOM_COLOR.human;
     const rm = STATE.repoMeta[r.key];
-    return `<div class="planet-row" data-jump-repo="${esc(r.key)}" title="Inspect ${esc(r.key)}${rm && rm.note ? ` (${esc(rm.note)})` : ""}">
-      <span style="font-weight:800;color:${dom.hex};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">● ${esc(r.repo)}</span>
-      <div class="bar-track"><div class="bar-fill" style="width:${Math.max(5, Math.round(100 * (r.samples || 0) / maxS))}%;background:${dom.hex}"></div></div>
-      <span style="text-align:right;font-weight:800">${r.dataset_count}d</span>
-      <span style="text-align:right;color:var(--muted)">${r.samples.toLocaleString()}</span>
-    </div>`;
+    return planetRowHtml(
+      `data-jump-repo="${esc(r.key)}" title="Inspect ${esc(r.key)}${rm && rm.note ? ` (${esc(rm.note)})` : ""}"`,
+      false, dom.hex, `● ${esc(r.repo)}`,
+      Math.max(5, Math.round(100 * (r.samples || 0) / maxS)), `${r.dataset_count}d`, r.samples.toLocaleString()
+    );
   }).join("") || '<div class="empty-note">No repositories</div>';
-  plBox.querySelectorAll(".planet-row[data-jump-repo]").forEach(el => {
-    el.addEventListener("click", () => selectEntity("repo", el.getAttribute("data-jump-repo"), true, true));
-  });
 
-  const flBox = document.getElementById("solarFiles");
-  flBox.innerHTML = acct.datasets.map(d => `
-    <div class="sfile-row">
-      <a class="sfile-nm" href="#" data-jump-ds="${esc(d.id)}" title="Inspect ${esc(d.id)} Solar System">★ ${esc(d.tag)} <span style="color:var(--muted);font-weight:600">(${esc(d.repo)})</span></a>
-      <span class="sfile-sz">n=${d.samples.toLocaleString()} · ${d.res_mm ? d.res_mm + "mm" : "--"} · ${d.ndc != null ? d.ndc.toFixed(2) : "--"}</span>
-    </div>`).join("") || '<div class="empty-note">No datasets in this account</div>';
-  flBox.querySelectorAll("a[data-jump-ds]").forEach(el => {
-    el.addEventListener("click", (ev) => { ev.preventDefault(); selectEntity("dataset", el.getAttribute("data-jump-ds"), true, true); });
-  });
+  _solarEls.files.innerHTML = solarDsListHtml(acct.datasets, true, "No datasets in this account");
 }
 
 function getRepoSolarData(repoObj) {
@@ -3153,46 +3225,29 @@ function openRepoCard(repoObj, preserveView = false) {
     stageLabel: "REPOSITORY CONSTELLATION · CLICK ANY DATASET STAR + REPO VITALS RADAR",
   }, preserveView);
 
-  const introBox = document.getElementById("solarIntro");
-  if (introBox) {
-    const am = STATE.accountMeta[repoObj.account];
-    const rm = STATE.repoMeta[repoObj.key];
-    const extraNotes = [am && am.note, rm && rm.note].filter(Boolean).join(" · ");
-    introBox.className = "solar-intro has-note";
-    introBox.innerHTML = `<div class="solar-intro-md"><strong>${esc(repoObj.key)}</strong> — ${repoObj.dataset_count} harmonized diffusion MRI datasets (${repoObj.samples.toLocaleString()} total scans).${extraNotes ? ` ${esc(extraNotes)}.` : ""} Median specs: ${repoObj.med_res ? repoObj.med_res + " mm" : "--"} · ${repoObj.med_b ? "b=" + repoObj.med_b : "--"} · NDC ${repoObj.med_ndc != null ? repoObj.med_ndc.toFixed(3) : "--"}.</div>`;
-  }
+  const rm = STATE.repoMeta[repoObj.key];
+  const extraNotes = [am && am.note, rm && rm.note].filter(Boolean).join(" · ");
+  setSolarIntroHtml(`<strong>${esc(repoObj.key)}</strong> — ${repoObj.dataset_count} harmonized diffusion MRI datasets (${repoObj.samples.toLocaleString()} total scans).${extraNotes ? ` ${esc(extraNotes)}.` : ""} Median specs: ${repoObj.med_res ? repoObj.med_res + " mm" : "--"} · ${repoObj.med_b ? "b=" + repoObj.med_b : "--"} · NDC ${repoObj.med_ndc != null ? repoObj.med_ndc.toFixed(3) : "--"}.`);
 
   const { allDs } = getRepoSolarData(repoObj);
 
-  document.getElementById("solarStats").innerHTML = `
-    <div class="solar-stat"><div class="sk">SETS</div><div class="sv">${repoObj.dataset_count}</div></div>
-    <div class="solar-stat"><div class="sk">MED RES</div><div class="sv">${repoObj.med_res ? repoObj.med_res + "mm" : "--"}</div></div>
-    <div class="solar-stat"><div class="sk">MED B</div><div class="sv">${repoObj.med_b ? "b=" + repoObj.med_b : "--"}</div></div>
-    <div class="solar-stat"><div class="sk">MED NDC</div><div class="sv" style="color:${dom.hex}">${repoObj.med_ndc != null ? repoObj.med_ndc.toFixed(3) : "--"}</div></div>
-  `;
+  setSolarStats([
+    ["SETS", repoObj.dataset_count],
+    ["MED RES", repoObj.med_res ? repoObj.med_res + "mm" : "--"],
+    ["MED B", repoObj.med_b ? "b=" + repoObj.med_b : "--"],
+    ["MED NDC", repoObj.med_ndc != null ? repoObj.med_ndc.toFixed(3) : "--", `color:${dom.hex}`],
+  ]);
 
   const maxS = allDs.length ? Math.max(1, allDs[0].samples || 1) : 1;
-  const plBox = document.getElementById("solarPlanets");
-  plBox.innerHTML = allDs.slice(0, 5).map(d => `
-    <div class="planet-row" data-jump-ds="${esc(d.id)}" title="Open ${esc(d.tag)} Solar System">
-      <span style="font-weight:800;color:${dom.hex};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">★ ${esc(d.tag)}</span>
-      <div class="bar-track"><div class="bar-fill" style="width:${Math.max(5, Math.round(100 * (d.samples || 0) / maxS))}%;background:${dom.hex}"></div></div>
-      <span style="text-align:right;font-weight:800">n=${d.samples}</span>
-      <span style="text-align:right;color:var(--muted)">${d.res_mm ? d.res_mm + "mm" : "--"}</span>
-    </div>`).join("") || '<div class="empty-note">No datasets</div>';
-  plBox.querySelectorAll(".planet-row[data-jump-ds]").forEach(el => {
-    el.addEventListener("click", () => selectEntity("dataset", el.getAttribute("data-jump-ds"), true));
-  });
+  _solarEls.planets.innerHTML = allDs.slice(0, 5).map(d =>
+    planetRowHtml(
+      `data-jump-ds="${esc(d.id)}" title="Open ${esc(d.tag)} Solar System"`,
+      false, dom.hex, `★ ${esc(d.tag)}`,
+      Math.max(5, Math.round(100 * (d.samples || 0) / maxS)), `n=${d.samples}`, d.res_mm ? d.res_mm + "mm" : "--"
+    )
+  ).join("") || '<div class="empty-note">No datasets</div>';
 
-  const flBox = document.getElementById("solarFiles");
-  flBox.innerHTML = allDs.map(d => `
-    <div class="sfile-row">
-      <a class="sfile-nm" href="#" data-jump-ds="${esc(d.id)}" title="Inspect ${esc(d.tag)} Solar System">★ ${esc(d.tag)}</a>
-      <span class="sfile-sz">n=${d.samples.toLocaleString()} · ${d.res_mm ? d.res_mm + "mm" : "--"} · ${d.ndc != null ? d.ndc.toFixed(2) : "--"}</span>
-    </div>`).join("") || '<div class="empty-note">No datasets in this repository</div>';
-  flBox.querySelectorAll("a[data-jump-ds]").forEach(el => {
-    el.addEventListener("click", (ev) => { ev.preventDefault(); selectEntity("dataset", el.getAttribute("data-jump-ds"), true); });
-  });
+  _solarEls.files.innerHTML = solarDsListHtml(allDs, false, "No datasets in this repository");
 }
 
 async function openSolarCard(ds, preserveView = false) {
@@ -3224,6 +3279,10 @@ async function openSolarCard(ds, preserveView = false) {
 
   STATE.solar.loading = true;
   renderSolarSidebar();
+  const isCurrent = () => {
+    const curSrc = getActiveSource();
+    return Boolean(STATE.solar.ds && STATE.solar.ds.id === ds.id && (curSrc ? curSrc.id : "") === srcId && STATE.sourcesSig === srcSig);
+  };
   try {
     let req = STATE.solar.pendingAssets[cacheKey];
     if (!req) {
@@ -3234,15 +3293,13 @@ async function openSolarCard(ds, preserveView = false) {
     }
     const data = await req;
     if (data && data.ok) STATE.solar.cache[cacheKey] = data;
-    const curSrc = getActiveSource();
-    if (STATE.solar.ds && STATE.solar.ds.id === ds.id && (curSrc ? curSrc.id : "") === srcId && STATE.sourcesSig === srcSig) {
+    if (isCurrent()) {
       STATE.solar.assets = data;
       STATE.solar.loading = false;
       renderSolarSidebar();
     }
   } catch (e) {
-    const curSrc = getActiveSource();
-    if (STATE.solar.ds && STATE.solar.ds.id === ds.id && (curSrc ? curSrc.id : "") === srcId && STATE.sourcesSig === srcSig) {
+    if (isCurrent()) {
       STATE.solar.loading = false;
       STATE.solar.assets = { ok: false, error: (e && e.message) ? e.message : "fetch failed" };
       renderSolarSidebar();
@@ -3280,58 +3337,7 @@ function renderMarkdown(md) {
     .replace(/<\/?(?:br|p|div|span|center|figure|figcaption|table|tr|td|th|thead|tbody|sup|sub|small)\b[^>]*>/gi, " ")
     .trim();
   if (!clean) return "";
-  const lines = clean.split("\n");
-  const out = [];
-  let inUl = false, inOl = false, para = [];
-  const flushPara = () => {
-    if (para.length) {
-      out.push(`<p>${renderInlineMd(esc(para.join(" ")))}</p>`);
-      para = [];
-    }
-  };
-  const closeLists = () => {
-    if (inUl) { out.push("</ul>"); inUl = false; }
-    if (inOl) { out.push("</ol>"); inOl = false; }
-  };
-  for (const rawLine of lines) {
-    const t = rawLine.trim();
-    if (!t) { flushPara(); closeLists(); continue; }
-    if (/^[-*_]{3,}$/.test(t)) { flushPara(); closeLists(); continue; }
-    const hm = t.match(/^(#{1,4})\s+(.+)$/);
-    if (hm) {
-      flushPara(); closeLists();
-      const lvl = hm[1].length;
-      out.push(`<h${lvl}>${renderInlineMd(esc(hm[2]))}</h${lvl}>`);
-      continue;
-    }
-    const bq = t.match(/^>\s*(.+)$/);
-    if (bq) {
-      flushPara(); closeLists();
-      out.push(`<blockquote>${renderInlineMd(esc(bq[1]))}</blockquote>`);
-      continue;
-    }
-    const ulm = t.match(/^[-*•]\s+(.+)$/);
-    if (ulm) {
-      flushPara();
-      if (inOl) { out.push("</ol>"); inOl = false; }
-      if (!inUl) { out.push("<ul>"); inUl = true; }
-      out.push(`<li>${renderInlineMd(esc(ulm[1]))}</li>`);
-      continue;
-    }
-    const olm = t.match(/^\d+\.\s+(.+)$/);
-    if (olm) {
-      flushPara();
-      if (inUl) { out.push("</ul>"); inUl = false; }
-      if (!inOl) { out.push("<ol>"); inOl = true; }
-      out.push(`<li>${renderInlineMd(esc(olm[1]))}</li>`);
-      continue;
-    }
-    closeLists();
-    para.push(t);
-  }
-  flushPara();
-  closeLists();
-  return out.join("");
+  return renderUXMarkdown(clean, { wrap: false, inlineFn: (s) => renderInlineMd(esc(s)) });
 }
 
 function renderSolarIntro(a, ds) {
@@ -3382,22 +3388,20 @@ function renderSolarIntro(a, ds) {
 
 function renderSolarSidebar() {
   const a = STATE.solar.assets;
-  const plBox = document.getElementById("solarPlanets");
-  const flBox = document.getElementById("solarFiles");
   renderSolarIntro(a, STATE.solar.ds);
 
   const activeSrc = getActiveSource();
   const srcLabel = (a && a.source_name) || (activeSrc && activeSrc.name) || "selected source";
   if (STATE.solar.loading) {
-    document.getElementById("solarTotalSize").textContent = "loading...";
-    plBox.innerHTML = `<div class="empty-note">Fetching live ${esc(srcLabel)} assets (.fz / .sz / .nii.gz)...</div>`;
-    flBox.innerHTML = `<div class="empty-note">Waiting for asset manifest...</div>`;
+    _solarEls.size.textContent = "loading...";
+    _solarEls.planets.innerHTML = `<div class="empty-note">Fetching live ${esc(srcLabel)} assets (.fz / .sz / .nii.gz)...</div>`;
+    _solarEls.files.innerHTML = `<div class="empty-note">Waiting for asset manifest...</div>`;
     return;
   }
   if (!a || !a.ok) {
-    document.getElementById("solarTotalSize").textContent = "unavailable";
-    plBox.innerHTML = `<div class="empty-note">${esc((a && a.error) || "Release assets unavailable")}</div>`;
-    flBox.innerHTML = "";
+    _solarEls.size.textContent = "unavailable";
+    _solarEls.planets.innerHTML = `<div class="empty-note">${esc((a && a.error) || "Release assets unavailable")}</div>`;
+    _solarEls.files.innerHTML = "";
     return;
   }
 
@@ -3405,55 +3409,38 @@ function renderSolarSidebar() {
 
   const dlHeader = (a.total_downloads != null) ? ` · ↓ ${fmtDl(a.total_downloads)}` : "";
   const partNote = a.truncated ? " · partial (rate-limited)" : "";
-  const szEl = document.getElementById("solarTotalSize");
-  szEl.textContent = `${a.total_files.toLocaleString()} files · ${fmtBytes(a.total_bytes)}${dlHeader}${partNote}`;
-  szEl.title = a.published_at ? `Manifest: ${a.published_at}` : "";
+  _solarEls.size.textContent = `${a.total_files.toLocaleString()} files · ${fmtBytes(a.total_bytes)}${dlHeader}${partNote}`;
+  _solarEls.size.title = a.published_at ? `Manifest: ${a.published_at}` : "";
   const p = a.planets || {};
-  const sz = p.sz || { count: 0, bytes: 0, downloads: 0, files: [] };
-  const fz = p.fz || { count: 0, bytes: 0, downloads: 0, files: [] };
-  const nii = p.nii || { count: 0, bytes: 0, downloads: 0, files: [] };
-  const dz = a.dz || { count: 0, bytes: 0, downloads: 0, files: [] };
-  const meta = a.meta || { count: 0, bytes: 0, downloads: 0, files: [] };
+  const buckets = {};
+  let maxCnt = 1;
+  for (const def of SOLAR_PLANET_DEFS) {
+    const b = (def.inPlanets ? p[def.key] : a[def.key]) || _EMPTY_BUCKET;
+    buckets[def.key] = b;
+    if ((b.count || 0) > maxCnt) maxCnt = b.count;
+  }
 
-  const maxCnt = Math.max(1, sz.count, fz.count, nii.count, dz.count, meta.count);
-  const rows = [
-    { key: "fz",   label: "● .fz",       color: "#8b6796", count: fz.count,   bytes: fz.bytes,   dl: fz.downloads || 0 },
-    { key: "sz",   label: "● .sz",       color: "#44749d", count: sz.count,   bytes: sz.bytes,   dl: sz.downloads || 0 },
-    { key: "nii",  label: "● .nii.gz",   color: "#528a6b", count: nii.count,  bytes: nii.bytes,  dl: nii.downloads || 0 },
-    { key: "dz",   label: "◐ .dz moon",  color: "#b88b4a", count: dz.count,   bytes: dz.bytes,   dl: dz.downloads || 0 },
-    { key: "meta", label: "☄ meta",      color: "#b8705c", count: meta.count, bytes: meta.bytes, dl: meta.downloads || 0 },
-  ];
-
-  plBox.innerHTML = rows.map(r => {
-    const active = STATE.solar.activePlanet === r.key;
-    const isEmpty = r.count === 0;
-    const w = r.count > 0 ? Math.max(5, Math.round(100 * r.count / maxCnt)) : 0;
-    return `<div class="planet-row ${active ? 'active' : ''}${isEmpty ? ' is-empty' : ''}" data-pkey="${r.key}" title="${r.label}: ${r.count} files on ${esc(srcLabel)}${r.count > 0 ? ` · ${fmtBytes(r.bytes)} · ${r.dl.toLocaleString()} downloads` : ' (not stored on this source)'}">
-      <span style="font-weight:800;color:${r.color};white-space:nowrap">${r.label}</span>
-      <div class="bar-track"><div class="bar-fill" style="width:${w}%;background:${r.color}"></div></div>
-      <span style="text-align:right;font-weight:800">${r.count.toLocaleString()}</span>
-      <span style="text-align:right;color:var(--muted)">${isEmpty ? "—" : fmtBytes(r.bytes)}</span>
-    </div>`;
+  _solarEls.planets.innerHTML = SOLAR_PLANET_DEFS.map(def => {
+    const b = buckets[def.key];
+    const cnt = b.count || 0, isEmpty = cnt === 0;
+    const w = cnt > 0 ? Math.max(5, Math.round(100 * cnt / maxCnt)) : 0;
+    const tip = `${def.label}: ${cnt} files on ${esc(srcLabel)}${cnt > 0 ? ` · ${fmtBytes(b.bytes)} · ${(b.downloads || 0).toLocaleString()} downloads` : " (not stored on this source)"}`;
+    return planetRowHtml(
+      `data-pkey="${def.key}" title="${tip}"`,
+      STATE.solar.activePlanet === def.key, def.color, def.label,
+      w, cnt.toLocaleString(), isEmpty ? "—" : fmtBytes(b.bytes), isEmpty ? " is-empty" : ""
+    );
   }).join("");
-
-  plBox.querySelectorAll(".planet-row").forEach(el => {
-    el.addEventListener("click", () => {
-      const k = el.getAttribute("data-pkey");
-      STATE.solar.activePlanet = (STATE.solar.activePlanet === k) ? "all" : k;
-      renderSolarSidebar();
-    });
-  });
 
   // Render clickable downloadable filenames for selected planet (or all)
   const ak = STATE.solar.activePlanet;
-  const buckets = { fz, sz, nii, dz, meta };
   const files = Object.prototype.hasOwnProperty.call(buckets, ak)
-    ? buckets[ak].files
-    : [...(fz.files || []).slice(0, 25), ...(sz.files || []).slice(0, 25), ...(nii.files || []).slice(0, 25), ...(dz.files || []).slice(0, 6), ...(meta.files || []).slice(0, 12)];
+    ? (buckets[ak].files || [])
+    : SOLAR_PLANET_DEFS.flatMap(def => (buckets[def.key].files || []).slice(0, def.slice));
 
   const curDs = STATE.solar.ds;
   const fallbackUrl = a.html_url || (curDs && getSourceUrl(activeSrc, curDs.account, curDs.repo, curDs.tag)) || "#";
-  flBox.innerHTML = files.length
+  _solarEls.files.innerHTML = files.length
     ? files.map(f => {
         const dl = f.url || fallbackUrl;
         const dlCnt = (f.downloads != null && f.downloads > 0) ? `↓${fmtDl(f.downloads)} · ` : "";
@@ -3489,6 +3476,40 @@ function drawSolarSun(ctx, sunP, dom, title, sub, baseR, haloMul, titleFont) {
   ctx.font = "700 7px " + MONO_FONT; ctx.fillStyle = "#66667a"; ctx.fillText(sub, sunP.x, sunP.y + 8.5);
   ctx.textAlign = "left";
   return sunR;
+}
+
+const _LOG10_125 = Math.log10(125);
+const _LOG10_500 = Math.log10(500);
+const _clampVitals = (v) => Math.max(0.06, Math.min(1.0, v));
+
+function buildVitalsAxes(firstAxis, res, maxB, vols, ndc, lastAxis) {
+  const bLbl = maxB == null ? "--" : (maxB >= 10000 ? `${(maxB / 1000).toFixed(0)}k` : `${maxB}`);
+  return [
+    firstAxis,
+    { k: "RES",   val: res != null ? _clampVitals((3.2 - res) / 2.5) : 0.08, txt: res != null ? `${res}mm` : "--" },
+    { k: "MAX-B", val: maxB != null && maxB > 0 ? _clampVitals(Math.log10(Math.max(1.2, maxB / 200)) / _LOG10_125) : 0.08, txt: bLbl },
+    { k: "VOLS",  val: vols != null && vols > 0 ? _clampVitals(Math.log10(vols + 1) / _LOG10_500) : 0.08, txt: vols != null ? `${vols}v` : "--" },
+    { k: "NDC",   val: ndc != null ? _clampVitals((ndc - 0.55) / 0.45) : 0.08, txt: ndc != null ? ndc.toFixed(2) : "--" },
+    lastAxis,
+  ];
+}
+
+const SOLAR_COMET_PRESETS = [
+  { frac: 0.92, ecc: 0.66, bScale: 0.46, tilt: -0.48, inc:  0.34, dir:  1, speed: 0.000095, phase: 0.7 },
+  { frac: 0.76, ecc: 0.56, bScale: 0.58, tilt:  2.26, inc: -0.38, dir: -1, speed: 0.000072, phase: 2.4 },
+  { frac: 1.02, ecc: 0.70, bScale: 0.38, tilt:  0.94, inc:  0.28, dir:  1, speed: 0.000060, phase: 4.2 },
+  { frac: 0.66, ecc: 0.50, bScale: 0.62, tilt: -2.02, inc: -0.30, dir: -1, speed: 0.000110, phase: 5.1 },
+].map((c) => ({ ...c, bFactor: Math.sqrt(1 - c.ecc * c.ecc) * c.bScale, cosT: Math.cos(c.tilt), sinT: Math.sin(c.tilt) }));
+
+function drawSolarOrbitRings(ctx, sProj, stroke3DOrbit, rgb, orbitMax, fracs, alpha) {
+  ctx.strokeStyle = `rgba(${rgb}, ${alpha})`;
+  ctx.lineWidth = 0.85;
+  ctx.setLineDash([3, 4]);
+  for (const frac of fracs) {
+    const rRing = orbitMax * frac;
+    stroke3DOrbit(UNIT_RING_56, (c, sn) => sProj(c * rRing, 0, sn * rRing));
+  }
+  ctx.setLineDash([]);
 }
 
 function drawVitalsRadar(ctx, solarW, W, H, dom, axes) {
@@ -3631,13 +3652,7 @@ function drawRepoSolar(ctx, W, H, solarW, showRadar, sProj, stroke3DOrbit, trySo
   ctx.save();
   ctx.beginPath(); ctx.rect(0, 0, solarW + 4, H); ctx.clip();
   drawSolarCrosshair(ctx, sunP, solarW, H, 0.22);
-
-  for (const frac of [0.36, 0.66, 0.96]) {
-    const rRing = orbitMax * frac;
-    ctx.strokeStyle = `rgba(${dom.rgb}, 0.17)`; ctx.lineWidth = 0.85; ctx.setLineDash([3, 4]);
-    stroke3DOrbit(UNIT_RING_56, (c, sn) => sProj(c * rRing, 0, sn * rRing));
-  }
-  ctx.setLineDash([]);
+  drawSolarOrbitRings(ctx, sProj, stroke3DOrbit, dom.rgb, orbitMax, [0.36, 0.66, 0.96], 0.17);
 
   const hits = [];
   const maxS = shownDs.length ? Math.max(1, shownDs[0].samples || 1) : 1;
@@ -3704,29 +3719,6 @@ function drawRepoSolar(ctx, W, H, solarW, showRadar, sProj, stroke3DOrbit, trySo
   }
   ctx.restore();
 
-const _LOG10_125 = Math.log10(125);
-const _LOG10_500 = Math.log10(500);
-const _clampVitals = (v) => Math.max(0.06, Math.min(1.0, v));
-
-function buildVitalsAxes(firstAxis, res, maxB, vols, ndc, lastAxis) {
-  const bLbl = maxB == null ? "--" : (maxB >= 10000 ? `${(maxB / 1000).toFixed(0)}k` : `${maxB}`);
-  return [
-    firstAxis,
-    { k: "RES",   val: res != null ? _clampVitals((3.2 - res) / 2.5) : 0.08, txt: res != null ? `${res}mm` : "--" },
-    { k: "MAX-B", val: maxB != null && maxB > 0 ? _clampVitals(Math.log10(Math.max(1.2, maxB / 200)) / _LOG10_125) : 0.08, txt: bLbl },
-    { k: "VOLS",  val: vols != null && vols > 0 ? _clampVitals(Math.log10(vols + 1) / _LOG10_500) : 0.08, txt: vols != null ? `${vols}v` : "--" },
-    { k: "NDC",   val: ndc != null ? _clampVitals((ndc - 0.55) / 0.45) : 0.08, txt: ndc != null ? ndc.toFixed(2) : "--" },
-    lastAxis,
-  ];
-}
-
-const SOLAR_COMET_PRESETS = [
-  { frac: 0.92, ecc: 0.66, bScale: 0.46, tilt: -0.48, inc:  0.34, dir:  1, speed: 0.000095, phase: 0.7 },
-  { frac: 0.76, ecc: 0.56, bScale: 0.58, tilt:  2.26, inc: -0.38, dir: -1, speed: 0.000072, phase: 2.4 },
-  { frac: 1.02, ecc: 0.70, bScale: 0.38, tilt:  0.94, inc:  0.28, dir:  1, speed: 0.000060, phase: 4.2 },
-  { frac: 0.66, ecc: 0.50, bScale: 0.62, tilt: -2.02, inc: -0.30, dir: -1, speed: 0.000110, phase: 5.1 },
-].map((c) => ({ ...c, bFactor: Math.sqrt(1 - c.ecc * c.ecc) * c.bScale, cosT: Math.cos(c.tilt), sinT: Math.sin(c.tilt) }));
-
   if (showRadar) {
     drawVitalsRadar(ctx, solarW, W, H, dom, buildVitalsAxes(
       { k: "SCANS", val: _clampVitals(Math.log10((repo.samples || 1) + 1) / Math.log10(8000)), txt: `${repo.samples.toLocaleString()}` },
@@ -3750,13 +3742,7 @@ function drawAccountSolar(ctx, W, H, solarW, showRadar, sProj, stroke3DOrbit, tr
   ctx.save();
   ctx.beginPath(); ctx.rect(0, 0, solarW + 4, H); ctx.clip();
   drawSolarCrosshair(ctx, sunP, solarW, H, 0.22);
-
-  for (const frac of [0.46, 0.86]) {
-    const rRing = orbitMax * frac;
-    ctx.strokeStyle = `rgba(${armSpec.rgb}, 0.20)`; ctx.lineWidth = 0.85; ctx.setLineDash([3, 4]);
-    stroke3DOrbit(UNIT_RING_56, (c, sn) => sProj(c * rRing, 0, sn * rRing));
-  }
-  ctx.setLineDash([]);
+  drawSolarOrbitRings(ctx, sProj, stroke3DOrbit, armSpec.rgb, orbitMax, [0.46, 0.86], 0.20);
 
   const hits = [];
   const maxS = repos.length ? Math.max(1, repos[0].samples || 1) : 1;
@@ -3842,7 +3828,7 @@ function drawAccountSolar(ctx, W, H, solarW, showRadar, sProj, stroke3DOrbit, tr
 }
 
 function drawSolarSystem(ts) {
-  const cv = prepCanvas(_solarCanvasCache || (_solarCanvasCache = document.getElementById("solarCanvas")), 1.5);
+  const cv = prepCanvas(solarCanvasEl, 1.5);
   if (!cv) return;
   const { ctx, W, H } = cv;
   if (STATE.solar.mode === "hub") { drawHubSolar(ctx, W, H, ts); return; }
@@ -3890,10 +3876,10 @@ function drawSolarSystem(ts) {
   ctx.beginPath(); ctx.rect(0, 0, solarW + 4, H); ctx.clip();
   drawSolarCrosshair(ctx, sunP, solarW, H, 0.25);
 
-  const pData = (a && a.ok && a.planets) ? a.planets : { sz: { count: 0, bytes: 0, downloads: 0 }, fz: { count: 0, bytes: 0, downloads: 0 }, nii: { count: 0, bytes: 0, downloads: 0 } };
-  const dzObj = (a && a.ok && a.dz) ? a.dz : { count: 0, bytes: 0, downloads: 0 };
+  const pData = (a && a.ok && a.planets) ? a.planets : { sz: _EMPTY_BUCKET, fz: _EMPTY_BUCKET, nii: _EMPTY_BUCKET };
+  const dzObj = (a && a.ok && a.dz) ? a.dz : _EMPTY_BUCKET;
   const dzCount = dzObj.count || 0;
-  const metaObj = (a && a.ok && a.meta) ? a.meta : { count: 0, bytes: 0, downloads: 0, files: [] };
+  const metaObj = (a && a.ok && a.meta) ? a.meta : _EMPTY_BUCKET;
   const totFiles = Math.max(1, (a && a.ok && a.total_files) || 1);
   const maxCount = Math.max(1, pData.sz.count || 0, pData.fz.count || 0, pData.nii.count || 0, dzCount);
   const planetRadius = (cnt) => (!cnt || cnt <= 0) ? 0 : 6.5 + 14.5 * Math.sqrt(cnt / maxCount);
@@ -4094,15 +4080,13 @@ function drawSolarSystem(ts) {
   drawSolarHoverOverlay(ctx, W, H, sunP, hits, ts, showRadar ? solarW : W);
 }
 
-document.getElementById("btnCloseSolar").addEventListener("click", closeSolarCard);
-const viewPillEl = document.getElementById("viewPill");
-if (viewPillEl) viewPillEl.addEventListener("click", () => returnToOverview(false));
+onId("btnCloseSolar", "click", closeSolarCard);
+onId("viewPill", "click", () => returnToOverview(false));
 bindEscapeDismiss([
   [() => STATE.solar.open, closeSolarCard],
   [hasActiveViewFocus, () => returnToOverview(false)],
 ]);
 
-const solarCanvasEl = document.getElementById("solarCanvas");
 bind3DGestures(solarCanvasEl, {
   state: STATE.solar,
   rotAz: 0.010, rotEl: 0.009,
@@ -4211,8 +4195,6 @@ function hitTest(mx, my) {
 }
 
 // 3D Controls: left-drag / 1-finger touch rotate, middle-drag (or Shift+left-drag) pan, wheel / 2-finger pinch zoom, hover callout, click/tap select, dblclick reset
-const uniCanvas = document.getElementById("uniCanvas");
-
 function applyFdhFitReset() {
   const r = uniCanvas.getBoundingClientRect();
   const fit = computeFdhFitView(r.width, r.height);
@@ -4283,7 +4265,7 @@ document.querySelectorAll(".cat-tab").forEach(tab => {
     if (nextDom === "resources" && STATE.resources3d.length) {
       selectEntity("resource", STATE.resources3d[0].id, false);
     }
-    if (STATE.data) renderData(STATE.data);
+    if (STATE.data) renderFilteredViews(false);
   });
 });
 document.getElementById("dsSearch").addEventListener("input", (ev) => {
@@ -4346,17 +4328,14 @@ document.getElementById("btnReset").addEventListener("click", () => {
   if (prS) prS.value = "";
   returnToOverview(true, hadSearch);
 });
-const srcSelectEl = document.getElementById("srcSelect");
-if (srcSelectEl) {
-  srcSelectEl.addEventListener("change", () => {
-    STATE.activeSourceId = srcSelectEl.value;
-    STATE.solar.activePlanet = "all";
-    if (STATE.rawData) {
-      renderData(STATE.rawData);
-      refreshOpenSolarDock();
-    }
-  });
-}
+onId("srcSelect", "change", (ev) => {
+  STATE.activeSourceId = ev.target.value;
+  STATE.solar.activePlanet = "all";
+  if (STATE.rawData) {
+    renderData(STATE.rawData);
+    refreshOpenSolarDock();
+  }
+});
 // Twin mirror of ux/apps/fdh/backend.py (_SPLIT_TAG_RE / _accumulate_assets / UniverseState.get_dataset_dict)
 const _catalogCache = {};
 const _catalogPending = {};
@@ -4619,7 +4598,7 @@ async function fetchGitHubPipeline() {
 async function fetchUniverse() {
   try {
     const [rData, rSrc] = await Promise.all([
-      fetch("/assets/fdh_universe.json?v=202612132006"),
+      fetch("/assets/fdh_universe.json?v=202612152327"),
       fetch(SOURCES_JSON_URL).catch(() => null),
     ]);
     let liveSrc = null;

@@ -1,6 +1,6 @@
-/* Generated from AI-Skill/ux/kernel/ux_common.py (v2026-12-13 20:06 · kit.py · modified 2026-12-13 20:06:01) — do not hand-edit. */
+/* Generated from AI-Skill/ux/kernel/ux_common.py (v2026-12-15 23:27 · kit.py · modified 2026-12-15 23:27:44) — do not hand-edit. */
 
-const UX_ICO_MAP = {"orbit":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"2.2\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9.5\" ry=\"4\" transform=\"rotate(-24 12 12)\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9.5\" ry=\"4\" transform=\"rotate(24 12 12)\"/></svg>","reset":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"7\"/><line x1=\"12\" y1=\"2\" x2=\"12\" y2=\"5\"/><line x1=\"12\" y1=\"19\" x2=\"12\" y2=\"22\"/><line x1=\"2\" y1=\"12\" x2=\"5\" y2=\"12\"/><line x1=\"19\" y1=\"12\" x2=\"22\" y2=\"12\"/></svg>","sync":"<svg viewBox=\"0 0 24 24\"><polyline points=\"23 4 23 10 17 10\"/><polyline points=\"1 20 1 14 7 14\"/><path d=\"M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15\"/></svg>","fullscreen":"<svg viewBox=\"0 0 24 24\"><path d=\"M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3\"/></svg>","settings":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z\"/></svg>","restart":"<svg viewBox=\"0 0 24 24\"><path d=\"M23 4v6h-6\"/><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"/></svg>","search":"<svg viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"/></svg>","more":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"19\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"5\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/></svg>","sliders":"<svg viewBox=\"0 0 24 24\"><line x1=\"4\" y1=\"21\" x2=\"4\" y2=\"14\"/><line x1=\"4\" y1=\"10\" x2=\"4\" y2=\"3\"/><line x1=\"12\" y1=\"21\" x2=\"12\" y2=\"12\"/><line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"3\"/><line x1=\"20\" y1=\"21\" x2=\"20\" y2=\"16\"/><line x1=\"20\" y1=\"12\" x2=\"20\" y2=\"3\"/><line x1=\"1\" y1=\"14\" x2=\"7\" y2=\"14\"/><line x1=\"9\" y1=\"8\" x2=\"15\" y2=\"8\"/><line x1=\"17\" y1=\"16\" x2=\"23\" y2=\"16\"/></svg>","up":"<svg viewBox=\"0 0 24 24\"><line x1=\"12\" y1=\"19\" x2=\"12\" y2=\"5\"/><polyline points=\"5 12 12 5 19 12\"/></svg>","folder-plus":"<svg viewBox=\"0 0 24 24\"><path d=\"M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z\"/><line x1=\"12\" y1=\"11\" x2=\"12\" y2=\"17\"/><line x1=\"9\" y1=\"14\" x2=\"15\" y2=\"14\"/></svg>","folder-open":"<svg viewBox=\"0 0 24 24\"><path d=\"M2 6a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v2H2V6z\"/><path d=\"M2 10h20l-2 9a2 2 0 0 1-2 1H6a2 2 0 0 1-2-1l-2-9z\"/></svg>","upload":"<svg viewBox=\"0 0 24 24\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"17 8 12 3 7 8\"/><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"15\"/></svg>","cut":"<svg viewBox=\"0 0 24 24\"><circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><line x1=\"20\" y1=\"4\" x2=\"8.12\" y2=\"15.88\"/><line x1=\"14.47\" y1=\"14.48\" x2=\"20\" y2=\"20\"/><line x1=\"8.12\" y1=\"8.12\" x2=\"12\" y2=\"12\"/></svg>","copy":"<svg viewBox=\"0 0 24 24\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/></svg>","paste":"<svg viewBox=\"0 0 24 24\"><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/></svg>","trash":"<svg viewBox=\"0 0 24 24\"><polyline points=\"3 6 5 6 21 6\"/><path d=\"M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6\"/><path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2\"/></svg>","external":"<svg viewBox=\"0 0 24 24\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"/></svg>","cloud":"<svg viewBox=\"0 0 24 24\"><path d=\"M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z\"/></svg>","expand":"<svg viewBox=\"0 0 24 24\"><polyline points=\"15 3 21 3 21 9\"/><polyline points=\"9 21 3 21 3 15\"/><line x1=\"21\" y1=\"3\" x2=\"14\" y2=\"10\"/><line x1=\"3\" y1=\"21\" x2=\"10\" y2=\"14\"/></svg>","close":"<svg viewBox=\"0 0 24 24\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"/><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"/></svg>","locate":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3m0 14v3M2 12h3m14 0h3\"/><circle cx=\"12\" cy=\"12\" r=\"8\"/></svg>","pulse":"<svg viewBox=\"0 0 24 24\"><polyline points=\"22 12 18 12 15 21 9 3 6 12 2 12\"/></svg>","fly":"<svg viewBox=\"0 0 24 24\"><polygon points=\"3 11 22 2 13 21 11 13 3 11\"/></svg>","mic":"<svg viewBox=\"0 0 24 24\"><path d=\"M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><line x1=\"12\" y1=\"19\" x2=\"12\" y2=\"23\"/><line x1=\"8\" y1=\"23\" x2=\"16\" y2=\"23\"/></svg>","pause":"<svg viewBox=\"0 0 24 24\"><rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/></svg>","group":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"7\" height=\"16\" rx=\"1.5\"/><rect x=\"14\" y=\"4\" width=\"7\" height=\"16\" rx=\"1.5\"/><line x1=\"10\" y1=\"12\" x2=\"14\" y2=\"12\"/></svg>","login":"<svg viewBox=\"0 0 24 24\"><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\"/><polyline points=\"10 17 15 12 10 7\"/><line x1=\"15\" y1=\"12\" x2=\"3\" y2=\"12\"/></svg>","layout":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"9\" y1=\"3\" x2=\"9\" y2=\"21\"/></svg>","shuffle":"<svg viewBox=\"0 0 24 24\"><polyline points=\"16 3 21 3 21 8\"/><line x1=\"4\" y1=\"20\" x2=\"21\" y2=\"3\"/><polyline points=\"21 16 21 21 16 21\"/><line x1=\"15\" y1=\"15\" x2=\"21\" y2=\"21\"/><line x1=\"4\" y1=\"4\" x2=\"9\" y2=\"9\"/></svg>","check":"<svg viewBox=\"0 0 24 24\"><polyline points=\"20 6 9 17 4 12\"/></svg>","play":"<svg viewBox=\"0 0 24 24\"><polygon points=\"6 4 20 12 6 20 6 4\"/></svg>","reply":"<svg viewBox=\"0 0 24 24\"><polyline points=\"9 14 4 9 9 4\"/><path d=\"M20 20v-7a4 4 0 0 0-4-4H4\"/></svg>","send":"<svg viewBox=\"0 0 24 24\"><line x1=\"22\" y1=\"2\" x2=\"11\" y2=\"13\"/><polygon points=\"22 2 15 22 11 13 2 9 22 2\"/></svg>","sparkle":"<svg viewBox=\"0 0 24 24\"><path d=\"M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z\"/></svg>","shield":"<svg viewBox=\"0 0 24 24\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/></svg>","calendar":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/></svg>","calendar-plus":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/><line x1=\"12\" y1=\"13\" x2=\"12\" y2=\"19\"/><line x1=\"9\" y1=\"16\" x2=\"15\" y2=\"16\"/></svg>","star":"<svg viewBox=\"0 0 24 24\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg>","terminal":"<svg viewBox=\"0 0 24 24\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>","download":"<svg viewBox=\"0 0 24 24\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\"/></svg>","back":"<svg viewBox=\"0 0 24 24\"><line x1=\"19\" y1=\"12\" x2=\"5\" y2=\"12\"/><polyline points=\"12 19 5 12 12 5\"/></svg>","undo":"<svg viewBox=\"0 0 24 24\"><polyline points=\"9 14 4 9 9 4\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 0 11H11\"/></svg>","globe":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9.5\"/><ellipse cx=\"12\" cy=\"12\" rx=\"4.2\" ry=\"9.5\"/><line x1=\"2.5\" y1=\"12\" x2=\"21.5\" y2=\"12\"/></svg>","split":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><line x1=\"12\" y1=\"4\" x2=\"12\" y2=\"20\"/></svg>","volume":"<svg viewBox=\"0 0 24 24\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"/><path d=\"M15.54 8.46a5 5 0 0 1 0 7.07\"/><path d=\"M19.07 4.93a10 10 0 0 1 0 14.14\"/></svg>","volume-mute":"<svg viewBox=\"0 0 24 24\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"/><line x1=\"23\" y1=\"9\" x2=\"17\" y2=\"15\"/><line x1=\"17\" y1=\"9\" x2=\"23\" y2=\"15\"/></svg>","edit":"<svg viewBox=\"0 0 24 24\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z\"/></svg>","save":"<svg viewBox=\"0 0 24 24\"><path d=\"M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z\"/><polyline points=\"17 21 17 13 7 13 7 21\"/><polyline points=\"7 3 7 8 15 8\"/></svg>","eye":"<svg viewBox=\"0 0 24 24\"><path d=\"M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>","wrap":"<svg viewBox=\"0 0 24 24\"><line x1=\"3\" y1=\"6\" x2=\"21\" y2=\"6\"/><path d=\"M3 12h15a3 3 0 1 1 0 6h-4\"/><polyline points=\"16 16 14 18 16 20\"/><line x1=\"3\" y1=\"18\" x2=\"9\" y2=\"18\"/></svg>","users":"<svg viewBox=\"0 0 24 24\"><path d=\"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M23 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/></svg>","clock":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><polyline points=\"12 7 12 12 15.5 14\"/></svg>","chat":"<svg viewBox=\"0 0 24 24\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/></svg>","list":"<svg viewBox=\"0 0 24 24\"><line x1=\"8\" y1=\"6\" x2=\"21\" y2=\"6\"/><line x1=\"8\" y1=\"12\" x2=\"21\" y2=\"12\"/><line x1=\"8\" y1=\"18\" x2=\"21\" y2=\"18\"/><circle cx=\"4\" cy=\"6\" r=\"1\"/><circle cx=\"4\" cy=\"12\" r=\"1\"/><circle cx=\"4\" cy=\"18\" r=\"1\"/></svg>","paperclip":"<svg viewBox=\"0 0 24 24\"><path d=\"M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48\"/></svg>","home":"<svg viewBox=\"0 0 24 24\"><path d=\"M3 10.5L12 3l9 7.5\"/><path d=\"M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5\"/></svg>","music":"<svg viewBox=\"0 0 24 24\"><path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/></svg>","timeline":"<svg viewBox=\"0 0 24 24\"><line x1=\"3\" y1=\"12\" x2=\"21\" y2=\"12\"/><circle cx=\"7\" cy=\"12\" r=\"2.2\"/><circle cx=\"13\" cy=\"12\" r=\"2.2\"/><circle cx=\"19\" cy=\"12\" r=\"2.2\"/></svg>","clusters":"<svg viewBox=\"0 0 24 24\"><circle cx=\"7\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"7\" r=\"2.5\"/><circle cx=\"13\" cy=\"17\" r=\"3.5\"/></svg>","columns":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"5\" height=\"16\" rx=\"1\"/><rect x=\"9.5\" y=\"4\" width=\"5\" height=\"16\" rx=\"1\"/><rect x=\"16\" y=\"4\" width=\"5\" height=\"16\" rx=\"1\"/></svg>","unified":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"10\" width=\"18\" height=\"4\" rx=\"1\"/><rect x=\"3\" y=\"16\" width=\"18\" height=\"4\" rx=\"1\"/></svg>","image":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><polyline points=\"21 15 16 10 5 21\"/></svg>","video":"<svg viewBox=\"0 0 24 24\"><rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"/><polygon points=\"23 8 16 12 23 16 23 8\"/></svg>","bell":"<svg viewBox=\"0 0 24 24\"><path d=\"M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9\"/><path d=\"M13.73 21a2 2 0 0 1-3.46 0\"/></svg>","camera":"<svg viewBox=\"0 0 24 24\"><path d=\"M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z\"/><circle cx=\"12\" cy=\"13\" r=\"4\"/></svg>"};
+const UX_ICO_MAP = {"orbit":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"2.2\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9.5\" ry=\"4\" transform=\"rotate(-24 12 12)\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9.5\" ry=\"4\" transform=\"rotate(24 12 12)\"/></svg>","reset":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"7\"/><line x1=\"12\" y1=\"2\" x2=\"12\" y2=\"5\"/><line x1=\"12\" y1=\"19\" x2=\"12\" y2=\"22\"/><line x1=\"2\" y1=\"12\" x2=\"5\" y2=\"12\"/><line x1=\"19\" y1=\"12\" x2=\"22\" y2=\"12\"/></svg>","sync":"<svg viewBox=\"0 0 24 24\"><polyline points=\"23 4 23 10 17 10\"/><polyline points=\"1 20 1 14 7 14\"/><path d=\"M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15\"/></svg>","fullscreen":"<svg viewBox=\"0 0 24 24\"><path d=\"M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3\"/></svg>","settings":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z\"/></svg>","restart":"<svg viewBox=\"0 0 24 24\"><path d=\"M23 4v6h-6\"/><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"/></svg>","search":"<svg viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"/></svg>","more":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"19\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"5\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/></svg>","sliders":"<svg viewBox=\"0 0 24 24\"><line x1=\"4\" y1=\"21\" x2=\"4\" y2=\"14\"/><line x1=\"4\" y1=\"10\" x2=\"4\" y2=\"3\"/><line x1=\"12\" y1=\"21\" x2=\"12\" y2=\"12\"/><line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"3\"/><line x1=\"20\" y1=\"21\" x2=\"20\" y2=\"16\"/><line x1=\"20\" y1=\"12\" x2=\"20\" y2=\"3\"/><line x1=\"1\" y1=\"14\" x2=\"7\" y2=\"14\"/><line x1=\"9\" y1=\"8\" x2=\"15\" y2=\"8\"/><line x1=\"17\" y1=\"16\" x2=\"23\" y2=\"16\"/></svg>","up":"<svg viewBox=\"0 0 24 24\"><line x1=\"12\" y1=\"19\" x2=\"12\" y2=\"5\"/><polyline points=\"5 12 12 5 19 12\"/></svg>","folder-plus":"<svg viewBox=\"0 0 24 24\"><path d=\"M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z\"/><line x1=\"12\" y1=\"11\" x2=\"12\" y2=\"17\"/><line x1=\"9\" y1=\"14\" x2=\"15\" y2=\"14\"/></svg>","folder-open":"<svg viewBox=\"0 0 24 24\"><path d=\"M2 6a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v2H2V6z\"/><path d=\"M2 10h20l-2 9a2 2 0 0 1-2 1H6a2 2 0 0 1-2-1l-2-9z\"/></svg>","upload":"<svg viewBox=\"0 0 24 24\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"17 8 12 3 7 8\"/><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"15\"/></svg>","cut":"<svg viewBox=\"0 0 24 24\"><circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><line x1=\"20\" y1=\"4\" x2=\"8.12\" y2=\"15.88\"/><line x1=\"14.47\" y1=\"14.48\" x2=\"20\" y2=\"20\"/><line x1=\"8.12\" y1=\"8.12\" x2=\"12\" y2=\"12\"/></svg>","copy":"<svg viewBox=\"0 0 24 24\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/></svg>","paste":"<svg viewBox=\"0 0 24 24\"><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/></svg>","clip":"<svg viewBox=\"0 0 24 24\"><path d=\"M9 3h6a1 1 0 0 1 1 1v2H8V4a1 1 0 0 1 1-1z\"/><path d=\"M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6\"/><path d=\"M16 5h2a2 2 0 0 1 2 2v4\"/><path d=\"M8 10h7M8 14h4\"/><path d=\"M14 16h7m-2-2 2 2-2 2\"/><path d=\"M21 20h-7m2-2-2 2 2 2\"/></svg>","trash":"<svg viewBox=\"0 0 24 24\"><polyline points=\"3 6 5 6 21 6\"/><path d=\"M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6\"/><path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2\"/></svg>","external":"<svg viewBox=\"0 0 24 24\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"/></svg>","cloud":"<svg viewBox=\"0 0 24 24\"><path d=\"M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z\"/></svg>","expand":"<svg viewBox=\"0 0 24 24\"><polyline points=\"15 3 21 3 21 9\"/><polyline points=\"9 21 3 21 3 15\"/><line x1=\"21\" y1=\"3\" x2=\"14\" y2=\"10\"/><line x1=\"3\" y1=\"21\" x2=\"10\" y2=\"14\"/></svg>","close":"<svg viewBox=\"0 0 24 24\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"/><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"/></svg>","locate":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3m0 14v3M2 12h3m14 0h3\"/><circle cx=\"12\" cy=\"12\" r=\"8\"/></svg>","pulse":"<svg viewBox=\"0 0 24 24\"><polyline points=\"22 12 18 12 15 21 9 3 6 12 2 12\"/></svg>","fly":"<svg viewBox=\"0 0 24 24\"><polygon points=\"3 11 22 2 13 21 11 13 3 11\"/></svg>","mic":"<svg viewBox=\"0 0 24 24\"><path d=\"M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><line x1=\"12\" y1=\"19\" x2=\"12\" y2=\"23\"/><line x1=\"8\" y1=\"23\" x2=\"16\" y2=\"23\"/></svg>","pause":"<svg viewBox=\"0 0 24 24\"><rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/></svg>","group":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"7\" height=\"16\" rx=\"1.5\"/><rect x=\"14\" y=\"4\" width=\"7\" height=\"16\" rx=\"1.5\"/><line x1=\"10\" y1=\"12\" x2=\"14\" y2=\"12\"/></svg>","login":"<svg viewBox=\"0 0 24 24\"><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\"/><polyline points=\"10 17 15 12 10 7\"/><line x1=\"15\" y1=\"12\" x2=\"3\" y2=\"12\"/></svg>","layout":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"9\" y1=\"3\" x2=\"9\" y2=\"21\"/></svg>","shuffle":"<svg viewBox=\"0 0 24 24\"><polyline points=\"16 3 21 3 21 8\"/><line x1=\"4\" y1=\"20\" x2=\"21\" y2=\"3\"/><polyline points=\"21 16 21 21 16 21\"/><line x1=\"15\" y1=\"15\" x2=\"21\" y2=\"21\"/><line x1=\"4\" y1=\"4\" x2=\"9\" y2=\"9\"/></svg>","check":"<svg viewBox=\"0 0 24 24\"><polyline points=\"20 6 9 17 4 12\"/></svg>","play":"<svg viewBox=\"0 0 24 24\"><polygon points=\"6 4 20 12 6 20 6 4\"/></svg>","reply":"<svg viewBox=\"0 0 24 24\"><polyline points=\"9 14 4 9 9 4\"/><path d=\"M20 20v-7a4 4 0 0 0-4-4H4\"/></svg>","send":"<svg viewBox=\"0 0 24 24\"><line x1=\"22\" y1=\"2\" x2=\"11\" y2=\"13\"/><polygon points=\"22 2 15 22 11 13 2 9 22 2\"/></svg>","sparkle":"<svg viewBox=\"0 0 24 24\"><path d=\"M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z\"/></svg>","calendar":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/></svg>","calendar-plus":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/><line x1=\"12\" y1=\"13\" x2=\"12\" y2=\"19\"/><line x1=\"9\" y1=\"16\" x2=\"15\" y2=\"16\"/></svg>","star":"<svg viewBox=\"0 0 24 24\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg>","terminal":"<svg viewBox=\"0 0 24 24\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>","download":"<svg viewBox=\"0 0 24 24\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\"/></svg>","back":"<svg viewBox=\"0 0 24 24\"><line x1=\"19\" y1=\"12\" x2=\"5\" y2=\"12\"/><polyline points=\"12 19 5 12 12 5\"/></svg>","undo":"<svg viewBox=\"0 0 24 24\"><polyline points=\"9 14 4 9 9 4\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 0 11H11\"/></svg>","globe":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9.5\"/><ellipse cx=\"12\" cy=\"12\" rx=\"4.2\" ry=\"9.5\"/><line x1=\"2.5\" y1=\"12\" x2=\"21.5\" y2=\"12\"/></svg>","split":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><line x1=\"12\" y1=\"4\" x2=\"12\" y2=\"20\"/></svg>","volume":"<svg viewBox=\"0 0 24 24\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"/><path d=\"M15.54 8.46a5 5 0 0 1 0 7.07\"/><path d=\"M19.07 4.93a10 10 0 0 1 0 14.14\"/></svg>","volume-mute":"<svg viewBox=\"0 0 24 24\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"/><line x1=\"23\" y1=\"9\" x2=\"17\" y2=\"15\"/><line x1=\"17\" y1=\"9\" x2=\"23\" y2=\"15\"/></svg>","edit":"<svg viewBox=\"0 0 24 24\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z\"/></svg>","save":"<svg viewBox=\"0 0 24 24\"><path d=\"M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z\"/><polyline points=\"17 21 17 13 7 13 7 21\"/><polyline points=\"7 3 7 8 15 8\"/></svg>","eye":"<svg viewBox=\"0 0 24 24\"><path d=\"M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>","wrap":"<svg viewBox=\"0 0 24 24\"><line x1=\"3\" y1=\"6\" x2=\"21\" y2=\"6\"/><path d=\"M3 12h15a3 3 0 1 1 0 6h-4\"/><polyline points=\"16 16 14 18 16 20\"/><line x1=\"3\" y1=\"18\" x2=\"9\" y2=\"18\"/></svg>","users":"<svg viewBox=\"0 0 24 24\"><path d=\"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M23 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/></svg>","clock":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><polyline points=\"12 7 12 12 15.5 14\"/></svg>","chat":"<svg viewBox=\"0 0 24 24\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/></svg>","list":"<svg viewBox=\"0 0 24 24\"><line x1=\"8\" y1=\"6\" x2=\"21\" y2=\"6\"/><line x1=\"8\" y1=\"12\" x2=\"21\" y2=\"12\"/><line x1=\"8\" y1=\"18\" x2=\"21\" y2=\"18\"/><circle cx=\"4\" cy=\"6\" r=\"1\"/><circle cx=\"4\" cy=\"12\" r=\"1\"/><circle cx=\"4\" cy=\"18\" r=\"1\"/></svg>","paperclip":"<svg viewBox=\"0 0 24 24\"><path d=\"M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48\"/></svg>","home":"<svg viewBox=\"0 0 24 24\"><path d=\"M3 10.5L12 3l9 7.5\"/><path d=\"M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5\"/></svg>","music":"<svg viewBox=\"0 0 24 24\"><path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/></svg>","timeline":"<svg viewBox=\"0 0 24 24\"><line x1=\"3\" y1=\"12\" x2=\"21\" y2=\"12\"/><circle cx=\"7\" cy=\"12\" r=\"2.2\"/><circle cx=\"13\" cy=\"12\" r=\"2.2\"/><circle cx=\"19\" cy=\"12\" r=\"2.2\"/></svg>","clusters":"<svg viewBox=\"0 0 24 24\"><circle cx=\"7\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"7\" r=\"2.5\"/><circle cx=\"13\" cy=\"17\" r=\"3.5\"/></svg>","image":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><polyline points=\"21 15 16 10 5 21\"/></svg>","video":"<svg viewBox=\"0 0 24 24\"><rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"/><polygon points=\"23 8 16 12 23 16 23 8\"/></svg>","camera":"<svg viewBox=\"0 0 24 24\"><path d=\"M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z\"/><circle cx=\"12\" cy=\"13\" r=\"4\"/></svg>","plus":"<svg viewBox=\"0 0 24 24\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"/><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>","minus":"<svg viewBox=\"0 0 24 24\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>","chevron-down":"<svg viewBox=\"0 0 24 24\"><polyline points=\"6 9 12 15 18 9\"/></svg>","chevron-right":"<svg viewBox=\"0 0 24 24\"><polyline points=\"9 18 15 12 9 6\"/></svg>","chevron-left":"<svg viewBox=\"0 0 24 24\"><polyline points=\"15 18 9 12 15 6\"/></svg>","folder":"<svg viewBox=\"0 0 24 24\"><path d=\"M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z\"/></svg>","file":"<svg viewBox=\"0 0 24 24\"><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><polyline points=\"14 2 14 8 20 8\"/></svg>","lock":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/></svg>","unlock":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 9.9-1\"/></svg>","menu":"<svg viewBox=\"0 0 24 24\"><line x1=\"3\" y1=\"6\" x2=\"21\" y2=\"6\"/><line x1=\"3\" y1=\"12\" x2=\"21\" y2=\"12\"/><line x1=\"3\" y1=\"18\" x2=\"21\" y2=\"18\"/></svg>","filter":"<svg viewBox=\"0 0 24 24\"><polygon points=\"22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3\"/></svg>","link":"<svg viewBox=\"0 0 24 24\"><path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/></svg>","phone":"<svg viewBox=\"0 0 24 24\"><rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\"/><line x1=\"12\" y1=\"18\" x2=\"12.01\" y2=\"18\"/></svg>","bell":"<svg viewBox=\"0 0 24 24\"><path d=\"M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9\"/><path d=\"M13.73 21a2 2 0 0 1-3.46 0\"/></svg>","mail":"<svg viewBox=\"0 0 24 24\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><polyline points=\"22 6 12 13 2 6\"/></svg>"};
 function uxIco(name, sz) {
   const raw = UX_ICO_MAP[name];
   if (!raw) return '';
@@ -87,6 +87,7 @@ window.addEventListener("message", (ev) => {
   if (ev.origin !== location.origin || !ev.data) return;
   if (ev.data.type === "cb-hide") return _uxPollNotify("onHide", false);
   if (ev.data.type === "cb-chrome") return _uxPollNotify("onShow", true);
+  if (ev.data.type === "cb-blur") return _uxPollNotify("reschedule", false);
   if (ev.data.type !== "cb-wake") return;
   _uxActHost().__UX_LAST_ACT__ = Date.now();
   _uxPollNotify("onShow", false);
@@ -97,7 +98,13 @@ document.addEventListener("visibilitychange", () => {
   else _uxPollNotify("onHide", false);
 });
 window.addEventListener("focus", () => { if (!isViewportHidden()) uxMarkActive(true); });
-window.addEventListener("blur", () => _uxPollNotify("reschedule", false));
+window.addEventListener("blur", () => {
+  _uxPollNotify("reschedule", false);
+  if (window.top === window) {
+    const fr = document.querySelector(".cb-frame.active");
+    if (fr && fr.contentWindow) try { fr.contentWindow.postMessage({ type: "cb-blur" }, location.origin); } catch (e) {}
+  }
+});
 let _uxWasHidden = isViewportHidden();
 window.addEventListener("resize", () => {
   const hidden = isViewportHidden();
@@ -125,30 +132,58 @@ function bindVisibilityWake(onWake, opts = {}) {
   });
   _UX_WAKE_HOOKS.add(fire);
 }
-function startVisibilityRaf(drawFn, onPause) {
-  let rafId = 0;
-  const tick = (ts) => {
-    rafId = 0;
-    if (isViewportHidden()) { if (onPause) onPause(); return; }
-    drawFn(ts);
-    if (!isViewportHidden()) rafId = requestAnimationFrame(tick);
-    else if (onPause) onPause();
+function uxCapMapSet(map, key, val, maxSize) {
+  if (map.size >= maxSize && !map.has(key)) map.delete(map.keys().next().value);
+  map.set(key, val);
+  return val;
+}
+function startVisibilityRaf(drawFn, onPause, opts = {}) {
+  const { idleSleepMs = 0, blurSleepMs = 0, unfocusedFps = 0, isActive = null, shouldSleep = null } = opts;
+  const unfocusedMinMs = unfocusedFps > 0 ? 1000 / unfocusedFps : 0;
+  let rafId = 0, lastDrawTs = 0, sleeping = false, blurSince = 0, forceOnce = false;
+  const canSleep = (ts, active) => {
+    if (active) return false;
+    if (shouldSleep && shouldSleep(ts)) return true;
+    if (idleSleepMs > 0 && uxIdleMs() >= idleSleepMs) return true;
+    if (!blurSleepMs) return false;
+    if (isAppFocused()) { blurSince = 0; return false; }
+    const now = ts || performance.now();
+    if (!blurSince) blurSince = now;
+    return (now - blurSince) >= blurSleepMs;
   };
-  const wake = () => { if (!rafId && !isViewportHidden()) rafId = requestAnimationFrame(tick); };
-  const hide = () => {
+  const stopRaf = (asSleep) => {
     if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    sleeping = asSleep;
     if (onPause) onPause();
   };
+  const tick = (ts) => {
+    rafId = 0;
+    const active = Boolean(isActive && isActive(ts));
+    if (isViewportHidden() || (!forceOnce && canSleep(ts, active))) { stopRaf(true); return; }
+    const minMs = active || !unfocusedMinMs || isAppFocused() ? 0 : unfocusedMinMs;
+    if (forceOnce || !lastDrawTs || !minMs || (ts - lastDrawTs) >= minMs) {
+      lastDrawTs = ts;
+      forceOnce = false;
+      drawFn(ts);
+    }
+    if (!isViewportHidden() && !canSleep(ts, active)) rafId = requestAnimationFrame(tick);
+    else stopRaf(true);
+  };
+  const wake = () => {
+    sleeping = false; blurSince = 0; lastDrawTs = 0; forceOnce = true;
+    if (!rafId && !isViewportHidden()) rafId = requestAnimationFrame(tick);
+  };
   const poller = {
-    wake,
-    onShow: wake,
-    onHide: hide,
-    reschedule() {},
-    isSleeping() { return false; },
+    wake, onShow: wake, onHide: () => stopRaf(false),
+    reschedule() {
+      if (isAppFocused()) { blurSince = 0; if (sleeping) wake(); }
+      else if (!blurSince) blurSince = performance.now();
+    },
+    isSleeping() { return sleeping; },
   };
   _UX_POLLERS.add(poller);
   wake();
-  return { wake, stop() { hide(); _UX_POLLERS.delete(poller); } };
+  return { wake, stop() { stopRaf(false); _UX_POLLERS.delete(poller); } };
 }
 function createAdaptivePoller(fn, opts = {}) {
   const local = isLocalOrigin();
@@ -160,8 +195,7 @@ function createAdaptivePoller(fn, opts = {}) {
 
   const isHidden = () => (opts.hidden ? Boolean(opts.hidden()) : isViewportHidden());
   const computeDelay = () => {
-    if (local) return Math.max(500, readMs(opts.localMs, 5000));
-    const base = Math.max(1000, readMs(opts.remoteMs, readMs(opts.localMs, 30000)));
+    const base = Math.max(500, local ? readMs(opts.localMs, 5000) : readMs(opts.remoteMs, readMs(opts.localMs, 30000)));
     const idle = uxIdleMs();
     const focused = isAppFocused();
     if (idle >= sleepAfterMs || (!focused && idle >= activeIdleMs)) return 0;
@@ -185,7 +219,7 @@ function createAdaptivePoller(fn, opts = {}) {
     if (stopped || isHidden()) { sleeping = true; return; }
     const now = Date.now();
     if (isWake && lastRun && (now - lastRun) < wakeMinMs) { schedule(); return; }
-    if (!isWake && !local && computeDelay() <= 0) { sleeping = true; return; }
+    if (!isWake && computeDelay() <= 0) { sleeping = true; return; }
     if (inFlight) { schedule(); return; }
     inFlight = true;
     lastRun = now;
@@ -228,7 +262,6 @@ function createManagedSSE(url, opts = {}) {
 
   const sleepRemainMs = () => {
     if (stopped || isViewportHidden()) return 0;
-    if (local) return -1;
     const idle = uxIdleMs();
     const ms = Math.min(sleepAfterMs - idle, isAppFocused() ? Infinity : activeIdleMs - idle);
     return Math.max(0, ms);
@@ -237,7 +270,7 @@ function createManagedSSE(url, opts = {}) {
   const clearIdleTimer = () => { if (idleGuard) { clearTimeout(idleGuard); idleGuard = 0; } };
   const armIdleSleep = () => {
     clearIdleTimer();
-    if (local || !es) return;
+    if (!es) return;
     const rem = sleepRemainMs();
     if (rem <= 0) return closeES();
     idleGuard = setTimeout(() => { idleGuard = 0; armIdleSleep(); }, Math.min(rem + 250, 600000));
@@ -466,6 +499,7 @@ function ensureMobileUXStyle(scope = "") {
     ${u}[data-ux-device="phone"] .ux-mdock { flex: 0 0 41%; min-height: 158px; }
     ${u} .ux-mdock.ux-mdock-collapsed { flex: 0 0 auto !important; min-height: 0 !important; }
     ${u} .ux-mdock.ux-mdock-collapsed :is(.ux-mbar, .ux-mbody) { display: none !important; }
+    ${u} .ux-mgrid.ux-mgrid-collapsed > .ux-mstage { flex: 1 1 auto !important; min-height: 185px !important; }
     ${h} .ux-mdock { flex: 0 0 42%; min-width: 230px; max-width: 440px; }
     ${h}[data-ux-device="phone"] .ux-mdock { flex: 0 0 44%; min-width: 220px; max-width: 390px; }
     ${m} .ux-mdock.ux-mdock-expanded {
@@ -491,6 +525,7 @@ function ensureMobileUXStyle(scope = "") {
       cursor: ns-resize; touch-action: none; user-select: none; -webkit-user-select: none;
     }
     ${u} .ux-mhandle { display: flex; }
+    ${u}[data-ux-device="phone"] .ux-mhandle { min-height: 24px; padding: 4px 10px; }
     ${u} .ux-mdock.ux-mdock-collapsed .ux-mhandle { min-height: 24px; padding: 4px 10px; border-bottom: 0; }
     .ux-mgrip {
       width: 36px; height: 3.5px; border-radius: 999px;
@@ -534,7 +569,9 @@ function ensureMobileUXStyle(scope = "") {
       background: var(--pink-soft, var(--accent-soft, rgba(37,99,235,0.08)));
     }
     .ux-mfs-btn:active { background: var(--pink-soft, var(--accent-soft, rgba(37,99,235,0.12))); }
-    .ux-mdock.ux-mdock-expanded .ux-mfs-btn { padding: 0 9px; min-height: 28px; }
+    .ux-mdock.ux-mdock-expanded .ux-mfs-btn { padding: 0 10px; min-height: var(--ux-btn-h, 36px); }
+    ${ps}.ux-mfs-btn { min-width: var(--ux-btn-h, 36px); min-height: var(--ux-btn-h, 36px); padding: 0 10px; font-size: 11px; }
+    ${ps}.ux-mfs-btn svg { width: 15px; height: 15px; }
     .ux-mtab {
       position: relative; flex: 0 0 auto; font-family: var(--mono); font-size: 9px; font-weight: 800;
       letter-spacing: 0.03em; padding: 4px 7px; border: 1px solid transparent; background: transparent;
@@ -545,6 +582,7 @@ function ensureMobileUXStyle(scope = "") {
       color: var(--pink, var(--accent, #2563eb)); border-color: var(--pink, var(--accent, #2563eb));
       background: var(--pink-soft, var(--accent-soft, rgba(37,99,235,0.08)));
     }
+    ${ps}.ux-mtab { min-height: var(--ux-btn-h-sm, 32px); padding: 4px 10px; font-size: 11px; border-radius: 6px; letter-spacing: 0.01em; }
     .ux-mbody { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; position: relative; }
     .ux-mdock.ux-mdock-expanded .ux-mbody { overscroll-behavior: contain; }
     .ux-mbody > * { display: none !important; }
@@ -561,7 +599,7 @@ function ensureMobileUXStyle(scope = "") {
     }
     ${ms}.topbar { flex-wrap: nowrap; overflow: hidden; padding-bottom: 0; gap: 5px; }
     ${ms}.topbar :is(.top-l, .top-r) { flex-shrink: 0; }
-    ${ms}.topbar .top-c { flex: 1 1 auto; min-width: 0; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    ${ms}.topbar .top-c { flex: 1 1 auto; min-width: 0; justify-content: flex-start; overflow: hidden; }
     ${ms}.topbar .top-c::-webkit-scrollbar { display: none; }
     ${ms}.tb-pop {
       position: fixed !important; top: max(38px, calc(env(safe-area-inset-top) + 34px));
@@ -590,8 +628,9 @@ function ensureMobileUXStyle(scope = "") {
     html[data-ux-device="tablet"] ${s}.counter-card { width: 175px; padding: 4px 7px; }
     html[data-ux-device="tablet"] ${s}.counter-card .big { font-size: 18px; }
     html[data-ux-device="tablet"] ${s}.spotlight-card { width: 255px; padding: 4px 7px; }
-    ${ms}.btn { padding: 3px 7px; font-size: 9.5px; flex-shrink: 0; }
-    ${ms}.btn.ibtn { padding: 0 4px; }
+    ${ms}.btn { min-height: var(--ux-btn-h, 36px); padding: var(--ux-btn-pad, 0 12px); font-size: var(--ux-btn-fs, 12px); border-radius: var(--ux-btn-r, 8px); flex-shrink: 0; }
+    ${ms}.btn.mini { min-height: var(--ux-btn-h-sm, 32px); padding: var(--ux-btn-pad-sm, 0 9px); font-size: var(--ux-btn-fs-sm, 11px); border-radius: 7px; }
+    ${ms}.btn.ibtn { min-width: var(--ux-btn-h, 36px); min-height: var(--ux-btn-h, 36px); height: var(--ux-btn-h, 36px); padding: 0 8px; }
   `;
   document.head.appendChild(st);
 }
@@ -673,6 +712,7 @@ function initResponsiveUX(cfg) {
     const isExp = want === "expanded";
     dockEl.classList.toggle("ux-mdock-expanded", isExp);
     dockEl.classList.toggle("ux-mdock-collapsed", want === "collapsed");
+    gridEl.classList.toggle("ux-mgrid-collapsed", want === "collapsed");
     if (isExp) document.documentElement.setAttribute("data-ux-dock-fs", "1");
     else document.documentElement.removeAttribute("data-ux-dock-fs");
     if (prev !== "expanded" && isExp) {
@@ -1077,10 +1117,197 @@ function initUXTooltips() {
     hideTip();
   }, true);
 }
-if (typeof document !== "undefined") {
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initUXTooltips, { once: true });
-  else initUXTooltips();
+function _uxOnReady(fn) {
+  if (typeof document === "undefined") return;
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn, { once: true });
+  else fn();
 }
+_uxOnReady(initUXTooltips);
+/* Priority+ Mobile Overflow Dropdown: moves overflowing topbar/toolbar controls into a labeled dropdown (no horizontal scrolling) */
+const _UX_OV_BARS = [];
+const _UX_OV_RIGHT_SEL = ":scope > .top-r, :scope > .tb-r, :scope > .ag-top-r";
+function _uxOvLabel(el, txtEl) {
+  const txt = ((txtEl || el).textContent || "").replace(/\s+/g, " ").trim();
+  if (txt && txt.length > 1 && !/^[×✕⋮⋯+−-]+$/.test(txt)) return "";
+  const raw = el.getAttribute("aria-label") || el.getAttribute("title") || el.getAttribute("data-ux-tip") || "";
+  return raw.replace(/\s*\([^)]*\)\s*/g, " ").split(/[·:—–]/)[0].trim().slice(0, 28);
+}
+function _uxTagOvLbl(el) {
+  const target = el.matches(".cat-tab") ? (el.querySelector(".lbl") || el) : el;
+  const lbl = _uxOvLabel(el, target);
+  if (lbl) target.setAttribute("data-ux-ov-lbl", lbl);
+}
+function _uxIsMobOvMode() {
+  const r = document.documentElement;
+  return (window.innerWidth || 1280) <= 900 || r.getAttribute("data-cb-tall-bar") === "1" || r.getAttribute("data-ux-device") === "phone";
+}
+function attachUXOverflowBar(bar) {
+  if (!bar || bar.__uxOvState) return null;
+  const isExp = bar.classList.contains("exp-toolbar");
+  const ovBtn = document.createElement("button");
+  ovBtn.type = "button";
+  ovBtn.className = "ux-ov-btn";
+  ovBtn.setAttribute("aria-label", "More controls");
+  ovBtn.setAttribute("aria-expanded", "false");
+  ovBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg><span class="ux-ov-cnt">0</span>';
+  const cntEl = ovBtn.querySelector(".ux-ov-cnt");
+  const pop = document.createElement("div");
+  pop.className = "ux-ov-pop";
+  pop.setAttribute("role", "menu");
+  document.body.appendChild(pop);
+
+  const moved = [];
+  let rafId = 0, busy = false, lastW = -1;
+
+  const setOpen = (on) => {
+    pop.classList.toggle("open", on);
+    ovBtn.classList.toggle("open", on);
+    ovBtn.setAttribute("aria-expanded", on ? "true" : "false");
+  };
+  const closePop = () => setOpen(false);
+  const posPop = () => {
+    const br = ovBtn.getBoundingClientRect(), tr = bar.getBoundingClientRect();
+    const vw = window.innerWidth || 390, vh = window.innerHeight || 800;
+    const popW = Math.min(pop.offsetWidth || 264, vw - 16);
+    const leftPx = Math.max(8, Math.min(vw - popW - 8, Math.round(br.right - popW)));
+    const topEdge = Math.min(br.top, tr.top), botEdge = Math.max(br.bottom, tr.bottom);
+    const below = vh - botEdge - 12, above = topEdge - 12;
+    pop.style.left = leftPx + "px";
+    pop.style.right = "auto";
+    if (below < 200 && above > below) {
+      pop.style.top = "auto";
+      pop.style.bottom = Math.max(8, Math.round(vh - topEdge + 6)) + "px";
+      pop.style.maxHeight = Math.max(120, Math.round(above)) + "px";
+    } else {
+      const topPx = Math.max(8, Math.min(vh - 140, Math.round(botEdge + 6)));
+      pop.style.bottom = "auto";
+      pop.style.top = topPx + "px";
+      pop.style.maxHeight = Math.max(120, vh - topPx - 12) + "px";
+    }
+  };
+  const restoreAll = () => {
+    while (moved.length) {
+      const { el, anchor } = moved.pop();
+      el.removeAttribute("data-ux-ov-lbl");
+      if (el.querySelectorAll) el.querySelectorAll("[data-ux-ov-lbl]").forEach(x => x.removeAttribute("data-ux-ov-lbl"));
+      if (anchor && anchor.parentNode) { anchor.parentNode.insertBefore(el, anchor); anchor.remove(); }
+    }
+    ovBtn.classList.remove("has-items");
+    cntEl.textContent = "0";
+    closePop();
+  };
+  const isPinned = (el) => (
+    !el || el === ovBtn || el.hasAttribute("data-ux-pin")
+    || el.matches(".brand, .tb-pop, .tb-div, .spacer, script, style, #btnTopMore, #btnToggleSide, #btnCloseReader, .mob-back, .cb-mob-seg, .rh-reply-btn, #expFilter")
+  );
+  const isVis = (el) => {
+    if (!el || el.nodeType !== 1 || el.hidden) return false;
+    const cs = getComputedStyle(el);
+    return cs.display !== "none" && cs.visibility !== "hidden";
+  };
+  const collectCandidates = () => {
+    const out = [];
+    const addRev = (parent) => {
+      if (!parent || !isVis(parent)) return;
+      for (let i = parent.children.length - 1; i >= 0; i--) {
+        const c = parent.children[i];
+        if (!isPinned(c) && isVis(c)) out.push(c);
+      }
+    };
+    if (isExp) { addRev(bar.querySelector(".exp-tb-l")); return out; }
+    const groups = [
+      bar.querySelector(":scope > .top-c, :scope > .ag-top-c"),
+      bar.querySelector(_UX_OV_RIGHT_SEL),
+      bar.querySelector(":scope > .top-l, :scope > .tb-l, :scope > .ag-top-l"),
+    ].filter(Boolean);
+    if (groups.length) groups.forEach(addRev);
+    else addRev(bar);
+    return out;
+  };
+  const isOverflowing = () => {
+    if (bar.clientWidth <= 0) return false;
+    if (bar.scrollWidth > bar.clientWidth + 2) return true;
+    const maxR = bar.getBoundingClientRect().right - (parseFloat(getComputedStyle(bar).paddingRight) || 0) + 2;
+    for (const c of bar.children) {
+      if (!isVis(c) || c.classList.contains("tb-pop")) continue;
+      if (c.scrollWidth > c.clientWidth + 2 || c.getBoundingClientRect().right > maxR) return true;
+    }
+    return false;
+  };
+  let mo = null;
+  const layoutNow = () => {
+    rafId = 0;
+    const mob = _uxIsMobOvMode();
+    if (busy || (mob && pop.classList.contains("open"))) return;
+    busy = true;
+    try {
+      restoreAll();
+      lastW = bar.clientWidth;
+      if (!mob || !isVis(bar) || !isOverflowing()) return;
+
+      const host = (isExp ? bar.querySelector(".exp-tb-l") : bar.querySelector(_UX_OV_RIGHT_SEL)) || bar;
+      const moreBtn = host.querySelector(":scope > #btnTopMore");
+      if (moreBtn) host.insertBefore(ovBtn, moreBtn);
+      else host.appendChild(ovBtn);
+      ovBtn.classList.add("has-items");
+
+      for (const el of collectCandidates()) {
+        if (!isOverflowing()) break;
+        const anchor = document.createComment("ux-ov");
+        el.parentNode.insertBefore(anchor, el);
+        if (el.matches("button, a, .cat-tab")) _uxTagOvLbl(el);
+        else if (!el.matches(".tb-search, .acct-box") && el.querySelectorAll) {
+          el.querySelectorAll("button, a, .cat-tab").forEach(_uxTagOvLbl);
+        }
+        pop.insertBefore(el, pop.firstChild);
+        moved.push({ el, anchor });
+      }
+      if (!moved.length) { ovBtn.classList.remove("has-items"); return; }
+      cntEl.textContent = String(moved.length);
+    } finally {
+      if (mo) mo.takeRecords();
+      busy = false;
+    }
+  };
+  const schedule = () => { if (!busy && !rafId) rafId = requestAnimationFrame(layoutNow); };
+
+  ovBtn.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    const willOpen = !pop.classList.contains("open");
+    _UX_OV_BARS.forEach(s => s.closePop());
+    if (willOpen) { setOpen(true); posPop(); }
+  });
+  pop.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    const hit = ev.target && ev.target.closest && ev.target.closest("button, a.btn, .cat-tab");
+    if (hit && !hit.closest(".seg, .recv-seg, .acct-box")) setTimeout(closePop, 0);
+  });
+
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(() => { if (bar.clientWidth !== lastW) schedule(); }).observe(bar);
+  }
+  if (typeof MutationObserver !== "undefined") {
+    mo = new MutationObserver((muts) => {
+      if (busy || pop.classList.contains("open")) return;
+      if (muts.every(m => m.target === ovBtn || ovBtn.contains(m.target))) return;
+      schedule();
+    });
+    mo.observe(bar, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "class", "hidden"] });
+  }
+  const state = { bar, ovBtn, pop, schedule, closePop };
+  bar.__uxOvState = state;
+  _UX_OV_BARS.push(state);
+  schedule();
+  return state;
+}
+function initUXOverflowBars() {
+  document.querySelectorAll('.topbar, header.top, .ag-topbar, .exp-toolbar, .reader-hdr .rh-tools, [data-ux-overflow="1"]').forEach(attachUXOverflowBar);
+  window.addEventListener("resize", () => _UX_OV_BARS.forEach(s => s.schedule()), { passive: true });
+  document.addEventListener("click", () => _UX_OV_BARS.forEach(s => s.closePop()));
+  document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") _UX_OV_BARS.forEach(s => s.closePop()); });
+}
+window.refreshUXOverflowBars = () => _UX_OV_BARS.forEach(s => s.schedule());
+_uxOnReady(initUXOverflowBars);
 function enhanceTopbarPopover(btn, menu, closeFn, title = "SETTINGS") {
   if (!btn || !menu) return () => {};
   if (!menu.querySelector(".tb-pop-mhdr")) {
@@ -1232,75 +1459,50 @@ function bindEscapeDismiss(steps, opts = {}) {
     }
   });
 }
-function bindArmedAction(btn, opts = {}) {
-  const el = typeof btn === "string" ? document.getElementById(btn) : btn;
-  if (!el) return null;
-  let armed = false, tm = null;
-  const lbl = opts.labelEl || el.querySelector("span") || el;
-  const idle = opts.idleLabel != null ? opts.idleLabel : lbl.innerHTML;
-  const cls = opts.armClass || "confirm-warn";
-  const setIdle = () => {
-    if (typeof idle === "string" && idle.trim().startsWith("<")) lbl.innerHTML = idle;
-    else lbl.textContent = idle;
-  };
-  const disarm = () => { clearTimeout(tm); tm = null; armed = false; el.classList.remove(cls); setIdle(); };
-  el.addEventListener("click", async (ev) => {
-    if (typeof opts.beforeArm === "function" && !opts.beforeArm(ev)) return;
-    if (!armed) {
-      armed = true; el.classList.add(cls); lbl.textContent = opts.armLabel || "Confirm?";
-      tm = setTimeout(disarm, opts.timeoutMs || 3500);
-      return;
-    }
-    disarm();
-    if (typeof opts.onConfirm === "function") await opts.onConfirm(ev, el, lbl);
-  });
-  return { disarm };
-}
 function bindTwoStepRestart(btn, opts) {
   if (!btn) return;
   const lblEl = btn.querySelector("span") || btn;
-  bindArmedAction(btn, {
-    labelEl: lblEl,
-    idleLabel: opts.idleLabel || (lblEl.textContent || "Restart Server").trim(),
-    armLabel: "Confirm Restart?",
-    onConfirm: async () => {
-      lblEl.textContent = "Restarting...";
-      btn.disabled = true;
-      if (opts.onRestarting) opts.onRestarting();
-      let oldBoot = opts.getBootId ? (opts.getBootId() || "") : "";
+  const idle = opts.idleLabel || (lblEl.textContent || "Restart Server").trim();
+  let armed = false, tm = null;
+  const disarm = () => { clearTimeout(tm); tm = null; armed = false; btn.classList.remove("confirm-warn"); lblEl.textContent = idle; };
+  btn.addEventListener("click", async () => {
+    if (!armed) {
+      armed = true; btn.classList.add("confirm-warn"); lblEl.textContent = "Confirm Restart?";
+      tm = setTimeout(disarm, 3500);
+      return;
+    }
+    disarm();
+    lblEl.textContent = "Restarting...";
+    btn.disabled = true;
+    if (opts.onRestarting) opts.onRestarting();
+    let oldBoot = opts.getBootId ? (opts.getBootId() || "") : "";
+    try {
+      const rj = typeof opts.onRestart === "function"
+        ? await opts.onRestart()
+        : await fetch(opts.restartUrl || "/api/restart", { method: "POST" }).then(r => r.ok ? r.json() : null);
+      if (rj && rj.boot_id) oldBoot = rj.boot_id;
+    } catch (e) {}
+    let done = false, pollTimer = 0;
+    const finishReload = () => {
+      if (done) return;
+      done = true;
+      clearTimeout(pollTimer);
+      clearTimeout(deadTimer);
+      location.reload();
+    };
+    const deadTimer = setTimeout(finishReload, 900 + (opts.timeoutMs || 15000));
+    const tick = async () => {
+      if (done) return;
       try {
-        if (typeof opts.onRestart === "function") {
-          const rj = await opts.onRestart();
-          if (rj && rj.boot_id) oldBoot = rj.boot_id;
-        } else {
-          const rr = await fetch(opts.restartUrl || "/api/restart", { method: "POST" });
-          if (rr.ok) {
-            const rj = await rr.json();
-            if (rj && rj.boot_id) oldBoot = rj.boot_id;
-          }
-        }
+        const j = typeof opts.pollFn === "function"
+          ? await opts.pollFn()
+          : await fetch(opts.pollUrl, { cache: "no-store" }).then(r => r.ok ? r.json() : null);
+        const bid = (j && (j.boot_id || (j.data && j.data.boot_id))) || "";
+        if (!oldBoot || (bid && bid !== oldBoot)) { finishReload(); return; }
       } catch (e) {}
-      setTimeout(() => {
-        const pollBack = setInterval(async () => {
-          try {
-            let j = null;
-            if (typeof opts.pollFn === "function") {
-              j = await opts.pollFn();
-            } else {
-              const r = await fetch(opts.pollUrl, { cache: "no-store" });
-              if (!r.ok) return;
-              j = await r.json();
-            }
-            const bid = (j && (j.boot_id || (j.data && j.data.boot_id))) || "";
-            if (!oldBoot || (bid && bid !== oldBoot)) {
-              clearInterval(pollBack);
-              location.reload();
-            }
-          } catch (e) {}
-        }, 500);
-        setTimeout(() => { clearInterval(pollBack); location.reload(); }, opts.timeoutMs || 15000);
-      }, 900);
-    },
+      if (!done) pollTimer = setTimeout(tick, 500);
+    };
+    pollTimer = setTimeout(tick, 900);
   });
 }
 function stepHoverCalloutEase(anim, key, ts, durMs) {
@@ -1601,15 +1803,282 @@ function clearUXToastTimer() {
   _uxToastTimer = null;
 }
 function showUXToast(msg, isErr = false, opts = {}) {
-  const el = document.getElementById(opts.id || "toast");
+  const tid = opts.id || "toast";
+  let el = document.getElementById(tid);
+  if (!el && document.body) {
+    el = document.createElement("div");
+    el.id = tid;
+    el.className = "toast";
+    document.body.appendChild(el);
+  }
   if (!el) return;
   if (Array.isArray(opts.clearClasses) && opts.clearClasses.length) el.classList.remove(...opts.clearClasses);
   el.textContent = msg;
-  if (opts.errClass) el.classList.toggle(opts.errClass, !!isErr);
-  else el.style.borderLeftColor = isErr ? (opts.errColor || "#c9564e") : (opts.okColor || "#2563eb");
+  el.classList.toggle(opts.errClass || "err", !!isErr);
+  if (!opts.errClass) el.style.borderLeftColor = isErr ? (opts.errColor || "#c9564e") : (opts.okColor || "#2563eb");
   el.classList.add("show");
   clearUXToastTimer();
   _uxToastTimer = setTimeout(() => el.classList.remove("show"), opts.durationMs || 2700);
+}
+const uxPref = {
+  _remote: {},
+  _loaded: false,
+  syncUser(uid) {
+    try {
+      const next = String(uid || "").trim().toLowerCase();
+      if (!next) return;
+      const prev = localStorage.getItem("_ux_uid") || "";
+      if (prev && prev !== next) localStorage.clear();
+      localStorage.setItem("_ux_uid", next);
+    } catch (_) {}
+  },
+  async loadRemote() {
+    try {
+      const r = await fetch("/api/v1/system/queries/prefs", { credentials: "same-origin", headers: { "X-UX-Silent": "1" } });
+      if (!r.ok) return null;
+      const j = await r.json();
+      const d = (j && j.data) || j || {};
+      if (d.uid) this.syncUser(d.uid);
+      if (d.prefs && typeof d.prefs === "object") this._remote = d.prefs;
+      this._loaded = true;
+      return d;
+    } catch (_) { return null; }
+  },
+  async saveRemote(patch) {
+    try {
+      const p = (patch && typeof patch === "object") ? patch : {};
+      Object.assign(this._remote, p);
+      const r = await fetch("/api/v1/system/commands/prefs_save", {
+        method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/json", "X-UX-Silent": "1" },
+        body: JSON.stringify({ prefs: p }),
+      });
+      return r.ok ? await r.json() : null;
+    } catch (_) { return null; }
+  },
+  get(key, fallback = null) {
+    try {
+      const v = localStorage.getItem(key);
+      if (v == null) return fallback;
+      if ((fallback !== null && typeof fallback === "object") || (fallback === null && (v[0] === "{" || v[0] === "["))) {
+        return JSON.parse(v);
+      }
+      return v;
+    } catch (_) { return fallback; }
+  },
+  set(key, val) {
+    try {
+      if (val == null) localStorage.removeItem(key);
+      else localStorage.setItem(key, typeof val === "string" ? val : JSON.stringify(val));
+    } catch (_) {}
+  },
+  del(key) { try { localStorage.removeItem(key); } catch (_) {} },
+};
+function uxDebounce(fn, ms = 180) {
+  let tm = 0;
+  return function (...args) {
+    clearTimeout(tm);
+    tm = setTimeout(() => fn.apply(this, args), ms);
+  };
+}
+function bindUXHotkeys(map, opts = {}) {
+  const ignoreInInput = opts.allowInInput !== true;
+  const onKey = (ev) => {
+    const t = ev.target;
+    if (ignoreInInput && t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (opts.guard && !opts.guard(ev)) return;
+    const key = (ev.ctrlKey || ev.metaKey ? "mod+" : "") + (ev.shiftKey && ev.key.length > 1 ? "shift+" : "") + ev.key.toLowerCase();
+    const fn = map[key] || map[ev.key];
+    if (typeof fn === "function") fn(ev);
+  };
+  const tgt = opts.target || document;
+  tgt.addEventListener("keydown", onKey);
+  return () => tgt.removeEventListener("keydown", onKey);
+}
+function bindUXDropzone(target, onDrop, opts = {}) {
+  const el = typeof target === "string" ? document.getElementById(target) : target;
+  if (!el || typeof onDrop !== "function") return () => {};
+  const cls = opts.activeClass || "over", ov = opts.overlay || el;
+  const skip = (e) => typeof opts.ignore === "function" && opts.ignore(e);
+  let depth = 0;
+  const prep = (e) => { if (skip(e)) return false; e.preventDefault(); if (opts.stopPropagation) e.stopPropagation(); return true; };
+  const handlers = [
+    ["dragenter", (e) => { if (!prep(e)) return; depth++; ov.classList.add(cls); }],
+    ["dragover", (e) => { if (prep(e)) ov.classList.add(cls); }],
+    ["dragleave", (e) => { if (skip(e)) return; depth = Math.max(0, depth - 1); if (!depth) ov.classList.remove(cls); }],
+    ["drop", (e) => {
+      if (!prep(e)) return;
+      depth = 0; ov.classList.remove(cls);
+      const dt = e.dataTransfer;
+      if (dt && dt.files && dt.files.length) onDrop(dt.files, e);
+      else if (typeof opts.onText === "function") { const txt = dt && dt.getData("text/plain"); if (txt && txt.trim()) opts.onText(txt, e); }
+    }],
+  ];
+  handlers.forEach(([ev, fn]) => el.addEventListener(ev, fn));
+  return () => handlers.forEach(([ev, fn]) => el.removeEventListener(ev, fn));
+}
+function fmtNum(n) {
+  const v = Number(n);
+  if (!Number.isFinite(v)) return "0";
+  const a = Math.abs(v);
+  if (a >= 1e9) return (v / 1e9).toFixed(1).replace(/\.0$/, "") + "B";
+  if (a >= 1e6) return (v / 1e6).toFixed(1).replace(/\.0$/, "") + "M";
+  if (a >= 1e3) return (v / 1e3).toFixed(1).replace(/\.0$/, "") + "K";
+  return String(Math.round(v));
+}
+function renderUXMarkdown(raw, opts = {}) {
+  const inline = typeof opts.inlineFn === "function" ? opts.inlineFn : (s) => esc(s)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  const tblWrap = opts.tableWrapClass || "ux-md-tbl", tblCls = opts.tableClass ? ` class="${opts.tableClass}"` : "";
+  const parts = String(raw || "").split(/```([a-zA-Z0-9_+-]*)\n([\s\S]*?)```/g);
+  let out = "";
+  for (let i = 0; i < parts.length; i += 3) {
+    const prose = (parts[i] || "").trim();
+    if (prose) {
+      for (const blk of prose.split(/\n{2,}/)) {
+        const lines = blk.split("\n").map(l => l.trimEnd()).filter(l => l.trim() && !/^\s*[-*_]{3,}\s*$/.test(l));
+        if (!lines.length) continue;
+        if (lines.length >= 2 && lines[0].includes("|") && /^\s*\|?[\s:-]+\|/.test(lines[1])) {
+          const cells = (r) => r.trim().replace(/^\||\|$/g, "").split("|").map(c => inline(c.trim()));
+          const bodyRows = lines.slice(2).filter(l => l.includes("|"));
+          out += `<div class="${tblWrap}"><table${tblCls}><thead><tr>${cells(lines[0]).map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${bodyRows.map(r => `<tr>${cells(r).map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+        } else if (lines.every(l => /^\s*[-*•]\s+/.test(l))) {
+          out += `<ul>${lines.map(l => `<li>${inline(l.replace(/^\s*[-*•]\s+/, ""))}</li>`).join("")}</ul>`;
+        } else if (lines.every(l => /^\s*\d+\.\s+/.test(l))) {
+          out += `<ol>${lines.map(l => `<li>${inline(l.replace(/^\s*\d+\.\s+/, ""))}</li>`).join("")}</ol>`;
+        } else {
+          out += lines.map(l => {
+            const hm = l.match(/^(#{1,4})\s+(.+)$/);
+            if (hm) return `<h${hm[1].length}>${inline(hm[2])}</h${hm[1].length}>`;
+            if (/^>\s?/.test(l)) return `<blockquote>${inline(l.replace(/^>\s?/, ""))}</blockquote>`;
+            return `<p>${inline(l)}</p>`;
+          }).join("");
+        }
+      }
+    }
+    if (i + 2 < parts.length) {
+      const lang = parts[i + 1] || "", code = parts[i + 2] || "";
+      out += typeof opts.codeBlockFn === "function" ? opts.codeBlockFn(code, lang) : `<pre><code>${esc(code)}</code></pre>`;
+    }
+  }
+  const body = out || "<p></p>";
+  return opts.wrap === false ? body : `<div class="${opts.className || "ux-md"}">${body}</div>`;
+}
+function bindUXSplitter(handleEl, panelEl, opts = {}) {
+  const h = typeof handleEl === "string" ? document.getElementById(handleEl) : handleEl;
+  const p = typeof panelEl === "string" ? document.getElementById(panelEl) : panelEl;
+  if (!h || !p) return () => {};
+  const isY = opts.axis === "y", sign = opts.invert ? -1 : 1, prop = isY ? "height" : "width";
+  const minPx = Number(opts.min || 180), getMax = () => Math.max(minPx, Number(typeof opts.max === "function" ? opts.max() : (opts.max || 680)));
+  const cssTarget = opts.cssTarget || document.documentElement, cssVar = opts.cssVar || "", bCls = opts.bodyClass || "";
+  let desired = Number(opts.defaultPx || 0), drag = null;
+  const applySize = (px, persist = false) => {
+    const v = Math.max(minPx, Math.min(getMax(), Math.round(px)));
+    if (cssVar) cssTarget.style.setProperty(cssVar, v + "px");
+    else { if (opts.flex) p.style.flex = `0 0 ${v}px`; p.style[prop] = v + "px"; }
+    if (persist) { desired = v; if (opts.storageKey) uxPref.set(opts.storageKey, String(v)); }
+    if (typeof opts.onResize === "function") opts.onResize(v, persist);
+    return v;
+  };
+  const setDragging = (on) => {
+    h.classList.toggle("dragging", on);
+    if (bCls) document.body.classList.toggle(bCls, on);
+    document.body.style.userSelect = on ? "none" : "";
+    const fn = on ? "addEventListener" : "removeEventListener";
+    window[fn]("pointermove", onMove);
+    window[fn]("pointerup", onUp);
+    window[fn]("pointercancel", onUp);
+  };
+  const saved = opts.storageKey ? Number(uxPref.get(opts.storageKey, 0)) : 0;
+  if (Number.isFinite(saved) && saved >= minPx) { desired = saved; applySize(saved, false); }
+  const onMove = (ev) => {
+    if (!drag) return;
+    drag.last = applySize(drag.startSz + ((isY ? ev.clientY : ev.clientX) - drag.startPos) * sign, false);
+  };
+  const onUp = () => {
+    if (!drag) return;
+    if (drag.last) applySize(drag.last, true);
+    drag = null;
+    setDragging(false);
+  };
+  const onDown = (ev) => {
+    if (ev.button !== 0 || (window.innerWidth || 1280) <= 760) return;
+    if (typeof opts.canDrag === "function" && !opts.canDrag(ev)) return;
+    ev.preventDefault();
+    if (opts.stopPropagation) ev.stopPropagation();
+    h.setPointerCapture?.(ev.pointerId);
+    const r = p.getBoundingClientRect();
+    drag = { startPos: isY ? ev.clientY : ev.clientX, startSz: (isY ? r.height : r.width) || desired || minPx, last: 0 };
+    setDragging(true);
+  };
+  h.addEventListener("pointerdown", onDown);
+  if (opts.dblClickReset) {
+    h.addEventListener("dblclick", (ev) => {
+      ev.preventDefault();
+      if (opts.stopPropagation) ev.stopPropagation();
+      if (opts.defaultPx) { applySize(opts.defaultPx, true); return; }
+      if (cssVar) cssTarget.style.removeProperty(cssVar);
+      else { if (opts.flex) p.style.flex = ""; p.style[prop] = ""; }
+      if (opts.storageKey) uxPref.del(opts.storageKey);
+      if (typeof opts.onReset === "function") opts.onReset();
+    });
+  }
+  if (opts.clampOnResize && desired >= minPx) window.addEventListener("resize", () => applySize(desired, false), { passive: true });
+  return () => { h.removeEventListener("pointerdown", onDown); onUp(); };
+}
+async function startUXOAuth(opts = {}) {
+  const pop = opts.popup === false ? null : window.open("about:blank", opts.name || "ux_oauth", "width=560,height=680");
+  const fail = (msg) => {
+    if (pop && !pop.closed) pop.close();
+    if (typeof opts.onError === "function") opts.onError(msg);
+    else showUXToast(msg, true);
+    return false;
+  };
+  let startRes = null;
+  try { startRes = typeof opts.startFn === "function" ? await opts.startFn() : null; }
+  catch (err) { return fail((err && err.message) || String(err) || "OAuth start failed"); }
+  const url = String(opts.url || (startRes && (startRes.auth_url || startRes.url)) || "").trim();
+  if (!url) return fail((startRes && startRes.error) || "OAuth start failed");
+  if (pop && !pop.closed) pop.location.href = url;
+  else (window.top || window).location.href = url;
+  if (typeof opts.pollFn !== "function") return true;
+  const timeoutMs = Number(opts.timeoutMs || 180000);
+  const deadline = Date.now() + timeoutMs;
+  const stepMs = Number(opts.intervalMs || 2000);
+  let done = false, pollTimer = 0, deadTimer = 0;
+  const finishOk = (res) => {
+    if (done) return;
+    done = true;
+    clearTimeout(pollTimer);
+    clearTimeout(deadTimer);
+    try { if (pop && !pop.closed) pop.close(); } catch (_) {}
+    if (typeof opts.onSuccess === "function") opts.onSuccess(res);
+  };
+  const finishErr = (msg) => {
+    if (done) return;
+    done = true;
+    clearTimeout(pollTimer);
+    clearTimeout(deadTimer);
+    fail(msg);
+  };
+  deadTimer = setTimeout(() => finishErr("OAuth timed out"), timeoutMs);
+  const tick = async () => {
+    if (done) return;
+    const wasClosed = !!(pop && pop.closed);
+    try {
+      const res = await opts.pollFn();
+      if (res) { finishOk(res); return; }
+    } catch (_) {}
+    if (done) return;
+    if (wasClosed) { finishErr("Sign-in window closed"); return; }
+    if (Date.now() > deadline) { finishErr("OAuth timed out"); return; }
+    pollTimer = setTimeout(tick, stepMs);
+  };
+  pollTimer = setTimeout(tick, stepMs);
+  return true;
 }
 async function copyUXText(text, okMsg, opts = {}) {
   const s = String(text == null ? "" : text);
@@ -1684,24 +2153,6 @@ function createUXApiClient(cfg = {}) {
     return null;
   }
   return { apiGet, apiPost, apiPostOk };
-}
-
-function projectIso3D(cam, wx, wy, wz, W, H, opts = {}) {
-  const ca = Math.cos(cam.az), sa = Math.sin(cam.az);
-  const ce = Math.cos(cam.el), se = Math.sin(cam.el);
-  const x1 = wx * ca - wz * sa;
-  const z1 = wx * sa + wz * ca;
-  const y2 = wy * ce - z1 * se;
-  const z2 = wy * se + z1 * ce;
-  const camD = opts.camD || 1040;
-  const baseSc = Math.min(W / (opts.divW || 565), H / (opts.divH || 410));
-  const persp = camD / Math.max(240, camD - z2);
-  const sc = baseSc * cam.zoom * persp;
-  return {
-    sx: W * 0.50 + cam.panX * cam.zoom + x1 * sc,
-    sy: H * (opts.cyFrac != null ? opts.cyFrac : 0.50) + cam.panY * cam.zoom - y2 * sc,
-    sc, persp, depth: z2,
-  };
 }
 
 // screen basis of a world plane at (wx, wy, wz): u reads left to right along the floor axis (x, or z when the camera
@@ -1971,7 +2422,13 @@ function createUXV1Client(appId, cfg = {}) {
     return (raw.toLowerCase().startsWith(pref) ? raw.slice(pref.length) : raw).replace(/^\/+|\/+$/g, "");
   };
   const cfgHeaders = () => (typeof cfg.headers === "function" ? (cfg.headers() || {}) : (cfg.headers || {}));
-  const mergeHeaders = (extra) => Object.assign({}, cfgHeaders(), extra || {});
+  const defaultNode = String(cfg.node || "").trim().toLowerCase();
+  const mergeHeaders = (extra, nodeOverride) => {
+    const h = Object.assign({}, cfgHeaders(), extra || {});
+    const n = String(nodeOverride || defaultNode || "").trim().toLowerCase();
+    if (n && !h["X-UX-Target-Node"]) h["X-UX-Target-Node"] = n;
+    return h;
+  };
   async function parseV1(resp, opts = {}) {
     const raw = await resp.text();
     let j = null;
@@ -2011,7 +2468,7 @@ function createUXV1Client(appId, cfg = {}) {
     if (String(opts.method || "").toUpperCase() === "POST" || hasNested) {
       return requestJson(`${v1Base}/queries/${encodeURIComponent(name)}`, {
         method: "POST",
-        headers: mergeHeaders(Object.assign({ "Content-Type": "application/json" }, opts.headers)),
+        headers: mergeHeaders(Object.assign({ "Content-Type": "application/json" }, opts.headers), opts.node),
         body: JSON.stringify(p),
       }, opts);
     }
@@ -2023,7 +2480,7 @@ function createUXV1Client(appId, cfg = {}) {
     return requestJson(`${v1Base}/queries/${encodeURIComponent(name)}${qstr ? "?" + qstr : ""}`, {
       method: "GET",
       cache: "no-store",
-      headers: mergeHeaders(opts.headers),
+      headers: mergeHeaders(opts.headers, opts.node),
     }, opts);
   }
   function command(op, params = {}, opts = {}) {
@@ -2033,14 +2490,14 @@ function createUXV1Client(appId, cfg = {}) {
     if (opts.confirmToken) extra["X-CB-Confirm-Token"] = String(opts.confirmToken);
     return requestJson(`${v1Base}/commands/${encodeURIComponent(name)}`, {
       method: "POST",
-      headers: mergeHeaders(Object.assign(extra, opts.headers)),
+      headers: mergeHeaders(Object.assign(extra, opts.headers), opts.node),
       body: JSON.stringify(params || {}),
     }, opts);
   }
   function confirm(op, params = {}, opts = {}) {
     return requestJson(`${v1Base}/confirm`, {
       method: "POST",
-      headers: mergeHeaders(Object.assign({ "Content-Type": "application/json" }, opts.headers)),
+      headers: mergeHeaders(Object.assign({ "Content-Type": "application/json" }, opts.headers), opts.node),
       body: JSON.stringify({ op_id: cleanOp(op), params: params || {} }),
     }, opts);
   }
@@ -2048,9 +2505,18 @@ function createUXV1Client(appId, cfg = {}) {
     return requestJson(`${base}/api/v1/capabilities`, {
       method: "GET",
       cache: "no-store",
-      headers: mergeHeaders(opts.headers),
+      headers: mergeHeaders(opts.headers, opts.node),
     }, opts);
   }
+  async function hosts(opts = {}) {
+    const d = await requestJson(`${base}/api/v1/system/queries/hosts`, {
+      method: "GET",
+      cache: "no-store",
+      headers: mergeHeaders(opts.headers),
+    }, opts);
+    return Array.isArray(d && d.hosts) ? d.hosts : [];
+  }
+  const on = (nodeId) => createUXV1Client(app, Object.assign({}, cfg, { node: String(nodeId || "").trim().toLowerCase() }));
   const refOf = (x) => (x && typeof x === "object") ? String(x.ref || "").trim() : String(x || "").trim();
   const blob = {
     ref: refOf,
@@ -2058,6 +2524,8 @@ function createUXV1Client(appId, cfg = {}) {
       let u = (x && typeof x === "object" && typeof x.url === "string" && x.url.startsWith("/api/v1/"))
         ? `${base}${x.url}`
         : `${v1Base}/blobs/${encodeURIComponent(refOf(x))}`;
+      const n = String((opts && opts.node) || defaultNode || "").trim().toLowerCase();
+      if (n && !u.includes("_node=")) u += (u.includes("?") ? "&" : "?") + `_node=${encodeURIComponent(n)}`;
       if (opts && opts.download) u += (u.includes("?") ? "&" : "?") + "download=1";
       return u;
     },
@@ -2071,13 +2539,13 @@ function createUXV1Client(appId, cfg = {}) {
       const ctype = opts.contentType || (data && typeof data === "object" && data.type) || "application/octet-stream";
       const res = await requestJson(`${v1Base}/blobs${qstr ? "?" + qstr : ""}`, {
         method: "POST",
-        headers: mergeHeaders(Object.assign({ "Content-Type": ctype }, opts.headers)),
+        headers: mergeHeaders(Object.assign({ "Content-Type": ctype }, opts.headers), opts.node),
         body: data,
       }, Object.assign({}, opts, { raw: true }));
       return opts.raw ? res : res.blob;
     },
     async get(refOrObj, opts = {}) {
-      const hdrs = mergeHeaders(opts.headers);
+      const hdrs = mergeHeaders(opts.headers, opts.node);
       if (opts.range) hdrs.Range = String(opts.range);
       const fetchOpts = { method: "GET", headers: hdrs };
       if (opts.signal) fetchOpts.signal = opts.signal;
@@ -2101,13 +2569,13 @@ function createUXV1Client(appId, cfg = {}) {
     delete(refOrObj, opts = {}) {
       return requestJson(`${v1Base}/blobs/${encodeURIComponent(refOf(refOrObj))}`, {
         method: "DELETE",
-        headers: mergeHeaders(opts.headers),
+        headers: mergeHeaders(opts.headers, opts.node),
       }, opts);
     },
     clear(opts = {}) {
       return requestJson(`${v1Base}/blobs`, {
         method: "DELETE",
-        headers: mergeHeaders(opts.headers),
+        headers: mergeHeaders(opts.headers, opts.node),
       }, opts);
     },
   };
@@ -2116,10 +2584,13 @@ function createUXV1Client(appId, cfg = {}) {
     try { return JSON.parse(raw); } catch (_) { return raw; }
   };
   const events = {
-    url: () => `${v1Base}/events`,
+    url: (nodeOverride) => {
+      const n = String(nodeOverride || defaultNode || "").trim().toLowerCase();
+      return `${v1Base}/events${n ? `?_node=${encodeURIComponent(n)}` : ""}`;
+    },
     subscribe(handlers = {}, opts = {}) {
       const h = typeof handlers === "function" ? { onMessage: handlers } : (handlers || {});
-      const es = new EventSource(events.url(), opts.withCredentials ? { withCredentials: true } : undefined);
+      const es = new EventSource(events.url(opts.node), opts.withCredentials ? { withCredentials: true } : undefined);
       if (typeof h.onOpen === "function") es.addEventListener("open", h.onOpen);
       if (typeof h.onError === "function") es.addEventListener("error", h.onError);
       if (typeof h.onMessage === "function") es.onmessage = (ev) => h.onMessage(decodeEv(ev.data), ev);
@@ -2130,10 +2601,484 @@ function createUXV1Client(appId, cfg = {}) {
       return { source: es, close: () => es.close() };
     },
   };
-  return { app, base: v1Base, query, command, confirm, capabilities, blob, events };
+  const _wrapSafe = (fn) => async (op, params = {}, opts = {}) => {
+    try { return await fn(op, params || {}, opts); }
+    catch (e) { return Object.assign({ ok: false, error: (e && e.message) || String(e), status: (e && e.status) || 500 }, (e && e.details) || {}); }
+  };
+  const safeQuery = _wrapSafe(query), safeCmd = _wrapSafe(command);
+  return { app, node: defaultNode, base: v1Base, on, hosts, query, command, cmd: command, safeQuery, safeCmd, confirm, capabilities, blob, events };
 }
+function openUXFilePreview(opts = {}) {
+  let bg = document.getElementById("uxFilePreviewBg");
+  if (!bg) {
+    bg = document.createElement("div");
+    bg.id = "uxFilePreviewBg";
+    bg.className = "ux-pv-bg";
+    bg.setAttribute("data-ux-overlay", "1");
+    bg.setAttribute("role", "dialog");
+    bg.setAttribute("aria-modal", "true");
+    bg.innerHTML = `<div class="ux-pv-sheet">
+      <div class="ux-pv-hdr">
+        <div class="ux-pv-hinfo"><div class="ux-pv-title" id="uxPvTitle">Preview</div><div class="ux-pv-meta" id="uxPvMeta"></div></div>
+        <div class="ux-pv-acts" id="uxPvActs"></div>
+      </div>
+      <div class="ux-pv-body" id="uxPvBody"></div>
+    </div>`;
+    document.body.appendChild(bg);
+    bg.addEventListener("click", (ev) => { if (ev.target === bg) closeOv(); });
+    document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && bg.classList.contains("open")) closeOv(); });
+  }
+  const closeOv = () => { bg.classList.remove("open"); document.getElementById("uxPvBody").innerHTML = ""; };
+  const titleEl = document.getElementById("uxPvTitle");
+  const metaEl = document.getElementById("uxPvMeta");
+  const actsEl = document.getElementById("uxPvActs");
+  const bodyEl = document.getElementById("uxPvBody");
+  let reqSeq = (Number(bg.dataset.seq || "0") + 1);
+  bg.dataset.seq = String(reqSeq);
+  bg.classList.add("open");
+
+  const renderCode = (text, lStart, lEnd) => {
+    const lines = String(text || "").split("\n");
+    const rows = lines.map((ln, idx) => {
+      const n = idx + 1;
+      const hl = lStart > 0 && n >= lStart && n <= (lEnd || lStart);
+      return `<tr${hl ? ' class="ux-pv-hl"' : ""} data-ln="${n}"><td class="ln">${n}</td><td class="lc">${esc(ln || " ")}</td></tr>`;
+    }).join("");
+    bodyEl.innerHTML = `<table class="ux-pv-code"><tbody>${rows}</tbody></table>`;
+    if (lStart > 0) {
+      const targetRow = bodyEl.querySelector(`tr[data-ln="${lStart}"]`);
+      if (targetRow) setTimeout(() => targetRow.scrollIntoView({ block: "center" }), 30);
+    }
+  };
+
+  async function loadTarget(cur) {
+    const curSeq = reqSeq;
+    const rawPath = String(cur.path || cur.rel || "");
+    const title = String(cur.title || rawPath.split(/[\\/]/).pop() || "Preview");
+    titleEl.textContent = title;
+    metaEl.textContent = "Resolving preview…";
+    bodyEl.classList.remove("ux-pv-html-mode");
+    bodyEl.innerHTML = `<div class="ux-pv-msg">Loading…</div>`;
+    actsEl.innerHTML = "";
+    const addBtn = (label, cls, onClick) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `ux-pv-btn${cls ? " " + cls : ""}`;
+      b.textContent = label;
+      b.onclick = onClick;
+      actsEl.appendChild(b);
+      return b;
+    };
+    const addCloseBtn = () => {
+      const b = addBtn("×", "close", closeOv);
+      b.title = "Close (Esc)";
+    };
+    const renderImg = (url, alt) => {
+      addCloseBtn();
+      bodyEl.innerHTML = `<div class="ux-pv-img-wrap"><img class="ux-pv-img" src="${esc(url)}" alt="${esc(alt || "")}" /></div>`;
+      const im = bodyEl.querySelector("img");
+      if (im) im.onclick = () => im.classList.toggle("zoom");
+    };
+    const renderText = (txt, ext, lStart, lEnd) => {
+      const lowExt = String(ext || "").toLowerCase();
+      const isMd = lowExt === ".md", isHtml = lowExt === ".html" || lowExt === ".htm";
+      let rendered = (isMd || isHtml) && !lStart;
+      const draw = () => {
+        bodyEl.classList.toggle("ux-pv-html-mode", isHtml && rendered);
+        if (isHtml && rendered) {
+          bodyEl.innerHTML = "";
+          const fr = document.createElement("iframe");
+          fr.className = "ux-pv-frame";
+          fr.setAttribute("sandbox", "allow-scripts allow-forms allow-popups");
+          fr.setAttribute("referrerpolicy", "no-referrer");
+          fr.srcdoc = txt || "";
+          bodyEl.appendChild(fr);
+          return;
+        }
+        if (isMd && rendered) { bodyEl.innerHTML = renderUXMarkdown(txt || "", { className: "ux-md ux-pv-md" }); return; }
+        renderCode(txt || "", lStart, lEnd);
+      };
+      if (isMd || isHtml) {
+        const tgBtn = addBtn(rendered ? "Raw Lines" : (isHtml ? "Preview" : "Rendered"), "", () => {
+          rendered = !rendered;
+          tgBtn.textContent = rendered ? "Raw Lines" : (isHtml ? "Preview" : "Rendered");
+          draw();
+        });
+      }
+      addCloseBtn();
+      draw();
+    };
+
+    const fileMod = String(cur.fileModule || "").trim();
+    const openAppId = String(cur.openAppId || fileMod || "").trim();
+    const host = String(cur.host || "").trim();
+    const fileApi = fileMod ? createUXV1Client(fileMod, host ? { node: host } : {}) : null;
+
+    let info = null;
+    if (cur.rel && fileApi) {
+      info = { ok: true, found: true, exists: true, rel: cur.rel, folder: cur.rel.includes("/") ? cur.rel.slice(0, cur.rel.lastIndexOf("/")) : "", name: title, kind: cur.kind || "text", ext: (cur.rel.match(/\.[^.\/]+$/) || [""])[0].toLowerCase(), line_start: Number(cur.lineStart || 0), line_end: Number(cur.lineEnd || 0) };
+    } else if (fileApi && cur.path) {
+      try { info = await fileApi.query("resolve_local", { path: cur.path }); } catch (_e) { info = null; }
+    }
+    if (Number(bg.dataset.seq) !== curSeq) return;
+
+    let fallbackRes = null;
+    if ((!info || !info.found || !info.exists) && typeof cur.fallbackFetch === "function") {
+      try { fallbackRes = await cur.fallbackFetch(rawPath); } catch (_e) { fallbackRes = null; }
+      if (Number(bg.dataset.seq) !== curSeq) return;
+    }
+
+    if (info && info.found && info.exists && fileApi) {
+      if (info.name) titleEl.textContent = info.name;
+      const lStart = Number(cur.lineStart || info.line_start || 0);
+      const lEnd = Number(cur.lineEnd || info.line_end || lStart);
+      const lnTxt = lStart > 0 ? ` · L${lStart}${lEnd > lStart ? "-" + lEnd : ""}` : "";
+      metaEl.textContent = `${info.rel}${info.size_str ? " · " + info.size_str : ""}${lnTxt}`;
+
+      if (openAppId) {
+        addBtn(cur.openLabel || "Open Folder", "pri", () => {
+          closeOv();
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: "cb-switch-app", app: openAppId, payload: { type: "cb-open-item", folder: info.folder || "", rel: info.rel || "" } }, location.origin);
+          } else {
+            window.open(`/${encodeURIComponent(openAppId)}/?folder=${encodeURIComponent(info.folder || "")}&preview=${encodeURIComponent(info.rel || "")}`, "_blank", "noopener");
+          }
+        });
+      }
+      if (!info.is_dir) {
+        addBtn("Copy Path", "", () => copyUXText(cur.path || info.rel, "Path copied"));
+      }
+
+      if (info.kind === "dir") {
+        addCloseBtn();
+        const dirData = await fileApi.query("list_folder", { path: info.rel, limit: 120 });
+        if (Number(bg.dataset.seq) !== curSeq) return;
+        const rows = (dirData && dirData.items) || [];
+        bodyEl.innerHTML = rows.length
+          ? `<div class="ux-pv-dir-list">${rows.map((it) => `<button type="button" class="ux-pv-dir-row" data-rel="${esc(it.rel)}" data-kind="${it.is_dir ? "dir" : "auto"}"><span>${it.is_dir ? "📁" : "📄"} ${esc(it.name)}</span><span style="color:#64748b;font-family:var(--mono);font-size:10px">${esc(it.size_str || "")}</span></button>`).join("")}</div>`
+          : `<div class="ux-pv-msg">Empty folder</div>`;
+        bodyEl.querySelectorAll(".ux-pv-dir-row").forEach((r) => {
+          r.onclick = async () => {
+            const nxtRel = r.dataset.rel;
+            if (r.dataset.kind === "dir") return loadTarget({ ...cur, path: "", rel: nxtRel, kind: "dir", title: r.textContent.trim(), lineStart: 0, lineEnd: 0 });
+            const p = await fileApi.query("read_text", { path: nxtRel, mode: "preview" }).catch(() => null);
+            const k = (p && p.kind === "image") ? "image" : (nxtRel.toLowerCase().endsWith(".pdf") ? "pdf" : "text");
+            loadTarget({ ...cur, path: "", rel: nxtRel, kind: k, title: nxtRel.split("/").pop(), lineStart: 0, lineEnd: 0 });
+          };
+        });
+        return;
+      }
+
+      try {
+        if (info.kind === "image") {
+          const b = await fileApi.query("get_blob", { kind: "raw", path: info.rel });
+          if (Number(bg.dataset.seq) !== curSeq) return;
+          const u = fileApi.blob.url(b.blob);
+          addBtn("Download", "", () => { window.open(fileApi.blob.url(b.blob, { download: true }), "_blank", "noopener"); });
+          renderImg(u, info.name);
+          return;
+        }
+        if (info.kind === "pdf" || info.kind === "doc") {
+          const di = await fileApi.query("read_text", { path: info.rel, mode: "doc_info" });
+          if (Number(bg.dataset.seq) !== curSeq) return;
+          const total = Math.max(1, Number((di && di.page_count) || 1));
+          let curPage = 0;
+          addCloseBtn();
+          const showPage = async (pg) => {
+            curPage = Math.max(0, Math.min(total - 1, pg));
+            bodyEl.innerHTML = `<div class="ux-pv-doc-bar"><button type="button" class="ux-pv-btn" id="uxPvPrev" ${curPage <= 0 ? "disabled" : ""}>← Prev</button><span>Page ${curPage + 1} / ${total}</span><button type="button" class="ux-pv-btn" id="uxPvNext" ${curPage >= total - 1 ? "disabled" : ""}>Next →</button></div><div class="ux-pv-msg">Rendering page…</div>`;
+            const b = await fileApi.query("get_blob", { kind: "doc_page", path: info.rel, page: curPage, w: 1200 });
+            if (Number(bg.dataset.seq) !== curSeq) return;
+            bodyEl.innerHTML = `<div class="ux-pv-doc-bar"><button type="button" class="ux-pv-btn" id="uxPvPrev" ${curPage <= 0 ? "disabled" : ""}>← Prev</button><span>Page ${curPage + 1} / ${total}</span><button type="button" class="ux-pv-btn" id="uxPvNext" ${curPage >= total - 1 ? "disabled" : ""}>Next →</button></div><div class="ux-pv-img-wrap"><img class="ux-pv-img" src="${esc(fileApi.blob.url(b.blob))}" alt="Page ${curPage + 1}" /></div>`;
+            const pv = document.getElementById("uxPvPrev"); const nx = document.getElementById("uxPvNext");
+            if (pv) pv.onclick = () => showPage(curPage - 1);
+            if (nx) nx.onclick = () => showPage(curPage + 1);
+          };
+          await showPage(0);
+          return;
+        }
+        if (info.kind === "video" || info.kind === "audio") {
+          const b = await fileApi.query("get_blob", { kind: "raw", path: info.rel });
+          if (Number(bg.dataset.seq) !== curSeq) return;
+          addCloseBtn();
+          const u = esc(fileApi.blob.url(b.blob));
+          bodyEl.innerHTML = info.kind === "video"
+            ? `<video controls style="width:100%;max-height:80vh;border-radius:8px" src="${u}"></video>`
+            : `<div style="padding:28px 12px"><audio controls style="width:100%" src="${u}"></audio></div>`;
+          return;
+        }
+        if (info.kind === "xlsx" || info.kind === "gdoc") {
+          const pv = await fileApi.query("read_text", { path: info.rel, mode: "preview" });
+          if (Number(bg.dataset.seq) !== curSeq) return;
+          if (pv && pv.web_url) addBtn("Open Web", "", () => window.open(pv.web_url, "_blank", "noopener"));
+          addCloseBtn();
+          bodyEl.innerHTML = (pv && pv.text) ? `<pre style="font-family:var(--mono);font-size:11.5px;white-space:pre-wrap">${esc(pv.text)}</pre>` : `<div class="ux-pv-msg">Google/Office document metadata loaded.${pv && pv.web_url ? " Click Open Web above." : ""}</div>`;
+          return;
+        }
+        const isHtmlExt = info.ext === ".html" || info.ext === ".htm";
+        const td = await fileApi.query("read_text", isHtmlExt ? { path: info.rel, mode: "text", full: true } : { path: info.rel, mode: "text", full: false, max_chars: 60000 });
+        if (Number(bg.dataset.seq) !== curSeq) return;
+        renderText(td.text || "", info.ext, lStart, lEnd);
+        return;
+      } catch (err) {
+        if (Number(bg.dataset.seq) !== curSeq) return;
+        addCloseBtn();
+        bodyEl.innerHTML = `<div class="ux-pv-msg">Preview failed: ${esc(err.message || err)}</div>`;
+        return;
+      }
+    }
+
+    if (fallbackRes && fallbackRes.ok) {
+      const lStart = Number(cur.lineStart || fallbackRes.line_start || 0);
+      const lEnd = Number(cur.lineEnd || fallbackRes.line_end || lStart);
+      metaEl.textContent = `${fallbackRes.name || title}${lStart > 0 ? ` · L${lStart}${lEnd > lStart ? "-" + lEnd : ""}` : ""}`;
+      if (rawPath) addBtn("Copy Path", "", () => copyUXText(rawPath, "Path copied"));
+      if (fallbackRes.kind === "image" && fallbackRes.data_url) {
+        renderImg(fallbackRes.data_url, fallbackRes.name);
+        return;
+      }
+      if (fallbackRes.kind === "text") {
+        renderText(fallbackRes.text || "", fallbackRes.ext, lStart, lEnd);
+        return;
+      }
+    }
+
+    metaEl.textContent = (info && info.rel) || rawPath;
+    if (rawPath) addBtn("Copy Path", "", () => copyUXText(rawPath, "Path copied"));
+    addCloseBtn();
+    const notFoundMsg = (info && info.found && !info.exists)
+      ? `File not found on this host: ${esc(info.rel || rawPath)}`
+      : `File is outside mounted storage vaults or unavailable on this host.`;
+    bodyEl.innerHTML = `<div class="ux-pv-msg">${notFoundMsg}</div>`;
+  }
+
+  loadTarget(opts);
+}
+
+function formatUXAgentTarget(t, opts = {}) {
+  const s = (t && t.source) || "";
+  let lbl;
+  if (s === "agent_universe") lbl = `★ ${(t && (t.session_key || t.agent)) || ""}`;
+  else if (s === "kernel_ide" || s === "kernel_remote_ide") lbl = `◈ ${(t && t.agent) || ""}`;
+  else if (s === "kernel_remote_cli") lbl = `⬡ ${(t && t.agent) || ""}`;
+  else if (typeof opts.fallback === "function") lbl = opts.fallback(t);
+  else {
+    const sk = t && t.session_key;
+    lbl = (sk && !["fresh", "local", "direct"].includes(sk)) ? sk : ((t && t.agent) || "");
+  }
+  return (opts.withStatus && t && t.status != null) ? `${lbl} (${t.status})` : lbl;
+}
+
+function mountUXKernelRuns(boxOrId, opts = {}) {
+  const api = createUXV1Client("cli_agents");
+  const compact = !!opts.compact;
+  const limit = Number(opts.limit || 20);
+  let sse = null, inFlight = false, pending = false, boundBox = null;
+  const getBox = () => (typeof boxOrId === "string" ? document.getElementById(boxOrId) : boxOrId);
+  const onBoxClick = async (ev) => {
+    const btn = ev.target && ev.target.closest && ev.target.closest("[data-kstop-run]");
+    if (!btn || btn.disabled) return;
+    ev.stopPropagation();
+    btn.disabled = true;
+    try {
+      await api.on(btn.dataset.kstopHost || "local").command("stop", { run_id: btn.dataset.kstopRun || "", conversation_id: btn.dataset.kstopCid || "" });
+      await refresh();
+    } catch (err) {
+      if (typeof opts.onError === "function") opts.onError((err && err.message) || "Failed to stop CLI run");
+    } finally {
+      btn.disabled = false;
+    }
+  };
+
+  async function refresh() {
+    if (inFlight) { pending = true; return; }
+    inFlight = true;
+    try {
+      do {
+        pending = false;
+        const box = getBox();
+        if (!box) return;
+        if (boundBox !== box) {
+          if (boundBox) boundBox.removeEventListener("click", onBoxClick);
+          box.addEventListener("click", onBoxClick);
+          boundBox = box;
+        }
+        try {
+          const d = await api.query("runs", { host: "all" }, { headers: { "X-UX-Silent": "1" } });
+          const active = (Array.isArray(d && d.runs) ? d.runs : []).filter(r => r && (r.status === "running" || r.status === "queued"));
+          if (!active.length) {
+            box.innerHTML = `<div style="font-size:${compact ? 10 : 11}px;color:var(--muted);${compact ? "" : "padding:6px"}">No active Kernel CLI runs.</div>`;
+            continue;
+          }
+          const rowsHtml = active.slice(0, limit).map(r => {
+            const hid = String(r.host_id || "local"), cid = String(r.conversation_id || ""), prov = String(r.provider || "");
+            const attrs = `data-kstop-run="${esc(r.id || "")}" data-kstop-cid="${esc(cid)}" data-kstop-host="${esc(hid)}"`;
+            if (compact) {
+              const lbl = `${r.caller || prov || "cli"} @ ${r.host_label || hid} (${r.status})`;
+              return `<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:2px 0;font-size:10px;">
+                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 0;" title="${esc(r.label || cid)}">${esc(lbl)}</span>
+                <button type="button" class="tb-pop-btn" style="padding:1px 6px;width:auto;font-size:9.5px;" ${attrs}>Stop</button>
+              </div>`;
+            }
+            return `<div class="dc-audit-item" style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <div style="min-width:0;flex:1 1 0">
+                <div style="font-weight:800;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                  <span>${esc(r.caller || prov || "cli")}</span>
+                  <span style="font-family:var(--mono);font-size:8.5px;color:var(--muted)">[${esc(prov)} @ ${esc(r.host_label || hid)}]</span>
+                  <span class="pill" style="font-size:8px">${esc(r.status)}</span>
+                </div>
+                <div style="font-size:10px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.label || cid || r.id)}</div>
+              </div>
+              <button class="btn mini" type="button" ${attrs}>Stop</button>
+            </div>`;
+          }).join("");
+          box.innerHTML = (compact ? `<div style="font-size:9.5px;font-weight:700;color:var(--muted);margin-bottom:3px;">ACTIVE KERNEL RUNS (${active.length})</div>` : "") + rowsHtml;
+        } catch (e) {
+          if (!compact) box.innerHTML = `<div style="font-size:11px;color:var(--muted);padding:6px">Failed to query Kernel CLI runs: ${esc((e && e.message) || e)}</div>`;
+        }
+      } while (pending);
+    } finally {
+      inFlight = false;
+    }
+  }
+
+  return {
+    refresh,
+    open() {
+      refresh();
+      if (!sse && typeof createManagedSSE === "function") {
+        sse = createManagedSSE("/api/v1/cli_agents/events", { events: { run_state_update: refresh }, retryMs: 4000, maxRetryMs: 60000 });
+      }
+    },
+    close() { if (sse) { sse.stop(); sse = null; } },
+  };
+}
+
+const _uxClipBus = {
+  async text(text, opts = {}) {
+    const val = String(text || "");
+    if (!val.trim()) return null;
+    try {
+      const res = await createUXV1Client("clip").command("put_text", {
+        text: val,
+        title: String(opts.title || "").slice(0, 180),
+        source_app: String(opts.source_app || opts.app || "app"),
+        pin: !!opts.pin,
+      });
+      if (opts.toast !== false && typeof showUXToast === "function") showUXToast(opts.okMsg || "Sent to Clip");
+      return res;
+    } catch (err) {
+      if (opts.toast !== false && typeof showUXToast === "function") showUXToast((err && err.message) || "Send to Clip failed", true);
+      return null;
+    }
+  },
+  async pointer(opts = {}) {
+    const p = String(opts.path || "").trim();
+    if (!p) return null;
+    try {
+      const res = await createUXV1Client("clip").command("put_pointer", {
+        path: p,
+        filename: String(opts.filename || "").slice(0, 220),
+        size: Number(opts.size || 0),
+        mime: String(opts.mime || ""),
+        node: String(opts.node || ""),
+        scope: String(opts.scope || "local"),
+        local_path: String(opts.local_path || ""),
+        source_app: String(opts.source_app || opts.app || "files"),
+        pin: !!opts.pin,
+      });
+      if (opts.toast !== false && typeof showUXToast === "function") showUXToast(opts.okMsg || ("Clipped: " + (opts.filename || p.split("/").pop())));
+      return res;
+    } catch (err) {
+      if (opts.toast !== false && typeof showUXToast === "function") showUXToast((err && err.message) || "Clip pointer failed", true);
+      return null;
+    }
+  },
+  async blob(fileOrBlob, opts = {}) {
+    if (!fileOrBlob) return null;
+    const fname = String(opts.filename || fileOrBlob.name || "clip.bin");
+    const mime = String(opts.mime || fileOrBlob.type || "application/octet-stream");
+    try {
+      const qs = new URLSearchParams({ filename: fname, ttl: "600" });
+      const resp = await fetch(`/api/v1/clip/blobs?${qs.toString()}`, {
+        method: "POST",
+        headers: { "Content-Type": mime },
+        body: fileOrBlob,
+      });
+      const j = await resp.json();
+      const ref = (j && j.blob && j.blob.ref) || (j && j.ref) || "";
+      if (!resp.ok || !ref) throw new Error((j && j.error) || `Upload failed (${resp.status})`);
+      const res = await createUXV1Client("clip").command("put_blob", {
+        blob_ref: ref, filename: fname, mime,
+        source_app: String(opts.source_app || opts.app || "app"),
+        pin: !!opts.pin,
+      });
+      if (opts.toast !== false && typeof showUXToast === "function") showUXToast(opts.okMsg || ("Sent to Clip: " + fname));
+      return res;
+    } catch (err) {
+      if (opts.toast !== false && typeof showUXToast === "function") showUXToast((err && err.message) || "Send file to Clip failed", true);
+      return null;
+    }
+  },
+  list: (params = {}) => createUXV1Client("clip").query("list", params),
+};
+
 if (typeof window !== "undefined") {
-  window.UX = Object.assign(window.UX || {}, { v1: createUXV1Client });
+  window.UX = Object.assign(window.UX || {}, {
+    v1: createUXV1Client,
+    pref: uxPref,
+    clip: _uxClipBus,
+    hosts: (opts = {}) => createUXV1Client("system", opts).hosts(opts),
+    previewFile: openUXFilePreview,
+    formatAgentTarget: formatUXAgentTarget,
+    mountKernelRuns: mountUXKernelRuns,
+    listAgents: () => createUXV1Client("cli_agents").query("discover"),
+    appAgent: (appId = "") => createUXV1Client("system").query("app_agent", appId ? { app: appId } : undefined),
+    setAppAgent: (appId, cfg = {}) => createUXV1Client("system").command("app_agent_set", { app: appId, ...cfg }),
+  });
+
+  // Throttled, fingerprinted browser/WebView error reporter -> RAM-Disk (zero R2 writes)
+  (function() {
+    const seen = new Map(), uiApp = (location.pathname.split("/").filter(Boolean)[0] || "portal").toLowerCase().slice(0, 32);
+    const uiHost = /Android/i.test(navigator.userAgent || "") ? "android_ui" : "browser_ui";
+    const uiInst = Math.random().toString(36).slice(2, 10);
+    const hashFp = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); };
+    let timer = null, winTs = 0, pushes = 0;
+    const flush = () => {
+      timer = null;
+      const now = Date.now();
+      if (now - winTs >= 60000) { winTs = now; pushes = 0; }
+      if (pushes >= 3) { timer = setTimeout(flush, Math.max(1000, 60000 - (now - winTs))); return; }
+      const items = Array.from(seen.values());
+      if (!items.length) return;
+      pushes++;
+      fetch("/api/v1/system/commands/error_report", {
+        method: "POST", keepalive: true, credentials: "same-origin",
+        headers: { "Content-Type": "application/json", "X-UX-Silent": "1" },
+        body: JSON.stringify({ host: uiHost, app: uiApp, instance_id: uiInst, items }),
+      }).catch(() => {});
+    };
+    const reportError = (msg, kind = "ui_error", detail = "") => {
+      const m = String(msg || "").trim();
+      if (!m || /AbortError|ResizeObserver loop/i.test(m)) return;
+      const fp = hashFp(kind + "|" + String(detail || "").slice(0, 160) + "|" + m.toLowerCase().replace(/[0-9a-f]{8,}|\d+/g, "#").slice(0, 120));
+      const now = Date.now() / 1000, prev = seen.get(fp);
+      if (prev) { prev.count++; prev.last_ts = now; }
+      else {
+        if (seen.size >= 30) seen.delete(seen.keys().next().value);
+        seen.set(fp, { fp, app: uiApp, kind, detail: String(detail || "").slice(0, 400), count: 1, first_ts: now, last_ts: now });
+      }
+      if (!timer) timer = setTimeout(flush, 2500);
+    };
+    window.UX.reportError = reportError;
+    window.addEventListener("error", (ev) => reportError(ev.message || (ev.error && ev.error.message), "window_error", (ev.error && ev.error.stack) ? String(ev.error.stack) : (ev.filename ? `${ev.filename}:${ev.lineno || 0}` : "")));
+    window.addEventListener("unhandledrejection", (ev) => {
+      const r = ev && ev.reason;
+      reportError((r && (r.message || r)) || "Unhandled promise rejection", "unhandledrejection", r && r.stack ? String(r.stack) : "");
+    });
+  })();
+  // Sync active user identity & clear stale cross-user localStorage hints on page load
+  if (typeof fetch === "function") uxPref.loadRemote();
 }
 
 const DOT_SPRITE_CACHE = {};
