@@ -1,4 +1,4 @@
-/* Generated from AI-Skill/ux/kernel/ux_common.py (v2026-12-16 11:07 · kit.py · modified 2026-12-16 11:07:00) — do not hand-edit. */
+/* Generated from AI-Skill/ux/kernel/ux_common.py (v2026-12-17 10:51 · kit.py · modified 2026-12-17 10:51:40) — do not hand-edit. */
 :root, .ux-app {
   --bg: #ffffff;
     --bg-sub: #f7f9fc;
@@ -217,7 +217,7 @@
     touch-action: manipulation; -webkit-touch-callout: none; user-select: none;
   }
 .ux-app .btn.ibtn svg { width: 12.5px; height: 12.5px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; pointer-events: none; }
-.ux-app .btn:focus-visible, .ux-app .tb-ibtn:focus-visible, .ux-app .tb-pill:focus-visible, .ux-app .ux-mtab:focus-visible { outline: 2px solid var(--pink); outline-offset: 1px; }
+.ux-app .btn:focus-visible, .ux-app .tb-ibtn:focus-visible, .ux-app .tb-pill:focus-visible, .ux-app .ux-mtab-btn:focus-visible, .ux-app .ux-mtab-opt:focus-visible { outline: 2px solid var(--pink); outline-offset: 1px; }
 .ux-app html[data-ux-device="phone"] {
     --ux-btn-h: 36px; --ux-btn-h-sm: 32px; --ux-btn-fs: 12px; --ux-btn-fs-sm: 11px;
     --ux-btn-pad: 0 12px; --ux-btn-pad-sm: 0 9px; --ux-btn-r: 8px; --ux-btn-ico: 16px;
@@ -282,11 +282,6 @@
 .ux-app .ux-ov-btn.has-items { display: inline-flex; }
 .ux-app .ux-ov-btn.open { border-color: var(--pink); background: var(--pink-soft); color: var(--pink); }
 .ux-app .ux-ov-btn svg { width: 17px; height: 17px; stroke: currentColor; fill: currentColor; pointer-events: none; }
-.ux-app .ux-ov-cnt {
-    position: absolute; top: 2px; right: 2px; min-width: 14px; height: 14px; padding: 0 3px;
-    border-radius: 999px; background: var(--pink); color: #ffffff;
-    font: 800 9px/14px var(--mono); text-align: center; pointer-events: none;
-  }
 .ux-app .ux-ov-pop {
     position: fixed; z-index: 960; display: none; flex-direction: column; align-items: stretch; gap: 6px; padding: 8px;
     width: min(264px, calc(100vw - 16px)); min-width: 196px; max-width: calc(100vw - 16px);
@@ -389,13 +384,13 @@
     background: var(--bg); border-radius: 14px 14px 0 0; border-top: 1.5px solid var(--line-strong);
     box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.2); padding-bottom: env(safe-area-inset-bottom);
   }
-.ux-app .inp, .ux-app .sel {
+.ux-app .inp, .ux-app select.sel {
     height: var(--ux-btn-h); min-height: var(--ux-btn-h); padding: 0 8px;
     border: 1px solid var(--line-strong); border-radius: var(--r-inp);
     background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: var(--ux-fs-sm);
     outline: none; transition: border-color 0.12s, box-shadow 0.12s;
   }
-.ux-app .inp:focus, .ux-app .sel:focus { border-color: var(--pink); box-shadow: 0 0 0 2px var(--pink-soft); }
+.ux-app .inp:focus, .ux-app select.sel:focus { border-color: var(--pink); box-shadow: 0 0 0 2px var(--pink-soft); }
 .ux-app .sw {
     position: relative; width: 34px; height: 20px; border-radius: 999px; border: 1px solid #cbd5e1;
     background: #e2e8f0; cursor: pointer; flex-shrink: 0; transition: background 0.14s, border-color 0.14s;
@@ -512,7 +507,7 @@
   .ux-app .sw { width: 42px; height: 24px; }
   .ux-app .sw::after { width: 18px; height: 18px; }
   .ux-app .sw.on::after { transform: translateX(18px); }
-  .ux-app .inp, .ux-app .sel { font-size: 13px; border-radius: 6px; }
+  .ux-app .inp, .ux-app select.sel { font-size: 13px; border-radius: 6px; }
   .ux-app .ux-pv-sheet { width: 100vw; border-left: 0; }
   .ux-app .ux-pv-hdr { padding: max(8px, env(safe-area-inset-top)) 10px 8px; gap: 6px; }
   .ux-app .ux-pv-btn { min-height: var(--ux-btn-h); height: var(--ux-btn-h); padding: var(--ux-btn-pad); font-size: var(--ux-btn-fs); border-radius: var(--ux-btn-r); }
@@ -530,6 +525,79 @@ html[data-cb-merged="1"] .ux-app .ux-pv-sheet {
 html[data-cb-merged="1"] .ux-app .ux-pv-img {
     max-height: calc(100vh - var(--cb-bar-h, 34px) - 110px);
   }
+/* Kernel Unified Agent Picker (Computer -> Agent icon -> Session -> Model / Thinking) */
+.ux-app .ux-agp {
+    position: relative; display: flex; align-items: center; gap: 4px;
+    width: 100%; min-width: 0; flex-wrap: nowrap;
+  }
+.ux-app .ux-agp-pick {
+    display: inline-flex; align-items: center; gap: 4px; min-width: 0; height: 26px; padding: 0 7px;
+    border-radius: 6px; border: 1px solid #d5dde7; background: #f8fafc; color: #334155;
+    font-family: var(--mono); font-size: 10.5px; font-weight: 700; line-height: 1;
+    cursor: pointer; touch-action: manipulation; white-space: nowrap; flex: 0 0 auto;
+    transition: border-color 0.15s, background 0.15s;
+  }
+.ux-app .ux-agp-pick:hover { border-color: #94a3b8; background: #ffffff; }
+.ux-app .ux-agp-pick.on { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; }
+.ux-app .ux-agp-pick:disabled { opacity: 0.52; cursor: default; }
+.ux-app .ux-agp-sess { flex: 1 1 0; max-width: 260px; }
+.ux-app .ux-agp-model { flex: 0 1 auto; max-width: 195px; }
+.ux-app .ux-agp-ptxt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.ux-app .ux-agp-chev { font-size: 8px; opacity: 0.6; flex-shrink: 0; }
+.ux-app .ux-agp-ico { position: relative; display: inline-flex; align-items: center; flex-shrink: 0; }
+.ux-app .ux-agp-ico img, .ux-app .ux-agp-ico svg { width: 13px; height: 13px; display: block; border-radius: 3px; object-fit: contain; }
+.ux-app .ux-agp-dot-on {
+    position: absolute; right: -2px; bottom: -2px; width: 6px; height: 6px;
+    border-radius: 50%; background: #10b981; border: 1px solid #ffffff;
+  }
+.ux-app .ux-agp-bars { display: inline-flex; align-items: flex-end; flex-shrink: 0; color: #475569; }
+.ux-app .ux-agp-pick.on .ux-agp-bars { color: #2563eb; }
+.ux-app .ux-agp-pop {
+    position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 60;
+    background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.22);
+    padding: 9px 10px; display: none; flex-direction: column; gap: 9px;
+    max-height: min(56vh, 390px); overflow-y: auto; text-align: left;
+  }
+.ux-app .ux-agp-pop.open { display: flex; }
+.ux-app .ux-agp-pop.pop-up { top: auto; bottom: calc(100% + 6px); }
+.ux-app .ux-agp-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 10px; }
+.ux-app .ux-agp-sec { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ux-app .ux-agp-hdr {
+    font-family: var(--mono); font-size: 9.5px; font-weight: 800; color: #64748b;
+    letter-spacing: 0.04em; padding: 0 2px;
+  }
+.ux-app .ux-agp-list { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ux-app .ux-agp-item {
+    display: flex; align-items: center; gap: 7px; width: 100%; min-width: 0;
+    min-height: 29px; padding: 4px 8px; border-radius: 6px;
+    border: 1px solid transparent; background: transparent; color: #1e293b;
+    font-family: var(--sans); font-size: 11.5px; font-weight: 600;
+    cursor: pointer; touch-action: manipulation; text-align: left;
+  }
+.ux-app .ux-agp-item:hover { background: #f1f5f9; }
+.ux-app .ux-agp-item.on { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; font-weight: 700; }
+.ux-app .ux-agp-main { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ux-app .ux-agp-chk { color: #2563eb; font-size: 11px; flex-shrink: 0; }
+.ux-app .ux-agp-pdot { width: 6px; height: 6px; border-radius: 50%; background: #10b981; flex-shrink: 0; }
+.ux-app .ux-agp-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.ux-app .ux-agp-chip {
+    display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 8px;
+    border-radius: 999px; border: 1px solid #cbd5e1; background: #f8fafc; color: #475569;
+    font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+    cursor: pointer; touch-action: manipulation;
+  }
+.ux-app .ux-agp-chip:hover { border-color: #94a3b8; color: #0f172a; }
+.ux-app .ux-agp-chip.on { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; }
+@media (max-width: 760px), (pointer: coarse) and (max-width: 1024px) {
+  .ux-app .ux-agp-pick { height: 32px; padding: 0 6px; font-size: 11px; max-width: 112px; }
+  .ux-app .ux-agp-sess { max-width: none; }
+  .ux-app .ux-agp-model { max-width: 126px; }
+  .ux-app .ux-agp-pop { max-height: min(52vh, 360px); }
+  .ux-app .ux-agp-cols { grid-template-columns: 1fr; gap: 8px; }
+  .ux-app .ux-agp-item { min-height: 34px; font-size: 12px; }
+  .ux-app .ux-agp-chip { height: 32px; padding: 0 10px; font-size: 11px; }
+}
 /* Band 2: Full-Height 3D Viewport & Floating Overlay Cards */
 .ux-app .graph-frame {
     flex: 1 1 0;

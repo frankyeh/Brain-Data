@@ -1,4 +1,4 @@
-/* Generated from AI-Skill/ux/kernel/ux_common.py (v2026-12-16 11:07 · kit.py · modified 2026-12-16 11:07:00) — do not hand-edit. */
+/* Generated from AI-Skill/ux/kernel/ux_common.py (v2026-12-17 10:51 · kit.py · modified 2026-12-17 10:51:40) — do not hand-edit. */
 
 const UX_ICO_MAP = {"orbit":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"2.2\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9.5\" ry=\"4\" transform=\"rotate(-24 12 12)\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9.5\" ry=\"4\" transform=\"rotate(24 12 12)\"/></svg>","reset":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"7\"/><line x1=\"12\" y1=\"2\" x2=\"12\" y2=\"5\"/><line x1=\"12\" y1=\"19\" x2=\"12\" y2=\"22\"/><line x1=\"2\" y1=\"12\" x2=\"5\" y2=\"12\"/><line x1=\"19\" y1=\"12\" x2=\"22\" y2=\"12\"/></svg>","sync":"<svg viewBox=\"0 0 24 24\"><polyline points=\"23 4 23 10 17 10\"/><polyline points=\"1 20 1 14 7 14\"/><path d=\"M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15\"/></svg>","fullscreen":"<svg viewBox=\"0 0 24 24\"><path d=\"M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3\"/></svg>","settings":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z\"/></svg>","restart":"<svg viewBox=\"0 0 24 24\"><path d=\"M23 4v6h-6\"/><path d=\"M20.49 15a9 9 0 1 1-2.12-9.36L23 10\"/></svg>","search":"<svg viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"/></svg>","more":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"19\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"5\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/></svg>","sliders":"<svg viewBox=\"0 0 24 24\"><line x1=\"4\" y1=\"21\" x2=\"4\" y2=\"14\"/><line x1=\"4\" y1=\"10\" x2=\"4\" y2=\"3\"/><line x1=\"12\" y1=\"21\" x2=\"12\" y2=\"12\"/><line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"3\"/><line x1=\"20\" y1=\"21\" x2=\"20\" y2=\"16\"/><line x1=\"20\" y1=\"12\" x2=\"20\" y2=\"3\"/><line x1=\"1\" y1=\"14\" x2=\"7\" y2=\"14\"/><line x1=\"9\" y1=\"8\" x2=\"15\" y2=\"8\"/><line x1=\"17\" y1=\"16\" x2=\"23\" y2=\"16\"/></svg>","up":"<svg viewBox=\"0 0 24 24\"><line x1=\"12\" y1=\"19\" x2=\"12\" y2=\"5\"/><polyline points=\"5 12 12 5 19 12\"/></svg>","folder-plus":"<svg viewBox=\"0 0 24 24\"><path d=\"M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z\"/><line x1=\"12\" y1=\"11\" x2=\"12\" y2=\"17\"/><line x1=\"9\" y1=\"14\" x2=\"15\" y2=\"14\"/></svg>","folder-open":"<svg viewBox=\"0 0 24 24\"><path d=\"M2 6a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v2H2V6z\"/><path d=\"M2 10h20l-2 9a2 2 0 0 1-2 1H6a2 2 0 0 1-2-1l-2-9z\"/></svg>","upload":"<svg viewBox=\"0 0 24 24\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"17 8 12 3 7 8\"/><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"15\"/></svg>","cut":"<svg viewBox=\"0 0 24 24\"><circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><line x1=\"20\" y1=\"4\" x2=\"8.12\" y2=\"15.88\"/><line x1=\"14.47\" y1=\"14.48\" x2=\"20\" y2=\"20\"/><line x1=\"8.12\" y1=\"8.12\" x2=\"12\" y2=\"12\"/></svg>","copy":"<svg viewBox=\"0 0 24 24\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/></svg>","paste":"<svg viewBox=\"0 0 24 24\"><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/></svg>","clip":"<svg viewBox=\"0 0 24 24\"><path d=\"M9 3h6a1 1 0 0 1 1 1v2H8V4a1 1 0 0 1 1-1z\"/><path d=\"M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6\"/><path d=\"M16 5h2a2 2 0 0 1 2 2v4\"/><path d=\"M8 10h7M8 14h4\"/><path d=\"M14 16h7m-2-2 2 2-2 2\"/><path d=\"M21 20h-7m2-2-2 2 2 2\"/></svg>","trash":"<svg viewBox=\"0 0 24 24\"><polyline points=\"3 6 5 6 21 6\"/><path d=\"M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6\"/><path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2\"/></svg>","external":"<svg viewBox=\"0 0 24 24\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"/></svg>","cloud":"<svg viewBox=\"0 0 24 24\"><path d=\"M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z\"/></svg>","expand":"<svg viewBox=\"0 0 24 24\"><polyline points=\"15 3 21 3 21 9\"/><polyline points=\"9 21 3 21 3 15\"/><line x1=\"21\" y1=\"3\" x2=\"14\" y2=\"10\"/><line x1=\"3\" y1=\"21\" x2=\"10\" y2=\"14\"/></svg>","close":"<svg viewBox=\"0 0 24 24\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"/><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"/></svg>","locate":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3m0 14v3M2 12h3m14 0h3\"/><circle cx=\"12\" cy=\"12\" r=\"8\"/></svg>","pulse":"<svg viewBox=\"0 0 24 24\"><polyline points=\"22 12 18 12 15 21 9 3 6 12 2 12\"/></svg>","fly":"<svg viewBox=\"0 0 24 24\"><polygon points=\"3 11 22 2 13 21 11 13 3 11\"/></svg>","mic":"<svg viewBox=\"0 0 24 24\"><path d=\"M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><line x1=\"12\" y1=\"19\" x2=\"12\" y2=\"23\"/><line x1=\"8\" y1=\"23\" x2=\"16\" y2=\"23\"/></svg>","pause":"<svg viewBox=\"0 0 24 24\"><rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/></svg>","group":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"7\" height=\"16\" rx=\"1.5\"/><rect x=\"14\" y=\"4\" width=\"7\" height=\"16\" rx=\"1.5\"/><line x1=\"10\" y1=\"12\" x2=\"14\" y2=\"12\"/></svg>","login":"<svg viewBox=\"0 0 24 24\"><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\"/><polyline points=\"10 17 15 12 10 7\"/><line x1=\"15\" y1=\"12\" x2=\"3\" y2=\"12\"/></svg>","layout":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"9\" y1=\"3\" x2=\"9\" y2=\"21\"/></svg>","shuffle":"<svg viewBox=\"0 0 24 24\"><polyline points=\"16 3 21 3 21 8\"/><line x1=\"4\" y1=\"20\" x2=\"21\" y2=\"3\"/><polyline points=\"21 16 21 21 16 21\"/><line x1=\"15\" y1=\"15\" x2=\"21\" y2=\"21\"/><line x1=\"4\" y1=\"4\" x2=\"9\" y2=\"9\"/></svg>","check":"<svg viewBox=\"0 0 24 24\"><polyline points=\"20 6 9 17 4 12\"/></svg>","play":"<svg viewBox=\"0 0 24 24\"><polygon points=\"6 4 20 12 6 20 6 4\"/></svg>","reply":"<svg viewBox=\"0 0 24 24\"><polyline points=\"9 14 4 9 9 4\"/><path d=\"M20 20v-7a4 4 0 0 0-4-4H4\"/></svg>","send":"<svg viewBox=\"0 0 24 24\"><line x1=\"22\" y1=\"2\" x2=\"11\" y2=\"13\"/><polygon points=\"22 2 15 22 11 13 2 9 22 2\"/></svg>","sparkle":"<svg viewBox=\"0 0 24 24\"><path d=\"M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z\"/></svg>","calendar":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/></svg>","calendar-plus":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/><line x1=\"12\" y1=\"13\" x2=\"12\" y2=\"19\"/><line x1=\"9\" y1=\"16\" x2=\"15\" y2=\"16\"/></svg>","star":"<svg viewBox=\"0 0 24 24\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg>","terminal":"<svg viewBox=\"0 0 24 24\"><polyline points=\"4 17 10 11 4 5\"/><line x1=\"12\" y1=\"19\" x2=\"20\" y2=\"19\"/></svg>","download":"<svg viewBox=\"0 0 24 24\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\"/></svg>","back":"<svg viewBox=\"0 0 24 24\"><line x1=\"19\" y1=\"12\" x2=\"5\" y2=\"12\"/><polyline points=\"12 19 5 12 12 5\"/></svg>","undo":"<svg viewBox=\"0 0 24 24\"><polyline points=\"9 14 4 9 9 4\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 0 11H11\"/></svg>","globe":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9.5\"/><ellipse cx=\"12\" cy=\"12\" rx=\"4.2\" ry=\"9.5\"/><line x1=\"2.5\" y1=\"12\" x2=\"21.5\" y2=\"12\"/></svg>","split":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><line x1=\"12\" y1=\"4\" x2=\"12\" y2=\"20\"/></svg>","volume":"<svg viewBox=\"0 0 24 24\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"/><path d=\"M15.54 8.46a5 5 0 0 1 0 7.07\"/><path d=\"M19.07 4.93a10 10 0 0 1 0 14.14\"/></svg>","volume-mute":"<svg viewBox=\"0 0 24 24\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"/><line x1=\"23\" y1=\"9\" x2=\"17\" y2=\"15\"/><line x1=\"17\" y1=\"9\" x2=\"23\" y2=\"15\"/></svg>","edit":"<svg viewBox=\"0 0 24 24\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z\"/></svg>","save":"<svg viewBox=\"0 0 24 24\"><path d=\"M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z\"/><polyline points=\"17 21 17 13 7 13 7 21\"/><polyline points=\"7 3 7 8 15 8\"/></svg>","eye":"<svg viewBox=\"0 0 24 24\"><path d=\"M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>","wrap":"<svg viewBox=\"0 0 24 24\"><line x1=\"3\" y1=\"6\" x2=\"21\" y2=\"6\"/><path d=\"M3 12h15a3 3 0 1 1 0 6h-4\"/><polyline points=\"16 16 14 18 16 20\"/><line x1=\"3\" y1=\"18\" x2=\"9\" y2=\"18\"/></svg>","users":"<svg viewBox=\"0 0 24 24\"><path d=\"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M23 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/></svg>","clock":"<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><polyline points=\"12 7 12 12 15.5 14\"/></svg>","chat":"<svg viewBox=\"0 0 24 24\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/></svg>","list":"<svg viewBox=\"0 0 24 24\"><line x1=\"8\" y1=\"6\" x2=\"21\" y2=\"6\"/><line x1=\"8\" y1=\"12\" x2=\"21\" y2=\"12\"/><line x1=\"8\" y1=\"18\" x2=\"21\" y2=\"18\"/><circle cx=\"4\" cy=\"6\" r=\"1\"/><circle cx=\"4\" cy=\"12\" r=\"1\"/><circle cx=\"4\" cy=\"18\" r=\"1\"/></svg>","paperclip":"<svg viewBox=\"0 0 24 24\"><path d=\"M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48\"/></svg>","home":"<svg viewBox=\"0 0 24 24\"><path d=\"M3 10.5L12 3l9 7.5\"/><path d=\"M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5\"/></svg>","music":"<svg viewBox=\"0 0 24 24\"><path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/></svg>","timeline":"<svg viewBox=\"0 0 24 24\"><line x1=\"3\" y1=\"12\" x2=\"21\" y2=\"12\"/><circle cx=\"7\" cy=\"12\" r=\"2.2\"/><circle cx=\"13\" cy=\"12\" r=\"2.2\"/><circle cx=\"19\" cy=\"12\" r=\"2.2\"/></svg>","clusters":"<svg viewBox=\"0 0 24 24\"><circle cx=\"7\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"7\" r=\"2.5\"/><circle cx=\"13\" cy=\"17\" r=\"3.5\"/></svg>","image":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><polyline points=\"21 15 16 10 5 21\"/></svg>","video":"<svg viewBox=\"0 0 24 24\"><rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"/><polygon points=\"23 8 16 12 23 16 23 8\"/></svg>","camera":"<svg viewBox=\"0 0 24 24\"><path d=\"M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z\"/><circle cx=\"12\" cy=\"13\" r=\"4\"/></svg>","plus":"<svg viewBox=\"0 0 24 24\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"/><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>","minus":"<svg viewBox=\"0 0 24 24\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>","chevron-down":"<svg viewBox=\"0 0 24 24\"><polyline points=\"6 9 12 15 18 9\"/></svg>","chevron-right":"<svg viewBox=\"0 0 24 24\"><polyline points=\"9 18 15 12 9 6\"/></svg>","chevron-left":"<svg viewBox=\"0 0 24 24\"><polyline points=\"15 18 9 12 15 6\"/></svg>","folder":"<svg viewBox=\"0 0 24 24\"><path d=\"M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z\"/></svg>","file":"<svg viewBox=\"0 0 24 24\"><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><polyline points=\"14 2 14 8 20 8\"/></svg>","lock":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/></svg>","unlock":"<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 9.9-1\"/></svg>","menu":"<svg viewBox=\"0 0 24 24\"><line x1=\"3\" y1=\"6\" x2=\"21\" y2=\"6\"/><line x1=\"3\" y1=\"12\" x2=\"21\" y2=\"12\"/><line x1=\"3\" y1=\"18\" x2=\"21\" y2=\"18\"/></svg>","filter":"<svg viewBox=\"0 0 24 24\"><polygon points=\"22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3\"/></svg>","link":"<svg viewBox=\"0 0 24 24\"><path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/></svg>","phone":"<svg viewBox=\"0 0 24 24\"><rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\"/><line x1=\"12\" y1=\"18\" x2=\"12.01\" y2=\"18\"/></svg>","bell":"<svg viewBox=\"0 0 24 24\"><path d=\"M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9\"/><path d=\"M13.73 21a2 2 0 0 1-3.46 0\"/></svg>","mail":"<svg viewBox=\"0 0 24 24\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><polyline points=\"22 6 12 13 2 6\"/></svg>"};
 function uxIco(name, sz) {
@@ -635,113 +635,111 @@ function ensureMobileUXStyle(scope = "") {
     .ux-mgrid { flex: 1 1 0; min-height: 0; min-width: 0; display: flex; gap: 5px; overflow: hidden; }
     ${u} .ux-mgrid { flex-direction: column; }
     ${h} .ux-mgrid { flex-direction: row; }
-    ${u} .ux-mstage { flex: 1 1 59% !important; min-height: 185px !important; width: 100% !important; }
-    ${u}[data-ux-device="tablet"] .ux-mstage { flex: 1 1 62% !important; min-height: 240px !important; }
-    ${h} .ux-mstage { flex: 1 1 58% !important; min-width: 220px !important; height: 100% !important; }
+    ${u} .ux-mstage { flex: 1 1 0 !important; min-height: 0 !important; width: 100% !important; }
+    ${h} .ux-mstage { flex: 1 1 0 !important; min-width: 0 !important; height: 100% !important; }
     .ux-mdock {
       display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden;
       border: 1px solid var(--line-strong, #c8d0e0); background: var(--bg, #fff);
-      transition: flex-basis 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .ux-mdock.ux-mdragging { transition: none !important; }
-    ${u} .ux-mdock { flex: 0 0 41%; min-height: 165px; }
-    ${u}[data-ux-device="tablet"] .ux-mdock { flex: 0 0 38%; min-height: 190px; }
-    ${u}[data-ux-device="phone"] .ux-mdock { flex: 0 0 41%; min-height: 158px; }
-    ${u} .ux-mdock.ux-mdock-collapsed { flex: 0 0 auto !important; min-height: 0 !important; }
-    ${u} .ux-mdock.ux-mdock-collapsed :is(.ux-mbar, .ux-mbody) { display: none !important; }
-    ${u} .ux-mgrid.ux-mgrid-collapsed > .ux-mstage { flex: 1 1 auto !important; min-height: 185px !important; }
-    ${h} .ux-mdock { flex: 0 0 42%; min-width: 230px; max-width: 440px; }
-    ${h}[data-ux-device="phone"] .ux-mdock { flex: 0 0 44%; min-width: 220px; max-width: 390px; }
-    ${m} .ux-mdock.ux-mdock-expanded {
-      position: fixed !important; inset: 0 !important; z-index: 55 !important;
-      flex: none !important; width: 100% !important; max-width: none !important; min-width: 0 !important;
-      height: 100vh !important; height: 100dvh !important; min-height: 0 !important;
-      border: 0 !important; border-radius: 0 !important;
-      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) !important;
-      background: var(--bg, #ffffff) !important; transition: none !important;
-    }
-    ${m}[data-cb-merged="1"] .ux-mdock.ux-mdock-expanded {
-      top: var(--cb-bar-h, 34px) !important;
-      height: calc(100vh - var(--cb-bar-h, 34px)) !important;
-      height: calc(100dvh - var(--cb-bar-h, 34px)) !important;
-      padding-top: 0 !important; border-top: 1px solid var(--line-strong, #c8d0e0) !important;
-    }
-    html[data-ux-dock-fs="1"]:not([data-cb-merged="1"]) :is(${s}.topbar, ${s}header.top) { z-index: 10 !important; }
-    .ux-mhandle {
-      display: none; flex: 0 0 auto; align-items: center; justify-content: center; gap: 6px;
-      width: 100%; border: 0; appearance: none; -webkit-appearance: none;
-      min-height: 15px; padding: 3px 10px 2px; background: var(--bg-sub, #f7f9fc);
-      border-bottom: 1px solid var(--line, #e2e6f0);
-      cursor: ns-resize; touch-action: none; user-select: none; -webkit-user-select: none;
-    }
-    ${u} .ux-mhandle { display: flex; }
-    ${u}[data-ux-device="phone"] .ux-mhandle { min-height: 24px; padding: 4px 10px; }
-    ${u} .ux-mdock.ux-mdock-collapsed .ux-mhandle { min-height: 24px; padding: 4px 10px; border-bottom: 0; }
-    .ux-mgrip {
-      width: 36px; height: 3.5px; border-radius: 999px;
-      background: var(--line-strong, #c5cee0); transition: background 0.15s, width 0.15s;
-    }
-    .ux-mhandle:active .ux-mgrip, .ux-mdock.ux-mdragging .ux-mgrip { width: 44px; background: var(--pink, var(--accent, #2563eb)); }
-    .ux-mhandle-lbl {
-      display: none; font-family: var(--mono); font-size: 9px; font-weight: 800;
-      letter-spacing: 0.05em; color: var(--muted, #697489); white-space: nowrap;
-    }
-    ${u} .ux-mdock.ux-mdock-collapsed .ux-mhandle-lbl { display: inline; }
-    .ux-mhandle-chev {
-      width: 11px; height: 11px; stroke: var(--muted, #697489); fill: none;
-      stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
-      transition: transform 0.2s ease; flex-shrink: 0;
-    }
-    ${u} .ux-mdock.ux-mdock-collapsed .ux-mhandle-chev { transform: rotate(180deg); }
+    ${u} .ux-mdock { flex: 0 0 42%; }
+    ${u}[data-ux-device="tablet"] .ux-mdock { flex: 0 0 38%; }
+    ${h} .ux-mdock { flex: 0 0 42%; min-width: 210px; }
+    ${h}[data-ux-device="phone"] .ux-mdock { flex: 0 0 44%; min-width: 190px; }
     .ux-mbar {
-      flex: 0 0 auto; display: flex; align-items: stretch; min-width: 0;
+      flex: 0 0 auto; display: grid; grid-template-columns: minmax(0, auto) minmax(32px, 1fr) minmax(0, auto);
+      align-items: center; gap: 4px; min-width: 0; min-height: 34px; padding: 3px 5px;
       background: var(--bg-sub, #f7f9fc); border-bottom: 1px solid var(--line, #e2e6f0);
     }
-    .ux-mtabs {
-      flex: 1 1 auto; min-width: 0; display: flex; align-items: stretch; gap: 2px; padding: 2px 4px;
-      overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; touch-action: pan-x;
+    ${ps}.ux-mbar { min-height: 38px; padding: 3px 6px; gap: 4px; }
+    .ux-mtab-btn {
+      display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 136px;
+      height: 28px; padding: 0 8px; border: 1px solid var(--line-strong, #c8d0e0); border-radius: 7px;
+      background: var(--bg, #fff); color: var(--ink, #1e293b);
+      font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.01em;
+      cursor: pointer; touch-action: manipulation; white-space: nowrap;
     }
-    .ux-mtabs::-webkit-scrollbar { display: none; }
-    .ux-mfs-btn {
-      flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-      min-width: 30px; min-height: 24px; padding: 0 7px; border: 0;
-      border-left: 1px solid var(--line, #e2e6f0); background: var(--bg-sub, #f7f9fc);
-      color: var(--muted, #697489); font-family: var(--mono); font-size: 8.5px; font-weight: 800;
-      letter-spacing: 0.03em; cursor: pointer; touch-action: manipulation; white-space: nowrap;
-      transition: background 0.14s, color 0.14s;
-    }
-    .ux-mfs-btn svg {
-      width: 12px; height: 12px; stroke: currentColor; fill: none;
-      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0;
-    }
-    .ux-mfs-btn:active, .ux-mdock.ux-mdock-expanded .ux-mfs-btn {
-      color: var(--pink, var(--accent, #2563eb));
-      background: var(--pink-soft, var(--accent-soft, rgba(37,99,235,0.08)));
-    }
-    .ux-mfs-btn:active { background: var(--pink-soft, var(--accent-soft, rgba(37,99,235,0.12))); }
-    .ux-mdock.ux-mdock-expanded .ux-mfs-btn { padding: 0 10px; min-height: var(--ux-btn-h, 36px); }
-    ${ps}.ux-mfs-btn { min-width: var(--ux-btn-h, 36px); min-height: var(--ux-btn-h, 36px); padding: 0 10px; font-size: 11px; }
-    ${ps}.ux-mfs-btn svg { width: 15px; height: 15px; }
-    .ux-mtab {
-      position: relative; flex: 0 0 auto; font-family: var(--mono); font-size: 9px; font-weight: 800;
-      letter-spacing: 0.03em; padding: 4px 7px; border: 1px solid transparent; background: transparent;
-      color: var(--muted, #697489); cursor: pointer; white-space: nowrap; touch-action: manipulation;
-      overflow: hidden;
-    }
-    .ux-mtab.active {
+    .ux-mtab-btn.open {
       color: var(--pink, var(--accent, #2563eb)); border-color: var(--pink, var(--accent, #2563eb));
       background: var(--pink-soft, var(--accent-soft, rgba(37,99,235,0.08)));
     }
-    ${ps}.ux-mtab { min-height: var(--ux-btn-h-sm, 32px); padding: 4px 10px; font-size: 11px; border-radius: 6px; letter-spacing: 0.01em; }
+    .ux-mtab-btn.single { cursor: default; }
+    .ux-mtab-btn.single .ux-mtab-chev { display: none; }
+    ${ps}.ux-mtab-btn { height: var(--ux-btn-h-sm, 32px); min-height: var(--ux-btn-h-sm, 32px); padding: 0 9px; font-size: 11.5px; }
+    .ux-mtab-lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+    .ux-mtab-chev {
+      width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2.2;
+      stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; transition: transform 0.15s ease;
+    }
+    .ux-mtab-btn.open .ux-mtab-chev { transform: rotate(180deg); }
+    .ux-mtab-menu { width: auto !important; min-width: 150px !important; max-width: min(240px, calc(100vw - 16px)) !important; padding: 5px !important; gap: 3px !important; }
+    .ux-mtab-opt {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%;
+      min-height: 34px; padding: 6px 10px; border: 1px solid transparent; border-radius: 7px;
+      background: transparent; color: var(--ink, #1e293b); font-family: var(--mono); font-size: 12px; font-weight: 600;
+      text-align: left; cursor: pointer; touch-action: manipulation;
+    }
+    .ux-mtab-opt:hover { background: var(--bg-sub, #f1f5f9); }
+    .ux-mtab-opt.active {
+      color: var(--pink, var(--accent, #2563eb)); border-color: var(--pink-mid, rgba(37,99,235,0.28));
+      background: var(--pink-soft, var(--accent-soft, rgba(37,99,235,0.08))); font-weight: 700;
+    }
+    .ux-msizer {
+      display: flex; align-items: center; justify-content: center; width: 100%; min-width: 28px;
+      min-height: 28px; height: 100%; padding: 0 4px; background: transparent; border: 0;
+      touch-action: none; user-select: none; -webkit-user-select: none; cursor: ns-resize;
+    }
+    ${ps}.ux-msizer { min-height: var(--ux-btn-h-sm, 32px); }
+    ${h} .ux-msizer { cursor: ew-resize; }
+    .ux-mgrip {
+      width: 34px; max-width: 100%; height: 4px; border-radius: 999px;
+      background: var(--line-strong, #c5cee0); transition: background 0.15s, width 0.15s;
+    }
+    .ux-msizer:active .ux-mgrip, .ux-mdock.ux-mdragging .ux-mgrip { width: 42px; background: var(--pink, var(--accent, #2563eb)); }
+    .ux-macts { display: flex; align-items: center; justify-content: flex-end; gap: 3px; min-width: 0; }
+    .ux-macts-in { display: flex; align-items: center; gap: 3px; min-width: 0; }
+    .ux-macts-in > :is(button, a.btn, .btn) {
+      display: inline-flex !important; align-items: center !important; justify-content: center !important;
+      width: 28px !important; min-width: 28px !important; height: 28px !important; min-height: 28px !important;
+      padding: 0 !important; gap: 0 !important; font-size: 0 !important; line-height: 0 !important;
+      border-radius: 7px !important; flex-shrink: 0; overflow: hidden;
+    }
+    ${ps}.ux-macts-in > :is(button, a.btn, .btn) {
+      width: var(--ux-btn-h-sm, 32px) !important; min-width: var(--ux-btn-h-sm, 32px) !important;
+      height: var(--ux-btn-h-sm, 32px) !important; min-height: var(--ux-btn-h-sm, 32px) !important;
+    }
+    .ux-macts-in > :is(button, a.btn, .btn) > :not(svg) { display: none !important; }
+    .ux-macts-in > :is(button, a.btn, .btn) > svg { width: 15px !important; height: 15px !important; flex-shrink: 0; }
+    .ux-macts-more { width: 28px !important; min-width: 28px !important; height: 28px !important; border-radius: 7px !important; }
+    ${ps}.ux-macts-more {
+      width: var(--ux-btn-h-sm, 32px) !important; min-width: var(--ux-btn-h-sm, 32px) !important;
+      height: var(--ux-btn-h-sm, 32px) !important;
+    }
+    .ux-mact-anchor { display: none !important; }
+    ${m} .ux-mact-emptied { display: none !important; }
     .ux-mbody { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; position: relative; }
-    .ux-mdock.ux-mdock-expanded .ux-mbody { overscroll-behavior: contain; }
     .ux-mbody > * { display: none !important; }
     .ux-mbody > .ux-mpanel-active {
       display: flex !important; flex-direction: column !important; flex: 1 1 0 !important;
       min-height: 0 !important; max-height: none !important; max-width: none !important;
       width: 100% !important; height: 100% !important; border: 0 !important; margin: 0 !important;
     }
-    .ux-mbody > .panel > .panel-h { padding: 1.5px 6px; font-size: 8.5px; }
+    .ux-mbody > .panel > .panel-h { padding: 2px 6px; font-size: 9px; }
+    .ux-mbody > .ux-mpanel-active > :is(.panel-h, .panel-hdr, .roster-hdr) input {
+      flex: 1 1 auto !important; width: 100% !important; max-width: none !important;
+    }
+    .ux-mstatus {
+      flex: 0 0 auto; display: flex; align-items: center; justify-content: flex-start; gap: 6px;
+      min-width: 0; min-height: 24px; padding: 3px 8px;
+      border-top: 1px solid var(--line, #e2e6f0); background: var(--bg-sub, #f7f9fc);
+      font-family: var(--mono); font-size: 9.5px; color: var(--muted, #64748b);
+      overflow: hidden; white-space: nowrap;
+    }
+    .ux-mstatus:empty { display: none !important; }
+    .ux-mstatus > * { min-width: 0; }
+    .ux-mstatus > :is(.right, .panel-meta, .clip-badge) { margin-left: auto; flex-shrink: 0; }
+    .ux-mstatus > .exp-status-bar {
+      flex: 1 1 auto; width: 100%; border-top: 0 !important; background: transparent !important; padding: 0 !important;
+    }
     ${m} .ux-mhide { display: none !important; }
     ${m} ${sShell} {
       padding: max(4px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(5px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
@@ -814,188 +812,304 @@ function initResponsiveUX(cfg) {
 
   const gridEl = mk("div", "ux-mgrid");
   const dockEl = mk("div", "ux-mdock");
-  const handleEl = mk("button", "ux-mhandle", { type: "button", "aria-expanded": "true", "aria-label": "Drag down or tap to collapse bottom panel" });
-  handleEl.innerHTML = `<span class="ux-mgrip"></span><span class="ux-mhandle-lbl"></span><svg class="ux-mhandle-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`;
-  const handleLbl = handleEl.querySelector(".ux-mhandle-lbl");
   const barEl = mk("div", "ux-mbar");
-  const tabsEl = mk("div", "ux-mtabs", { role: "tablist" });
-  const fsBtn = mk("button", "ux-mfs-btn", { type: "button" });
-  barEl.append(tabsEl, fsBtn);
-  const bodyEl = mk("div", "ux-mbody");
-  dockEl.append(handleEl, barEl, bodyEl);
+  const tabBtn = mk("button", "ux-mtab-btn", { type: "button", "aria-haspopup": "listbox", "aria-expanded": "false" });
+  tabBtn.innerHTML = `<span class="ux-mtab-lbl"></span><svg class="ux-mtab-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`;
+  const tabLblEl = tabBtn.querySelector(".ux-mtab-lbl");
+  if (panels.length <= 1) tabBtn.classList.add("single");
+  const tabMenu = mk("div", "ux-ov-pop ux-mtab-menu", { role: "listbox" });
+  document.body.appendChild(tabMenu);
 
-  let activeIdx = 0, dockMode = "normal";
+  const sizerEl = mk("div", "ux-msizer ux-raw", { role: "separator", tabindex: "0", "aria-orientation": "horizontal", "aria-label": "Drag to resize panel" });
+  sizerEl.innerHTML = `<span class="ux-mgrip"></span>`;
+
+  const actsEl = mk("div", "ux-macts");
+  const actInline = mk("div", "ux-macts-in");
+  const actMoreBtn = mk("button", "ux-ov-btn ux-macts-more", { type: "button", "aria-label": "More panel actions", "aria-expanded": "false" });
+  actMoreBtn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>`;
+  const actPop = mk("div", "ux-ov-pop", { role: "menu" });
+  document.body.appendChild(actPop);
+  actsEl.append(actInline, actMoreBtn);
+  barEl.append(tabBtn, sizerEl, actsEl);
+  const bodyEl = mk("div", "ux-mbody");
+  const statusEl = mk("div", "ux-mstatus", { role: "status" });
+  dockEl.append(barEl, bodyEl, statusEl);
+
+  let activeIdx = 0, mountedMobile = false;
   let curInfo = { layout: "desktop", device: "desktop" };
-  let dragState = null, dragRaf = 0, suppressClickUntil = 0, lastTouchEndTs = 0;
-  const fsOverlayId = "ux-mdock-fs:" + Math.random().toString(36).slice(2, 8);
-  const ICO_FS_ON = `<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>`;
-  const ICO_FS_OFF = `<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg><span>EXIT</span>`;
+  let dragState = null, dragRaf = 0, lastTouchEndTs = 0, actFitRaf = 0;
+  const customSize = { upright: null, horizontal: null };
+  const adopted = [], hiddenOnMob = [], emptiedHdrs = [];
 
   function notifyResize(delayMs = 0) {
     if (!cfg.onLayoutChange) return;
     requestAnimationFrame(() => requestAnimationFrame(() => cfg.onLayoutChange(curInfo)));
     if (delayMs > 0) setTimeout(() => cfg.onLayoutChange(curInfo), delayMs);
   }
-  function syncFsBtn() {
-    const isExp = dockMode === "expanded";
-    fsBtn.innerHTML = isExp ? ICO_FS_OFF : ICO_FS_ON;
-    fsBtn.setAttribute("aria-pressed", isExp ? "true" : "false");
-    setUXTip(fsBtn, isExp ? "Restore split view" : "Expand panel to full screen", isExp ? "Exit full screen panel" : "Expand panel to full screen");
+  function closeMenus() {
+    tabMenu.classList.remove("open");
+    tabBtn.classList.remove("open");
+    tabBtn.setAttribute("aria-expanded", "false");
+    actPop.classList.remove("open");
+    actMoreBtn.classList.remove("open");
+    actMoreBtn.setAttribute("aria-expanded", "false");
   }
-  function syncHandleLabel() {
-    const cur = panels[activeIdx];
-    if (handleLbl) handleLbl.textContent = cur ? cur.label : "PANEL";
-    handleEl.setAttribute("aria-expanded", dockMode === "collapsed" ? "false" : "true");
-    handleEl.setAttribute("aria-label", dockMode === "expanded"
-      ? "Drag down or tap to exit full screen panel"
-      : (dockMode === "collapsed" ? "Drag up or tap to reopen bottom panel" : "Drag down or tap to collapse bottom panel"));
+  function isElVisible(el) {
+    if (!el || el.nodeType !== 1 || el.hidden || el.classList.contains("ux-mhide") || el.classList.contains("ux-mact-anchor")) return false;
+    const cs = getComputedStyle(el);
+    return cs.display !== "none" && cs.visibility !== "hidden";
   }
-  function setDockMode(nextMode, silent = false) {
-    const want = (nextMode === "expanded" && curInfo.layout !== "desktop") ? "expanded"
-      : (nextMode === "collapsed" && curInfo.layout === "upright") ? "collapsed"
-      : "normal";
-    dockEl.style.flexBasis = "";
-    dockEl.classList.remove("ux-mdragging");
-    const prev = dockMode;
-    const changed = prev !== want;
-    dockMode = want;
-    const isExp = want === "expanded";
-    dockEl.classList.toggle("ux-mdock-expanded", isExp);
-    dockEl.classList.toggle("ux-mdock-collapsed", want === "collapsed");
-    gridEl.classList.toggle("ux-mgrid-collapsed", want === "collapsed");
-    if (isExp) document.documentElement.setAttribute("data-ux-dock-fs", "1");
-    else document.documentElement.removeAttribute("data-ux-dock-fs");
-    if (prev !== "expanded" && isExp) {
-      if (typeof window.uxNavPushOverlay === "function") {
-        window.uxNavPushOverlay(fsOverlayId, () => { setDockMode("normal"); return true; }, () => dockMode === "expanded");
+  function hasVisibleContent(root) {
+    for (const node of root.childNodes) {
+      if (node.nodeType === 3 && node.textContent.trim()) return true;
+      if (node.nodeType === 1 && isElVisible(node) && hasVisibleContent(node)) return true;
+      if (node.nodeType === 1 && isElVisible(node) && node.matches("input, select, textarea, img, svg, button, a.btn")) return true;
+    }
+    return false;
+  }
+  function restorePanelActions() {
+    while (adopted.length) {
+      const { el, anchor } = adopted.pop();
+      _uxClearOvLbl(el);
+      if (anchor && anchor.parentNode) { anchor.parentNode.insertBefore(el, anchor); anchor.remove(); }
+    }
+    while (emptiedHdrs.length) emptiedHdrs.pop().classList.remove("ux-mact-emptied");
+    while (hiddenOnMob.length) hiddenOnMob.pop().classList.remove("ux-mact-emptied");
+    actMoreBtn.classList.remove("has-items");
+    closeMenus();
+  }
+  function collectPanelActions(panel) {
+    const out = [], seen = new Set();
+    const add = (el) => {
+      if (!el || el.nodeType !== 1 || seen.has(el) || !isElVisible(el)) return;
+      seen.add(el);
+      out.push(el);
+    };
+    if (Array.isArray(panel.actions)) {
+      for (const item of panel.actions) {
+        add(typeof item === "string" ? (panel.el.querySelector(item) || document.querySelector(item)) : item);
       }
-      syncFsBtn();
-    } else if (prev === "expanded" && !isExp) {
-      if (typeof window.uxNavPopOverlay === "function") window.uxNavPopOverlay(fsOverlayId);
-      syncFsBtn();
+    } else if (typeof panel.actions === "string") {
+      panel.el.querySelectorAll(panel.actions).forEach(add);
+    } else {
+      panel.el.querySelectorAll(":scope > .panel-h, :scope > .panel-hdr, :scope > .roster-hdr").forEach(h => {
+        if (isElVisible(h)) h.querySelectorAll("button, a.btn, select").forEach(add);
+      });
     }
-    syncHandleLabel();
-    if (silent) return;
-    if (isExp || prev === "expanded") {
-      const cur = panels[activeIdx];
-      if (cur && cur.onShow) requestAnimationFrame(() => cur.onShow(curInfo));
-    }
-    notifyResize(changed ? ((isExp || prev === "expanded") ? 180 : 240) : 0);
+    return out;
   }
-  const toggleHandle = () => setDockMode(dockMode === "normal" ? "collapsed" : "normal");
+  function collectPanelStatus(panel, actionSet) {
+    if (panel.status === false) return [];
+    const out = [], seen = new Set();
+    const add = (el) => {
+      if (!el || el.nodeType !== 1 || seen.has(el) || actionSet.has(el)) return;
+      if (el.classList.contains("ux-mhide") || el.classList.contains("ux-mact-anchor")) return;
+      if (el.querySelector("input, select, textarea, button, a.btn")) return;
+      for (const prev of out) if (prev.contains(el)) return;
+      seen.add(el);
+      out.push(el);
+    };
+    if (Array.isArray(panel.status)) {
+      for (const item of panel.status) {
+        add(typeof item === "string" ? (panel.el.querySelector(item) || document.querySelector(item)) : item);
+      }
+      return out;
+    }
+    if (typeof panel.status === "string") {
+      panel.el.querySelectorAll(panel.status).forEach(add);
+      return out;
+    }
+    const ownBar = panel.el.querySelector(".exp-status-bar, [data-ux-status='1']");
+    if (ownBar) return [ownBar];
+    panel.el.querySelectorAll(":scope > .panel-h, :scope > .panel-hdr, :scope > .roster-hdr").forEach(hdr => {
+      if (hdr.classList.contains("ux-mhide")) return;
+      hdr.querySelectorAll(":scope > .right, :scope > .panel-meta, :scope > .badge, :scope > .clip-badge, .jh-pill, .title > span[id], .panel-title > span[id]").forEach(add);
+    });
+    return out;
+  }
+  function fitPanelActions() {
+    if (actFitRaf) { cancelAnimationFrame(actFitRaf); actFitRaf = 0; }
+    if (!mountedMobile) return;
+    actFitRaf = requestAnimationFrame(() => {
+      actFitRaf = 0;
+      if (!mountedMobile) return;
+      while (actInline.children.length > 0 && (barEl.scrollWidth > barEl.clientWidth + 1 || sizerEl.getBoundingClientRect().width < 30)) {
+        const moveEl = actInline.lastElementChild;
+        if (!moveEl) break;
+        _uxTagOvLbl(moveEl);
+        actPop.insertBefore(moveEl, actPop.firstChild);
+      }
+      actMoreBtn.classList.toggle("has-items", actPop.children.length > 0);
+      if (!actPop.children.length) closeMenus();
+    });
+  }
+  function adoptPanelActions(panel) {
+    restorePanelActions();
+    if (!mountedMobile || !panel) return;
+    const items = collectPanelActions(panel);
+    const statusItems = collectPanelStatus(panel, new Set(items));
+    const touchedParents = new Set();
+    const moveWithAnchor = (el, target) => {
+      const parent = el.parentNode;
+      if (!parent) return null;
+      const anchor = document.createComment("ux-mact");
+      parent.insertBefore(anchor, el);
+      adopted.push({ el, anchor });
+      target.appendChild(el);
+      return parent;
+    };
+    const maxInline = Number.isFinite(Number(panel.maxInline)) ? Number(panel.maxInline) : (curInfo.device === "phone" ? 3 : 4);
+    const hasIcon = (el) => Boolean(el && el.matches("button, a.btn") && el.querySelector("svg"));
+    let inlineCount = 0;
+    items.forEach((el) => {
+      const useInline = hasIcon(el) && inlineCount < maxInline;
+      if (useInline) {
+        const txt = (el.textContent || "").replace(/\s+/g, " ").trim();
+        if (txt && !el.getAttribute("aria-label") && !el.dataset.tip) setUXTip(el, txt, txt);
+        inlineCount += 1;
+      } else {
+        _uxTagOvLbl(el);
+      }
+      const parent = moveWithAnchor(el, useInline ? actInline : actPop);
+      if (parent && parent.closest) {
+        const hdr = parent.closest(".panel-h, .panel-hdr, .roster-hdr, .exp-toolbar");
+        if (hdr) touchedParents.add(hdr);
+        if (parent !== hdr) touchedParents.add(parent);
+      }
+    });
+    statusItems.forEach((el) => moveWithAnchor(el, statusEl));
+    if (panel.hideOnMobile) {
+      panel.el.querySelectorAll(panel.hideOnMobile).forEach(el => {
+        if (!el.classList.contains("ux-mact-emptied")) {
+          el.classList.add("ux-mact-emptied");
+          hiddenOnMob.push(el);
+        }
+      });
+    }
+    panel.el.querySelectorAll(":scope > .panel-h, :scope > .panel-hdr, :scope > .roster-hdr").forEach(hdr => {
+      if (hdr.classList.contains("ux-mact-emptied")) return;
+      if (!hdr.querySelector("input:not([type='hidden']), select, textarea, button, a.btn")) {
+        hdr.classList.add("ux-mact-emptied");
+        emptiedHdrs.push(hdr);
+      } else {
+        hdr.querySelectorAll(":scope > .title, :scope > .panel-title").forEach(ttl => {
+          if (!ttl.classList.contains("ux-mact-emptied")) {
+            ttl.classList.add("ux-mact-emptied");
+            emptiedHdrs.push(ttl);
+          }
+        });
+      }
+    });
+    touchedParents.forEach(hdr => {
+      if (!hdr.classList.contains("ux-mact-emptied") && !hasVisibleContent(hdr)) {
+        hdr.classList.add("ux-mact-emptied");
+        emptiedHdrs.push(hdr);
+      }
+    });
+    actMoreBtn.classList.toggle("has-items", actPop.children.length > 0);
+    fitPanelActions();
+  }
 
-  syncFsBtn();
-  fsBtn.addEventListener("click", (ev) => {
+  tabBtn.addEventListener("click", (ev) => {
     ev.stopPropagation();
-    if (performance.now() < suppressClickUntil) return;
-    setDockMode(dockMode === "expanded" ? "normal" : "expanded");
+    if (panels.length <= 1) return;
+    const on = !tabMenu.classList.contains("open");
+    closeMenus();
+    if (on) {
+      tabMenu.classList.add("open");
+      tabBtn.classList.add("open");
+      tabBtn.setAttribute("aria-expanded", "true");
+      _uxPosPop(tabMenu, tabBtn, barEl, true);
+    }
   });
+  actMoreBtn.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    if (!actPop.children.length) return;
+    const on = !actPop.classList.contains("open");
+    closeMenus();
+    if (on) {
+      actPop.classList.add("open");
+      actMoreBtn.classList.add("open");
+      actMoreBtn.setAttribute("aria-expanded", "true");
+      _uxPosPop(actPop, actMoreBtn, barEl, false);
+    }
+  });
+  actPop.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    const hit = ev.target && ev.target.closest && ev.target.closest("button, a.btn");
+    if (hit && actPop.contains(hit)) closeMenus();
+  });
+  document.addEventListener("click", () => closeMenus());
   document.addEventListener("keydown", (ev) => {
-    if (ev.key !== "Escape" || dockMode !== "expanded") return;
-    if (document.querySelector(".modal-bg.show, .modal-bg.open, .canvas-preview.show, .tb-pop.open, .ctx-menu.show")) return;
-    ev.preventDefault();
-    setDockMode("normal");
-  });
-  if (typeof MutationObserver === "function") {
-    const stageObs = new MutationObserver(() => {
-      if (dockMode !== "expanded") return;
-      if (stageEl.querySelector(".reader-panel.open, .job-solar-dock.open, .solar-dock.open, .canvas-preview.show:not(.fullscreen)")) {
-        setDockMode("normal");
-      }
-    });
-    stageObs.observe(stageEl, { subtree: true, attributes: true, attributeFilter: ["class", "style"] });
-  }
-
-  const tabBtns = panels.map((p, idx) => {
-    const b = mk("button", "ux-mtab", { type: "button", role: "tab", "aria-selected": "false" });
-    b.dataset.mtab = p.id;
-    b.textContent = p.label;
-    b.addEventListener("click", () => {
-      if (performance.now() < suppressClickUntil) return;
-      if (dockMode === "collapsed") setDockMode("normal");
-      setActive(idx, true);
-    });
-    tabsEl.appendChild(b);
-    return b;
+    if (ev.key === "Escape") closeMenus();
   });
 
-  function setActive(idx, scrollTab = false) {
+  const tabOpts = panels.map((p, idx) => {
+    const opt = mk("button", "ux-mtab-opt", { type: "button", role: "option", "aria-selected": "false" });
+    opt.dataset.mtab = p.id;
+    opt.textContent = p.label;
+    opt.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      closeMenus();
+      setActive(idx);
+    });
+    tabMenu.appendChild(opt);
+    return opt;
+  });
+
+  function setActive(idx) {
     if (!panels.length) return;
     activeIdx = ((idx % panels.length) + panels.length) % panels.length;
     panels.forEach((p, i) => p.el.classList.toggle("ux-mpanel-active", i === activeIdx));
-    tabBtns.forEach((b, i) => {
+    tabOpts.forEach((opt, i) => {
       const on = i === activeIdx;
-      b.classList.toggle("active", on);
-      b.setAttribute("aria-selected", on ? "true" : "false");
+      opt.classList.toggle("active", on);
+      opt.setAttribute("aria-selected", on ? "true" : "false");
     });
-    if (scrollTab && tabBtns[activeIdx]) {
-      try { tabBtns[activeIdx].scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" }); } catch (e) {}
-    }
-    syncHandleLabel();
     const cur = panels[activeIdx];
+    if (tabLblEl) tabLblEl.textContent = cur ? cur.label : "";
+    setUXTip(tabBtn, panels.length > 1 ? `Switch panel (${cur ? cur.label : ""})` : (cur ? cur.label : ""), cur ? cur.label : "Panel");
+    if (mountedMobile) adoptPanelActions(cur);
     if (cur && cur.onShow) requestAnimationFrame(() => cur.onShow(curInfo));
     if (cfg.onTabChange) requestAnimationFrame(() => cfg.onTabChange(cur, activeIdx, curInfo));
   }
 
-  // Collapsible upright bottom panel: finger drag/swipe on handle, tab strip, or top-of-scroll body
-  function findScrollableAncestor(target, boundary) {
-    let el = target && target.nodeType === 1 ? target : null;
-    while (el && el !== boundary && el !== document.body) {
-      const oy = window.getComputedStyle(el).overflowY;
-      if ((oy === "auto" || oy === "scroll" || oy === "overlay") && el.scrollHeight > el.clientHeight + 2) return el;
-      el = el.parentElement;
-    }
-    return null;
+  function sizeBounds() {
+    const h = curInfo.layout === "horizontal";
+    const gridSpan = h ? (gridEl.clientWidth || window.innerWidth) : (gridEl.clientHeight || window.innerHeight);
+    const min = h ? 170 : Math.max(34, Math.round(barEl.getBoundingClientRect().height || 38));
+    const max = Math.max(min, h ? Math.round(gridSpan * 0.85) : Math.round(gridSpan));
+    return { h, min, max };
   }
-  function defaultOpenPx() {
-    const gh = gridEl.clientHeight || Math.round(window.innerHeight * 0.85);
-    return Math.max(170, Math.round(gh * (curInfo.device === "phone" ? 0.45 : 0.44)));
-  }
-  function startDrag(zone, x, y, target, isMouse) {
-    if (curInfo.layout !== "upright" || (dockMode === "expanded" && zone !== "handle")) return;
-    let scrollEl = null;
-    if (zone === "body") {
-      if (dockMode === "collapsed") return;
-      if (target && target.closest && target.closest("input, textarea, select, [contenteditable], canvas")) return;
-      scrollEl = findScrollableAncestor(target, bodyEl);
-      if (scrollEl && scrollEl.scrollTop > 1) return;
+  function applyDockSize() {
+    if (!mountedMobile) return;
+    const ax = curInfo.layout === "horizontal" ? "horizontal" : "upright";
+    const v = customSize[ax];
+    if (v != null && Number.isFinite(v)) {
+      const b = sizeBounds();
+      dockEl.style.flexBasis = Math.round(Math.max(b.min, Math.min(b.max, v))) + "px";
+    } else {
+      dockEl.style.flexBasis = "";
     }
-    const openPx = dockMode === "collapsed" ? defaultOpenPx() : Math.max(165, dockEl.getBoundingClientRect().height || defaultOpenPx());
-    const minPx = Math.max(26, handleEl.getBoundingClientRect().height || 26);
-    dragState = {
-      zone, isMouse: Boolean(isMouse), scrollEl,
-      startX: x, startY: y, lastY: y, lastTs: performance.now(), velY: 0,
-      startMode: dockMode, openPx, minPx, locked: false, aborted: false, moved: false,
-    };
+  }
+  function startDrag(x, y, isMouse) {
+    if (curInfo.layout === "desktop") return;
+    closeMenus();
+    const { h } = sizeBounds();
+    const rect = dockEl.getBoundingClientRect();
+    const basePx = Math.round(h ? rect.width : rect.height);
+    dockEl.classList.add("ux-mdragging");
+    dragState = { h, isMouse: Boolean(isMouse), startPos: h ? x : y, basePx };
   }
   function moveDrag(x, y, ev) {
     const ds = dragState;
-    if (!ds || ds.aborted) return;
-    const dx = x - ds.startX, dy = y - ds.startY;
-    if (!ds.locked) {
-      const thresh = ds.zone === "handle" ? 14 : 6;
-      if (Math.abs(dx) < thresh && Math.abs(dy) < thresh) return;
-      ds.moved = true;
-      const badDrag = ds.startMode === "expanded" ? !(dy > 10 && dy > Math.abs(dx) * 1.4)
-        : ds.zone === "handle" ? (Math.abs(dx) > Math.abs(dy) * 1.4)
-        : ds.zone === "tabs" ? !(dy > 12 && dy > Math.abs(dx) * 1.4)
-        : ((ds.scrollEl && ds.scrollEl.scrollTop > 1) || !(dy > 14 && dy > Math.abs(dx) * 1.5));
-      if (badDrag) { ds.aborted = true; return; }
-      ds.locked = true;
-      if (ds.startMode !== "expanded") {
-        dockEl.classList.add("ux-mdragging");
-        if (ds.startMode === "collapsed") dockEl.classList.remove("ux-mdock-collapsed");
-      }
-    }
+    if (!ds) return;
     if (ev && ev.cancelable) ev.preventDefault();
-    const now = performance.now();
-    ds.velY = (y - ds.lastY) / Math.max(1, now - ds.lastTs);
-    ds.lastY = y;
-    ds.lastTs = now;
-    if (ds.startMode === "expanded") return;
-    const baseH = ds.startMode === "collapsed" ? ds.minPx : ds.openPx;
-    const maxH = Math.max(ds.openPx + 24, gridEl.clientHeight || window.innerHeight);
-    dockEl.style.flexBasis = Math.round(Math.max(ds.minPx, Math.min(maxH, baseH - dy))) + "px";
+    const pos = ds.h ? x : y;
+    const { min, max } = sizeBounds();
+    const nextPx = Math.round(Math.max(min, Math.min(max, ds.basePx - (pos - ds.startPos))));
+    customSize[ds.h ? "horizontal" : "upright"] = nextPx;
+    dockEl.style.flexBasis = nextPx + "px";
     if (!dragRaf && cfg.onLayoutChange) {
       dragRaf = requestAnimationFrame(() => { dragRaf = 0; cfg.onLayoutChange(curInfo); });
     }
@@ -1005,44 +1119,17 @@ function initResponsiveUX(cfg) {
     if (!ds) return;
     dragState = null;
     if (dragRaf) { cancelAnimationFrame(dragRaf); dragRaf = 0; }
-    if (!ds.locked) {
-      if (!ds.isMouse && !cancelled && !ds.moved && !ds.aborted && ds.zone === "handle") {
-        suppressClickUntil = performance.now() + 350;
-        toggleHandle();
-      }
-      return;
-    }
-    suppressClickUntil = performance.now() + 350;
+    dockEl.classList.remove("ux-mdragging");
     if (cancelled) {
-      if (ds.startMode !== "expanded") setDockMode(ds.startMode);
-      return;
+      customSize[ds.h ? "horizontal" : "upright"] = ds.basePx;
+      dockEl.style.flexBasis = ds.basePx + "px";
     }
-    const dy = ds.lastY - ds.startY;
-    if (ds.startMode === "expanded") {
-      if (dy > 44 || (dy > 18 && ds.velY > 0.32)) setDockMode("normal");
-      return;
-    }
-    if (ds.zone === "handle" && Math.abs(dy) < 22) {
-      setDockMode(ds.startMode === "collapsed" ? "normal" : "collapsed");
-      return;
-    }
-    if (ds.startMode === "normal" && ds.zone === "handle" && (dy < -56 || (dy < -28 && ds.velY < -0.45))) {
-      setDockMode("expanded");
-      return;
-    }
-    const curH = dockEl.getBoundingClientRect().height;
-    const midH = ds.minPx + (ds.openPx - ds.minPx) * (ds.startMode === "collapsed" ? 0.30 : 0.62);
-    const wantOpen = ds.startMode === "collapsed"
-      ? (dy < -32 || (dy < -14 && ds.velY < -0.32) || curH > midH)
-      : !(dy > 44 || (dy > 18 && ds.velY > 0.32) || curH < midH);
-    setDockMode(wantOpen ? "normal" : "collapsed");
+    notifyResize(0);
   }
 
-  for (const [el, zone] of [[handleEl, "handle"], [tabsEl, "tabs"], [bodyEl, "body"]]) {
-    el.addEventListener("touchstart", (ev) => {
-      if (ev.touches.length === 1) startDrag(zone, ev.touches[0].clientX, ev.touches[0].clientY, ev.target, false);
-    }, { passive: true });
-  }
+  sizerEl.addEventListener("touchstart", (ev) => {
+    if (ev.touches.length === 1) startDrag(ev.touches[0].clientX, ev.touches[0].clientY, false);
+  }, { passive: true });
   window.addEventListener("touchmove", (ev) => {
     if (!dragState || dragState.isMouse) return;
     if (ev.touches.length !== 1) { endDrag(true); return; }
@@ -1053,19 +1140,14 @@ function initResponsiveUX(cfg) {
       if (dragState && !dragState.isMouse) { lastTouchEndTs = performance.now(); endDrag(cancel); }
     }, { passive: true });
   }
-
-  handleEl.addEventListener("mousedown", (ev) => {
+  sizerEl.addEventListener("mousedown", (ev) => {
     if (ev.button !== 0 || (performance.now() - lastTouchEndTs) < 500) return;
-    startDrag("handle", ev.clientX, ev.clientY, ev.target, true);
+    ev.preventDefault();
+    startDrag(ev.clientX, ev.clientY, true);
   });
   window.addEventListener("mousemove", (ev) => { if (dragState && dragState.isMouse) moveDrag(ev.clientX, ev.clientY, ev); });
   window.addEventListener("mouseup", () => { if (dragState && dragState.isMouse) endDrag(false); });
-  handleEl.addEventListener("click", () => {
-    if (performance.now() < suppressClickUntil || curInfo.layout !== "upright") return;
-    toggleHandle();
-  });
 
-  let mountedMobile = false;
   function mountMobile() {
     if (mountedMobile) return;
     mountedMobile = true;
@@ -1073,14 +1155,17 @@ function initResponsiveUX(cfg) {
     stageEl.classList.add("ux-mstage");
     gridEl.append(stageEl, dockEl);
     panels.forEach(p => bodyEl.appendChild(p.el));
-    setActive(activeIdx, false);
+    setActive(activeIdx);
+    applyDockSize();
   }
   function restoreDesktop() {
     if (!mountedMobile) return;
+    restorePanelActions();
     mountedMobile = false;
     dragState = null;
     if (dragRaf) { cancelAnimationFrame(dragRaf); dragRaf = 0; }
-    setDockMode("normal", true);
+    dockEl.classList.remove("ux-mdragging");
+    dockEl.style.flexBasis = "";
     stageEl.classList.remove("ux-mstage");
     stageOrig.parent.insertBefore(stageEl, stageOrig.next && stageOrig.next.parentNode === stageOrig.parent ? stageOrig.next : gridEl);
     panels.forEach((p, i) => {
@@ -1099,15 +1184,14 @@ function initResponsiveUX(cfg) {
     curInfo = info;
     document.documentElement.dataset.uxLayout = info.layout;
     document.documentElement.dataset.uxDevice = info.device;
+    sizerEl.setAttribute("aria-orientation", info.layout === "horizontal" ? "vertical" : "horizontal");
     if (info.layout === "desktop") restoreDesktop();
     else {
       mountMobile();
-      if (info.layout !== "upright" && dockMode === "collapsed") setDockMode("normal", true);
+      if (changed) applyDockSize();
+      else if (panels[activeIdx]) adoptPanelActions(panels[activeIdx]);
     }
-    if (changed) {
-      syncHandleLabel();
-      notifyResize();
-    }
+    if (changed) notifyResize();
   }
 
   let rszRaf = 0;
@@ -1121,21 +1205,23 @@ function initResponsiveUX(cfg) {
   return {
     getInfo: () => curInfo,
     isMobile: () => curInfo.layout !== "desktop",
-    isCollapsed: () => dockMode === "collapsed",
-    setCollapsed: (v) => setDockMode(v ? "collapsed" : (dockMode === "collapsed" ? "normal" : dockMode)),
-    isExpanded: () => dockMode === "expanded",
-    setExpanded: (v) => setDockMode(v ? "expanded" : (dockMode === "expanded" ? "normal" : dockMode)),
+    isCollapsed: () => false,
+    setCollapsed: () => {},
+    isExpanded: () => false,
+    setExpanded: () => {},
     getActiveTab: () => (panels[activeIdx] ? panels[activeIdx].id : null),
     getTabs: () => panels.map(p => p.id),
-    setTab: (id) => { const i = panels.findIndex(p => p.id === id); if (i >= 0) setActive(i, true); },
+    setTab: (id) => { const i = panels.findIndex(p => p.id === id); if (i >= 0) setActive(i); },
     focusTab: (id) => {
       if (curInfo.layout === "desktop") return;
       const i = panels.findIndex(p => p.id === id);
-      if (i >= 0) {
-        if (dockMode === "collapsed") setDockMode("normal");
-        setActive(i, true);
-      }
+      if (i >= 0) setActive(i);
     },
+    openPanel: (id) => {
+      const i = panels.findIndex(p => p.id === id);
+      if (i >= 0) setActive(i);
+    },
+    refreshActions: () => { if (mountedMobile && panels[activeIdx]) adoptPanelActions(panels[activeIdx]); },
     pause: () => {},
     sync: () => applyLayout(true),
   };
@@ -1165,7 +1251,7 @@ function initUXTooltips() {
     return tipEl;
   }
   function getTipText(el) {
-    if (!el || el.closest(".ux-mhandle")) return "";
+    if (!el || el.closest(".ux-msizer")) return "";
     const tAttr = el.getAttribute("title");
     if (tAttr && tAttr.trim()) {
       el.dataset.tip = tAttr.trim();
@@ -1199,7 +1285,7 @@ function initUXTooltips() {
   }
   function pickTarget(node) {
     const el = node && node.closest ? node.closest(TIP_SEL) : null;
-    return (el && !el.closest(".ux-mhandle")) ? el : null;
+    return (el && !el.closest(".ux-msizer")) ? el : null;
   }
 
   document.addEventListener("mouseover", (ev) => {
@@ -1283,13 +1369,53 @@ function _uxOvLabel(el, txtEl) {
   return raw.replace(/\s*\([^)]*\)\s*/g, " ").split(/[·:—–]/)[0].trim().slice(0, 28);
 }
 function _uxTagOvLbl(el) {
+  const applyFull = (node) => {
+    if (!node || !node.dataset || !node.dataset.uxFullLbl || node.children.length) return;
+    if (node.dataset.uxShortLbl == null) node.dataset.uxShortLbl = node.textContent;
+    node.textContent = node.dataset.uxFullLbl;
+  };
+  applyFull(el);
+  if (el.querySelectorAll) el.querySelectorAll("[data-ux-full-lbl]").forEach(applyFull);
   const target = el.matches(".cat-tab") ? (el.querySelector(".lbl") || el) : el;
   const lbl = _uxOvLabel(el, target);
   if (lbl) target.setAttribute("data-ux-ov-lbl", lbl);
 }
+function _uxClearOvLbl(el) {
+  if (!el) return;
+  const undoFull = (node) => {
+    if (!node || !node.dataset || node.dataset.uxShortLbl == null) return;
+    node.textContent = node.dataset.uxShortLbl;
+    delete node.dataset.uxShortLbl;
+  };
+  undoFull(el);
+  if (el.querySelectorAll) el.querySelectorAll("[data-ux-short-lbl]").forEach(undoFull);
+  el.removeAttribute("data-ux-ov-lbl");
+  if (el.querySelectorAll) el.querySelectorAll("[data-ux-ov-lbl]").forEach(x => x.removeAttribute("data-ux-ov-lbl"));
+}
 function _uxIsMobOvMode() {
   const r = document.documentElement;
   return (window.innerWidth || 1280) <= 900 || r.getAttribute("data-cb-tall-bar") === "1" || r.getAttribute("data-ux-device") === "phone";
+}
+function _uxPosPop(pop, btn, refBar, alignLeft = false) {
+  const br = btn.getBoundingClientRect(), tr = (refBar || btn).getBoundingClientRect();
+  const vw = window.innerWidth || 390, vh = window.innerHeight || 800;
+  const popW = Math.min(pop.offsetWidth || 220, vw - 16);
+  const rawLeft = alignLeft ? br.left : (br.right - popW);
+  const leftPx = Math.max(8, Math.min(vw - popW - 8, Math.round(rawLeft)));
+  const topEdge = Math.min(br.top, tr.top), botEdge = Math.max(br.bottom, tr.bottom);
+  const below = vh - botEdge - 12, above = topEdge - 12;
+  pop.style.left = leftPx + "px";
+  pop.style.right = "auto";
+  if (below < 200 && above > below) {
+    pop.style.top = "auto";
+    pop.style.bottom = Math.max(8, Math.round(vh - topEdge + 6)) + "px";
+    pop.style.maxHeight = Math.max(120, Math.round(above)) + "px";
+  } else {
+    const topPx = Math.max(8, Math.min(vh - 140, Math.round(botEdge + 6)));
+    pop.style.bottom = "auto";
+    pop.style.top = topPx + "px";
+    pop.style.maxHeight = Math.max(120, vh - topPx - 12) + "px";
+  }
 }
 function attachUXOverflowBar(bar) {
   if (!bar || bar.__uxOvState) return null;
@@ -1299,8 +1425,7 @@ function attachUXOverflowBar(bar) {
   ovBtn.className = "ux-ov-btn";
   ovBtn.setAttribute("aria-label", "More controls");
   ovBtn.setAttribute("aria-expanded", "false");
-  ovBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg><span class="ux-ov-cnt">0</span>';
-  const cntEl = ovBtn.querySelector(".ux-ov-cnt");
+  ovBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>';
   const pop = document.createElement("div");
   pop.className = "ux-ov-pop";
   pop.setAttribute("role", "menu");
@@ -1315,35 +1440,14 @@ function attachUXOverflowBar(bar) {
     ovBtn.setAttribute("aria-expanded", on ? "true" : "false");
   };
   const closePop = () => setOpen(false);
-  const posPop = () => {
-    const br = ovBtn.getBoundingClientRect(), tr = bar.getBoundingClientRect();
-    const vw = window.innerWidth || 390, vh = window.innerHeight || 800;
-    const popW = Math.min(pop.offsetWidth || 264, vw - 16);
-    const leftPx = Math.max(8, Math.min(vw - popW - 8, Math.round(br.right - popW)));
-    const topEdge = Math.min(br.top, tr.top), botEdge = Math.max(br.bottom, tr.bottom);
-    const below = vh - botEdge - 12, above = topEdge - 12;
-    pop.style.left = leftPx + "px";
-    pop.style.right = "auto";
-    if (below < 200 && above > below) {
-      pop.style.top = "auto";
-      pop.style.bottom = Math.max(8, Math.round(vh - topEdge + 6)) + "px";
-      pop.style.maxHeight = Math.max(120, Math.round(above)) + "px";
-    } else {
-      const topPx = Math.max(8, Math.min(vh - 140, Math.round(botEdge + 6)));
-      pop.style.bottom = "auto";
-      pop.style.top = topPx + "px";
-      pop.style.maxHeight = Math.max(120, vh - topPx - 12) + "px";
-    }
-  };
+  const posPop = () => _uxPosPop(pop, ovBtn, bar, false);
   const restoreAll = () => {
     while (moved.length) {
       const { el, anchor } = moved.pop();
-      el.removeAttribute("data-ux-ov-lbl");
-      if (el.querySelectorAll) el.querySelectorAll("[data-ux-ov-lbl]").forEach(x => x.removeAttribute("data-ux-ov-lbl"));
+      _uxClearOvLbl(el);
       if (anchor && anchor.parentNode) { anchor.parentNode.insertBefore(el, anchor); anchor.remove(); }
     }
     ovBtn.classList.remove("has-items");
-    cntEl.textContent = "0";
     closePop();
   };
   const isPinned = (el) => (
@@ -1384,6 +1488,21 @@ function attachUXOverflowBar(bar) {
     }
     return false;
   };
+  const moveEl = (el) => {
+    const anchor = document.createComment("ux-ov");
+    el.parentNode.insertBefore(anchor, el);
+    if (el.matches("button, a, .cat-tab")) _uxTagOvLbl(el);
+    else if (!el.matches(".tb-search, .acct-box") && el.querySelectorAll) {
+      el.querySelectorAll("button, a, .cat-tab").forEach(_uxTagOvLbl);
+    }
+    pop.insertBefore(el, pop.firstChild);
+    moved.push({ el, anchor });
+  };
+  const collectForced = () => {
+    const r = document.documentElement;
+    if (!((window.innerWidth || 1280) <= 760 || r.getAttribute("data-cb-tall-bar") === "1" || r.getAttribute("data-ux-device") === "phone")) return [];
+    return Array.from(bar.querySelectorAll('[data-ux-mob-more="1"]')).filter(el => !isPinned(el) && isVis(el)).reverse();
+  };
   let mo = null;
   const layoutNow = () => {
     rafId = 0;
@@ -1393,7 +1512,9 @@ function attachUXOverflowBar(bar) {
     try {
       restoreAll();
       lastW = bar.clientWidth;
-      if (!mob || !isVis(bar) || !isOverflowing()) return;
+      if (!mob || !isVis(bar)) return;
+      const forced = collectForced();
+      if (!forced.length && !isOverflowing()) return;
 
       const host = (isExp ? bar.querySelector(".exp-tb-l") : bar.querySelector(_UX_OV_RIGHT_SEL)) || bar;
       const moreBtn = host.querySelector(":scope > #btnTopMore");
@@ -1401,19 +1522,12 @@ function attachUXOverflowBar(bar) {
       else host.appendChild(ovBtn);
       ovBtn.classList.add("has-items");
 
+      for (const el of forced) moveEl(el);
       for (const el of collectCandidates()) {
         if (!isOverflowing()) break;
-        const anchor = document.createComment("ux-ov");
-        el.parentNode.insertBefore(anchor, el);
-        if (el.matches("button, a, .cat-tab")) _uxTagOvLbl(el);
-        else if (!el.matches(".tb-search, .acct-box") && el.querySelectorAll) {
-          el.querySelectorAll("button, a, .cat-tab").forEach(_uxTagOvLbl);
-        }
-        pop.insertBefore(el, pop.firstChild);
-        moved.push({ el, anchor });
+        moveEl(el);
       }
       if (!moved.length) { ovBtn.classList.remove("has-items"); return; }
-      cntEl.textContent = String(moved.length);
     } finally {
       if (mo) mo.takeRecords();
       busy = false;
@@ -1451,14 +1565,14 @@ function attachUXOverflowBar(bar) {
   return state;
 }
 function initUXOverflowBars() {
-  document.querySelectorAll('.topbar, header.top, .ag-topbar, .exp-toolbar, .reader-hdr .rh-tools, [data-ux-overflow="1"]').forEach(attachUXOverflowBar);
+  document.querySelectorAll('.topbar, header.top, .ag-topbar, .reader-hdr .rh-tools, [data-ux-overflow="1"]').forEach(attachUXOverflowBar);
   window.addEventListener("resize", () => _UX_OV_BARS.forEach(s => s.schedule()), { passive: true });
   document.addEventListener("click", () => _UX_OV_BARS.forEach(s => s.closePop()));
   document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") _UX_OV_BARS.forEach(s => s.closePop()); });
 }
 window.refreshUXOverflowBars = () => _UX_OV_BARS.forEach(s => s.schedule());
 _uxOnReady(initUXOverflowBars);
-function enhanceTopbarPopover(btn, menu, closeFn, title = "SETTINGS") {
+function enhanceTopbarPopover(btn, menu, closeFn, title = "Settings") {
   if (!btn || !menu) return () => {};
   if (!menu.querySelector(".tb-pop-mhdr")) {
     const hdr = document.createElement("div");
@@ -1514,7 +1628,7 @@ function enhanceTopbarPopover(btn, menu, closeFn, title = "SETTINGS") {
   syncHasContent();
   return positionFixed;
 }
-function initTopbarMenu(btnId = "btnTopMore", menuId = "topMoreMenu", title = "SETTINGS") {
+function initTopbarMenu(btnId = "btnTopMore", menuId = "topMoreMenu", title = "Settings") {
   const btn = document.getElementById(btnId), menu = document.getElementById(menuId);
   if (!btn || !menu) return () => {};
   const close = () => {
@@ -2578,6 +2692,7 @@ function syncUXSelectHtml(selEl, optHtml, { value = "", validIds = null, fallbac
   }
   return selEl.value || "";
 }
+const UX_AGENT_ICONS = {"antigravity":"data:image/png;base64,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","claude_cli":"data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4NCjxzdmcgd2lkdGg9IjI1NnB4IiBoZWlnaHQ9IjI1N3B4IiB2aWV3Qm94PSIwIDAgMjU2IDI1NyIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4NCiAgICA8dGl0bGU+Q2xhdWRlPC90aXRsZT4NCiAgICA8Zz4NCiAgICAgICAgPHBhdGggZD0iTTUwLjIyNzg0ODEsMTcwLjMyMTAxMyBMMTAwLjU4NTMxNiwxNDIuMDYzNzk3IEwxMDEuNDI3ODQ4LDEzOS42MDEwMTMgTDEwMC41ODUzMTYsMTM4LjI0IEw5OC4xMjI1MzE2LDEzOC4yNCBMODkuNjk3MjE1MiwxMzcuNzIxNTE5IEw2MC45MjE1MTksMTM2Ljk0Mzc5NyBMMzUuOTY5NjIwMywxMzUuOTA2ODM1IEwxMS43OTU0NDMsMTM0LjYxMDYzMyBMNS43MDMyOTExNCwxMzMuMzE0NDMgTDAsMTI1Ljc5NjQ1NiBMMC41ODMyOTExMzksMTIyLjAzNzQ2OCBMNS43MDMyOTExNCwxMTguNjAyNTMyIEwxMy4wMjY4MzU0LDExOS4yNTA2MzMgTDI5LjIyOTM2NzEsMTIwLjM1MjQwNSBMNTMuNTMzMTY0NiwxMjIuMDM3NDY4IEw3MS4xNjE1MTksMTIzLjA3NDQzIEw5Ny4yOCwxMjUuNzk2NDU2IEwxMDEuNDI3ODQ4LDEyNS43OTY0NTYgTDEwMi4wMTExMzksMTI0LjExMTM5MiBMMTAwLjU4NTMxNiwxMjMuMDc0NDMgTDk5LjQ4MzU0NDMsMTIyLjAzNzQ2OCBMNzQuMzM3MjE1MiwxMDQuOTkyNDA1IEw0Ny4xMTY5NjIsODYuOTc1MTg5OSBMMzIuODU4NzM0Miw3Ni42MDU1Njk2IEwyNS4xNDYzMjkxLDcxLjM1NTk0OTQgTDIxLjI1NzcyMTUsNjYuNDMwMzc5NyBMMTkuNTcyNjU4Miw1NS42NzE4OTg3IEwyNi41NzIxNTE5LDQ3Ljk1OTQ5MzcgTDM1Ljk2OTYyMDMsNDguNjA3NTk0OSBMMzguMzY3NTk0OSw0OS4yNTU2OTYyIEw0Ny44OTQ2ODM1LDU2LjU3OTI0MDUgTDY4LjI0NTA2MzMsNzIuMzI4MTAxMyBMOTQuODE3MjE1Miw5MS45MDA3NTk1IEw5OC43MDU4MjI4LDk1LjE0MTI2NTggTDEwMC4yNjEyNjYsOTQuMDM5NDkzNyBMMTAwLjQ1NTY5Niw5My4yNjE3NzIyIEw5OC43MDU4MjI4LDkwLjM0NTMxNjUgTDg0LjI1MzE2NDYsNjQuMjI2ODM1NCBMNjguODI4MzU0NCwzNy42NTQ2ODM1IEw2MS45NTg0ODEsMjYuNjM2OTYyIEw2MC4xNDM3OTc1LDIwLjAyNjMyOTEgQzU5LjQ5NTY5NjIsMTcuMzA0MzAzOCA1OS4wNDIwMjUzLDE1LjAzNTk0OTQgNTkuMDQyMDI1MywxMi4yNDkxMTM5IEw2Ny4wMTM2NzA5LDEuNDI1ODIyNzggTDcxLjQyMDc1OTUsLTEuNDIxMDg1NDdlLTE0IEw4Mi4wNDk2MjAzLDEuNDI1ODIyNzggTDg2LjUyMTUxOSw1LjMxNDQzMDM4IEw5My4xMzIxNTE5LDIwLjQxNTE4OTkgTDEwMy44MjU4MjMsNDQuMjAwNTA2MyBMMTIwLjQxNzIxNSw3Ni41NDA3NTk1IEwxMjUuMjc3OTc1LDg2LjEzMjY1ODIgTDEyNy44NzAzOCw5NS4wMTE2NDU2IEwxMjguODQyNTMyLDk3LjczMzY3MDkgTDEzMC41Mjc1OTUsOTcuNzMzNjcwOSBMMTMwLjUyNzU5NSw5Ni4xNzgyMjc4IEwxMzEuODg4NjA4LDc3Ljk2NjU4MjMgTDEzNC40MTYyMDMsNTUuNjA3MDg4NiBMMTM2Ljg3ODk4NywyNi44MzEzOTI0IEwxMzcuNzIxNTE5LDE4LjczMDEyNjYgTDE0MS43Mzk3NDcsOS4wMDg2MDc1OSBMMTQ5LjcxMTM5MiwzLjc1ODk4NzM0IEwxNTUuOTMzMTY1LDYuNzQwMjUzMTYgTDE2MS4wNTMxNjUsMTQuMDYzNzk3NSBMMTYwLjM0MDI1MywxOC43OTQ5MzY3IEwxNTcuMjk0MTc3LDM4LjU2MjAyNTMgTDE1MS4zMzE2NDYsNjkuNTQxMjY1OCBMMTQ3LjQ0MzAzOCw5MC4yODA1MDYzIEwxNDkuNzExMzkyLDkwLjI4MDUwNjMgTDE1Mi4zMDM3OTcsODcuNjg4MTAxMyBMMTYyLjgwMzAzOCw3My43NTM5MjQxIEwxODAuNDMxMzkyLDUxLjcxODQ4MSBMMTg4LjIwODYwOCw0Mi45NjkxMTM5IEwxOTcuMjgyMDI1LDMzLjMxMjQwNTEgTDIwMy4xMTQ5MzcsMjguNzEwODg2MSBMMjE0LjEzMjY1OCwyOC43MTA4ODYxIEwyMjIuMjMzOTI0LDQwLjc2NTU2OTYgTDIxOC42MDQ1NTcsNTMuMjA5MTEzOSBMMjA3LjI2Mjc4NSw2Ny41OTY5NjIgTDE5Ny44NjUzMTYsNzkuNzgxMjY1OCBMMTg0LjM4NDgxLDk3LjkyODEwMTMgTDE3NS45NTk0OTQsMTEyLjQ0NTU3IEwxNzYuNzM3MjE1LDExMy42MTIxNTIgTDE3OC43NDYzMjksMTEzLjQxNzcyMiBMMjA5LjIwNzA4OSwxMDYuOTM2NzA5IEwyMjUuNjY4ODYxLDEwMy45NTU0NDMgTDI0NS4zMDYzMjksMTAwLjU4NTMxNiBMMjU0LjE4NTMxNiwxMDQuNzMzMTY1IEwyNTUuMTU3NDY4LDEwOC45NDU4MjMgTDI1MS42NTc3MjIsMTE3LjU2NTU3IEwyMzAuNjU5MjQxLDEyMi43NTAzOCBMMjA2LjAzMTM5MiwxMjcuNjc1OTQ5IEwxNjkuMzQ4ODYxLDEzNi4zNjA1MDYgTDE2OC44OTUxOSwxMzYuNjg0NTU3IEwxNjkuNDEzNjcxLDEzNy4zMzI2NTggTDE4NS45NDAyNTMsMTM4Ljg4ODEwMSBMMTkzLjAwNDU1NywxMzkuMjc2OTYyIEwyMTAuMzA4ODYxLDEzOS4yNzY5NjIgTDI0Mi41MTk0OTQsMTQxLjY3NDkzNyBMMjUwLjk0NDgxLDE0Ny4yNDg2MDggTDI1NiwxNTQuMDUzNjcxIEwyNTUuMTU3NDY4LDE1OS4yMzg0ODEgTDI0Mi4xOTU0NDMsMTY1Ljg0OTExNCBMMjI0LjY5NjcwOSwxNjEuNzAxMjY2IEwxODMuODY2MzI5LDE1MS45Nzk3NDcgTDE2OS44NjczNDIsMTQ4LjQ4IEwxNjcuOTIzMDM4LDE0OC40OCBMMTY3LjkyMzAzOCwxNDkuNjQ2NTgyIEwxNzkuNTg4ODYxLDE2MS4wNTMxNjUgTDIwMC45NzYyMDMsMTgwLjM2NjU4MiBMMjI3Ljc0Mjc4NSwyMDUuMjUzNjcxIEwyMjkuMTAzNzk3LDIxMS40MTA2MzMgTDIyNS42Njg4NjEsMjE2LjI3MTM5MiBMMjIyLjAzOTQ5NCwyMTUuNzUyOTExIEwxOTguNTEzNDE4LDE5OC4wNTk3NDcgTDE4OS40NCwxOTAuMDg4MTAxIEwxNjguODk1MTksMTcyLjc4Mzc5NyBMMTY3LjUzNDE3NywxNzIuNzgzNzk3IEwxNjcuNTM0MTc3LDE3NC41OTg0ODEgTDE3Mi4yNjUzMTYsMTgxLjUzMzE2NSBMMTk3LjI4MjAyNSwyMTkuMTIzMDM4IEwxOTguNTc4MjI4LDIzMC42NTkyNDEgTDE5Ni43NjM1NDQsMjM0LjQxODIyOCBMMTkwLjI4MjUzMiwyMzYuNjg2NTgyIEwxODMuMTUzNDE4LDIzNS4zOTAzOCBMMTY4LjUwNjMyOSwyMTQuODQ1NTcgTDE1My40MDU1NywxOTEuNzA4MzU0IEwxNDEuMjIxMjY2LDE3MC45NjkxMTQgTDEzOS43MzA2MzMsMTcxLjgxMTY0NiBMMTMyLjUzNjcwOSwyNDkuMjU5NzQ3IEwxMjkuMTY2NTgyLDI1My4yMTMxNjUgTDEyMS4zODkzNjcsMjU2LjE5NDQzIEwxMTQuOTA4MzU0LDI1MS4yNjg4NjEgTDExMS40NzM0MTgsMjQzLjI5NzIxNSBMMTE0LjkwODM1NCwyMjcuNTQ4MzU0IEwxMTkuMDU2MjAzLDIwNy4wMDM1NDQgTDEyMi40MjYzMjksMTkwLjY3MTM5MiBMMTI1LjQ3MjQwNSwxNzAuMzg1ODIzIEwxMjcuMjg3MDg5LDE2My42NDU1NyBMMTI3LjE1NzQ2OCwxNjMuMTkxODk5IEwxMjUuNjY2ODM1LDE2My4zODYzMjkgTDExMC4zNzE2NDYsMTg0LjM4NDgxIEw4Ny4xMDQ4MTAxLDIxNS44MTc3MjIgTDY4LjY5ODczNDIsMjM1LjUyIEw2NC4yOTE2NDU2LDIzNy4yNjk4NzMgTDU2LjY0NDA1MDYsMjMzLjMxNjQ1NiBMNTcuMzU2OTYyLDIyNi4yNTIxNTIgTDYxLjYzNDQzMDQsMjE5Ljk2NTU3IEw4Ny4xMDQ4MTAxLDE4Ny41NjA1MDYgTDEwMi40NjQ4MSwxNjcuNDY5MzY3IEwxMTIuMzgwNzU5LDE1NS44NjgzNTQgTDExMi4zMTU5NDksMTU0LjE4MzI5MSBMMTExLjczMjY1OCwxNTQuMTgzMjkxIEw0NC4wNzA4ODYxLDE5OC4xMjQ1NTcgTDMyLjAxNjIwMjUsMTk5LjY4IEwyNi44MzEzOTI0LDE5NC44MTkyNDEgTDI3LjQ3OTQ5MzcsMTg2Ljg0NzU5NSBMMjkuOTQyMjc4NSwxODQuMjU1MTkgTDUwLjI5MjY1ODIsMTcwLjI1NjIwMyBMNTAuMjI3ODQ4MSwxNzAuMzIxMDEzIFoiIGZpbGw9IiNEOTc3NTciPjwvcGF0aD4NCiAgICA8L2c+DQo8L3N2Zz4NCg==","codex_cli":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+DQogIDx0aXRsZT5Db2RleCAoTG9jYWwgQ0xJKTwvdGl0bGU+DQogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgsIDYpIHNjYWxlKDAuODQpIj4NCiAgICA8cGF0aCBkPSJNMjM5LjE4MzkxNCwxMDYuMjAyNzgzIEMyNDUuMDU0MzA0LDg4LjUyNDIwOTYgMjQzLjAyMjI4LDY5LjE3MzM4MDUgMjMzLjYwNzU5OSw1My4wOTk4ODY0IEMyMTkuNDUxNjc4LDI4LjQ1ODgwMjEgMTkwLjk5OTcwMywxNS43ODM2MTI5IDE2My4yMTMwMDcsMjEuNzM5NTA1IEMxNDcuNTU0MDc3LDQuMzIxNDU4ODMgMTIzLjc5NDkwOSwtMy40MjM5ODU1NCAxMDAuODc5MDEsMS40MTg3Mzg5OCBDNzcuOTYzMTEwNSw2LjI2MTQ2MzQ5IDU5LjM2OTAwOTMsMjIuOTU3MjUzNiA1Mi4wOTU5NjIxLDQ1LjIyMTQyMTkgQzMzLjg0MzY0OTQsNDguOTY0NDg2NyAxOC4wOTAxNzIxLDYwLjM5Mjc0OSA4Ljg2NjcyNTEzLDc2LjU4MTgwMzMgQy01LjQ0MzQ5MSwxMDEuMTgyOTYyIC0yLjE5NTQ0NDMxLDEzMi4yMTUyNTUgMTYuODk4NjY2MiwxNTMuMzIwMDk0IEMxMS4wMDYwODY1LDE3MC45OTA2NTYgMTMuMDE5NzI4MywxOTAuMzQzOTkxIDIyLjQyMzgyMzEsMjA2LjQyMjk5MSBDMzYuNTk3NTU1MywyMzEuMDcyMzQ0IDY1LjA2ODAzNDIsMjQzLjc0NjU2NiA5Mi44Njk1NzM4LDIzNy43ODMzNzIgQzEwNS4yMzU2MzksMjUxLjcwODI0OSAxMjMuMDAxMTEzLDI1OS42MzA5NDIgMTQxLjYyMzk2OCwyNTkuNTI2OTIgQzE3MC4xMDUzNTksMjU5LjU1MjE2OSAxOTUuMzM3NjExLDI0MS4xNjU3MTggMjA0LjAzNzc3NywyMTQuMDQ1NjYxIEMyMjIuMjg3MzQsMjEwLjI5NjM1NiAyMzguMDM4NDg5LDE5OC44Njk3ODMgMjQ3LjI2NzAxNCwxODIuNjg1MjggQzI2MS40MDQ0NTMsMTU4LjEyNzUxNSAyNTguMTQyNDk0LDEyNy4yNjI3NzUgMjM5LjE4MzkxNCwxMDYuMjAyNzgzIEwyMzkuMTgzOTE0LDEwNi4yMDI3ODMgWiBNMTQxLjYyMzk2OCwyNDIuNTQxMjA3IEMxMzAuMjU1NjgyLDI0Mi41NTkxNzcgMTE5LjI0Mzg3NiwyMzguNTc0NjQyIDExMC41MTkzODEsMjMxLjI4NjE5NyBMMTEyLjA1NDE0NiwyMzAuNDE2NDk2IEwxNjMuNzI0NTk1LDIwMC41OTA4ODEgQzE2Ni4zNDA2NDgsMTk5LjA1NjQ0NCAxNjcuOTU0MzIxLDE5Ni4yNTY4MTggMTY3Ljk3MDc4MSwxOTMuMjI0MDA1IEwxNjcuOTcwNzgxLDEyMC4zNzM3ODggTDE4OS44MTU2MTQsMTMzLjAxMDAyNiBDMTkwLjAzNDEzMiwxMzMuMTIxNDIzIDE5MC4xODYyMzUsMTMzLjMzMDU2NCAxOTAuMjI0ODg1LDEzMy41NzI3NzQgTDE5MC4yMjQ4ODUsMTkzLjk0MDIyOSBDMTkwLjE2ODYwMywyMjAuNzU4NDI3IDE2OC40NDIxNjYsMjQyLjQ4NDg2NCAxNDEuNjIzOTY4LDI0Mi41NDEyMDcgWiBNMzcuMTU3NTc0OSwxOTcuOTMwNjIgQzMxLjQ1NjQ5OCwxODguMDg2MzU5IDI5LjQwOTQ4MTgsMTc2LjU0Njk4NCAzMS4zNzY2MjM3LDE2NS4zNDI0MjYgTDMyLjkxMTM4OTUsMTY2LjI2MzI4NSBMODQuNjMyOTk3MywxOTYuMDg4OTAxIEM4Ny4yMzg5MzQ5LDE5Ny42MTgyMDcgOTAuNDY4MjcxNywxOTcuNjE4MjA3IDkzLjA3NDIwOTMsMTk2LjA4ODkwMSBMMTU2LjI1NTQwMiwxNTkuNjYzNzkzIEwxNTYuMjU1NDAyLDE4NC44ODUxMTEgQzE1Ni4yNDM1NTcsMTg1LjE0OTc3MSAxNTYuMTExNzI1LDE4NS4zOTQ2MDIgMTU1Ljg5NzI5LDE4NS41NTAxNzYgTDEwMy41NjE3NzYsMjE1LjczMzkwMyBDODAuMzA1NDk1MywyMjkuMTMxNjMyIDUwLjU5MjQ5NTQsMjIxLjE2NTQzNSAzNy4xNTc1NzQ5LDE5Ny45MzA2MiBaIE0yMy41NDkzMTgxLDg1LjM4MTEyNzMgQzI5LjI4OTk4NjEsNzUuNDczMzA5NyAzOC4zNTExOTExLDY3LjkxNjI2NDggNDkuMTI4NzQ4Miw2NC4wNDc4ODI1IEw0OS4xMjg3NDgyLDEyNS40Mzg1MTUgQzQ5LjA4OTE0OTIsMTI4LjQ1OTQyNSA1MC42OTY1Mzg2LDEzMS4yNjI1NTYgNTMuMzIzNzc0OCwxMzIuNzU0MjMyIEwxMTYuMTk4MDE0LDE2OS4wMjU4NjQgTDk0LjM1MzE4MDgsMTgxLjY2MjEwMiBDOTQuMTEzMjMyNSwxODEuNzg5NDM0IDkzLjgyNTc0NjEsMTgxLjc4OTQzNCA5My41ODU3OTc5LDE4MS42NjIxMDIgTDQxLjM1MjYwMTUsMTUxLjUyOTUzNCBDMTguMTQxOTQyNiwxMzguMDc2MDk4IDEwLjE4MTc2ODEsMTA4LjM4NTU2MiAyMy41NDkzMTgxLDg1LjEyNTMzMyBMMjMuNTQ5MzE4MSw4NS4zODExMjczIFogTTIwMy4wMTQ2LDEyNy4wNzU1OTggTDEzOS45MzU3MjUsOTAuNDQ1ODU0NSBMMTYxLjcyOTQsNzcuODYwNzc0OCBDMTYxLjk2OTM0OCw3Ny43MzM0NDM0IDE2Mi4yNTY4MzQsNzcuNzMzNDQzNCAxNjIuNDk2NzgzLDc3Ljg2MDc3NDggTDIxNC43Mjk5NzksMTA4LjA0NDUwMiBDMjMxLjAzMjMyOSwxMTcuNDUxNzQ3IDI0MC40MzcyOTQsMTM1LjQyNjEwOSAyMzguODcxNTA0LDE1NC4xODI3MzkgQzIzNy4zMDU3MTQsMTcyLjkzOTM2OCAyMjUuMDUwNzE5LDE4OS4xMDU1NzIgMjA3LjQxNDI2MiwxOTUuNjc5NjMgTDIwNy40MTQyNjIsMTM0LjI4ODk5OCBDMjA3LjMyMjUyMSwxMzEuMjc2ODY3IDIwNS42NTA2OTcsMTI4LjUzNTg1MyAyMDMuMDE0NiwxMjcuMDc1NTk4IFogTTIyNC43NTcxMTYsOTQuMzg1MDg2NyBMMjIzLjIyMjM1LDkzLjQ2NDIyNzIgTDE3MS42MDMwNiw2My4zODI4MTczIEMxNjguOTgxMjkzLDYxLjg0NDM3NTEgMTY1LjczMjQ1Niw2MS44NDQzNzUxIDE2My4xMTA2ODksNjMuMzgyODE3MyBMOTkuOTgwNjU1NCw5OS44MDc5MjU5IEw5OS45ODA2NTU0LDc0LjU4NjYwNzcgQzk5Ljk1MzMwMDQsNzQuMzI1NDA4OCAxMDAuMDcxMDk1LDc0LjA3MDE4NjkgMTAwLjI4NzYwOSw3My45MjE1NDI2IEwxNTIuNTIwODA1LDQzLjc4ODk3MzggQzE2OC44NjMwOTgsMzQuMzc0MzUxOCAxODkuMTc0MjU2LDM1LjI1MjkwNDMgMjA0LjY0MjU3OSw0Ni4wNDM0ODQxIEMyMjAuMTEwOTAzLDU2LjgzNDA2MzggMjI3Ljk0OTI2OSw3NS41OTIzOTU5IDIyNC43NTcxMTYsOTQuMTgwNDUxMyBMMjI0Ljc1NzExNiw5NC4zODUwODY3IFogTTg4LjA2MDY0MDksMTM5LjA5NzkzMSBMNjYuMjE1ODA3NiwxMjYuNTEyODUxIEM2NS45OTUwMzk5LDEyNi4zNzkwOTEgNjUuODQ1MDk2NSwxMjYuMTU0MTc2IDY1LjgwNjUzNjcsMTI1Ljg5ODk0NSBMNjUuODA2NTM2Nyw2NS42ODQ5NjYgQzY1LjgzMTQ0OTUsNDYuODI4NTM2NyA3Ni43NTAwNjA1LDI5LjY4NDYwMzIgOTMuODI3MDg1MiwyMS42ODgzMDU1IEMxMTAuOTA0MTEsMTMuNjkyMDA3OSAxMzEuMDYzODMzLDE2LjI4MzU0NjIgMTQ1LjU2MzIsMjguMzM4OTk4IEwxNDQuMDI4NDM0LDI5LjIwODY5ODYgTDkyLjM1Nzk4NTIsNTkuMDM0MzE0MiBDODkuNzQxOTMyNyw2MC41Njg3NTEzIDg4LjEyODI1OTcsNjMuMzY4Mzc2NyA4OC4xMTE3OTk4LDY2LjQwMTE5MDEgTDg4LjA2MDY0MDksMTM5LjA5NzkzMSBaIE05OS45Mjk0OTY1LDExMy41MTg1IEwxMjguMDY2ODcsOTcuMzAxMTQxNyBMMTU2LjI1NTQwMiwxMTMuNTE4NSBMMTU2LjI1NTQwMiwxNDUuOTUzMjE4IEwxMjguMTY5MTg3LDE2Mi4xNzA1NzcgTDk5Ljk4MDY1NTQsMTQ1Ljk1MzIxOCBMOTkuOTI5NDk2NSwxMTMuNTE4NSBaIiBmaWxsPSIjMGY3NjZlIi8+DQogIDwvZz4NCiAgPGc+DQogICAgPHJlY3QgeD0iMTIyIiB5PSIxMzgiIHdpZHRoPSIxMjgiIGhlaWdodD0iMTEwIiByeD0iMjgiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxMiIvPg0KICAgIDxwYXRoIGQ9Ik0xNTAgMTcyIEwxODAgMTkzIEwxNTAgMjE0IiBmaWxsPSJub25lIiBzdHJva2U9IiM1ZWVhZDQiIHN0cm9rZS13aWR0aD0iMTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPg0KICAgIDxsaW5lIHgxPSIxOTAiIHkxPSIyMTQiIHgyPSIyMjYiIHkyPSIyMTQiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+DQogIDwvZz4NCjwvc3ZnPg0K","muse_code":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiIgZmlsbD0ibm9uZSI+DQogIDx0aXRsZT5NdXNlIENvZGUgKExvY2FsIENMSSk8L3RpdGxlPg0KICA8ZGVmcz4NCiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im1jX2dyYWQiIHgxPSIxMzMuMjQ1IiB5MT0iMTA5LjA0NiIgeDI9IjI0LjkyMDMiIHkyPSItMTIuNTU2NSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPg0KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjI1NDgwOCIgc3RvcC1jb2xvcj0iIzAwODJGQiIvPg0KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjY5NzExNSIgc3RvcC1jb2xvcj0iIzAwNjRFMCIvPg0KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDA0MERDIi8+DQogICAgPC9saW5lYXJHcmFkaWVudD4NCiAgPC9kZWZzPg0KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2LCA0KSBzY2FsZSgyLjE1KSI+DQogICAgPHBhdGggZD0iTTI0LjYyNTcgMTYuMTIxNEMyOC4yMzY1IDE2LjEyMTQgMzAuODE4NyAxOC45NDA4IDMwLjgxODcgMjMuMzY0M0MzMC44MTg1IDI3Ljc4NjggMzAuMTA1NSAzMS43NzY1IDI4LjkyMjUgNDAuMjQ2NkMyOC4wNzQzIDQ2LjE4MTMgMjYuNjIgNTUuMjQxOCAyNi4wMTMyIDU5LjAwODhDMjcuMTc4MiA1Ni43ODE1IDI5LjkwNzQgNTEuNTc1NyAzMC4zOTE0IDUwLjU5ODJDMzYuMTA4MSAzOS4wNjEgNDIuMDY1NyAyOC43NTQ0IDQzLjc4MjYgMjYuMDI1NEM0Ni4wNTk0IDIyLjM4MiA0OC4wNjIgMjAuOTIyOSA1MS4xNTk3IDIwLjkyMjlDNTIuNzY4NSAyMC45MjMgNTQuNjgyNiAyMS43MzU3IDU1LjYzMTUgMjIuODE5QzU2LjkxNzggMjQuMjg5NSA1Ny4xODU5IDI2LjY2MDIgNTcuMTQxMSAyOS4yNDRDNTcuMDczOCAzMy4yMDczIDU2LjU1OTkgMzkuNTI2NCA1NS44NTUzIDQ2LjU2OThDNTUuNTQxNiA0OS43MDU3IDU0LjkzNjUgNTYuMTA2NiA1NC41Mjg4IDYwLjQwMDRDNTguMTg4MyA1My44NTMyIDY0Ljk2MDkgNDEuODEwOSA2Ny42OTIxIDM3LjYwNThDNzAuMDcyNyAzMy45NDAyIDcyLjQ2NiAzMS41Nzk3IDc1LjY4MzYgMzEuNTc5NkM3OC40NTk1IDMxLjU3OTYgODEuODgwOSAzMy41NDE2IDgxLjY3NzIgMzguNzU3M0M4MS4zNzc0IDQ2LjQ1NTYgODAuMjY3MyA2My4yMjMyIDc5Ljc2MDcgNzAuNzQ3OUM4My4xNjYyIDY1Ljc5MTMgODcuNjM3NyA1OC40NTQzIDg5LjMxNDggNTUuNjk2NkM5MS4wMTA0IDUyLjkwOCA5Mi43NSA1MC42NTQyIDk1LjM4OTggNTAuNTc3OEM5OC4wOTg3IDUwLjQ5OTUgOTkuOTEzIDUyLjM0MSA5OS45OTU5IDU1LjE4MzlDMTAwLjA3OCA1OC4wMjc3IDk4LjM4MzUgNjEuMjI1NiA5Ni4xMzQ0IDY0Ljg1NkM5My42OTM3IDY4Ljc5NTcgOTAuOTYyMSA3My4wMTIzIDg3LjYzODMgNzYuOTQ5MUM4NC4zMTQ4IDgwLjg4NTYgODEuMjYwNCA4My44NzgyIDc2LjU5OTEgODMuODc4NkM3Mi40MjQzIDgzLjg3ODYgNjkuNDg2OSA4MS4xMDQzIDY5LjI4MyA3Ni4wMjU0QzY5LjE3NjggNzMuMzY0IDY5LjY4MDQgNjcuNjQwNSA3MC4wNjAyIDYzLjE2NzNDNzAuNSA1Ny45ODc1IDcxLjAzMTUgNTIuOTg2MSA3MS40MDMgNDkuNjc4NkM2Ny43MzM3IDU2LjM5NzkgNjAuMDEwMSA3MC40Njc2IDU2LjUzNDggNzUuOTYwM0M1My4xMzQzIDgxLjMzMzkgNTEuNDc3NCA4My4yMjY5IDQ3Ljg4ODIgODMuMjI3NUM0NC4yOTc3IDgzLjIyNzUgNDIuNzIyNiA4MC42NDE2IDQyLjY3MTcgNzYuNzQ5N0M0Mi42MTQyIDcyLjUyODUgNDUuNzg1MiA0Ny4xODIxIDQ2Ljg1ODcgMzguNzM3QzQ1LjExODMgNDIuNDYxNiA0MC44MzkgNTEuNjA1NiAzOC4xNTUxIDU3LjA0MzVDMzUuNTU4NyA2Mi4zMDU1IDMxLjIwNCA3MS4zOTc4IDI4LjA0MzYgNzYuNjM1N0MyNS43NjY4IDgwLjQwOTQgMjMuMjA5MiA4My4yMjczIDE5LjQxNzMgODMuMjI3NUMxNS42MjUyIDgzLjIyNzUgMTMuNDg0NyA4MC42Nzg0IDEzLjQ4NDcgNzYuNTc4OEMxMy40ODQ3IDcyLjQ3OTQgMTQuNjcxNiA2NS42NDkyIDE1Ljk0NjUgNTcuMTc3N0MxNi41ODM5IDUzLjA3ODEgMTcuMzEwOCA0OC42MTMzIDE4LjEzMTUgNDMuODc2MUMxOC43MzI0IDQwLjQ0OCAxOS43NzY0IDM0LjQxNjkgMjAuNDE4MyAzMC43MTI5QzE3LjUwMiAzNS4yNTM5IDEyLjI1MzYgNDMuNDI3OCAxMC42NTY3IDQ1Ljg5MDNDOC44ODExMyA0OC42MjkxIDcuMjg3NDcgNTAuNjI2IDQuNjQ2ODEgNTAuNjI2NkMxLjczMjkgNTAuNjI2NiAwLjAwMDUzMjkwMSA0OC4zNTIyIDAgNDUuNzExM0MwIDQzLjA3MDMgMS4zNDMyMyA0MS4wMzQ0IDMuNTIzNzYgMzcuNDUxMkM2LjMyNDAzIDMyLjg0NjUgMTEuMzU3OCAyNi41NyAxNC4xMTU0IDIzLjI3NDdDMTcuMzY1NiAxOS4zOTEyIDIwLjYxMzkgMTYuMTIxOSAyNC42MjU3IDE2LjEyMTRaIiBmaWxsPSJ1cmwoI21jX2dyYWQpIi8+DQogIDwvZz4NCiAgPGc+DQogICAgPHJlY3QgeD0iMTIyIiB5PSIxMzgiIHdpZHRoPSIxMjgiIGhlaWdodD0iMTEwIiByeD0iMjgiIGZpbGw9IiMxZTFiNGIiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxMiIvPg0KICAgIDxwYXRoIGQ9Ik0xNTAgMTcyIEwxODAgMTkzIEwxNTAgMjE0IiBmaWxsPSJub25lIiBzdHJva2U9IiM5M2M1ZmQiIHN0cm9rZS13aWR0aD0iMTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPg0KICAgIDxsaW5lIHgxPSIxOTAiIHkxPSIyMTQiIHgyPSIyMjYiIHkyPSIyMTQiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+DQogIDwvZz4NCjwvc3ZnPg0K","ollama":"data:image/png;base64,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","chatgpt_web":"data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4NCjxzdmcgd2lkdGg9IjI1NnB4IiBoZWlnaHQ9IjI2MHB4IiB2aWV3Qm94PSIwIDAgMjU2IDI2MCIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCI+DQogICAgPHRpdGxlPk9wZW5BSTwvdGl0bGU+DQogICAgPGc+DQogICAgICAgIDxwYXRoIGQ9Ik0yMzkuMTgzOTE0LDEwNi4yMDI3ODMgQzI0NS4wNTQzMDQsODguNTI0MjA5NiAyNDMuMDIyMjgsNjkuMTczMzgwNSAyMzMuNjA3NTk5LDUzLjA5OTg4NjQgQzIxOS40NTE2NzgsMjguNDU4ODAyMSAxOTAuOTk5NzAzLDE1Ljc4MzYxMjkgMTYzLjIxMzAwNywyMS43Mzk1MDUgQzE0Ny41NTQwNzcsNC4zMjE0NTg4MyAxMjMuNzk0OTA5LC0zLjQyMzk4NTU0IDEwMC44NzkwMSwxLjQxODczODk4IEM3Ny45NjMxMTA1LDYuMjYxNDYzNDkgNTkuMzY5MDA5MywyMi45NTcyNTM2IDUyLjA5NTk2MjEsNDUuMjIxNDIxOSBDMzMuODQzNjQ5NCw0OC45NjQ0ODY3IDE4LjA5MDE3MjEsNjAuMzkyNzQ5IDguODY2NzI1MTMsNzYuNTgxODAzMyBDLTUuNDQzNDkxLDEwMS4xODI5NjIgLTIuMTk1NDQ0MzEsMTMyLjIxNTI1NSAxNi44OTg2NjYyLDE1My4zMjAwOTQgQzExLjAwNjA4NjUsMTcwLjk5MDY1NiAxMy4wMTk3MjgzLDE5MC4zNDM5OTEgMjIuNDIzODIzMSwyMDYuNDIyOTkxIEMzNi41OTc1NTUzLDIzMS4wNzIzNDQgNjUuMDY4MDM0MiwyNDMuNzQ2NTY2IDkyLjg2OTU3MzgsMjM3Ljc4MzM3MiBDMTA1LjIzNTYzOSwyNTEuNzA4MjQ5IDEyMy4wMDExMTMsMjU5LjYzMDk0MiAxNDEuNjIzOTY4LDI1OS41MjY5MiBDMTcwLjEwNTM1OSwyNTkuNTUyMTY5IDE5NS4zMzc2MTEsMjQxLjE2NTcxOCAyMDQuMDM3Nzc3LDIxNC4wNDU2NjEgQzIyMi4yODczNCwyMTAuMjk2MzU2IDIzOC4wMzg0ODksMTk4Ljg2OTc4MyAyNDcuMjY3MDE0LDE4Mi42ODUyOCBDMjYxLjQwNDQ1MywxNTguMTI3NTE1IDI1OC4xNDI0OTQsMTI3LjI2Mjc3NSAyMzkuMTgzOTE0LDEwNi4yMDI3ODMgTDIzOS4xODM5MTQsMTA2LjIwMjc4MyBaIE0xNDEuNjIzOTY4LDI0Mi41NDEyMDcgQzEzMC4yNTU2ODIsMjQyLjU1OTE3NyAxMTkuMjQzODc2LDIzOC41NzQ2NDIgMTEwLjUxOTM4MSwyMzEuMjg2MTk3IEwxMTIuMDU0MTQ2LDIzMC40MTY0OTYgTDE2My43MjQ1OTUsMjAwLjU5MDg4MSBDMTY2LjM0MDY0OCwxOTkuMDU2NDQ0IDE2Ny45NTQzMjEsMTk2LjI1NjgxOCAxNjcuOTcwNzgxLDE5My4yMjQwMDUgTDE2Ny45NzA3ODEsMTIwLjM3Mzc4OCBMMTg5LjgxNTYxNCwxMzMuMDEwMDI2IEMxOTAuMDM0MTMyLDEzMy4xMjE0MjMgMTkwLjE4NjIzNSwxMzMuMzMwNTY0IDE5MC4yMjQ4ODUsMTMzLjU3Mjc3NCBMMTkwLjIyNDg4NSwxOTMuOTQwMjI5IEMxOTAuMTY4NjAzLDIyMC43NTg0MjcgMTY4LjQ0MjE2NiwyNDIuNDg0ODY0IDE0MS42MjM5NjgsMjQyLjU0MTIwNyBaIE0zNy4xNTc1NzQ5LDE5Ny45MzA2MiBDMzEuNDU2NDk4LDE4OC4wODYzNTkgMjkuNDA5NDgxOCwxNzYuNTQ2OTg0IDMxLjM3NjYyMzcsMTY1LjM0MjQyNiBMMzIuOTExMzg5NSwxNjYuMjYzMjg1IEw4NC42MzI5OTczLDE5Ni4wODg5MDEgQzg3LjIzODkzNDksMTk3LjYxODIwNyA5MC40NjgyNzE3LDE5Ny42MTgyMDcgOTMuMDc0MjA5MywxOTYuMDg4OTAxIEwxNTYuMjU1NDAyLDE1OS42NjM3OTMgTDE1Ni4yNTU0MDIsMTg0Ljg4NTExMSBDMTU2LjI0MzU1NywxODUuMTQ5NzcxIDE1Ni4xMTE3MjUsMTg1LjM5NDYwMiAxNTUuODk3MjksMTg1LjU1MDE3NiBMMTAzLjU2MTc3NiwyMTUuNzMzOTAzIEM4MC4zMDU0OTUzLDIyOS4xMzE2MzIgNTAuNTkyNDk1NCwyMjEuMTY1NDM1IDM3LjE1NzU3NDksMTk3LjkzMDYyIFogTTIzLjU0OTMxODEsODUuMzgxMTI3MyBDMjkuMjg5OTg2MSw3NS40NzMzMDk3IDM4LjM1MTE5MTEsNjcuOTE2MjY0OCA0OS4xMjg3NDgyLDY0LjA0Nzg4MjUgTDQ5LjEyODc0ODIsMTI1LjQzODUxNSBDNDkuMDg5MTQ5MiwxMjguNDU5NDI1IDUwLjY5NjUzODYsMTMxLjI2MjU1NiA1My4zMjM3NzQ4LDEzMi43NTQyMzIgTDExNi4xOTgwMTQsMTY5LjAyNTg2NCBMOTQuMzUzMTgwOCwxODEuNjYyMTAyIEM5NC4xMTMyMzI1LDE4MS43ODk0MzQgOTMuODI1NzQ2MSwxODEuNzg5NDM0IDkzLjU4NTc5NzksMTgxLjY2MjEwMiBMNDEuMzUyNjAxNSwxNTEuNTI5NTM0IEMxOC4xNDE5NDI2LDEzOC4wNzYwOTggMTAuMTgxNzY4MSwxMDguMzg1NTYyIDIzLjU0OTMxODEsODUuMTI1MzMzIEwyMy41NDkzMTgxLDg1LjM4MTEyNzMgWiBNMjAzLjAxNDYsMTI3LjA3NTU5OCBMMTM5LjkzNTcyNSw5MC40NDU4NTQ1IEwxNjEuNzI5NCw3Ny44NjA3NzQ4IEMxNjEuOTY5MzQ4LDc3LjczMzQ0MzQgMTYyLjI1NjgzNCw3Ny43MzM0NDM0IDE2Mi40OTY3ODMsNzcuODYwNzc0OCBMMjE0LjcyOTk3OSwxMDguMDQ0NTAyIEMyMzEuMDMyMzI5LDExNy40NTE3NDcgMjQwLjQzNzI5NCwxMzUuNDI2MTA5IDIzOC44NzE1MDQsMTU0LjE4MjczOSBDMjM3LjMwNTcxNCwxNzIuOTM5MzY4IDIyNS4wNTA3MTksMTg5LjEwNTU3MiAyMDcuNDE0MjYyLDE5NS42Nzk2MyBMMjA3LjQxNDI2MiwxMzQuMjg4OTk4IEMyMDcuMzIyNTIxLDEzMS4yNzY4NjcgMjA1LjY1MDY5NywxMjguNTM1ODUzIDIwMy4wMTQ2LDEyNy4wNzU1OTggWiBNMjI0Ljc1NzExNiw5NC4zODUwODY3IEwyMjMuMjIyMzUsOTMuNDY0MjI3MiBMMTcxLjYwMzA2LDYzLjM4MjgxNzMgQzE2OC45ODEyOTMsNjEuODQ0Mzc1MSAxNjUuNzMyNDU2LDYxLjg0NDM3NTEgMTYzLjExMDY4OSw2My4zODI4MTczIEw5OS45ODA2NTU0LDk5LjgwNzkyNTkgTDk5Ljk4MDY1NTQsNzQuNTg2NjA3NyBDOTkuOTUzMzAwNCw3NC4zMjU0MDg4IDEwMC4wNzEwOTUsNzQuMDcwMTg2OSAxMDAuMjg3NjA5LDczLjkyMTU0MjYgTDE1Mi41MjA4MDUsNDMuNzg4OTczOCBDMTY4Ljg2MzA5OCwzNC4zNzQzNTE4IDE4OS4xNzQyNTYsMzUuMjUyOTA0MyAyMDQuNjQyNTc5LDQ2LjA0MzQ4NDEgQzIyMC4xMTA5MDMsNTYuODM0MDYzOCAyMjcuOTQ5MjY5LDc1LjU5MjM5NTkgMjI0Ljc1NzExNiw5NC4xODA0NTEzIEwyMjQuNzU3MTE2LDk0LjM4NTA4NjcgWiBNODguMDYwNjQwOSwxMzkuMDk3OTMxIEw2Ni4yMTU4MDc2LDEyNi41MTI4NTEgQzY1Ljk5NTAzOTksMTI2LjM3OTA5MSA2NS44NDUwOTY1LDEyNi4xNTQxNzYgNjUuODA2NTM2NywxMjUuODk4OTQ1IEw2NS44MDY1MzY3LDY1LjY4NDk2NiBDNjUuODMxNDQ5NSw0Ni44Mjg1MzY3IDc2Ljc1MDA2MDUsMjkuNjg0NjAzMiA5My44MjcwODUyLDIxLjY4ODMwNTUgQzExMC45MDQxMSwxMy42OTIwMDc5IDEzMS4wNjM4MzMsMTYuMjgzNTQ2MiAxNDUuNTYzMiwyOC4zMzg5OTggTDE0NC4wMjg0MzQsMjkuMjA4Njk4NiBMOTIuMzU3OTg1Miw1OS4wMzQzMTQyIEM4OS43NDE5MzI3LDYwLjU2ODc1MTMgODguMTI4MjU5Nyw2My4zNjgzNzY3IDg4LjExMTc5OTgsNjYuNDAxMTkwMSBMODguMDYwNjQwOSwxMzkuMDk3OTMxIFogTTk5LjkyOTQ5NjUsMTEzLjUxODUgTDEyOC4wNjY4Nyw5Ny4zMDExNDE3IEwxNTYuMjU1NDAyLDExMy41MTg1IEwxNTYuMjU1NDAyLDE0NS45NTMyMTggTDEyOC4xNjkxODcsMTYyLjE3MDU3NyBMOTkuOTgwNjU1NCwxNDUuOTUzMjE4IEw5OS45Mjk0OTY1LDExMy41MTg1IFoiIGZpbGw9IiMwMDAwMDAiPjwvcGF0aD4NCiAgICA8L2c+DQo8L3N2Zz4NCg==","grok_web":"data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4NCjxzdmcgd2lkdGg9IjI1NnB4IiBoZWlnaHQ9IjI0NnB4IiB2aWV3Qm94PSIwIDAgMjU2IDI0NiIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCI+DQogICAgPHRpdGxlPkdyb2s8L3RpdGxlPg0KICAgIDxnPg0KICAgICAgICA8cGF0aCBkPSJNNjMuODMwNzI5OSw1Ni44NDI2NTQ1IEM5MS4yOTg5MTY5LDI5LjM2Mjk3OCAxMzEuNDY1Mjk4LDIxLjk3NzYwODUgMTY1LjU0MjEyOCwzNC45NzI2NDU5IEwxNjcuODU1ODkyLDM1Ljg5MDI1NTcgQzE3NS41MDE0NjMsMzguNzMzNTE3NCAxODIuMTY0NzQ2LDQyLjc3OTY0MTQgMTg3LjM2MzQyNyw0Ni41NDE0NDY5IEwxNTguNTA2MDk5LDU5Ljg4Mjc1OCBDMTMxLjYzNzE1Nyw0OC41OTczNDE1IDEwMC44NTc0OTIsNTYuMjc0MDE3NSA4Mi4wNzExMjA0LDc1LjA4MzI3NTQgQzU2LjY2NTYyNzQsMTAwLjQ5NjgzMyA1MS41MzIwNzM2LDE0NC41NjY5NjcgODEuMzA2OTQ3MywxNzMuMDQzMzYgTC0xLjQyMTA4NTQ3ZS0xNCwyNDUuNzY0MjI3IEM0LjI5NjEzNzg5LDIzOS44NDA5MjUgOS40NTY5ODM5OSwyMzQuMTkwNjk1IDE0Ljc0OTMyNTcsMjI4LjU4NjQyMSBMMjAuNTY0NTU0MSwyMjIuNDU2MDcyIEwyMy4xNzI2NDc3LDIxOS42ODE1NzEgQzM4LjcwMzg3NywyMDMuMDI3MzA2IDUxLjk4MzQ2OCwxODUuOTEyMDkyIDQzLjY2OTM0MTUsMTYyLjk3MzA1NiBMNDIuOTAzMzY4MywxNjAuOTkyNDY1IEMyOC4zMTA5NjM3LDEyNS40OTU2NjMgMzYuODA4NjQ1OSw4My44OTY5OTUgNjMuODMwNzI5OSw1Ni44NDI2NTQ1IFogTTIyMC43ODU4MjYsMzUuMjU2MDMwNCBMMjU2LDAgTDI0NS44NzE5ODQsMTQuMDY4NjA1IEMyMjQuNzc4MzA0LDQzLjc4NTQ0IDIxNS40MTU4OTUsNjIuNDkzMDE2MiAyMjQuNzYxODMxLDEwMi43Mjc5MTEgTDIyNC42OTY1NSwxMDIuNjYyNjMgQzIzMS45MjczOTQsMTMzLjM5MDgzOCAyMjQuMTk0MjY5LDE2Ny40NjYwNDggMTk5LjIyNTM5MSwxOTIuNDY0ODc4IEMxNjcuNzQ2ODM0LDIyNC4wMDI1NzMgMTE3LjM3Mjg0OCwyMzEuMDIyOTgyIDc1Ljg4OTM4MjEsMjAyLjYzNDkwOSBMMTA0LjgxMTk5MiwxODkuMjI3NzAzIEMxMzEuMjg3NzExLDE5OS42MzgxMjIgMTYwLjI1NDA5NywxOTUuMDY2OTA3IDE4MS4wNzE4NjMsMTc0LjIyNDU2NSBDMjAxLjg5MDM5NywxNTMuMzgxNDU0IDIwNi41NjUyOTQsMTIzLjAyNDE5NiAxOTYuMTAxODgyLDk3Ljc2MzQ3MzUgQzE5NC4xMTM0OTYsOTIuOTczMzc1MSAxODguMTQ5ODczLDkxLjc3MDY2NjUgMTgzLjk3NzI1Nyw5NC44NTQyMzk1IEw5OC44Njk4NzM0LDE1Ny43NTUyODkgTDIyMC43ODU4MjYsMzUuMTQ2NjY1MyBMMjIwLjc4NTgyNiwzNS4yNTYwMzA0IFoiIGZpbGw9IiMwMDAwMDAiPjwvcGF0aD4NCiAgICA8L2c+DQo8L3N2Zz4NCg==","muse_web":"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+DQo8cGF0aCBkPSJNMjQuNjI1NyAxNi4xMjE0QzI4LjIzNjUgMTYuMTIxNCAzMC44MTg3IDE4Ljk0MDggMzAuODE4NyAyMy4zNjQzQzMwLjgxODUgMjcuNzg2OCAzMC4xMDU1IDMxLjc3NjUgMjguOTIyNSA0MC4yNDY2QzI4LjA3NDMgNDYuMTgxMyAyNi42MiA1NS4yNDE4IDI2LjAxMzIgNTkuMDA4OEMyNy4xNzgyIDU2Ljc4MTUgMjkuOTA3NCA1MS41NzU3IDMwLjM5MTQgNTAuNTk4MkMzNi4xMDgxIDM5LjA2MSA0Mi4wNjU3IDI4Ljc1NDQgNDMuNzgyNiAyNi4wMjU0QzQ2LjA1OTQgMjIuMzgyIDQ4LjA2MiAyMC45MjI5IDUxLjE1OTcgMjAuOTIyOUM1Mi43Njg1IDIwLjkyMyA1NC42ODI2IDIxLjczNTcgNTUuNjMxNSAyMi44MTlDNTYuOTE3OCAyNC4yODk1IDU3LjE4NTkgMjYuNjYwMiA1Ny4xNDExIDI5LjI0NEM1Ny4wNzM4IDMzLjIwNzMgNTYuNTU5OSAzOS41MjY0IDU1Ljg1NTMgNDYuNTY5OEM1NS41NDE2IDQ5LjcwNTcgNTQuOTM2NSA1Ni4xMDY2IDU0LjUyODggNjAuNDAwNEM1OC4xODgzIDUzLjg1MzIgNjQuOTYwOSA0MS44MTA5IDY3LjY5MjEgMzcuNjA1OEM3MC4wNzI3IDMzLjk0MDIgNzIuNDY2IDMxLjU3OTcgNzUuNjgzNiAzMS41Nzk2Qzc4LjQ1OTUgMzEuNTc5NiA4MS44ODA5IDMzLjU0MTYgODEuNjc3MiAzOC43NTczQzgxLjM3NzQgNDYuNDU1NiA4MC4yNjczIDYzLjIyMzIgNzkuNzYwNyA3MC43NDc5QzgzLjE2NjIgNjUuNzkxMyA4Ny42Mzc3IDU4LjQ1NDMgODkuMzE0OCA1NS42OTY2QzkxLjAxMDQgNTIuOTA4IDkyLjc1IDUwLjY1NDIgOTUuMzg5OCA1MC41Nzc4Qzk4LjA5ODcgNTAuNDk5NSA5OS45MTMgNTIuMzQxIDk5Ljk5NTkgNTUuMTgzOUMxMDAuMDc4IDU4LjAyNzcgOTguMzgzNSA2MS4yMjU2IDk2LjEzNDQgNjQuODU2QzkzLjY5MzcgNjguNzk1NyA5MC45NjIxIDczLjAxMjMgODcuNjM4MyA3Ni45NDkxQzg0LjMxNDggODAuODg1NiA4MS4yNjA0IDgzLjg3ODIgNzYuNTk5MSA4My44Nzg2QzcyLjQyNDMgODMuODc4NiA2OS40ODY5IDgxLjEwNDMgNjkuMjgzIDc2LjAyNTRDNjkuMTc2OCA3My4zNjQgNjkuNjgwNCA2Ny42NDA1IDcwLjA2MDIgNjMuMTY3M0M3MC41IDU3Ljk4NzUgNzEuMDMxNSA1Mi45ODYxIDcxLjQwMyA0OS42Nzg2QzY3LjczMzcgNTYuMzk3OSA2MC4wMTAxIDcwLjQ2NzYgNTYuNTM0OCA3NS45NjAzQzUzLjEzNDMgODEuMzMzOSA1MS40Nzc0IDgzLjIyNjkgNDcuODg4MiA4My4yMjc1QzQ0LjI5NzcgODMuMjI3NSA0Mi43MjI2IDgwLjY0MTYgNDIuNjcxNyA3Ni43NDk3QzQyLjYxNDIgNzIuNTI4NSA0NS43ODUyIDQ3LjE4MjEgNDYuODU4NyAzOC43MzdDNDUuMTE4MyA0Mi40NjE2IDQwLjgzOSA1MS42MDU2IDM4LjE1NTEgNTcuMDQzNUMzNS41NTg3IDYyLjMwNTUgMzEuMjA0IDcxLjM5NzggMjguMDQzNiA3Ni42MzU3QzI1Ljc2NjggODAuNDA5NCAyMy4yMDkyIDgzLjIyNzMgMTkuNDE3MyA4My4yMjc1QzE1LjYyNTIgODMuMjI3NSAxMy40ODQ3IDgwLjY3ODQgMTMuNDg0NyA3Ni41Nzg4QzEzLjQ4NDcgNzIuNDc5NCAxNC42NzE2IDY1LjY0OTIgMTUuOTQ2NSA1Ny4xNzc3QzE2LjU4MzkgNTMuMDc4MSAxNy4zMTA4IDQ4LjYxMzMgMTguMTMxNSA0My44NzYxQzE4LjczMjQgNDAuNDQ4IDE5Ljc3NjQgMzQuNDE2OSAyMC40MTgzIDMwLjcxMjlDMTcuNTAyIDM1LjI1MzkgMTIuMjUzNiA0My40Mjc4IDEwLjY1NjcgNDUuODkwM0M4Ljg4MTEzIDQ4LjYyOTEgNy4yODc0NyA1MC42MjYgNC42NDY4MSA1MC42MjY2QzEuNzMyOSA1MC42MjY2IDAuMDAwNTMyOTAxIDQ4LjM1MjIgMCA0NS43MTEzQzAgNDMuMDcwMyAxLjM0MzIzIDQxLjAzNDQgMy41MjM3NiAzNy40NTEyQzYuMzI0MDMgMzIuODQ2NSAxMS4zNTc4IDI2LjU3IDE0LjExNTQgMjMuMjc0N0MxNy4zNjU2IDE5LjM5MTIgMjAuNjEzOSAxNi4xMjE5IDI0LjYyNTcgMTYuMTIxNFoiIGZpbGw9InVybCgjcGFpbnQwX2xpbmVhcl80NTRfNTYyKSIvPg0KPGRlZnM+DQo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50MF9saW5lYXJfNDU0XzU2MiIgeDE9IjEzMy4yNDUiIHkxPSIxMDkuMDQ2IiB4Mj0iMjQuOTIwMyIgeTI9Ii0xMi41NTY1IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+DQo8c3RvcCBvZmZzZXQ9IjAuMjU0ODA4IiBzdG9wLWNvbG9yPSIjMDA4MkZCIi8+DQo8c3RvcCBvZmZzZXQ9IjAuNjk3MTE1IiBzdG9wLWNvbG9yPSIjMDA2NEUwIi8+DQo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDQwREMiLz4NCjwvbGluZWFyR3JhZGllbnQ+DQo8L2RlZnM+DQo8L3N2Zz4NCg=="};
 function createUXV1Client(appId, cfg = {}) {
   const app = String(appId || "").trim().toLowerCase();
   if (!app) throw new Error("appId is required for createUXV1Client");
@@ -2622,65 +2737,75 @@ function createUXV1Client(appId, cfg = {}) {
     }
     return opts.raw ? j : ("data" in j ? j.data : j);
   }
+  const _v1Sleep = (ms) => new Promise(r => setTimeout(r, ms));
   async function requestJson(url, init = {}, opts = {}) {
-    const fetchOpts = Object.assign({}, init);
-    if (opts.signal) fetchOpts.signal = opts.signal;
-    const resp = await fetch(url, fetchOpts);
-    return parseV1(resp, opts);
+    const method = String((init && init.method) || "GET").toUpperCase();
+    const delays = (method === "GET" && !opts.noRetry) ? [600, 1400] : [];
+    for (let attempt = 0; ; attempt++) {
+      const fetchOpts = Object.assign({}, init);
+      if (opts.signal) fetchOpts.signal = opts.signal;
+      let resp;
+      try {
+        resp = await fetch(url, fetchOpts);
+      } catch (err) {
+        if (opts.signal && opts.signal.aborted) throw err;
+        if (attempt < delays.length) {
+          await _v1Sleep(delays[attempt]);
+          if (opts.signal && opts.signal.aborted) throw err;
+          continue;
+        }
+        throw err;
+      }
+      if (attempt < delays.length && (resp.status === 502 || resp.status === 503 || resp.status === 504)) {
+        await _v1Sleep(delays[attempt]);
+        if (opts.signal && opts.signal.aborted) throw new Error("Aborted");
+        continue;
+      }
+      return parseV1(resp, opts);
+    }
+  }
+  function getJson(url, opts, node) {
+    return requestJson(url, {
+      method: "GET", cache: "no-store", headers: mergeHeaders(opts.headers, node),
+    }, opts);
+  }
+  function postJson(url, body, opts, extra) {
+    return requestJson(url, {
+      method: "POST",
+      headers: mergeHeaders(Object.assign({ "Content-Type": "application/json" }, extra, opts.headers), opts.node),
+      body: JSON.stringify(body),
+    }, opts);
+  }
+  function deleteBlob(url, opts) {
+    return requestJson(url, { method: "DELETE", headers: mergeHeaders(opts.headers, opts.node) }, opts);
   }
   function query(op, params = {}, opts = {}) {
-    const name = cleanOp(op);
+    const url = `${v1Base}/queries/${encodeURIComponent(cleanOp(op))}`;
     const p = (params && typeof params === "object") ? params : {};
     const hasNested = Object.values(p).some(v => v !== null && typeof v === "object");
-    if (String(opts.method || "").toUpperCase() === "POST" || hasNested) {
-      return requestJson(`${v1Base}/queries/${encodeURIComponent(name)}`, {
-        method: "POST",
-        headers: mergeHeaders(Object.assign({ "Content-Type": "application/json" }, opts.headers), opts.node),
-        body: JSON.stringify(p),
-      }, opts);
-    }
+    if (String(opts.method || "").toUpperCase() === "POST" || hasNested) return postJson(url, p, opts);
     const qs = new URLSearchParams();
     for (const [k, v] of Object.entries(p)) {
       if (v !== null && v !== undefined) qs.set(k, String(v));
     }
     const qstr = qs.toString();
-    return requestJson(`${v1Base}/queries/${encodeURIComponent(name)}${qstr ? "?" + qstr : ""}`, {
-      method: "GET",
-      cache: "no-store",
-      headers: mergeHeaders(opts.headers, opts.node),
-    }, opts);
+    return getJson(qstr ? `${url}?${qstr}` : url, opts, opts.node);
   }
   function command(op, params = {}, opts = {}) {
     const name = cleanOp(op);
-    const extra = { "Content-Type": "application/json" };
+    const extra = {};
     if (opts.idempotencyKey) extra["X-Idempotency-Key"] = String(opts.idempotencyKey);
     if (opts.confirmToken) extra["X-CB-Confirm-Token"] = String(opts.confirmToken);
-    return requestJson(`${v1Base}/commands/${encodeURIComponent(name)}`, {
-      method: "POST",
-      headers: mergeHeaders(Object.assign(extra, opts.headers), opts.node),
-      body: JSON.stringify(params || {}),
-    }, opts);
+    return postJson(`${v1Base}/commands/${encodeURIComponent(name)}`, params || {}, opts, extra);
   }
   function confirm(op, params = {}, opts = {}) {
-    return requestJson(`${v1Base}/confirm`, {
-      method: "POST",
-      headers: mergeHeaders(Object.assign({ "Content-Type": "application/json" }, opts.headers), opts.node),
-      body: JSON.stringify({ op_id: cleanOp(op), params: params || {} }),
-    }, opts);
+    return postJson(`${v1Base}/confirm`, { op_id: cleanOp(op), params: params || {} }, opts);
   }
   function capabilities(opts = {}) {
-    return requestJson(`${base}/api/v1/capabilities`, {
-      method: "GET",
-      cache: "no-store",
-      headers: mergeHeaders(opts.headers, opts.node),
-    }, opts);
+    return getJson(`${base}/api/v1/capabilities`, opts, opts.node);
   }
   async function hosts(opts = {}) {
-    const d = await requestJson(`${base}/api/v1/system/queries/hosts`, {
-      method: "GET",
-      cache: "no-store",
-      headers: mergeHeaders(opts.headers),
-    }, opts);
+    const d = await getJson(`${base}/api/v1/system/queries/hosts`, opts);
     return Array.isArray(d && d.hosts) ? d.hosts : [];
   }
   const on = (nodeId) => createUXV1Client(app, Object.assign({}, cfg, { node: String(nodeId || "").trim().toLowerCase() }));
@@ -2734,16 +2859,10 @@ function createUXV1Client(appId, cfg = {}) {
       return resp.blob();
     },
     delete(refOrObj, opts = {}) {
-      return requestJson(`${v1Base}/blobs/${encodeURIComponent(refOf(refOrObj))}`, {
-        method: "DELETE",
-        headers: mergeHeaders(opts.headers, opts.node),
-      }, opts);
+      return deleteBlob(`${v1Base}/blobs/${encodeURIComponent(refOf(refOrObj))}`, opts);
     },
     clear(opts = {}) {
-      return requestJson(`${v1Base}/blobs`, {
-        method: "DELETE",
-        headers: mergeHeaders(opts.headers, opts.node),
-      }, opts);
+      return deleteBlob(`${v1Base}/blobs`, opts);
     },
   };
   const decodeEv = (raw) => {
@@ -3025,8 +3144,7 @@ function openUXFilePreview(opts = {}) {
 function formatUXAgentTarget(t, opts = {}) {
   const s = (t && t.source) || "";
   let lbl;
-  if (s === "agent_universe") lbl = `★ ${(t && (t.session_key || t.agent)) || ""}`;
-  else if (s === "kernel_ide" || s === "kernel_remote_ide") lbl = `◈ ${(t && t.agent) || ""}`;
+  if (s === "kernel_ide" || s === "kernel_remote_ide") lbl = `◈ ${(t && t.agent) || ""}`;
   else if (s === "kernel_remote_cli") lbl = `⬡ ${(t && t.agent) || ""}`;
   else if (typeof opts.fallback === "function") lbl = opts.fallback(t);
   else {
@@ -3122,28 +3240,31 @@ function mountUXKernelRuns(boxOrId, opts = {}) {
 }
 
 const _uxClipBus = {
+  _mod() { return (typeof window !== "undefined" && window.__UX_CAPS__ && window.__UX_CAPS__.clipboard) || ""; },
   async text(text, opts = {}) {
+    const mod = this._mod();
     const val = String(text || "");
-    if (!val.trim()) return null;
+    if (!mod || !val.trim()) return null;
     try {
-      const res = await createUXV1Client("clip").command("put_text", {
+      const res = await createUXV1Client(mod).command("put_text", {
         text: val,
         title: String(opts.title || "").slice(0, 180),
         source_app: String(opts.source_app || opts.app || "app"),
         pin: !!opts.pin,
       });
-      if (opts.toast !== false && typeof showUXToast === "function") showUXToast(opts.okMsg || "Sent to Clip");
+      if (opts.toast !== false && typeof showUXToast === "function") showUXToast(opts.okMsg || "Saved to clipboard");
       return res;
     } catch (err) {
-      if (opts.toast !== false && typeof showUXToast === "function") showUXToast((err && err.message) || "Send to Clip failed", true);
+      if (opts.toast !== false && typeof showUXToast === "function") showUXToast((err && err.message) || "Clipboard save failed", true);
       return null;
     }
   },
   async pointer(opts = {}) {
+    const mod = this._mod();
     const p = String(opts.path || "").trim();
-    if (!p) return null;
+    if (!mod || !p) return null;
     try {
-      const res = await createUXV1Client("clip").command("put_pointer", {
+      const res = await createUXV1Client(mod).command("put_pointer", {
         path: p,
         filename: String(opts.filename || "").slice(0, 220),
         size: Number(opts.size || 0),
@@ -3151,23 +3272,24 @@ const _uxClipBus = {
         node: String(opts.node || ""),
         scope: String(opts.scope || "local"),
         local_path: String(opts.local_path || ""),
-        source_app: String(opts.source_app || opts.app || "files"),
+        source_app: String(opts.source_app || opts.app || "app"),
         pin: !!opts.pin,
       });
       if (opts.toast !== false && typeof showUXToast === "function") showUXToast(opts.okMsg || ("Clipped: " + (opts.filename || p.split("/").pop())));
       return res;
     } catch (err) {
-      if (opts.toast !== false && typeof showUXToast === "function") showUXToast((err && err.message) || "Clip pointer failed", true);
+      if (opts.toast !== false && typeof showUXToast === "function") showUXToast((err && err.message) || "Clipboard link failed", true);
       return null;
     }
   },
   async blob(fileOrBlob, opts = {}) {
-    if (!fileOrBlob) return null;
+    const mod = this._mod();
+    if (!mod || !fileOrBlob) return null;
     const fname = String(opts.filename || fileOrBlob.name || "clip.bin");
     const mime = String(opts.mime || fileOrBlob.type || "application/octet-stream");
     try {
       const qs = new URLSearchParams({ filename: fname, ttl: "600" });
-      const resp = await fetch(`/api/v1/clip/blobs?${qs.toString()}`, {
+      const resp = await fetch(`/api/v1/${mod}/blobs?${qs.toString()}`, {
         method: "POST",
         headers: { "Content-Type": mime },
         body: fileOrBlob,
@@ -3175,20 +3297,369 @@ const _uxClipBus = {
       const j = await resp.json();
       const ref = (j && j.blob && j.blob.ref) || (j && j.ref) || "";
       if (!resp.ok || !ref) throw new Error((j && j.error) || `Upload failed (${resp.status})`);
-      const res = await createUXV1Client("clip").command("put_blob", {
+      const res = await createUXV1Client(mod).command("put_blob", {
         blob_ref: ref, filename: fname, mime,
         source_app: String(opts.source_app || opts.app || "app"),
         pin: !!opts.pin,
       });
-      if (opts.toast !== false && typeof showUXToast === "function") showUXToast(opts.okMsg || ("Sent to Clip: " + fname));
+      if (opts.toast !== false && typeof showUXToast === "function") showUXToast(opts.okMsg || ("Saved to clipboard: " + fname));
       return res;
     } catch (err) {
-      if (opts.toast !== false && typeof showUXToast === "function") showUXToast((err && err.message) || "Send file to Clip failed", true);
+      if (opts.toast !== false && typeof showUXToast === "function") showUXToast((err && err.message) || "Clipboard upload failed", true);
       return null;
     }
   },
-  list: (params = {}) => createUXV1Client("clip").query("list", params),
+  list(params = {}) {
+    const mod = this._mod();
+    return mod ? createUXV1Client(mod).query("list", params) : Promise.resolve(null);
+  },
 };
+
+const UX_AGENT_LABELS = {
+  antigravity: "Antigravity", claude_cli: "Claude CLI", codex_cli: "Codex CLI",
+  muse_code: "Muse Code", ollama: "Ollama",
+  chatgpt_web: "ChatGPT (Chrome)", grok_web: "Grok (Chrome)", muse_web: "Muse (Chrome)", chatgpt_cdp: "ChatGPT (CDP)",
+};
+const UX_THINKING_LABELS = {
+  "": "Default", none: "None", low: "Light", medium: "Standard", high: "Extended",
+  xhigh: "Extra High", max: "Deep", heavy: "Heavy", ultra: "Ultra", persistent: "Persist",
+};
+const _UX_AGP_ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+const _agpEsc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => _UX_AGP_ESC[c]);
+const _agpHostNorm = (hid) => {
+  const s = String(hid || "").trim().toLowerCase().replace(/^node:/, "");
+  return (!s || s === "self" || s === "hub") ? "local" : s;
+};
+function uxAgentIconHtml(prov, chromeOn = false) {
+  const src = (typeof UX_AGENT_ICONS === "object" && UX_AGENT_ICONS[prov]) || "";
+  const lbl = UX_AGENT_LABELS[prov] || prov;
+  const img = src ? `<img src="${src}" alt="${_agpEsc(lbl)}" draggable="false">` : `<span style="font-size:10px;font-weight:800">${_agpEsc(String(lbl).slice(0, 2))}</span>`;
+  return `<span class="ux-agp-ico">${img}${chromeOn ? '<span class="ux-agp-dot-on" title="Chrome live"></span>' : ""}</span>`;
+}
+function uxThinkingBarsSvg(level) {
+  const lvl = String(level || "").toLowerCase();
+  if (!lvl) return "";
+  const n = lvl === "none" ? 0 : (lvl === "low" || lvl === "light") ? 1 : (lvl === "medium" || lvl === "standard") ? 2 : (lvl === "high" || lvl === "extended") ? 3 : 4;
+  const rects = [3, 5.5, 8, 10.5].map((h, i) => `<rect x="${1 + i * 3.5}" y="${11 - h}" width="2.2" height="${h}" rx="0.6" fill="currentColor" opacity="${i < n ? 1 : 0.22}"/>`).join("");
+  const slash = n === 0 ? '<line x1="1" y1="10.5" x2="13.5" y2="1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>' : "";
+  return `<svg class="ux-agp-bars ag-tbars" viewBox="0 0 15 12" width="12" height="11" style="display:block" aria-hidden="true">${rects}${slash}</svg>`;
+}
+function uxShortHostLabel(lbl, compact = false) {
+  let s = String(lbl || "Local").replace(/\s*\(this machine\)\s*/i, "").replace(/\.local$/i, "").trim() || "Local";
+  if (!compact) return s;
+  s = s.replace(/^(?:HOME|DESKTOP|LAPTOP|WORKSTATION|PC)[-_]/i, "") || s;
+  return s.length > 10 ? s.slice(0, 9) + "…" : s;
+}
+function uxShortModelLabel(id, lbl) {
+  if (!id) return String(lbl || "Default").replace(/\s+Default$/i, "");
+  const parts = String(lbl || id).trim().split("/");
+  let s = parts[parts.length - 1].replace(/\s*\(alias\)\s*/gi, "").replace(/^(?:Gemini|Claude|Muse)\s+/i, "").replace(/:latest$/i, "");
+  return s.length > 20 ? s.slice(0, 19) + "…" : s;
+}
+
+const _uxAgpCache = { hosts: [{ id: "local", label: "Local", online: true }], hostsTs: 0, runtimes: {}, convs: {}, sessTitles: {} };
+
+function mountUXAgentPicker(boxOrId, opts = {}) {
+  const getBox = () => (typeof boxOrId === "string" ? document.getElementById(boxOrId) : boxOrId);
+  const pfx = String(opts.idPrefix || "").trim();
+  const idAttr = (sfx) => pfx ? ` id="${_agpEsc(pfx + sfx)}"` : "";
+  const showSess = opts.showSession !== false, showModel = opts.showModel !== false, showThink = opts.showThinking !== false;
+  const showMCol = showModel || showThink, TTL = 45000;
+  const HOST_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2.5" width="12" height="8.5" rx="1.4"/><path d="M5.5 13.5h5M8 11v2.5"/></svg>';
+  const SESS_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H6.5L3.5 14v-2.5H5"/></svg>';
+  const MODEL_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="8" height="8" rx="1.3"/><path d="M6.5 2v2M9.5 2v2M6.5 12v2M9.5 12v2M2 6.5h2M2 9.5h2M12 6.5h2M12 9.5h2"/></svg>';
+
+  const sel = { host: "local", provider: "antigravity", session: "fresh", sessionLabel: "New Session", model: "", modelLabel: "Default", thinking: "" };
+  let openPop = null, seq = 0, sessLoading = false, baseCfg = { host: "local", provider: "antigravity", session: "fresh", model: "", thinking: "" };
+  let els = null;
+  const cliFor = (h) => ((!h || _agpHostNorm(h) === "local") ? createUXV1Client("cli_agents") : createUXV1Client("cli_agents").on(h));
+  const rtFor = (h) => (_uxAgpCache.runtimes[h] && _uxAgpCache.runtimes[h].data) || {};
+  const hostObj = (id) => (_uxAgpCache.hosts || []).find(h => h.id === id || _agpHostNorm(h.id) === _agpHostNorm(id)) || { id: id || "local", label: _agpHostNorm(id) === "local" ? "Local" : String(id || "Local") };
+  const provListFor = (h) => {
+    const rt = rtFor(h), av = (rt.available_providers || []).filter(p => p && (p.available || (p.id === "antigravity" && rt.ide_bridge_ready)));
+    return av.length ? av : Object.entries(UX_AGENT_LABELS).filter(([id]) => id !== "chatgpt_cdp").map(([id, label]) => ({ id, label, available: true }));
+  };
+  const catFor = (h, p) => {
+    const cat = (rtFor(h).model_catalog && rtFor(h).model_catalog[p]) || {};
+    return { models: (Array.isArray(cat.models) ? cat.models : []).filter(m => m && m.id), efforts: Array.isArray(cat.efforts) ? cat.efforts : [] };
+  };
+  const effortsFor = (h, p, mId) => {
+    const cat = catFor(h, p), mObj = cat.models.find(m => m.id === mId);
+    return (mObj && Array.isArray(mObj.efforts) && mObj.efforts.length) ? mObj.efforts : cat.efforts;
+  };
+  const applyModelState = (h, p, mId = "", th = "") => {
+    const cat = catFor(h, p), mObj = mId ? cat.models.find(m => m.id === mId) : null;
+    sel.model = showModel && mId ? String(mId) : "";
+    sel.modelLabel = mObj ? String(mObj.label || mObj.id) : (sel.model || "Default");
+    const effs = effortsFor(h, p, sel.model);
+    sel.thinking = (showThink && th && (!effs.length || effs.includes(th))) ? String(th) : "";
+  };
+  const emit = (kind) => { if (typeof opts.onChange === "function") opts.onChange(getState(), kind); };
+  const notifyStatus = (msg) => { if (typeof opts.onStatus === "function") opts.onStatus(msg || ""); };
+
+  function ensureMounted() {
+    const box = getBox();
+    if (!box) return false;
+    if (els && els.root && els.root.parentNode === box) return true;
+    box.innerHTML = `<div class="ux-agp"${idAttr("CompBar")}>
+      <button type="button" class="ux-agp-pick"${idAttr("PickTarget")} title="Target computer &amp; agent" aria-label="Target computer and agent" aria-expanded="false"></button>
+      ${showSess ? `<button type="button" class="ux-agp-pick ux-agp-sess"${idAttr("PickSess")} title="Target session" aria-label="Target session" aria-expanded="false"></button>` : ""}
+      ${showMCol ? `<button type="button" class="ux-agp-pick ux-agp-model"${idAttr("PickModel")} title="Target model &amp; thinking" aria-label="Target model and thinking" aria-expanded="false"></button>` : ""}
+      <div class="ux-agp-pop"${idAttr("Pop")} role="dialog" aria-label="Agent routing selector"></div>
+    </div>`;
+    const root = box.firstElementChild;
+    const picks = root.querySelectorAll(".ux-agp-pick");
+    let pi = 0;
+    const targetBtn = picks[pi++];
+    const sessBtn = showSess ? picks[pi++] : null;
+    const modelBtn = showMCol ? picks[pi++] : null;
+    const popEl = root.lastElementChild;
+    els = { box, root, targetBtn, sessBtn, modelBtn, popEl };
+    targetBtn.addEventListener("click", (e) => { e.stopPropagation(); setPop("target"); });
+    if (sessBtn) sessBtn.addEventListener("click", (e) => { e.stopPropagation(); setPop("session"); });
+    if (modelBtn) modelBtn.addEventListener("click", (e) => { e.stopPropagation(); setPop("model"); });
+    popEl.addEventListener("click", (e) => { e.stopPropagation(); onPopClick(e); });
+    return true;
+  }
+
+  function renderPills() {
+    if (!ensureMounted()) return;
+    const h = hostObj(sel.host), pList = provListFor(sel.host), pInfo = pList.find(x => x.id === sel.provider) || {};
+    const pName = UX_AGENT_LABELS[sel.provider] || pInfo.label || sel.provider, hFull = h.label || h.hostname || sel.host;
+    els.targetBtn.innerHTML = `<span class="ux-agp-ico">${HOST_SVG}</span><span class="ux-agp-ptxt">${_agpEsc(uxShortHostLabel(hFull, true))}</span><span style="opacity:.45">·</span>${uxAgentIconHtml(sel.provider, !!pInfo.chrome_online)}<span class="ux-agp-chev">▾</span>`;
+    els.targetBtn.title = `${hFull} · ${pName}`;
+    if (els.sessBtn) {
+      const sLbl = sel.session === "fresh" ? "New Session" : (sel.sessionLabel || sel.session);
+      els.sessBtn.innerHTML = `<span class="ux-agp-ico">${SESS_SVG}</span><span class="ux-agp-ptxt">${_agpEsc(sLbl)}</span><span class="ux-agp-chev">▾</span>`;
+      els.sessBtn.title = `Session: ${sLbl}`;
+    }
+    if (els.modelBtn) {
+      const effs = effortsFor(sel.host, sel.provider, sel.model);
+      if (showModel) {
+        const mObj = catFor(sel.host, sel.provider).models.find(m => m.id === sel.model);
+        const mTxt = sel.model ? uxShortModelLabel(sel.model, sel.modelLabel || (mObj && mObj.label)) : "Default";
+        const tHtml = (showThink && (sel.thinking || effs.length)) ? uxThinkingBarsSvg(sel.thinking || "medium") : "";
+        els.modelBtn.innerHTML = `<span class="ux-agp-ico">${MODEL_SVG}</span><span class="ux-agp-ptxt">${_agpEsc(mTxt)}</span>${tHtml}<span class="ux-agp-chev">▾</span>`;
+        els.modelBtn.disabled = false;
+        const tLbl = sel.thinking ? (UX_THINKING_LABELS[sel.thinking] || sel.thinking) : "";
+        els.modelBtn.title = `Model: ${mObj ? (mObj.label || mObj.id) : (sel.model || "Default")}${tLbl ? " · Thinking: " + tLbl : ""}`;
+      } else {
+        const tLbl = UX_THINKING_LABELS[sel.thinking] || sel.thinking || "Default";
+        const ico = uxThinkingBarsSvg(sel.thinking || (effs.length ? "medium" : "")) || MODEL_SVG;
+        els.modelBtn.innerHTML = `<span class="ux-agp-ico">${ico}</span><span class="ux-agp-ptxt">${_agpEsc(tLbl)}</span><span class="ux-agp-chev">▾</span>`;
+        els.modelBtn.disabled = !effs.length && !sel.thinking;
+        els.modelBtn.title = `Thinking: ${tLbl}`;
+      }
+    }
+  }
+
+  function renderPop() {
+    if (!ensureMounted() || !openPop) return;
+    const { popEl } = els;
+    if (openPop === "target") {
+      const hostsHtml = (_uxAgpCache.hosts || []).map(h => {
+        const on = h.id === sel.host || _agpHostNorm(h.id) === _agpHostNorm(sel.host);
+        return `<button type="button" class="ux-agp-item${on ? " on" : ""}" data-act="host" data-val="${_agpEsc(h.id)}"><span class="ux-agp-ico">${HOST_SVG}</span><span class="ux-agp-main">${_agpEsc(h.label || h.hostname || h.id)}</span>${on ? '<span class="ux-agp-chk">✓</span>' : ""}</button>`;
+      }).join("");
+      const provsHtml = provListFor(sel.host).map(p => {
+        const on = p.id === sel.provider;
+        const lbl = UX_AGENT_LABELS[p.id] || p.label || p.id;
+        return `<button type="button" class="ux-agp-item${on ? " on" : ""}" data-act="prov" data-val="${_agpEsc(p.id)}">${uxAgentIconHtml(p.id, !!p.chrome_online)}<span class="ux-agp-main">${_agpEsc(lbl)}</span>${on ? '<span class="ux-agp-chk">✓</span>' : ""}</button>`;
+      }).join("");
+      popEl.innerHTML = `<div class="ux-agp-cols"><div class="ux-agp-sec"><div class="ux-agp-hdr">COMPUTER</div><div class="ux-agp-list">${hostsHtml}</div></div><div class="ux-agp-sec"><div class="ux-agp-hdr">AGENT</div><div class="ux-agp-list">${provsHtml}</div></div></div>`;
+    } else if (openPop === "session") {
+      const ent = _uxAgpCache.convs[`${sel.host}|${sel.provider}`], list = (ent && ent.list) || [];
+      const rows = [`<button type="button" class="ux-agp-item${sel.session === "fresh" ? " on" : ""}" data-act="sess" data-val="fresh" data-lbl="New Session"><span class="ux-agp-ico">${SESS_SVG}</span><span class="ux-agp-main">✨ New Session</span>${sel.session === "fresh" ? '<span class="ux-agp-chk">✓</span>' : ""}</button>`];
+      const seen = new Set(["fresh"]);
+      for (const c of list) {
+        if (!c || !c.id || seen.has(c.id)) continue;
+        seen.add(c.id);
+        const ttl = String(c.title || c.id).slice(0, 48), on = sel.session === String(c.id);
+        const dot = c.run_state === "running" ? '<span class="ux-agp-pdot" title="Running"></span>' : "";
+        rows.push(`<button type="button" class="ux-agp-item${on ? " on" : ""}" data-act="sess" data-val="${_agpEsc(c.id)}" data-lbl="${_agpEsc(ttl)}">${dot}<span class="ux-agp-main">${_agpEsc(ttl)}</span>${on ? '<span class="ux-agp-chk">✓</span>' : ""}</button>`);
+      }
+      const note = sessLoading ? '<div class="ux-agp-hdr" style="padding:4px 6px">Loading sessions…</div>' : (!list.length && sel.provider !== "ollama" ? '<div class="ux-agp-hdr" style="padding:4px 6px">No saved sessions</div>' : "");
+      popEl.innerHTML = `<div class="ux-agp-sec"><div class="ux-agp-hdr">SESSION</div><div class="ux-agp-list">${rows.join("")}${note}</div></div>`;
+    } else if (openPop === "model") {
+      const cat = catFor(sel.host, sel.provider), effs = effortsFor(sel.host, sel.provider, sel.model);
+      let thinkHtml = "";
+      if (showThink && effs.length) {
+        const chips = [{ v: "", l: "Default" }, ...effs.map(e => ({ v: String(e), l: UX_THINKING_LABELS[e] || String(e) }))].map(c =>
+          `<button type="button" class="ux-agp-chip${sel.thinking === c.v ? " on" : ""}" data-act="think" data-val="${_agpEsc(c.v)}">${c.v ? uxThinkingBarsSvg(c.v) : ""}<span>${_agpEsc(c.l)}</span></button>`
+        ).join("");
+        thinkHtml = `<div class="ux-agp-sec"><div class="ux-agp-hdr">THINKING LEVEL</div><div class="ux-agp-chips">${chips}</div></div>`;
+      }
+      let modelHtml = "";
+      if (showModel) {
+        const mRows = [
+          `<button type="button" class="ux-agp-item${!sel.model ? " on" : ""}" data-act="model" data-val="" data-lbl="Default"><span class="ux-agp-ico">${MODEL_SVG}</span><span class="ux-agp-main">Default Model</span>${!sel.model ? '<span class="ux-agp-chk">✓</span>' : ""}</button>`,
+          ...cat.models.map(m => {
+            const on = sel.model === String(m.id), lbl = String(m.label || m.id);
+            return `<button type="button" class="ux-agp-item${on ? " on" : ""}" data-act="model" data-val="${_agpEsc(m.id)}" data-lbl="${_agpEsc(lbl)}"><span class="ux-agp-ico">${MODEL_SVG}</span><span class="ux-agp-main">${_agpEsc(lbl)}</span>${on ? '<span class="ux-agp-chk">✓</span>' : ""}</button>`;
+          }),
+        ].join("");
+        modelHtml = `<div class="ux-agp-sec"><div class="ux-agp-hdr">MODEL</div><div class="ux-agp-list">${mRows}</div></div>`;
+      }
+      popEl.innerHTML = thinkHtml + modelHtml || '<div class="ux-agp-hdr" style="padding:4px 6px">No options available</div>';
+    }
+  }
+
+  function setPop(mode) {
+    if (!ensureMounted()) return false;
+    const prev = openPop;
+    openPop = (mode && openPop !== mode) ? mode : null;
+    [els.targetBtn, els.sessBtn, els.modelBtn].forEach(b => b && b.setAttribute("aria-expanded", "false"));
+    els.targetBtn.classList.toggle("on", openPop === "target");
+    if (els.sessBtn) els.sessBtn.classList.toggle("on", openPop === "session");
+    if (els.modelBtn) els.modelBtn.classList.toggle("on", openPop === "model");
+    if (!openPop) { els.popEl.classList.remove("open", "pop-up"); els.popEl.innerHTML = ""; return prev !== null; }
+    const active = openPop === "target" ? els.targetBtn : openPop === "session" ? els.sessBtn : els.modelBtn;
+    if (active) active.setAttribute("aria-expanded", "true");
+    const goUp = typeof opts.isPopUp === "function" ? !!opts.isPopUp() : (els.root.getBoundingClientRect().top > (window.innerHeight || 800) * 0.52);
+    els.popEl.classList.toggle("pop-up", goUp);
+    renderPop();
+    els.popEl.classList.add("open");
+    return true;
+  }
+
+  async function ensureRuntime(host, force = false) {
+    const h = String(host || "local").trim() || "local", now = Date.now(), ent = _uxAgpCache.runtimes[h];
+    if (!force && ent && (now - ent.ts) < TTL) return ent.data;
+    const data = await cliFor(h).safeQuery("runtime", {}).catch(() => ({})) || {};
+    _uxAgpCache.runtimes[h] = { ts: Date.now(), data };
+    return data;
+  }
+
+  async function loadSessions(host, prov, preferSess = "fresh", force = false) {
+    const want = String(preferSess || "fresh").trim() || "fresh";
+    sel.session = want;
+    sel.sessionLabel = want === "fresh" ? "New Session" : (_uxAgpCache.sessTitles[want] || want);
+    renderPills();
+    if (!showSess || !prov || prov === "ollama" || prov === "chatgpt_cdp") { notifyStatus(`${UX_AGENT_LABELS[prov] || prov} ready`); return sel.session; }
+    const cKey = `${host}|${prov}`, now = Date.now();
+    let ent = _uxAgpCache.convs[cKey];
+    if (force || !ent || (now - ent.ts) >= TTL) {
+      sessLoading = true;
+      notifyStatus(`Loading ${UX_AGENT_LABELS[prov] || prov} sessions…`);
+      if (openPop === "session") renderPop();
+      try {
+        const res = await cliFor(host).safeQuery("conversations", { provider: prov, limit: 40, ...(force ? { refresh: true } : {}) });
+        ent = { ts: Date.now(), list: (res && Array.isArray(res.conversations)) ? res.conversations : [] };
+        for (const c of ent.list) if (c && c.id && c.title) _uxAgpCache.sessTitles[String(c.id)] = String(c.title).trim();
+      } catch (_) {
+        ent = { ts: Date.now(), list: [] };
+      } finally { sessLoading = false; }
+      _uxAgpCache.convs[cKey] = ent;
+    }
+    if (want !== "fresh") {
+      const wantLow = want.toLowerCase();
+      const match = ent.list.find(c => c && (String(c.id) === want || String(c.title || "").trim().toLowerCase() === wantLow));
+      if (match) {
+        sel.session = String(match.id);
+        sel.sessionLabel = String(match.title || match.id).slice(0, 36);
+      }
+    }
+    renderPills();
+    if (openPop === "session") renderPop();
+    notifyStatus(`${ent.list.length} session${ent.list.length === 1 ? "" : "s"}`);
+    return sel.session;
+  }
+
+  async function cascadeChange(hostChanged, force = false) {
+    const mySeq = ++seq, h = sel.host || "local";
+    if (hostChanged) {
+      await ensureRuntime(h, force);
+      if (mySeq !== seq) return;
+      const provs = provListFor(h);
+      const hit = sel.provider && provs.find(p => p.id === sel.provider);
+      sel.provider = hit ? hit.id : (provs[0] ? provs[0].id : (sel.provider || "antigravity"));
+    }
+    const isBase = _agpHostNorm(h) === _agpHostNorm(baseCfg.host) && sel.provider === baseCfg.provider;
+    applyModelState(h, sel.provider, isBase ? baseCfg.model : "", isBase ? baseCfg.thinking : "");
+    renderPills();
+    if (openPop) renderPop();
+    await loadSessions(h, sel.provider, isBase ? baseCfg.session : "fresh", force);
+    if (mySeq === seq) emit(hostChanged ? "host" : "provider");
+  }
+
+  function onPopClick(ev) {
+    const btn = ev.target && ev.target.closest && ev.target.closest("[data-act]");
+    if (!btn) return;
+    const act = btn.dataset.act, val = btn.dataset.val || "", lbl = btn.dataset.lbl || "";
+    if (act === "host" && val && val !== sel.host) { sel.host = val; cascadeChange(true); }
+    else if (act === "prov" && val && val !== sel.provider) { sel.provider = val; cascadeChange(false); }
+    else if (act === "sess") {
+      sel.session = val || "fresh";
+      sel.sessionLabel = lbl || (sel.session === "fresh" ? "New Session" : sel.session);
+      renderPills(); setPop(null); emit("session");
+    } else if (act === "model") {
+      sel.model = val; sel.modelLabel = lbl || "Default";
+      applyModelState(sel.host, sel.provider, sel.model, sel.thinking);
+      renderPills(); renderPop(); emit("model");
+    } else if (act === "think") {
+      sel.thinking = val; renderPills();
+      if (!showModel) setPop(null); else renderPop();
+      emit("thinking");
+    }
+  }
+
+  function getState() {
+    return { ...sel, providerLabel: UX_AGENT_LABELS[sel.provider] || sel.provider, hostLabel: hostObj(sel.host).label || sel.host };
+  }
+  function setState(patch = {}) {
+    if (patch.host !== undefined) sel.host = String(patch.host || "local").trim() || "local";
+    if (patch.provider !== undefined) sel.provider = String(patch.provider || "antigravity").trim() || "antigravity";
+    if (patch.session !== undefined) {
+      sel.session = String(patch.session || "fresh").trim() || "fresh";
+      sel.sessionLabel = String(patch.sessionLabel || (sel.session === "fresh" ? "New Session" : (_uxAgpCache.sessTitles[sel.session] || sel.session)));
+    }
+    if (patch.model !== undefined) { sel.model = String(patch.model || "").trim(); sel.modelLabel = String(patch.modelLabel || sel.model || "Default"); }
+    if (patch.thinking !== undefined) sel.thinking = String(patch.thinking || "").trim().toLowerCase();
+    renderPills();
+  }
+  async function load(prefer = {}, force = false) {
+    const mySeq = ++seq;
+    baseCfg = {
+      host: String(prefer.host || sel.host || "local").trim() || "local",
+      provider: String(prefer.provider || sel.provider || "antigravity").trim() || "antigravity",
+      session: String(prefer.session || "fresh").trim() || "fresh",
+      model: String(prefer.model || "").trim(),
+      thinking: String(prefer.thinking || "").trim().toLowerCase(),
+    };
+    setState(baseCfg);
+    const now = Date.now();
+    if (force || !_uxAgpCache.hostsTs || (now - _uxAgpCache.hostsTs) >= TTL) {
+      notifyStatus("Loading computers…");
+      const raw = await createUXV1Client("system").hosts({}).catch(() => []);
+      if (mySeq !== seq) return;
+      let hs = (raw || []).filter(h => h && h.online && h.kind !== "control" && h.kind !== "remote_hub" && h.id !== "self" && h.kind !== "android" && String(h.os || "").toLowerCase() !== "android" && (h.kind !== "cluster_node" || h.be_ready !== false));
+      if (!hs.length) hs = [{ id: "local", label: "Local", online: true }];
+      _uxAgpCache.hosts = hs; _uxAgpCache.hostsTs = Date.now();
+    }
+    const hHit = _uxAgpCache.hosts.find(x => x.id === baseCfg.host || _agpHostNorm(x.id) === _agpHostNorm(baseCfg.host));
+    sel.host = hHit ? hHit.id : _uxAgpCache.hosts[0].id;
+    notifyStatus(`Loading agents on ${hostObj(sel.host).label || sel.host}…`);
+    await ensureRuntime(sel.host, force);
+    if (mySeq !== seq) return;
+    const provs = provListFor(sel.host), pHit = baseCfg.provider && provs.find(p => p.id === baseCfg.provider);
+    sel.provider = pHit ? pHit.id : (provs[0] ? provs[0].id : baseCfg.provider);
+    applyModelState(sel.host, sel.provider, baseCfg.model, baseCfg.thinking);
+    renderPills();
+    if (openPop) renderPop();
+    await loadSessions(sel.host, sel.provider, baseCfg.session, force);
+    if (mySeq === seq) emit("load");
+  }
+
+  const onDocClick = (ev) => { if (openPop && els && els.root && !els.root.contains(ev.target)) setPop(null); };
+  if (typeof document !== "undefined") document.addEventListener("click", onDocClick);
+  ensureMounted();
+  renderPills();
+  return {
+    get: getState, set: setState, load, render: renderPills,
+    closePop: () => setPop(null), isOpen: () => !!openPop,
+    destroy: () => { if (typeof document !== "undefined") document.removeEventListener("click", onDocClick); },
+  };
+}
 
 if (typeof window !== "undefined") {
   window.UX = Object.assign(window.UX || {}, {
@@ -3199,6 +3670,8 @@ if (typeof window !== "undefined") {
     previewFile: openUXFilePreview,
     formatAgentTarget: formatUXAgentTarget,
     mountKernelRuns: mountUXKernelRuns,
+    mountAgentPicker: mountUXAgentPicker,
+    agentSessionTitle: (id) => _uxAgpCache.sessTitles[String(id || "")] || "",
     listAgents: () => createUXV1Client("cli_agents").query("discover"),
     appAgent: (appId = "") => createUXV1Client("system").query("app_agent", appId ? { app: appId } : undefined),
     setAppAgent: (appId, cfg = {}) => createUXV1Client("system").command("app_agent_set", { app: appId, ...cfg }),

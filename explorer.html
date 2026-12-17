@@ -371,7 +371,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
     <div class="top-l">
       <div class="brand">
         <span class="live-dot"></span>
-        <h1>FIBER DATA HUB</h1><span class="brand-ver" title="index.html · modified 2026-12-16 10:52:07">v2026-12-16 10:52</span>
+        <h1>Fiber Data Hub</h1><span class="brand-ver" title="explorer_template.html · modified 2026-12-17 10:51:40">v2026-12-17 10:51</span>
       </div>
     </div>
     <div class="top-c">
@@ -402,7 +402,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
     <canvas id="uniCanvas"></canvas>
 
     <div class="counter-card">
-      <div class="k" id="counterTitle">TOTAL FIBER SAMPLES</div>
+      <div class="k" id="counterTitle">Total Fiber Samples</div>
       <div class="big-row">
         <span class="big" id="bigSamples">0</span>
         <span class="sub" id="bigSub">0 sets · 0 repos</span>
@@ -438,8 +438,8 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
     </div>
 
     <!-- Embedded In-3D Solar System Asset Inspector (non-modal, docked inside 3D viewport) -->
-    <div class="solar-dock" id="solarDock" tabindex="-1">
-      <div class="solar-h">
+    <div class="solar-dock" id="solarDock" data-ux-overlay="1" tabindex="-1">
+      <div class="solar-h" data-ux-overlay-hdr="1">
         <div class="solar-h-l">
           <span class="solar-h-title" id="solarTitle">--</span>
           <span class="solar-h-repo" id="solarRepo">--</span>
@@ -477,7 +477,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
   <div class="grid-3">
     <div class="panel">
       <div class="panel-h">
-        <span class="title">DATASETS <span id="hDsCount">0</span></span>
+        <span class="title">Datasets <span id="hDsCount">0</span></span>
         <input class="search-input" id="dsSearch" type="text" placeholder="filter..." title="Filter by account, note, repo, or dataset tag" />
       </div>
       <div class="panel-b" id="pDatasets"></div>
@@ -488,10 +488,10 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
   <div class="grid-4">
     <div class="panel">
       <div class="panel-h">
-        <span class="title">COHORTS / REPOS <span id="hExploreCnt">0</span></span>
+        <span class="title">Cohorts / Repos <span id="hExploreCnt">0</span></span>
         <span class="seg-tabs" id="exploreModeTabs" role="tablist" aria-label="Cohorts or repos view">
-          <button type="button" class="seg-btn active" data-emode="cohorts">COHORTS</button>
-          <button type="button" class="seg-btn" data-emode="repos">REPOS</button>
+          <button type="button" class="seg-btn active" data-emode="cohorts">Cohorts</button>
+          <button type="button" class="seg-btn" data-emode="repos" data-ux-full-lbl="Repositories">Repos</button>
         </span>
       </div>
       <div class="panel-bar">
@@ -503,7 +503,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
 
     <div class="panel">
       <div class="panel-h">
-        <span class="title">PROTOCOLS <span id="hProtoCnt">0</span></span>
+        <span class="title">Protocols <span id="hProtoCnt">0</span></span>
         <span class="right" id="hProtoMeta">--</span>
       </div>
       <div class="panel-bar">
@@ -516,7 +516,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
     <div class="col-ru">
       <div class="panel">
         <div class="panel-h">
-          <span class="title">RESOURCES <span>storage</span></span>
+          <span class="title">Resources <span>storage</span></span>
           <span class="right" id="hRes">6 items</span>
         </div>
         <div class="panel-b" id="pRes"></div>
@@ -524,7 +524,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
 
       <div class="panel">
         <div class="panel-h">
-          <span class="title">UPDATES <span>issues &amp; queue</span></span>
+          <span class="title">Updates <span>issues &amp; queue</span></span>
           <span class="right" id="hGh">--</span>
         </div>
         <div class="panel-b" id="pGh"></div>
@@ -533,7 +533,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
   </div>
   </div><!-- /.workspace -->
 </div>
-<script src="/assets/js/ux_common.js?v=202612161107"></script>
+<script src="/assets/js/ux_common.js?v=202612171051"></script>
 <script>
 const DOM_COLOR = {
   human:   { hex: "#44749d", rgb: "68, 116, 157",  label: "HUMAN" },
@@ -1363,8 +1363,9 @@ function getAccountSummary(accountId) {
   if (cache && cache.id === accountId && cache.dataRef === STATE.data && cache.srcSig === STATE.sourcesSig) {
     return cache.entry;
   }
-  const repos = (STATE.data.repos || []).filter(r => r.account === accountId).sort((a, b) => (b.samples || 0) - (a.samples || 0));
-  const datasets = (STATE.data.datasets || []).filter(d => d.account === accountId).sort((a, b) => (b.samples || 0) - (a.samples || 0));
+  const bySamples = items => (items || []).filter(item => item.account === accountId)
+    .sort((a, b) => (b.samples || 0) - (a.samples || 0));
+  const repos = bySamples(STATE.data.repos), datasets = bySamples(STATE.data.datasets);
   if (!repos.length && !datasets.length) return null;
   const am = STATE.accountMeta[accountId] || {};
   const armKey = classifyArmKey(accountId);
@@ -1388,6 +1389,11 @@ function getAccountSummary(accountId) {
     repoCount: repos.length,
     datasetCount: datasets.length,
     domSamples,
+    domParts: [
+      domSamples.human ? `Human ${domSamples.human.toLocaleString()}` : "",
+      domSamples.disease ? `Disease ${domSamples.disease.toLocaleString()}` : "",
+      domSamples.animal ? `Animal ${domSamples.animal.toLocaleString()}` : "",
+    ].filter(Boolean).join(" · "),
     medRes: medianNum(datasets.map(d => d.res_mm), 2),
     medB: medianNum(datasets.map(d => d.max_b)),
     medVols: medianNum(datasets.map(d => d.dwi_vols)),
@@ -1397,29 +1403,32 @@ function getAccountSummary(accountId) {
   return entry;
 }
 
+function peakSamples(items) {
+  return Math.max(1, items[0]?.samples || 1);
+}
+
 function focusCameraOnEntity(kind, id) {
-  let px = 0, pz = 0, found = false;
+  let px = 0, pz = 0;
   if (kind === "repo") {
     const c = STATE.constellations.find(x => x.repo.key === id);
-    if (c) { px = c.cx; pz = c.cz; found = true; }
+    if (c) { px = c.cx; pz = c.cz; }
   } else if (kind === "dataset") {
     for (const c of STATE.constellations) {
       const st = c.stars.find(s => s.ds.id === id);
-      if (st) { px = c.cx + st.dx; pz = c.cz + st.dz; found = true; break; }
+      if (st) { px = c.cx + st.dx; pz = c.cz + st.dz; break; }
     }
   } else if (kind === "account") {
     let wSum = 0;
     for (const c of STATE.constellations) {
       if (c.repo.account !== id) continue;
       const w = Math.max(1, c.repo.samples || 1);
-      px += c.cx * w; pz += c.cz * w; wSum += w; found = true;
+      px += c.cx * w; pz += c.cz * w; wSum += w;
     }
     if (wSum > 0) { px /= wSum; pz /= wSum; }
   }
-  if (!found || Math.hypot(px, pz) < 20) { STATE.focusAz = null; return; }
-  const phi = Math.atan2(pz, px);
+  if (Math.hypot(px, pz) < 20) { STATE.focusAz = null; return; }
   // Frame entity cleanly in the front-left hemisphere (rz < 0), clear of the right-docked inspector
-  STATE.focusAz = (-Math.PI + 0.36) - phi;
+  STATE.focusAz = (-Math.PI + 0.36) - Math.atan2(pz, px);
 }
 
 function updateViewPill() {
@@ -1741,7 +1750,7 @@ function updateStatusBadge(snap) {
   if (snap.syncing) {
     el.innerHTML = '<span class="live-dot"></span>SYNCING...';
   } else if (snap.error) {
-    el.innerHTML = `<span style="color:var(--amber);font-weight:800;" title="${esc(snap.error)}">SYNC ERR</span>`;
+    el.innerHTML = `<span style="color:var(--amber);font-weight:800;" title="${esc(snap.error)}">Sync Err</span>`;
   } else {
     el.innerHTML = '<span class="live-dot"></span>LIVE';
   }
@@ -2192,17 +2201,12 @@ function updateSpotlight() {
   if (kind === "account") {
     const acct = getAccountSummary(id);
     if (!acct) return;
-    const domParts = [
-      acct.domSamples.human ? `Human ${acct.domSamples.human.toLocaleString()}` : "",
-      acct.domSamples.disease ? `Disease ${acct.domSamples.disease.toLocaleString()}` : "",
-      acct.domSamples.animal ? `Animal ${acct.domSamples.animal.toLocaleString()}` : "",
-    ].filter(Boolean).join(" · ");
     const ghWeb = getSourceWebBase(getSourceByType("github_releases"));
     const acctLink = ghWeb ? `<a href="${esc(ghWeb + "/" + encodeURIComponent(acct.id))}" target="_blank" rel="noopener">GitHub ↗</a>` : "";
     return setSpot(
       acct.label !== acct.id ? `${acct.label} (${acct.id})` : acct.id,
       `${acct.samples.toLocaleString()} samples`, acct.arm.color,
-      `${acct.repoCount} repos · ${acct.datasetCount} datasets${domParts ? " · " + domParts : ""}`,
+      `${acct.repoCount} repos · ${acct.datasetCount} datasets${acct.domParts ? " · " + acct.domParts : ""}`,
       `> ${acct.note || (acct.arm.label + " · " + acct.repos.slice(0, 4).map(r => r.repo).join(", "))}`,
       `${acctLink}<a href="#" id="btnOpenAcctSpot">Inspect ◉</a><a href="#" id="btnResetAcctSpot">Show All</a>`
     );
@@ -3167,12 +3171,7 @@ function openAccountCard(acctOrId, preserveView = false) {
     stageLabel: "ACCOUNT CONSTELLATION · CLICK ANY REPO ORB + ACCOUNT VITALS RADAR",
   }, preserveView);
 
-  const domParts = [
-    acct.domSamples.human ? `Human ${acct.domSamples.human.toLocaleString()}` : "",
-    acct.domSamples.disease ? `Disease ${acct.domSamples.disease.toLocaleString()}` : "",
-    acct.domSamples.animal ? `Animal ${acct.domSamples.animal.toLocaleString()}` : "",
-  ].filter(Boolean).join(" · ");
-  setSolarIntroHtml(`<strong>${esc(acct.label)}</strong> (<code>${esc(acct.id)}</code>)${acct.note ? ` — ${esc(acct.note)}.` : ""} ${acct.repoCount} repositories · ${acct.datasetCount} datasets · ${acct.samples.toLocaleString()} scans${domParts ? ` (${domParts})` : ""}.`);
+  setSolarIntroHtml(`<strong>${esc(acct.label)}</strong> (<code>${esc(acct.id)}</code>)${acct.note ? ` — ${esc(acct.note)}.` : ""} ${acct.repoCount} repositories · ${acct.datasetCount} datasets · ${acct.samples.toLocaleString()} scans${acct.domParts ? ` (${acct.domParts})` : ""}.`);
 
   setSolarStats([
     ["REPOS", acct.repoCount],
@@ -3181,7 +3180,7 @@ function openAccountCard(acctOrId, preserveView = false) {
     ["MED NDC", acct.medNdc != null ? acct.medNdc.toFixed(3) : "--", `color:${acct.arm.color}`],
   ]);
 
-  const maxS = acct.repos.length ? Math.max(1, acct.repos[0].samples || 1) : 1;
+  const maxS = peakSamples(acct.repos);
   _solarEls.planets.innerHTML = acct.repos.map(r => {
     const dom = DOM_COLOR[r.domain] || DOM_COLOR.human;
     const rm = STATE.repoMeta[r.key];
@@ -3238,7 +3237,7 @@ function openRepoCard(repoObj, preserveView = false) {
     ["MED NDC", repoObj.med_ndc != null ? repoObj.med_ndc.toFixed(3) : "--", `color:${dom.hex}`],
   ]);
 
-  const maxS = allDs.length ? Math.max(1, allDs[0].samples || 1) : 1;
+  const maxS = peakSamples(allDs);
   _solarEls.planets.innerHTML = allDs.slice(0, 5).map(d =>
     planetRowHtml(
       `data-jump-ds="${esc(d.id)}" title="Open ${esc(d.tag)} Solar System"`,
@@ -3655,7 +3654,7 @@ function drawRepoSolar(ctx, W, H, solarW, showRadar, sProj, stroke3DOrbit, trySo
   drawSolarOrbitRings(ctx, sProj, stroke3DOrbit, dom.rgb, orbitMax, [0.36, 0.66, 0.96], 0.17);
 
   const hits = [];
-  const maxS = shownDs.length ? Math.max(1, shownDs[0].samples || 1) : 1;
+  const maxS = peakSamples(shownDs);
   const bodies = [{ kind: "sun", p: sunP }];
   shownDs.forEach((d, i) => {
     const ring = i < 6 ? 0.38 : (i < 16 ? 0.68 : 0.96);
@@ -3745,7 +3744,7 @@ function drawAccountSolar(ctx, W, H, solarW, showRadar, sProj, stroke3DOrbit, tr
   drawSolarOrbitRings(ctx, sProj, stroke3DOrbit, armSpec.rgb, orbitMax, [0.46, 0.86], 0.20);
 
   const hits = [];
-  const maxS = repos.length ? Math.max(1, repos[0].samples || 1) : 1;
+  const maxS = peakSamples(repos);
   const bodies = [{ kind: "sun", p: sunP }];
   repos.forEach((r, i) => {
     const ring = repos.length <= 3 ? 0.64 : (i < 3 ? 0.48 : 0.86);
@@ -4598,7 +4597,7 @@ async function fetchGitHubPipeline() {
 async function fetchUniverse() {
   try {
     const [rData, rSrc] = await Promise.all([
-      fetch("/assets/fdh_universe.json?v=202612161107"),
+      fetch("/assets/fdh_universe.json?v=202612171051"),
       fetch(SOURCES_JSON_URL).catch(() => null),
     ]);
     let liveSrc = null;
@@ -4622,11 +4621,11 @@ const MOBILE_UX = initResponsiveUX({
   stageEl: "#fdhApp .graph-frame",
   hideSelector: "#fdhApp .pipeline-strip, #fdhApp .grid-3, #fdhApp .grid-4",
   panels: [
-    { id: "datasets", label: "DATASETS",  el: document.getElementById("pDatasets").closest(".panel") },
-    { id: "explore",  label: "COHORTS",   el: document.getElementById("pExplore").closest(".panel") },
-    { id: "proto",    label: "PROTOCOLS", el: document.getElementById("pProto").closest(".panel") },
-    { id: "res",      label: "RES",       el: document.getElementById("pRes").closest(".panel") },
-    { id: "updates",  label: "UPDATES",   el: document.getElementById("pGh").closest(".panel") },
+    { id: "datasets", label: "Datasets",  el: document.getElementById("pDatasets").closest(".panel") },
+    { id: "explore",  label: "Cohorts",   el: document.getElementById("pExplore").closest(".panel") },
+    { id: "proto",    label: "Protocols", el: document.getElementById("pProto").closest(".panel") },
+    { id: "res",      label: "Resources", el: document.getElementById("pRes").closest(".panel") },
+    { id: "updates",  label: "Updates",   el: document.getElementById("pGh").closest(".panel") },
   ],
   onLayoutChange: () => {
     const r = uniCanvas.getBoundingClientRect();
