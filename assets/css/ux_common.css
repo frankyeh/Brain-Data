@@ -1,4 +1,4 @@
-/* Generated from AI-Skill/ux/kernel/ux_common.py (v2026-12-17 15:57 · kit.py · modified 2026-12-17 15:57:51) — do not hand-edit. */
+/* Generated from AI-Skill/ux/kernel/ux_common.py (v2026-12-17 15:59 · kit.py · modified 2026-12-17 15:59:44) — do not hand-edit. */
 :root, .ux-app {
   --bg: #ffffff;
     --bg-sub: #f7f9fc;
@@ -282,7 +282,7 @@
 .ux-app .ux-ov-btn.has-items { display: inline-flex; }
 .ux-app .ux-ov-btn.open { border-color: var(--pink); background: var(--pink-soft); color: var(--pink); }
 .ux-app .ux-ov-btn svg { width: 17px; height: 17px; stroke: currentColor; fill: currentColor; pointer-events: none; }
-.ux-app .ux-ov-pop {
+.ux-ov-pop {
     position: fixed; z-index: 960; display: none; flex-direction: column; align-items: stretch; gap: 6px; padding: 8px;
     width: min(264px, calc(100vw - 16px)); min-width: 196px; max-width: calc(100vw - 16px);
     max-height: calc(100dvh - var(--cb-bar-h, 54px) - 20px); overflow-x: hidden; overflow-y: auto;
@@ -290,56 +290,56 @@
     background: rgba(255, 255, 255, 0.98); border: 1px solid #cbd5e1; border-radius: 10px;
     box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18); backdrop-filter: blur(8px);
   }
-.ux-app .ux-ov-pop.open { display: flex; }
-.ux-app .ux-ov-pop > :not([hidden]):not(.tb-pop):not(input[type="file"]) {
+.ux-ov-pop.open { display: flex; }
+.ux-ov-pop > :not([hidden]):not(.tb-pop):not(input[type="file"]) {
     width: 100% !important; min-width: 0 !important; max-width: 100% !important;
     box-sizing: border-box !important; flex: 0 0 auto !important;
   }
-.ux-app .ux-ov-pop > :is(button, .ux-app a.btn, .ux-app .tb-ibtn, .ux-app .tb-pill, .ux-app .btn, .ux-app .tb-btn, .ux-app .ag-ibtn, .ux-app .rh-ibtn, .ux-app .rh-reply-btn, .ux-app .ag-ctx-btn) {
+.ux-ov-pop > :is(button, .ux-app a.btn, .ux-app .tb-ibtn, .ux-app .tb-pill, .ux-app .btn, .ux-app .tb-btn, .ux-app .ag-ibtn, .ux-app .rh-ibtn, .ux-app .rh-reply-btn, .ux-app .ag-ctx-btn) {
     height: var(--ux-btn-h, 36px) !important; min-height: var(--ux-btn-h, 36px) !important;
     padding: 0 12px !important; justify-content: flex-start !important; gap: 8px !important;
     border-radius: 8px !important; font-size: var(--ux-btn-fs, 12px) !important;
   }
-.ux-app .ux-ov-pop > :is(div, .ux-app span, .ux-app nav, .ux-app .seg, .ux-app .recv-seg, .ux-app .kind-seg, .ux-app .cat-bar, .ux-app .os-grp, .ux-app .plat-strip, .ux-app .uf-bar, .ux-app .primary-tabs-wrap, .ux-app .user-sw-wrap, .ux-app .bot-act-wrap, .ux-app .kpi-strip, .ux-app .crumbs, .ux-app .priv-wrap):not(.tb-search):not(.acct-box):not(.tb-pop) {
+.ux-ov-pop > :is(div, .ux-app span, .ux-app nav, .ux-app .seg, .ux-app .recv-seg, .ux-app .kind-seg, .ux-app .cat-bar, .ux-app .os-grp, .ux-app .plat-strip, .ux-app .uf-bar, .ux-app .primary-tabs-wrap, .ux-app .user-sw-wrap, .ux-app .bot-act-wrap, .ux-app .kpi-strip, .ux-app .crumbs, .ux-app .priv-wrap):not(.tb-search):not(.acct-box):not(.tb-pop) {
     display: flex !important; flex-direction: column !important; align-items: stretch !important; flex-wrap: nowrap !important;
     height: auto !important; max-height: none !important; overflow: visible !important;
     gap: 4px !important; padding: 4px !important; border-radius: 8px !important;
   }
-.ux-app .ux-ov-pop > :not(.tb-search):not(.acct-box):not(.tb-pop) > :is(div, .ux-app nav, .ux-app .seg):not(.tb-search):not(.acct-box):not(.tb-pop):not(.cat-tab) {
+.ux-ov-pop > :not(.tb-search):not(.acct-box):not(.tb-pop) > :is(div, .ux-app nav, .ux-app .seg):not(.tb-search):not(.acct-box):not(.tb-pop):not(.cat-tab) {
     display: flex !important; flex-direction: column !important; align-items: stretch !important; flex-wrap: nowrap !important;
     width: 100% !important; max-width: 100% !important; height: auto !important; gap: 4px !important;
   }
-.ux-app .ux-ov-pop > :not(.tb-search):not(.acct-box) :is(button, .ux-app a.btn, .ux-app select, .ux-app .cat-tab) {
+.ux-ov-pop > :not(.tb-search):not(.acct-box) :is(button, .ux-app a.btn, .ux-app select, .ux-app .cat-tab) {
     width: 100% !important; min-width: 0 !important; max-width: 100% !important; box-sizing: border-box !important;
     min-height: 34px !important; height: auto !important; padding: 6px 10px !important;
     justify-content: flex-start !important; text-align: left !important; gap: 8px !important;
     border-radius: 7px !important; font-size: var(--ux-btn-fs, 12px) !important; flex: 0 0 auto !important;
   }
-.ux-app .ux-ov-pop :is(button, .ux-app a, .ux-app .lbl)[data-ux-ov-lbl]::after {
+.ux-ov-pop :is(button, .ux-app a, .ux-app .lbl)[data-ux-ov-lbl]::after {
     content: attr(data-ux-ov-lbl);
     font: 600 12.5px/1.2 var(--sans); color: inherit;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-.ux-app .ux-ov-pop :is(button, .ux-app a, .ux-app .lbl)[data-ux-ov-lbl] { display: inline-flex !important; align-items: center !important; gap: 8px !important; }
-.ux-app .ux-ov-pop .cat-tab .lbl { flex: 1 1 auto; min-width: 0; overflow: hidden; font-size: 12px; font-weight: 600; letter-spacing: 0; color: var(--ink); gap: 8px; }
-.ux-app .ux-ov-pop .cat-tab.active .lbl { color: var(--pink); }
-.ux-app .ux-ov-pop .cat-tab .lbl svg { width: 14px !important; height: 14px !important; }
-.ux-app .ux-ov-pop .cat-tab .val { font-size: 11.5px; flex-shrink: 0; }
-.ux-app .ux-ov-pop .cat-tab :is(.cat-sub, .ux-app .su-maint) { font-size: 10.5px; }
-.ux-app .ux-ov-pop .cat-sep { width: 100%; height: 1px; margin: 2px 0; background: #e2e8f0; }
-.ux-app .ux-ov-pop > :is(.tb-search, .ux-app .acct-box) {
+.ux-ov-pop :is(button, .ux-app a, .ux-app .lbl)[data-ux-ov-lbl] { display: inline-flex !important; align-items: center !important; gap: 8px !important; }
+.ux-ov-pop .cat-tab .lbl { flex: 1 1 auto; min-width: 0; overflow: hidden; font-size: 12px; font-weight: 600; letter-spacing: 0; color: var(--ink); gap: 8px; }
+.ux-ov-pop .cat-tab.active .lbl { color: var(--pink); }
+.ux-ov-pop .cat-tab .lbl svg { width: 14px !important; height: 14px !important; }
+.ux-ov-pop .cat-tab .val { font-size: 11.5px; flex-shrink: 0; }
+.ux-ov-pop .cat-tab :is(.cat-sub, .ux-app .su-maint) { font-size: 10.5px; }
+.ux-ov-pop .cat-sep { width: 100%; height: 1px; margin: 2px 0; background: #e2e8f0; }
+.ux-ov-pop > :is(.tb-search, .ux-app .acct-box) {
     display: flex !important; flex-direction: row !important; align-items: center !important; gap: 4px !important;
     height: var(--ux-btn-h, 36px) !important; min-height: var(--ux-btn-h, 36px) !important;
     padding: 0 6px !important; overflow: hidden !important;
   }
-.ux-app .ux-ov-pop > :is(.tb-search, .ux-app .acct-box) :is(input, .ux-app select) {
+.ux-ov-pop > :is(.tb-search, .ux-app .acct-box) :is(input, .ux-app select) {
     width: auto !important; min-width: 0 !important; max-width: none !important; flex: 1 1 0 !important; font-size: 13px !important;
   }
-.ux-app .ux-ov-pop > :is(.tb-search, .ux-app .acct-box) button {
+.ux-ov-pop > :is(.tb-search, .ux-app .acct-box) button {
     width: 30px !important; min-width: 30px !important; height: 30px !important; padding: 0 !important;
     justify-content: center !important; flex: 0 0 auto !important;
   }
-.ux-app .ux-ov-pop > select {
+.ux-ov-pop > select {
     height: var(--ux-btn-h, 36px) !important; min-height: var(--ux-btn-h, 36px) !important; font-size: 13px !important;
   }
 .ux-app .sync-chip {
@@ -362,23 +362,23 @@
     border: 0; background: #ffffff; font: 700 9.5px var(--mono); padding: 2px 6px; flex: 1 1 0; min-width: 0;
     height: 24px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; outline: none; cursor: pointer; color: var(--ink);
   }
-.ux-app .modal-bg, .ux-app .ux-modal-bg {
+.ux-app .modal-bg, .ux-modal-bg {
     position: fixed; inset: 0; z-index: 90; background: rgba(15, 23, 42, 0.36);
     display: none; align-items: center; justify-content: center;
     padding: max(14px, calc(var(--cb-bar-h, 0px) + 8px)) 14px 14px;
   }
-.ux-app .modal-bg.show, .ux-app .modal-bg.open, .ux-app .ux-modal-bg.show, .ux-app .ux-modal-bg.open { display: flex; }
+.ux-app .modal-bg.show, .ux-app .modal-bg.open, .ux-modal-bg.show, .ux-modal-bg.open { display: flex; }
 .ux-app .ux-modal-card {
     width: min(560px, 100%); max-height: calc(100dvh - var(--cb-bar-h, 0px) - 24px);
     display: flex; flex-direction: column; overflow: hidden;
     background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--r-modal);
     box-shadow: 0 18px 44px rgba(15, 23, 42, 0.2);
   }
-.ux-app .ux-sheet-bg {
+.ux-sheet-bg {
     position: fixed; inset: 0; z-index: 95; background: rgba(15, 23, 42, 0.36);
     display: none; align-items: flex-end; justify-content: center; padding: 12px 0 0;
   }
-.ux-app .ux-sheet-bg.open, .ux-app .ux-sheet-bg.show { display: flex; }
+.ux-sheet-bg.open, .ux-sheet-bg.show { display: flex; }
 .ux-app .ux-sheet {
     width: 100%; max-width: 540px; max-height: 82dvh; display: flex; flex-direction: column; overflow: hidden;
     background: var(--bg); border-radius: 14px 14px 0 0; border-top: 1.5px solid var(--line-strong);
@@ -423,11 +423,11 @@
   }
 .ux-app .toast.err, .ux-app .toast.error { border-left-color: var(--err); }
 .ux-app .toast.show { opacity: 1; }
-.ux-app .ux-pv-bg {
+.ux-pv-bg {
     position: fixed; inset: 0; z-index: 95; background: rgba(15, 23, 42, 0.36);
     display: none; justify-content: flex-end; align-items: stretch;
   }
-.ux-app .ux-pv-bg.open { display: flex; }
+.ux-pv-bg.open { display: flex; }
 .ux-app .ux-pv-sheet {
     width: min(760px, 100vw); height: 100%; background: #ffffff;
     border-left: 1px solid #cbd5e1; box-shadow: -12px 0 36px rgba(15, 23, 42, 0.16);
@@ -513,7 +513,7 @@
   .ux-app .ux-pv-btn { min-height: var(--ux-btn-h); height: var(--ux-btn-h); padding: var(--ux-btn-pad); font-size: var(--ux-btn-fs); border-radius: var(--ux-btn-r); }
   .ux-app .ux-pv-btn.close { width: var(--ux-btn-h); min-width: var(--ux-btn-h); font-size: 18px; }
 }
-html[data-cb-merged="1"] .ux-app .ux-pv-bg {
+html[data-cb-merged="1"] .ux-pv-bg {
     top: var(--cb-bar-h, 34px);
   }
 html[data-cb-merged="1"] .ux-app .ux-pv-hdr {
