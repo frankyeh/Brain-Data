@@ -371,7 +371,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
     <div class="top-l">
       <div class="brand">
         <span class="live-dot"></span>
-        <h1>Fiber Data Hub</h1><span class="brand-ver" title="explorer_template.html · modified 2026-12-17 10:51:40">v2026-12-17 10:51</span>
+        <h1>Fiber Data Hub</h1><span class="brand-ver" title="explorer_template.html · modified 2026-12-17 15:57:40">v2026-12-17 15:57</span>
       </div>
     </div>
     <div class="top-c">
@@ -533,7 +533,7 @@ html[data-ux-device="phone"] #fdhApp .solar-files { max-height: 120px; }
   </div>
   </div><!-- /.workspace -->
 </div>
-<script src="/assets/js/ux_common.js?v=202612171051"></script>
+<script src="/assets/js/ux_common.js?v=202612171557"></script>
 <script>
 const DOM_COLOR = {
   human:   { hex: "#44749d", rgb: "68, 116, 157",  label: "HUMAN" },
@@ -4597,7 +4597,7 @@ async function fetchGitHubPipeline() {
 async function fetchUniverse() {
   try {
     const [rData, rSrc] = await Promise.all([
-      fetch("/assets/fdh_universe.json?v=202612171051"),
+      fetch("/assets/fdh_universe.json?v=202612171557"),
       fetch(SOURCES_JSON_URL).catch(() => null),
     ]);
     let liveSrc = null;
